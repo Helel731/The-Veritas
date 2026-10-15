@@ -8,7 +8,7 @@ A third-person 5v5 MOBA in the style of Smite and Nosgoth. The champions are cal
 |---|---|
 | `fteqw/` | **The current game**: the Lux Arena in the FTEQW engine with LibreQuake textures (Checkpoint 1). The setup steps are in `fteqw/README.md`. |
 | `generator/` | The original arena generator (`lux_arena.cpp`, C++), which builds the whole Lux Arena as a 3D model, with Blender setup (`setup_blender.py`) and materials. |
-| `godot/` | The Godot 4.7 test project (GDScript), kept for engine testing. |
+| `godot/` | The Godot 4.7 project, pure Godot: the arena generator rewritten in GDScript, with LibreQuake textures. Setup steps are in `godot/README.md`. |
 | `archive/unity/` | The Unity starter kit (C#). Set aside; kept for reference. |
 | `backups/` | Zipped copies of the two large generated files (see below). |
 | `screenshots/` | Pictures of the arena: `original/` from the generator, `fteqw/` from the engine. |
@@ -21,7 +21,7 @@ These are stored **zipped** in `backups/`, because unzipped they are too big to 
 
 Both files can also be remade from the code: run `lux_arena_q --detail low --quake <game>/veritas` (in `fteqw/tools/`) for the map, or the generator in `generator/` for the model.
 
-The compiled FTEQW map (`fteqw/veritas/maps/luxarena.bsp`) and the Godot arena model (`godot/art/lux_arena.glb`) **are** stored here, so both can be played straight away.
+The compiled FTEQW map (`fteqw/veritas/maps/luxarena.bsp`) **is** stored here, so the Quake version can be played straight away. The Godot version builds its arena itself, in the editor, with one click (see `godot/README.md`).
 
 ## Licences
 

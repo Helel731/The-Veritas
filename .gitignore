@@ -5,3 +5,6 @@ fteqw/veritas/maps/*.map
 godot/.godot/
 archive/unity/Library/
 archive/unity/Temp/
+
+# Built in the Godot editor by tools/build_arena.gd
+godot/art/

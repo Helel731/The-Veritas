@@ -1,6 +1,7 @@
 ## The Veritas - builds the Lux Arena test scene when the game starts.
 ##
-## The arena model (art/lux_arena.glb) gets colliders: ground, lanes, castles and
+## The arena (built by arena/arena_generator.gd and saved as art/lux_arena.scn by
+## tools/build_arena.gd; built on the spot if that file is missing) gets colliders: ground, lanes, castles and
 ## trunks are solid; the tree crowns go on the "canopy" layer (2) for the Vampire
 ## cloak. Then: the sky light, the match clock (Solis/Luna), the Key's 18 m zap zone,
 ## the climbable obelisk, gas lamps, the test Pugil with its camera, an enemy
@@ -11,9 +12,9 @@
 ## an enemy, [ ] level, F12 screenshot, Esc free the mouse.
 extends Node
 
-const ARENA := preload("res://art/lux_arena.glb")
-const SOLID := ["terrain", "lane", "trail", "stone", "rock", "brick", "plaster", "earth", "obelisk",
-		"trunk", "roof", "rooftile", "tile", "iron", "scorch"]
+const ARENA_SCENE := "res://art/lux_arena.scn"
+const SOLID := ["terrain", "lane", "trail", "stone", "rimstone", "housestone", "plazastone", "rock", "brick",
+		"plaster", "earth", "obelisk", "trunk", "roof", "rooftile", "tile", "iron", "scorch"]
 const CANOPY := ["tree", "shadowtree", "leafred", "leafcedar", "willow"]
 const SPACE := ["planet", "moon", "atmo", "asteroid", "star", "starwarm", "galaxyA", "galaxyB",
 		"galaxycore", "nebula", "planetring"]
@@ -143,7 +144,14 @@ func _build_world() -> void:
 	sky_light.directional_shadow_max_distance = 160.0
 	world.add_child(sky_light)
 
-	var arena: Node3D = ARENA.instantiate()
+	var arena: Node3D
+	if ResourceLoader.exists(ARENA_SCENE):
+		arena = (load(ARENA_SCENE) as PackedScene).instantiate()
+	else:
+		# Not built yet: build it now (this takes a minute or two). Run tools/build_arena.gd
+		# once in the editor to save it, and the game starts quickly from then on.
+		push_warning("art/lux_arena.scn not found: building the arena now. Run tools/build_arena.gd to save it.")
+		arena = ArenaGenerator.new().build()
 	arena.name = "LuxArena"
 	world.add_child(arena)
 	for mi in arena.find_children("*", "MeshInstance3D", true, false):
@@ -239,7 +247,7 @@ func _add_lights() -> void:
 	world.add_child(glows)
 	for c in _clusters(_parts(["glow"]), 1.0):
 		if c.y > 40.0:
-			continue   # floating lanterns high in the air
+			continue   # nothing to hide from up there
 		var cl := ConcealLight.new()
 		cl.radius = 6.0
 		cl.strength = 0.8
