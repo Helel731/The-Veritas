@@ -587,6 +587,7 @@ veritas_gothic
 
 veritas_plain
 {
+	program veritas_gloom#PLAIN
 	affine
 	{
 		map $sourcecolour

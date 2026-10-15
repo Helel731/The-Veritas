@@ -14,6 +14,7 @@
 //   - shadows go cold (blue-green), lamplight stays warm (amber)
 //   - every colour is cut to a few shades and blended with an ordered dither pattern
 //   - dark corners and a faint film grain
+// With #PLAIN (shader "veritas_plain"): the picture untouched.
 // With #GOTHIC (shader "veritas_gothic"): no dithering or colour cut, a warmer, murkier,
 // sepia-brown grade - closer to Gothic 1.
 // Tune live from the console (then type vid_reload): r_gloom_levels, r_gloom_dither,
@@ -56,6 +57,11 @@ void main()
 	vec2 px = floor(texcoord * e_sourcesize);   // the game pixel we are in
 	vec3 c = texture2D(s_screen, texcoord).rgb;
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
+
+#ifdef PLAIN
+	gl_FragColor = vec4(c, 1.0);   // the plain picture, untouched
+	return;
+#endif
 
 #ifdef GOTHIC
 	c = mix(vec3(l), c, 0.7);
