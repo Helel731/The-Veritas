@@ -1,4 +1,6 @@
-# The Veritas: FTEQW edition, Checkpoint 2.3 (the Gloomwood look, red sand, old glass, bark, water, nebula sky, marble obelisk)
+# The Veritas: FTEQW edition, Checkpoint 3 (The Darkness)
+
+Checkpoint 3 adds **The Darkness**, your own alter ego, watching the arena from a throne in space (see below). Checkpoint 2 brought the Gloomwood look, red sand, old glass, bark, water, the nebula sky and the marble obelisk.
 
 This is the Lux Arena as a two-team multiplayer map in the **FTEQW** engine, built on the free **LibreQuake** assets.
 
@@ -80,6 +82,24 @@ To fine-tune the Gloomwood look, type a setting and a value, then `vid_reload`:
 - Effect textures: `veritas/textures/veritas/fx_noise.png` and `fx_streaks.png`, made by `tools/make_fx_textures.py`.
 - The look switches: `veritas/autoexec.cfg`.
 
+## The Darkness (your own copy of the game only)
+
+The Darkness is a humanoid apparition of dark mist with glowing yellow eyes. It sits on a throne of dark stone floating in space outside the dome and watches the Pugiles fight. Everyone in the session can see it. For now it only watches: no powers, and it can't be hurt.
+
+- **Join as The Darkness:** in the main menu choose **The Darkness**, then **Join a session as The Darkness** and pick a server, or **Host a session as The Darkness**. **Play as a Pugil instead** switches back.
+- **Controls:**
+  - Mouse: look. The throne turns with you while you sit.
+  - W A S D: move. Seated, the throne levitates along with you.
+  - Space or E: rise. C or Ctrl: sink.
+  - **R**: stand up from the throne, or sit back down. If the throne is far away, it flies to you first.
+  - Standing, The Darkness hovers upright. Moving fast, it flies in the superman pose.
+- **Animations:** sitting, levitating with the throne, standing up, hovering, flying, and sitting back down.
+- **The throne is a placeholder.** It will be rebuilt from your own design when you send the pictures.
+- **`veritas/darkness.cfg` is what makes it yours.** It holds the menu option and a secret key. Leave this file out of any copy of the game you give to other players. A server only lets you in as The Darkness if it has the same file: your own game does when you host. A dedicated server needs the file in its `veritas` folder and `exec darkness.cfg` in its `server.cfg`.
+- **Size:** `darkness_scale` in `darkness.cfg` (1 = 2.4 m tall; try 4 for a colossus over the dome).
+- **The files:** `veritas/models/darkness/` (the models and animations), `veritas/glsl/darkness_mist.glsl` and `darkness_eyes.glsl` (the mist and the eyes), `veritas/scripts/darkness.shader`, `veritas/particles/darkness.cfg` (the drifting mist), `veritas/qcsrc/darkness.qc` (the game code). `tools/make_darkness.py` rebuilds the models and the throne's texture.
+- The sky now reaches 256 m beyond the arena on every side, so there is room to fly around the dome.
+
 ## Run it on Windows
 
 1. **Make a folder**, for example `C:\TheVeritas`, and unzip this package into it.
@@ -115,6 +135,7 @@ The generator and the tools are in `tools/`:
 2. **Textures:** `make_textures.py <LibreQuake>/texture-wads <game>/veritas` builds the texture set from LibreQuake.
 3. **Compile:** `compile_map.sh bsp` compiles it with q3map2 (from netradiant-custom), in about 3 minutes.
 4. **Game code:** `fteqcc -srcfile veritas/qcsrc/progs.src` compiles it.
+5. **The Darkness:** `make_darkness.py <game>/veritas` builds its models, animations and the throne's texture (needs Python with numpy, Pillow and scikit-image).
 
 ## Licences
 

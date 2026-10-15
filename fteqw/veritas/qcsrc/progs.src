@@ -2,4 +2,5 @@
 #includelist
 defs.qc         // engine definitions, from LibreQuake (GPL-2)
 veritas.qc      // The Veritas game code
+darkness.qc     // The Darkness, the watcher in space
 #endlist

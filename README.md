@@ -6,7 +6,7 @@ A third-person 5v5 MOBA in the style of Smite and Nosgoth. The champions are cal
 
 | Folder | What it holds |
 |---|---|
-| `fteqw/` | **The current game**: the Lux Arena in the FTEQW engine with LibreQuake textures (Checkpoint 1). The setup steps are in `fteqw/README.md`. |
+| `fteqw/` | **The current game**: the Lux Arena in the FTEQW engine with LibreQuake textures, our own shaders, and The Darkness (Checkpoint 3). The setup steps are in `fteqw/README.md`. |
 | `generator/` | The original arena generator (`lux_arena.cpp`, C++), which builds the whole Lux Arena as a 3D model, with Blender setup (`setup_blender.py`) and materials. |
 | `godot/` | The Godot 4.7 project, pure Godot: the arena generator rewritten in GDScript, with LibreQuake textures. Setup steps are in `godot/README.md`. |
 | `archive/unity/` | The Unity starter kit (C#). Set aside; kept for reference. |

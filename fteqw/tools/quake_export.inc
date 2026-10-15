@@ -323,7 +323,9 @@ bool Mesh::saveQuake(const std::string& dir) const {
            "\"_ambient\" \"14\"\n\"_color\" \"0.62 0.62 0.8\"\n\"gridsize\" \"512 512 1024\"\n"
            "\"_blocksize\" \"0\"\n\"_keepLights\" \"1\"\n";
     // A hollow box of sky around everything (seals the map; the stars are drawn on it).
-    const float pad = 1024, t = 64;
+    // It reaches 256 m (8192 units) beyond the arena on every side: room in space for The
+    // Darkness to fly around the dome (veritas/qcsrc/darkness.qc).
+    const float pad = 8192, t = 64;
     V3 a{lo.x - pad, lo.y - pad, lo.z - pad}, b{hi.x + pad, hi.y + pad, hi.z + pad};
     const char* sky = "veritas/sky_stars";
     boxBrush(map, {a.x - t, a.y - t, a.z - t}, {a.x, b.y + t, b.z + t}, sky);

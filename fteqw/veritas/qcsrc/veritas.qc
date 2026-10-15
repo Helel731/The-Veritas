@@ -9,6 +9,8 @@
  *   - anyone who falls off the floating island is put back at their base.
  * The camera is third-person (set in default.cfg). Pugil abilities, the Key's
  * shield, climbing, the Vampire cloak and Solis/Luna come in later milestones.
+ *
+ * The Darkness, the watcher in space, is in darkness.qc.
  */
 
 .float pugil_team;       // 1 = west base (concentric castle), 2 = east base (bastion fort)
@@ -16,6 +18,14 @@
 
 float PUGIL_HEALTH = 600;
 float FALL_LIMIT = -6000;   // below the island's underside: respawn
+
+// The Darkness (darkness.qc)
+.float is_darkness;
+void() DarknessPrecache;
+float(entity e) DarknessWanted;
+void() DarknessSpawn;
+void() DarknessPostThink;
+void() DarknessDisconnect;
 
 // ---------------------------------------------------------------- the world
 
@@ -33,6 +43,8 @@ void() worldspawn =
 	// light style 0 = normal light; 1 = gentle torch flicker (for later use)
 	lightstyle (0, "m");
 	lightstyle (1, "mmnmmommommnonmmonqnmmo");
+
+	DarknessPrecache ();
 };
 
 // Map entities that are only for the map compiler or for us to read.
@@ -144,6 +156,7 @@ void() ClientDisconnect =
 {
 	bprint (PRINT_HIGH, self.netname);
 	bprint (PRINT_HIGH, " left the Lux Arena\n");
+	DarknessDisconnect ();
 	self.pugil_team = 0;
 	self.solid = SOLID_NOT;   // no longer blocks a spawn point (see SpawnTaken)
 };
@@ -151,6 +164,14 @@ void() ClientDisconnect =
 void() PutClientInServer =
 {
 	local entity spot;
+
+	// the user's alter ego, watching from space (darkness.qc)
+	if (DarknessWanted (self))
+	{
+		DarknessSpawn ();
+		return;
+	}
+	DarknessDisconnect ();   // in case this player was The Darkness until now
 
 	if (!self.pugil_team)
 	{
@@ -182,6 +203,7 @@ void() PutClientInServer =
 	self.weapon = 0;
 	self.items = 0;
 	self.frame = 0;
+	self.maxspeed = 0;       // the server's normal speed (sv_maxspeed)
 
 	setmodel (self, "progs/player.mdl");
 	setsize (self, VEC_HULL_MIN, VEC_HULL_MAX);
@@ -220,6 +242,9 @@ void() PlayerJump =
 
 void() PlayerPreThink =
 {
+	if (self.is_darkness)
+		return;          // The Darkness flies: no jumping, no falling off
+
 	if (self.button2)
 		PlayerJump ();
 	else
@@ -238,6 +263,8 @@ void() DebugTraceAhead;
 
 void() PlayerPostThink =
 {
+	if (self.is_darkness)
+		DarknessPostThink ();
 	if (self.impulse == 99)
 		DebugTraceAhead ();
 	self.impulse = 0;

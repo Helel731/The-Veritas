@@ -84,6 +84,7 @@ Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQ
 
   Copy `sand_orange`, `bark` and `obelisk_black` into `godot/textures/` as well. Don't rerun `make_textures.py` over these three, or it will overwrite them with the old LibreQuake versions.
 - **Shader changes don't need a map recompile.** Only the generator, `surfaceparm` lines or `quake_export.inc` do.
+- **The Darkness** (the user's alter ego, `veritas/qcsrc/darkness.qc`): a player whose private userinfo `_darkness` matches the server cvar `darkness_key` spawns seated on a throne in space (`DK_SEAT`), visible to all, watch-only. `veritas/darkness.cfg` (the user's copy only) holds the key, the `mod_menu` main-menu option (a `conmenu` script) and the `darkness_on`/`darkness_off` aliases. Models and animations come from `tools/make_darkness.py` (IQM, 19-joint skeleton, marching-cubes body); animation indices in the QuakeC must match the order there. The throne is a placeholder until the user sends their design. Shaders: `darkness_mist` (core + `SHELL=x` layers), `darkness_eyes`; particles in `veritas/particles/darkness.cfg`.
 - `default.cfg` sets `sv_cheats 1` only so that the engine's chase camera works. A client-side QuakeC camera is planned to replace it.
 - `veritas/progs.dat` and `veritas/maps/luxarena.bsp` are **committed build outputs**. Rebuild and commit them when you change the QuakeC or the map.
 
@@ -104,7 +105,7 @@ Don't commit them unzipped. Regenerate them, or update the zips.
 ## Working with the user
 
 - **Deliverables:** the user wants each change as a downloadable zip plus plain setup steps.
-- **Testing:** don't run or test the game unless the user asks; they test it and report back. When they do ask for screenshots, FTEQW runs headless under `xvfb-run`, and `setpos` must stay inside the sky box (roughly ±10,000 units).
+- **Testing:** don't run or test the game unless the user asks; they test it and report back. When they do ask for screenshots, FTEQW runs headless under `xvfb-run`, and `setpos` must stay inside the sky box (roughly x −17,000..19,000, y −17,500..18,500, z −19,000..13,000 units).
 - **Repository:** keep `Helel731/The-Veritas` in sync after every change.
 
 ## Style
