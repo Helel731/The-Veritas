@@ -7,7 +7,8 @@
 // Drawn entirely in code, so it stays sharp at any resolution:
 //   - three layers of stars (many faint, fewer bright, a few big ones) that twinkle
 //   - a faint Milky Way band with dark dust lanes
-//   - violet, blue and crimson nebula clouds
+//   - violet nebulae with blue fringes and glowing pink-white hearts
+//   - stars in colours, the brightest with four-pointed crosses of light
 //   - three planets with lit and dark sides, one with a ring
 //   - two small spiral galaxies
 //   - slow, dark cloud wisps drifting across it all (the Gloomwood night)
@@ -61,8 +62,10 @@ float fbm(vec3 p)
 	return v;
 }
 
-// One layer of stars: each cell of a grid on the sky may hold one star.
-vec3 stars(vec3 d, float scale, float density, float size, float t)
+// One layer of stars: each cell of a grid on the sky may hold one star. Stars come in
+// colours (mostly white and blue-white, some gold, orange and red); with flare > 0 the
+// bright ones also throw a four-pointed cross of light.
+vec3 stars(vec3 d, float scale, float density, float size, float t, float flare)
 {
 	vec3 p = d * scale;
 	vec3 cell = floor(p);
@@ -75,14 +78,31 @@ vec3 stars(vec3 d, float scale, float density, float size, float t)
 		vec3 h = hash33(c);
 		if (h.x > density)
 			continue;
-		vec3 starpos = normalize(c + h) * scale;
-		float dist = length(p - starpos);
+		vec3 dir = normalize(c + h);
+		vec3 starpos = dir * scale;
+		vec3 o = p - starpos;
+		float dist = length(o);
 		float glow = exp(-dist * dist / (size * size));
-		float twinkle = 0.75 + 0.25 * sin(t * (1.5 + 3.0 * h.y) + h.z * 40.0);
-		// colour by "temperature": blue-white, white, warm yellow, a few red
-		vec3 tint = mix(vec3(0.75, 0.82, 1.0), vec3(1.0, 0.92, 0.78), h.y);
-		if (h.z > 0.93) tint = vec3(1.0, 0.62, 0.5);
-		col += tint * glow * twinkle * (0.6 + 1.4 * h.z);
+		float twinkle = 0.7 + 0.3 * sin(t * (1.5 + 3.0 * h.y) + h.z * 40.0);
+		vec3 tint = vec3(1.0, 1.0, 1.0);
+		if (h.y < 0.30) tint = vec3(0.55, 0.75, 1.0);
+		else if (h.y < 0.40) tint = vec3(1.0, 0.85, 0.55);
+		else if (h.y < 0.48) tint = vec3(1.0, 0.60, 0.35);
+		else if (h.y < 0.53) tint = vec3(1.0, 0.42, 0.40);
+		float bright = 0.6 + 1.4 * h.z;
+		vec3 light = tint * glow * bright;
+		if (flare > 0.0 && h.z > 0.6)
+		{
+			// a four-pointed cross: two thin arms along the sky's own up and side
+			vec3 ref = abs(dir.z) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0);
+			vec3 side = normalize(cross(dir, ref));
+			vec3 up = cross(side, dir);
+			float ax = abs(dot(o, side)) / size;
+			float ay = abs(dot(o, up)) / size;
+			float arms = exp(-ax * 1.6 - ay * ay * 40.0) + exp(-ay * 1.6 - ax * ax * 40.0);
+			light += mix(tint, vec3(1.0), 0.6) * arms * flare * (h.z - 0.6) * 2.5;
+		}
+		col += light * twinkle;
 	}
 	return col;
 }
@@ -140,27 +160,33 @@ void main()
 	vec3 d = normalize(dir);
 	float t = e_time;
 
-	// deep night colour, a little lighter towards the horizon
-	vec3 col = mix(vec3(0.010, 0.008, 0.022), vec3(0.020, 0.018, 0.040), 1.0 - abs(d.z));
+	// deep violet-black night, a little lighter toward the horizon
+	vec3 col = mix(vec3(0.012, 0.004, 0.022), vec3(0.030, 0.010, 0.045), 1.0 - abs(d.z));
 
-	// the Milky Way: a band around a tilted great circle, broken by dark dust
+	// the Milky Way: a faint band around a tilted great circle, broken by dark dust
 	vec3 bandAxis = normalize(vec3(0.35, -0.55, 0.76));
 	float band = exp(-pow(dot(d, bandAxis) / 0.17, 2.0));
 	float dust = smoothstep(0.35, 0.75, fbm(d * 6.0 + vec3(3.0)));
-	col += vec3(0.11, 0.10, 0.16) * band * (0.4 + 0.8 * fbm(d * 3.0)) * (1.0 - 0.75 * dust);
+	col += vec3(0.08, 0.06, 0.13) * band * (0.4 + 0.8 * fbm(d * 3.0)) * (1.0 - 0.75 * dust);
 
-	// nebulae
-	float n1 = fbm(d * 2.2 + vec3(11.0, 2.0, 5.0));
-	float n2 = fbm(d * 3.1 + vec3(-4.0, 7.0, 1.0));
-	col += vec3(0.20, 0.06, 0.28) * smoothstep(0.55, 0.85, n1) * 0.55;
-	col += vec3(0.05, 0.10, 0.26) * smoothstep(0.58, 0.88, n2) * 0.5;
-	col += vec3(0.25, 0.03, 0.05) * smoothstep(0.66, 0.9, fbm(d * 1.7 + vec3(20.0))) * 0.35;
+	// violet nebulae: clouds of gas folded over themselves (warped noise), with fine
+	// filaments, blue fringes and glowing pink-white hearts where the gas is thickest
+	vec3 q = d * 2.2;
+	vec3 w = vec3(fbm(q + vec3(1.7, 9.2, 0.0)), fbm(q + vec3(8.3, 2.8, 4.1)), fbm(q + vec3(3.1, 5.5, 7.7)));
+	float neb = fbm(q * 1.3 + w * 1.9);
+	float fil = fbm(d * 16.0 + w * 3.0);
+	float body = smoothstep(0.52, 0.82, neb);
+	float fringe = smoothstep(0.45, 0.62, neb) * (1.0 - body);
+	float heart = smoothstep(0.72, 0.95, neb);
+	col += vec3(0.30, 0.17, 0.58) * body * (0.45 + 0.75 * fil);
+	col += vec3(0.10, 0.18, 0.45) * fringe * (0.3 + 0.5 * fil);
+	col += vec3(0.85, 0.55, 1.00) * heart * heart * (0.5 + 0.5 * fil) * 0.8;
+	float rich = 1.0 + 2.0 * band + 2.5 * body;      // more stars inside the gas
 
-	// stars: more of them in the Milky Way
-	float rich = 1.0 + 2.0 * band;
-	col += stars(d, 160.0, 0.035 * rich, 0.16, t) * 0.45;
-	col += stars(d, 70.0, 0.025 * rich, 0.12, t * 0.8) * 0.8;
-	col += stars(d, 28.0, 0.02, 0.07, t * 0.6) * 1.6;
+	// stars: many faint, fewer bright, a few big ones with crosses of light
+	col += stars(d, 170.0, 0.03 * rich, 0.15, t, 0.0) * 0.5;
+	col += stars(d, 75.0, 0.022 * rich, 0.11, t * 0.8, 0.0) * 0.85;
+	col += stars(d, 30.0, 0.018, 0.07, t * 0.6, 1.0) * 1.7;
 
 	// planets and galaxies
 	vec3 sunward = vec3(0.6, -0.3, -0.4);
@@ -174,7 +200,7 @@ void main()
 	float cl = fbm(d * 2.6 + vec3(t * 0.006, t * 0.002, 0.0));
 	float cover = smoothstep(0.48, 0.78, cl) * (0.55 + 0.45 * (1.0 - abs(d.z)));
 	vec3 cloudcol = vec3(0.020, 0.024, 0.034) + vec3(0.03, 0.035, 0.05) * smoothstep(0.7, 0.9, cl);
-	col = mix(col, cloudcol, cover * 0.85);
+	col = mix(col, cloudcol, cover * 0.45);
 
 #ifdef FOG
 	col = mix(col, w_fogcolour, float(r_skyfog) * w_fogalpha);

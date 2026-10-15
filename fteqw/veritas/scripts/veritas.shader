@@ -6,10 +6,11 @@
 //
 // Programs (GLSL) in ../glsl/:
 //   veritas_wall    every solid surface: texture + baked night light + grime / moss
-//   veritas_sand    the red-orange sand: 3D crumbs and clods, never repeating
+//   veritas_relief  surfaces in 3D: the red-orange sand and the tree bark, never repeating
+//   veritas_water   rivers, moats and the lake: drifting cells rimmed with cold light
 //   veritas_glass   the pure glass dome
 //   veritas_shield  the Key's shield of light and dark matter
-//   veritas_stars   the night sky
+//   veritas_stars   the night sky: violet nebulae, coloured stars with crosses of light
 //   veritas_gloom   the whole-screen look (chosen in autoexec.cfg)
 // Effect textures (our own, made by tools/make_fx_textures.py): fx_noise.png, fx_streaks.png
 //
@@ -32,11 +33,11 @@ textures/veritas/sky_stars
 }
 
 // ==== ground and paths ====
-// the red-orange sand: powdery earth with crumbs and clods, lit in 3D (glsl/veritas_sand.glsl)
+// the red-orange sand: powdery earth with crumbs and clods, lit in 3D (glsl/veritas_relief.glsl)
 textures/veritas/sand_orange
 {
 	qer_editorimage textures/veritas/sand_orange.png
-	program veritas_sand#GRIME=0.45
+	program veritas_relief#GRIME=0.45
 	diffusemap textures/veritas/sand_orange.png
 	normalmap textures/veritas/sand_orange_norm.png
 	{
@@ -219,12 +220,13 @@ textures/veritas/terracotta
 }
 
 // ==== wood, metal, cloth ====
-// tree trunks, the timber stair
+// tree trunks, the timber stair: old, deeply furrowed bark in 3D (glsl/veritas_relief.glsl)
 textures/veritas/bark
 {
 	qer_editorimage textures/veritas/bark.png
-	program veritas_wall#GRIME=0.30#MOSS
+	program veritas_relief#GRIME=0.30#MOSS#UPRIGHT
 	diffusemap textures/veritas/bark.png
+	normalmap textures/veritas/bark_norm.png
 	{
 		map $diffuse
 		rgbGen vertex
@@ -350,7 +352,7 @@ textures/veritas/leaves_willow
 	}
 }
 
-// ==== water: murky, slowly flowing, rippling ====
+// ==== water: dark teal, its surface breaking into drifting cells rimmed with cold light ====
 textures/veritas/water
 {
 	qer_editorimage textures/veritas/water.png
@@ -360,26 +362,10 @@ textures/veritas/water
 	surfaceparm nolightmap
 	surfaceparm nomarks
 	cull none
+	program veritas_water
 	{
 		map textures/veritas/water.png
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		alphaGen const 0.85
-		rgbGen const ( 0.10 0.14 0.15 )
-	}
-	{
-		map textures/veritas/fx_noise.png
-		blendFunc GL_ONE GL_ONE
-		rgbGen const ( 0.05 0.07 0.07 )
-		tcMod scale 0.5 0.5
-		tcMod turb 0 0.04 0 0.12
-		tcMod scroll 0.02 0.012
-	}
-	{
-		map textures/veritas/fx_noise.png
-		blendFunc GL_ONE GL_ONE
-		rgbGen wave sin 0.04 0.015 0 0.2
-		tcMod scale 0.9 0.9
-		tcMod scroll -0.016 0.024
 	}
 }
 

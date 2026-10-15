@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 2.1 (the Gloomwood look, red sand, old glass)
+# The Veritas: FTEQW edition, Checkpoint 2.2 (the Gloomwood look, red sand, old glass, bark, water, nebula sky)
 
 This is the Lux Arena as a two-team multiplayer map in the **FTEQW** engine, built on the free **LibreQuake** assets.
 
@@ -47,13 +47,14 @@ The whole game is restyled in the spirit of Gloomwood, with our own shaders only
 - **Stone, sand, roofs and wood:** dirt and damp stains wander across every surface, so no wall looks like one texture repeated. Moss creeps up the lowest few metres of castles, houses, the rim wall, rocks and trunks.
 - **Fire:** torches, braziers, lit windows and doorways flicker like real flames, never in step. Gas lamps sputter faintly. The ember lines along the paths breathe slowly.
 - **The forest:** the tree crowns rustle and sway in the wind. The willow strands swing the most.
-- **Water:** murky, rippling, slowly flowing. The waterfalls off the rim rush down in strands.
+- **Tree bark:** old, deeply furrowed bark, made from code (`tools/make_bark.py`) and lit in 3D. It has thick plates broken into blocks, dark furrows with pale stringy wood showing in them, olive lichen, knots, and moss low down on the trunks.
+- **Water:** dark teal. Its surface breaks into soft rounded cells rimmed with thin lines of cold blue light, in two layers that drift and change shape; where the rims cross, the light gathers into bright knots. The waterfalls off the rim rush down in strands.
 - **Mist:** low mist creeps between the trunks. Dark haze turns slowly in the shadow groves.
 - **The Key's shield:** gold-white light and violet-black dark matter swirl in opposite directions, pulsing in turn, with crackling arcs.
 - **The sand:** red-orange powdery earth full of crumbs and clods, made from code (`tools/make_sand.py`). It's lit in 3D: each crumb catches the light on one side and shades on the other, and the hollows between them sink into shadow. A second, larger copy blends in across the arena, so the pattern never visibly repeats.
 - **The dome:** pure old glass. Almost invisible straight on, with a cold blue-grey sheen where you look along its curve. Dust, smudges and old rain streaks show on it. A warm flickering shimmer low down reflects the arena's fires, and specks of starlight caught in the glass twinkle, most of all toward its edges.
 - **The Dark Obelisk:** a slow shadow climbs the black stone, with cold violet glints.
-- **The sky:** dark cloud wisps drift across the stars.
+- **The sky:** a violet-black night with violet nebulae (folded clouds of gas with fine filaments, blue fringes and glowing pink-white hearts). Stars come in many colours, the brightest with four-pointed crosses of light, and faint dark wisps drift across them.
 
 **Switch the look** from the console (~) at any time:
 
@@ -73,8 +74,8 @@ To fine-tune the Gloomwood look, type a setting and a value, then `vid_reload`:
 - `r_renderscale` (-0.36): pixel size. Smaller means chunkier; the minus sign keeps pixels square.
 
 **Where it lives:**
-- Programs: `veritas/glsl/` (`veritas_wall`, `veritas_sand`, `veritas_glass`, `veritas_shield`, `veritas_gloom`, `veritas_stars`).
-- The sand textures: `veritas/textures/veritas/sand_orange.png` and `sand_orange_norm.png`, made by `tools/make_sand.py`.
+- Programs: `veritas/glsl/` (`veritas_wall`, `veritas_relief`, `veritas_water`, `veritas_glass`, `veritas_shield`, `veritas_gloom`, `veritas_stars`).
+- The sand and bark textures: `veritas/textures/veritas/sand_orange.png`, `bark.png` and their `_norm.png` partners, made by `tools/make_sand.py` and `tools/make_bark.py`.
 - Every surface's entry: `veritas/scripts/veritas.shader`.
 - Effect textures: `veritas/textures/veritas/fx_noise.png` and `fx_streaks.png`, made by `tools/make_fx_textures.py`.
 - The look switches: `veritas/autoexec.cfg`.
