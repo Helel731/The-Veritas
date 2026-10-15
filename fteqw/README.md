@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 2 (the Gloomwood look)
+# The Veritas: FTEQW edition, Checkpoint 2.1 (the Gloomwood look, red sand, old glass)
 
 This is the Lux Arena as a two-team multiplayer map in the **FTEQW** engine, built on the free **LibreQuake** assets.
 
@@ -50,7 +50,8 @@ The whole game is restyled in the spirit of Gloomwood, with our own shaders only
 - **Water:** murky, rippling, slowly flowing. The waterfalls off the rim rush down in strands.
 - **Mist:** low mist creeps between the trunks. Dark haze turns slowly in the shadow groves.
 - **The Key's shield:** gold-white light and violet-black dark matter swirl in opposite directions, pulsing in turn, with crackling arcs.
-- **The dome:** pure glass, almost invisible straight on, with a cold sheen toward its edges and drifting glints of starlight.
+- **The sand:** red-orange powdery earth full of crumbs and clods, made from code (`tools/make_sand.py`). It's lit in 3D: each crumb catches the light on one side and shades on the other, and the hollows between them sink into shadow. A second, larger copy blends in across the arena, so the pattern never visibly repeats.
+- **The dome:** pure old glass. Almost invisible straight on, with a cold blue-grey sheen where you look along its curve. Dust, smudges and old rain streaks show on it. A warm flickering shimmer low down reflects the arena's fires, and specks of starlight caught in the glass twinkle, most of all toward its edges.
 - **The Dark Obelisk:** a slow shadow climbs the black stone, with cold violet glints.
 - **The sky:** dark cloud wisps drift across the stars.
 
@@ -72,7 +73,8 @@ To fine-tune the Gloomwood look, type a setting and a value, then `vid_reload`:
 - `r_renderscale` (-0.36): pixel size. Smaller means chunkier; the minus sign keeps pixels square.
 
 **Where it lives:**
-- Programs: `veritas/glsl/` (`veritas_wall`, `veritas_glass`, `veritas_shield`, `veritas_gloom`, `veritas_stars`).
+- Programs: `veritas/glsl/` (`veritas_wall`, `veritas_sand`, `veritas_glass`, `veritas_shield`, `veritas_gloom`, `veritas_stars`).
+- The sand textures: `veritas/textures/veritas/sand_orange.png` and `sand_orange_norm.png`, made by `tools/make_sand.py`.
 - Every surface's entry: `veritas/scripts/veritas.shader`.
 - Effect textures: `veritas/textures/veritas/fx_noise.png` and `fx_streaks.png`, made by `tools/make_fx_textures.py`.
 - The look switches: `veritas/autoexec.cfg`.

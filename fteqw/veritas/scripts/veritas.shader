@@ -6,6 +6,7 @@
 //
 // Programs (GLSL) in ../glsl/:
 //   veritas_wall    every solid surface: texture + baked night light + grime / moss
+//   veritas_sand    the red-orange sand: 3D crumbs and clods, never repeating
 //   veritas_glass   the pure glass dome
 //   veritas_shield  the Key's shield of light and dark matter
 //   veritas_stars   the night sky
@@ -31,12 +32,13 @@ textures/veritas/sky_stars
 }
 
 // ==== ground and paths ====
-// the orange sand ground: damp, dark patches
+// the red-orange sand: powdery earth with crumbs and clods, lit in 3D (glsl/veritas_sand.glsl)
 textures/veritas/sand_orange
 {
 	qer_editorimage textures/veritas/sand_orange.png
-	program veritas_wall#GRIME=0.55
+	program veritas_sand#GRIME=0.45
 	diffusemap textures/veritas/sand_orange.png
+	normalmap textures/veritas/sand_orange_norm.png
 	{
 		map $diffuse
 		rgbGen vertex
@@ -405,7 +407,8 @@ textures/veritas/waterfall
 	}
 }
 
-// ==== the glass dome: pure glass, a cold sheen toward its edges ====
+// ==== the glass dome: pure old glass - edge sheen, dust and rain streaks, reflected
+// firelight low down, and specks of starlight caught in it ====
 textures/veritas/glass_dome
 {
 	qer_editorimage textures/veritas/glass_dome.png
