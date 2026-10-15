@@ -81,6 +81,10 @@ def cracks(u, v, cells, warp, width_px, rng, warp_f=4, stretch=1):
     return np.exp(-(edge / width_px) ** 2)
 
 
+STONE = 0.757  # brightness of the black stone (shows 20% darker than the first version)
+VEINS = 1.2    # strength of the white veins (1.2 = 20% whiter)
+
+
 def main(out_dir, size=512):
     rng = np.random.default_rng(6661)
     yy, xx = np.mgrid[0:size, 0:size]
@@ -97,7 +101,7 @@ def main(out_dir, size=512):
 
     # the stone itself: blue-black, cloudy in its depths
     depth = fbm(u, v, 3, 3, 5, rng)
-    base = np.dstack([0.020 + 0.03 * depth, 0.024 + 0.035 * depth, 0.040 + 0.06 * depth])
+    base = np.dstack([0.020 + 0.03 * depth, 0.024 + 0.035 * depth, 0.040 + 0.06 * depth]) * STONE
 
     # pale cloudy blooms along the main veins
     near = np.clip(main_v * 2.0, 0, 1)
@@ -109,13 +113,13 @@ def main(out_dir, size=512):
     blur /= blur.max()
     bloom = np.clip(blur * 1.6 - 0.2, 0, 1) * np.clip((bloom_mask - 0.55) * 3.0, 0, 1)
 
-    silver = np.array([0.80, 0.84, 0.92])
+    silver = np.array([0.80, 0.84, 0.92]) * (1 - (VEINS - 1)) + np.array([1.0, 1.0, 1.0]) * (VEINS - 1)   # whiter
     bluegrey = np.array([0.30, 0.38, 0.52])
     col = base
     col = col + bluegrey * (bloom * 0.25)[..., None]
     col = col + bluegrey * (np.maximum(hair1, hair2 * 0.8) * 0.55)[..., None]
-    col = col + silver * (branch * 0.6)[..., None]
-    col = col + silver * (main_v * 0.95)[..., None]
+    col = col + silver * (branch * 0.6 * VEINS)[..., None]
+    col = col + silver * (main_v * 0.95 * VEINS)[..., None]
     col = np.clip(col, 0, 1)
 
     # the veins are cracks filled with softer mineral: a hair lower than the polished face
