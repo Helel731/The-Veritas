@@ -851,26 +851,6 @@ func _build_dome() -> void:
 			m.face_away(PackedInt32Array([m.vert(dome_pt(a - 0.002, t0, kk)), m.vert(dome_pt(a + 0.002, t0, kk)),
 					m.vert(dome_pt(a + 0.002, t1, kk)), m.vert(dome_pt(a - 0.002, t1, kk))]), inside)
 
-	# Constellation web: glowing lines linking random nodes across the glass.
-	m.use("domeweb")
-	var nodes: Array[Vector2] = []   # (a, theta)
-	for i in 90:
-		nodes.append(Vector2(U(0.05, 0.95), U(0, TAU)))
-	var done := {}
-	for i in nodes.size():
-		var pi_ := dome_pt(nodes[i].x, nodes[i].y, 1.0)
-		var d := []
-		for j in nodes.size():
-			if j != i:
-				d.append([(pi_ - dome_pt(nodes[j].x, nodes[j].y, 1.0)).length(), j])
-		d.sort_custom(func(p: Array, q: Array) -> bool: return p[0] < q[0])
-		for k in 2:
-			var j: int = d[k][1]
-			var key := Vector2i(mini(i, j), maxi(i, j))
-			if not done.has(key):
-				done[key] = true
-				_web_strip(nodes[i], nodes[j], inside)
-
 	# Cloud banks along the far horizon, high above the north lane.
 	m.use("cloud")
 	for k in 30:
@@ -884,33 +864,6 @@ func _build_dome() -> void:
 		for i in n:   # rounded puffs on top
 			var pr := U(3.0, 6.0)
 			m.sphere(Vector3(ccx + U(-8, 8), y + pr * 0.45, ccz + U(-8, 8)), pr, 10, 16, 0.08, 0.75)
-
-
-func _web_at(pa: Vector3, pb: Vector3, t: float) -> Vector3:
-	var q := pa * (1 - t) + pb * t
-	var th := atan2(q.z, q.x)
-	var a := asin(minf(1.0, hyp(q.x, q.z) / DOME_R)) * 2 / PI
-	return dome_pt(a, th, 1.006)
-
-
-func _web_strip(A: Vector2, B: Vector2, inside: Vector3) -> void:
-	var n := 16
-	var pl := 0
-	var pr := 0
-	var pa := dome_pt(A.x, A.y, 1.0)
-	var pb := dome_pt(B.x, B.y, 1.0)
-	for k in n + 1:
-		var t := float(k) / n
-		var p := _web_at(pa, pb, t)
-		var tng := (_web_at(pa, pb, minf(1.0, t + 0.02)) - _web_at(pa, pb, maxf(0.0, t - 0.02))).normalized()
-		var nrm := (p - Vector3(0, DOME_Y0 - 10, 0)).normalized()
-		var sd := tng.cross(nrm).normalized() * 0.35
-		var l := m.vert(p + sd)
-		var r := m.vert(p - sd)
-		if k > 0:
-			m.face_away(PackedInt32Array([pl, l, r, pr]), inside)
-		pl = l
-		pr = r
 
 
 # ---- the plaza, the Dark Obelisk and the Key ----

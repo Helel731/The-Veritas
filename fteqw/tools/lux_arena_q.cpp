@@ -980,43 +980,6 @@ void buildDome(Mesh& m, Rand& U) {
         }
     }
 
-    // Constellation web: glowing lines linking random nodes across the glass.
-    m.use("domeweb");
-    std::vector<std::pair<float, float>> nodes;
-    for (int i = 0; i < 90; ++i) nodes.push_back({U(0.05f, 0.95f), U(0, 2 * PI)});
-    auto strip = [&](std::pair<float, float> A, std::pair<float, float> B) {
-        const int N = 16;
-        int pl = 0, pr = 0;
-        V3 PA = domePt(A.first, A.second, 1.0f), PB = domePt(B.first, B.second, 1.0f);
-        auto at = [&](float t) {
-            V3 q = PA * (1 - t) + PB * t;
-            float th = std::atan2(q.z, q.x), a = std::asin(std::min(1.0f, std::hypot(q.x, q.z) / kDomeR)) * 2 / PI;
-            return domePt(a, th, 1.006f);
-        };
-        for (int k = 0; k <= N; ++k) {
-            float t = (float)k / N;
-            V3 p = at(t);
-            V3 tan = norm(at(std::min(1.0f, t + 0.02f)) - at(std::max(0.0f, t - 0.02f)));
-            V3 n = norm(p - V3{0, kDomeY0 - 10, 0});
-            V3 sd = norm(cross(tan, n)) * 0.35f;
-            int l = m.vert(p + sd), r = m.vert(p - sd);
-            if (k > 0) m.faceAway({pl, l, r, pr}, inside);
-            pl = l; pr = r;
-        }
-    };
-    std::set<std::pair<int, int>> done;
-    for (int i = 0; i < (int)nodes.size(); ++i) {
-        V3 pi = domePt(nodes[i].first, nodes[i].second, 1.0f);
-        std::vector<std::pair<float, int>> d;
-        for (int j = 0; j < (int)nodes.size(); ++j)
-            if (j != i) d.push_back({len(pi - domePt(nodes[j].first, nodes[j].second, 1.0f)), j});
-        std::sort(d.begin(), d.end());
-        for (int k = 0; k < 2; ++k) {
-            int j = d[k].second;
-            if (done.insert({std::min(i, j), std::max(i, j)}).second) strip(nodes[i], nodes[j]);
-        }
-    }
-
     // Cloud banks along the far horizon, high above the north lane.
     m.use("cloud");
     for (int k = 0; k < 30; ++k) {
