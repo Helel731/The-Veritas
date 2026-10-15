@@ -29,3 +29,7 @@ iron.png  <-  LibreQuake lq_metal/met_gry_block.png  (tint)
 gold.png  <-  LibreQuake lq_metal/met_cop_riv.png  (tint)
 water.png  <-  LibreQuake lq_dev_legacy/star_water2.png
 waterfall.png  <-  LibreQuake lq_dev_legacy/star_water2.png  (tint)
+
+Our own effect textures (made by tools/make_fx_textures.py, no outside sources):
+fx_noise.png    soft seamless cloud noise: mist, haze, cloud banks, water ripples
+fx_streaks.png  seamless vertical streaks: waterfalls
