@@ -10,6 +10,7 @@
 //   - violet, blue and crimson nebula clouds
 //   - three planets with lit and dark sides, one with a ring
 //   - two small spiral galaxies
+//   - slow, dark cloud wisps drifting across it all (the Gloomwood night)
 // Solis and Luna are not drawn here yet; they come later.
 
 varying vec3 dir;
@@ -168,6 +169,12 @@ void main()
 	col += planet(d, vec3(-0.15, -0.8, 0.55), 0.028, vec3(0.30, 0.48, 0.62), sunward, false);
 	col += galaxy(d, vec3(-0.45, -0.35, 0.82), 0.035, vec3(0.80, 0.40, 0.75), 0.0);
 	col += galaxy(d, vec3(0.75, -0.45, 0.25), 0.025, vec3(0.55, 0.65, 1.0), 1.7);
+
+	// the Gloomwood night: slow, dark cloud wisps drift across the stars, thicker low down
+	float cl = fbm(d * 2.6 + vec3(t * 0.006, t * 0.002, 0.0));
+	float cover = smoothstep(0.48, 0.78, cl) * (0.55 + 0.45 * (1.0 - abs(d.z)));
+	vec3 cloudcol = vec3(0.020, 0.024, 0.034) + vec3(0.03, 0.035, 0.05) * smoothstep(0.7, 0.9, cl);
+	col = mix(col, cloudcol, cover * 0.85);
 
 #ifdef FOG
 	col = mix(col, w_fogcolour, float(r_skyfog) * w_fogalpha);
