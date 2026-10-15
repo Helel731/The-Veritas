@@ -125,9 +125,10 @@ vec3 planet(vec3 d, vec3 at, float radius, vec3 colour, vec3 lightdir, bool ring
 		float bands = 0.85 + 0.15 * sin(q.y * 18.0 + noise3(vec3(q * 6.0, 1.0)) * 3.0);
 		col = colour * (0.05 + 0.95 * lit) * bands;
 	}
-	if (ringed)
+	if (ringed && c > 0.0)
 	{
-		// a thin tilted ring around the planet
+		// a thin tilted ring around the planet (only on its side of the sky: without
+		// the check, a ghost ring showed up on the opposite side too)
 		vec3 side = normalize(cross(at, vec3(0.2, 0.0, 1.0)));
 		vec3 rel = d - at * c;
 		float r = length(rel) / sin(radius);

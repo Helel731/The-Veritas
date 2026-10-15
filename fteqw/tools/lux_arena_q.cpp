@@ -598,6 +598,7 @@ struct Material { const char* name; float kd[3]; float ke[3]; float alpha; };
 const Material kMaterials[] = {
     {"terrain",    {0.45f, 0.04f, 0.04f}, {0.03f, 0.0f, 0.0f},   1.0f},
     {"rock",       {0.07f, 0.06f, 0.08f}, {0, 0, 0},             1.0f},
+    {"rubble",     {0.07f, 0.06f, 0.08f}, {0, 0, 0},             1.0f},   // the heap at the obelisk's foot
     {"rimstone",   {0.12f, 0.11f, 0.14f}, {0, 0, 0},             1.0f},   // the rim wall
     {"housestone", {0.15f, 0.12f, 0.12f}, {0, 0, 0},             1.0f},   // village houses
     {"plazastone", {0.14f, 0.12f, 0.15f}, {0, 0, 0},             1.0f},   // plaza, spawns, bridges
@@ -1001,8 +1002,9 @@ void buildObeliskAndKey(Mesh& m, Rand& U) {
                {17.4f * kPS * std::cos(a), 5.25f, 17.4f * kPS * std::sin(a)}, 0.4f, 0.15f);
     }
 
-    // The heap of broken stone at the obelisk's foot.
-    m.use("rock");
+    // The heap of broken stone at the obelisk's foot ("rubble": rock that is solid in the
+    // Quake map, so Pugiles walk over the heap instead of sinking into it).
+    m.use("rubble");
     m.frustum({0, 4.6f, 0}, 15.0f, 10.5f, 1.6f, 24, 0.3f);
     for (int k = 0; k < D(90); ++k) {
         float a = U(0, 2 * PI), d = U(kObBase * 1.05f, 15.5f), sz = U(0.6f, 2.0f) * (1.3f - (d - kObBase) / 15.0f);

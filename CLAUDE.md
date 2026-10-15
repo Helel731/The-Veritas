@@ -1,0 +1,89 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## The project
+
+The Veritas is a third-person 5v5 MOBA in the style of Smite and Nosgoth. Its champions are called **Pugiles** (singular **Pugil**). Angels, Demons and Vampires fight in the **Lux Arena** for the **Key of Veritas** on the **Dark Obelisk**. Two spheres, **Solis** and **Luna**, drive a phase cycle that buffs or debuffs each faction.
+
+The same arena is implemented three times, and the implementations must stay consistent with one another:
+
+| Folder | Role |
+|---|---|
+| `generator/lux_arena.cpp` | The original procedural generator (C++). It writes `lux_arena.obj`/`.mtl` for Blender (`setup_blender.py`). This is the reference design for the layout. |
+| `fteqw/` | **The current playable game** ("Checkpoint 1"): FTEQW engine, LibreQuake textures, QuakeC game code. `fteqw/tools/lux_arena_q.cpp` is a later version of the C++ generator, with a `--quake` export (`quake_export.inc`). |
+| `godot/` | A Godot 4.7 test project in pure GDScript. `godot/arena/arena_generator.gd` is a port of the C++ generator. The gameplay prototypes (phases, Key shield, Vampire cloak, climbing) live here. |
+| `archive/unity/` | The abandoned Unity starter kit. Kept for reference only; don't develop here. |
+
+Shared conventions across the generators: units are metres, Y is up, and the island has radius `R = 260` (520 m across). The default seed is 1337. Detail levels are `low`, `medium` and `high`. In FTEQW, 32 Quake units = 1 m. Solis and Luna and the dome's floating lanterns are deliberately left out of the current maps.
+
+## Commands
+
+C++ generators (no build system; compile them directly):
+```sh
+g++ -O2 -std=c++17 generator/lux_arena.cpp -o lux_arena      # ./lux_arena [--seed N] [--detail low|medium|high] [out_basename]
+cd fteqw/tools && g++ -O2 -std=c++17 lux_arena_q.cpp -o lux_arena_q
+./lux_arena_q --detail low --quake <game>/veritas            # writes luxarena.map + bakes vertex lighting
+```
+
+FTEQW pipeline (run from `fteqw/`, in this order after changing the generator):
+```sh
+tools/make_textures.py <LibreQuake>/texture-wads <game>/veritas   # texture set from LibreQuake
+tools/compile_map.sh bsp                                          # q3map2 (netradiant-custom), ~3 min; paths via Q3MAP2 / GAMEBASE env vars
+fteqcc -srcfile veritas/qcsrc/progs.src                           # QuakeC -> veritas/progs.dat
+```
+`compile_map.sh light` exists but is very slow and normally not needed, because the generator bakes the lighting itself.
+
+Godot:
+- Build the arena: run `tools/build_arena.gd` as an EditorScript (Script editor → File → Run). It saves `res://art/lux_arena.scn`. Its `SEED`, `DETAIL` and `WITH_SOLIS_LUNA` constants are at the top. Rebuild after changing anything in `arena/`, the textures, or those constants. If the scene is missing, `main.gd` builds the arena at startup instead, which takes a minute or two.
+- **Self-test:** `godot --path godot -- --tour=<output_dir>`. `scripts/tour.gd` checks walking, the canopy cloak, the phase effects, the Key's zap and climbing. It prints `PASS`/`FAIL` lines and a `TOUR SUMMARY:` line, saves screenshots in each look, and then quits. This is the only automated test. There is no linter or unit-test framework.
+
+Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQW tools can be built from source:
+- **fteqcc:** clone `fte-team/fteqw`, then run `make qcc` in `engine/qclib`. This gives `fteqcc.bin`.
+- **q3map2:** clone `Garux/netradiant-custom`, then run `make BUILD=release DOWNLOAD_GAMEPACKS=no DEPENDENCIES_CHECK=off ASSIMP_INTERNAL=yes binaries-q3map2`. This gives `install/q3map2.x86_64`.
+  - It needs `libxml2-dev` and `libjpeg-dev`.
+  - Under GCC 13, change `.xyz{ 0 }`, `.st{ 0 }` and `.normal{ 0 }` in `c_bspDrawVert_t0` (`tools/quake3/q3map2/q3map2.h`) to `= Vector3( 0 )` / `= Vector2( 0 )`.
+- **Dedicated server, for testing:** run `make sv-rel FTE_TARGET=linux64` in `engine`. Start it with `-basedir <dir>`, where `<dir>` holds `default.fmf`, an `lq1/` folder (it can be empty) and `veritas/`. Bots can be added from QuakeC with `spawnclient()` (#454).
+
+## Architecture (Godot)
+
+- `scenes/main.tscn` is nearly empty. **`scripts/main.gd` assembles the whole scene at runtime**: it loads or builds the arena, adds colliders, the sky light, the `PhaseManager`, the Key's `KeyShield`, the `ClimbVolume` on the obelisk, gas lamps, the player `Pugil` with its `CameraRig`, an enemy Vampire training dummy, the HUD, and the retro post-process. This is why the editor's 3D view of `main.tscn` looks empty.
+- **Material names are the contract between the generator and the game.** `ArenaGenerator` emits meshes grouped by material name. `main.gd` classifies them with its `SOLID`, `CANOPY` and `SPACE` lists:
+  - `SOLID` meshes get world colliders.
+  - `CANOPY` meshes (the tree crowns) get colliders on physics layer 2, "canopy".
+  - `SPACE` meshes are the backdrop and get no colliders.
+
+  If you add or rename a material in `arena_generator.gd` or `arena_materials.gd`, update these lists too.
+- Physics layers (`project.godot`): 1 `world`, 2 `canopy`, 3 `pugil`.
+- Gameplay flow:
+  - `PhaseManager` runs the match clock: neutral until `reveal_time` (180 s), then Solis or Luna at random, alternating every `phase_length`. It cross-fades the light and emits `phase_changed`.
+  - `PhaseTuning` (a Resource) holds the faction × phase multipliers. The Vampire's Solis debuff fades with level.
+  - `Concealment` raycasts up to the canopy layer and samples nearby lights in the `"conceal_lights"` group (`ConcealLight`) to compute how hidden a Vampire is from enemies.
+- The look is chosen from the `STYLES` table in `main.gd` (gothic, gloomwood, blend) and applied through `shaders/retro.gdshader`. `TEXTURE_SHADE` and `RETRO_PIXELS` in `arena/arena_materials.gd` affect every texture at once.
+- `arena/arena_mesh.gd` is the mesh-building helper used by the generator. The generator itself is one large file (~2,200 lines) of layout constants and builders for each feature (castles, forest, rivers, dome, obelisk and so on).
+
+## Architecture (FTEQW)
+
+- `fteqw/default.fmf` is the game manifest. It sets the base game `lq1` (LibreQuake) and the game directory `veritas`.
+- The game code is `veritas/qcsrc/veritas.qc`, built on LibreQuake's `defs.qc` via `progs.src`. It handles teams, spawns and respawning after falling off the island.
+- `veritas/glsl/veritas_stars.glsl` is the sky shader. Surface shaders are in `veritas/scripts/veritas.shader`.
+- `default.cfg` sets `sv_cheats 1` only so that the engine's chase camera works. A client-side QuakeC camera is planned to replace it.
+- `veritas/progs.dat` and `veritas/maps/luxarena.bsp` are **committed build outputs**. Rebuild and commit them when you change the QuakeC or the map.
+
+## Large files
+
+These are git-ignored because they are too big for the repository history:
+- `luxarena.map` (55 MB) is generated and also stored zipped in `backups/luxarena_map_source.zip`.
+- `lux_arena.obj` (46 MB) is generated and also stored zipped in `backups/lux_arena_model.zip`.
+- `godot/art/` is built in the editor.
+
+Don't commit them unzipped. Regenerate them, or update the zips.
+
+## Licences
+
+- The textures come from LibreQuake (BSD 3-clause). Keep `LIBREQUAKE_LICENSE.txt` and `TEXTURE_CREDITS.txt` alongside them (in both `fteqw/veritas/` and `godot/textures/`).
+- The QuakeC game code is GPL-2.
+
+## Style
+
+Code comments and READMEs use plain, British-spelled prose aimed at a non-programmer reader (for example "colour" and "metres"), and source files open with a `## The Veritas - …` doc header that describes what the file does. Follow that style.
