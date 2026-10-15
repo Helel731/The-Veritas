@@ -270,7 +270,7 @@ textures/veritas/banner_red
 	}
 }
 
-// ---- the Dark Obelisk: black stone that swallows light ----
+// ---- the Dark Obelisk: polished black marble with silver veins (tools/make_marble.py) ----
 textures/veritas/obelisk_black
 {
 	qer_editorimage textures/veritas/obelisk_black.png

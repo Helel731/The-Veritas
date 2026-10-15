@@ -9,7 +9,8 @@
 //   GRIME=x  dark, dirty patches that wander across the surface (0 = clean, 1 = filthy),
 //            so no wall looks like the same texture repeated
 //   MOSS     green-black moss creeping up from the ground on the lowest 8-13 m
-//   VOID     the Dark Obelisk: a slow shadow climbing the black stone, and cold glints
+//   VOID     the Dark Obelisk, black marble: a slow shadow climbing the stone, veins
+//            holding a faint cold light, a polished sheen, and violet glints
 // Set them in veritas.shader, for example:  program veritas_wall#GRIME=0.45#MOSS
 
 #ifndef GRIME
@@ -81,11 +82,21 @@ void main()
 	col *= vc.rgb;
 
 #ifdef VOID
-	// the obelisk swallows light: a slow shadow climbing the stone, and cold violet glints
+	// the Dark Obelisk, polished black marble:
+	//  - a slow shadow climbs the stone (it swallows light)
+	//  - the silver veins hold a faint cold light of their own, pulsing slowly upward,
+	//    so the obelisk stands out against the night
+	//  - a cold polished sheen where you look along its faces, and violet glints
 	float t = e_time;
 	vec2 o = vec2(wpos.x + wpos.y, wpos.z);
 	float s = vnoise(o / 90.0 + vec2(0.0, -t * 0.12));
-	col *= 0.45 + 0.55 * smoothstep(0.25, 0.85, s);
+	col *= 0.7 + 0.3 * smoothstep(0.25, 0.85, s);
+	float vein = smoothstep(0.22, 0.6, dot(tex.rgb, vec3(0.3, 0.35, 0.35)));
+	float pulse = 0.65 + 0.35 * sin(t * 0.7 - wpos.z / 260.0);
+	col += vec3(0.50, 0.58, 0.80) * vein * 0.07 * pulse;
+	vec3 nn = dot(wnorm, wnorm) > 1e-6 ? normalize(wnorm) : vec3(0.0, 0.0, 1.0);
+	float fres = pow(1.0 - abs(dot(nn, normalize(e_eyepos - wpos))), 3.0);
+	col += vec3(0.08, 0.10, 0.16) * fres;
 	float glint = pow(vnoise(o / 12.0 + vec2(t * 0.05, -t * 0.35)), 14.0);
 	col += vec3(0.22, 0.10, 0.40) * glint;
 #endif

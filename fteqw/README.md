@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 2.2 (the Gloomwood look, red sand, old glass, bark, water, nebula sky)
+# The Veritas: FTEQW edition, Checkpoint 2.3 (the Gloomwood look, red sand, old glass, bark, water, nebula sky, marble obelisk)
 
 This is the Lux Arena as a two-team multiplayer map in the **FTEQW** engine, built on the free **LibreQuake** assets.
 
@@ -53,7 +53,7 @@ The whole game is restyled in the spirit of Gloomwood, with our own shaders only
 - **The Key's shield:** gold-white light and violet-black dark matter swirl in opposite directions, pulsing in turn, with crackling arcs.
 - **The sand:** red-orange powdery earth full of crumbs and clods, made from code (`tools/make_sand.py`). It's lit in 3D: each crumb catches the light on one side and shades on the other, and the hollows between them sink into shadow. A second, larger copy blends in across the arena, so the pattern never visibly repeats.
 - **The dome:** pure old glass. Almost invisible straight on, with a cold blue-grey sheen where you look along its curve. Dust, smudges and old rain streaks show on it. A warm flickering shimmer low down reflects the arena's fires, and specks of starlight caught in the glass twinkle, most of all toward its edges.
-- **The Dark Obelisk:** a slow shadow climbs the black stone, with cold violet glints.
+- **The Dark Obelisk:** polished black marble, made from code (`tools/make_marble.py`): deep blue-black stone with long branching silver veins and a web of fine cracks. A slow shadow climbs it, the veins hold a faint cold light that pulses slowly upward (so it stands out against the night), and its faces catch a cold polished sheen and violet glints.
 - **The sky:** a violet-black night with violet nebulae (folded clouds of gas with fine filaments, blue fringes and glowing pink-white hearts). Stars come in many colours, the brightest with four-pointed crosses of light, and faint dark wisps drift across them.
 
 **Switch the look** from the console (~) at any time:
