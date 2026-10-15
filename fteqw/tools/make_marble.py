@@ -81,8 +81,8 @@ def cracks(u, v, cells, warp, width_px, rng, warp_f=4, stretch=1):
     return np.exp(-(edge / width_px) ** 2)
 
 
-STONE = 0.757  # brightness of the black stone (shows 20% darker than the first version)
-VEINS = 1.2    # strength of the white veins (1.2 = 20% whiter)
+STONE = 0.368  # brightness of the black stone (shows 55% darker than the first version)
+VEINS = 1.55   # strength of the white veins (1.55 = 55% whiter than the first version)
 
 
 def main(out_dir, size=512):
