@@ -11,11 +11,11 @@ The same arena is implemented three times, and the implementations must stay con
 | Folder | Role |
 |---|---|
 | `generator/lux_arena.cpp` | The original procedural generator (C++). It writes `lux_arena.obj`/`.mtl` for Blender (`setup_blender.py`). This is the reference design for the layout. |
-| `fteqw/` | **The current playable game** ("Checkpoint 1"): FTEQW engine, LibreQuake textures, QuakeC game code. `fteqw/tools/lux_arena_q.cpp` is a later version of the C++ generator, with a `--quake` export (`quake_export.inc`). |
+| `fteqw/` | **The current playable game** (Checkpoint 2.x, "the Gloomwood look"): FTEQW engine, LibreQuake textures plus our own generated ones, our own GLSL shaders, QuakeC game code. `fteqw/tools/lux_arena_q.cpp` is a later version of the C++ generator, with a `--quake` export (`quake_export.inc`). The user's focus is now this version. |
 | `godot/` | A Godot 4.7 test project in pure GDScript. `godot/arena/arena_generator.gd` is a port of the C++ generator. The gameplay prototypes (phases, Key shield, Vampire cloak, climbing) live here. |
 | `archive/unity/` | The abandoned Unity starter kit. Kept for reference only; don't develop here. |
 
-Shared conventions across the generators: units are metres, Y is up, and the island has radius `R = 260` (520 m across). The default seed is 1337. Detail levels are `low`, `medium` and `high`. In FTEQW, 32 Quake units = 1 m. Solis and Luna and the dome's floating lanterns are deliberately left out of the current maps.
+Shared conventions across the generators: units are metres, Y is up, and the island has radius `R = 260` (520 m across). The default seed is 1337. Detail levels are `low`, `medium` and `high`. In FTEQW, 32 Quake units = 1 m. Solis and Luna, the dome's floating lanterns, the constellation web and the dome's ribs/frame/rings are deliberately left out of the current maps (the dome is pure glass).
 
 ## Commands
 
@@ -66,7 +66,24 @@ Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQ
 
 - `fteqw/default.fmf` is the game manifest. It sets the base game `lq1` (LibreQuake) and the game directory `veritas`.
 - The game code is `veritas/qcsrc/veritas.qc`, built on LibreQuake's `defs.qc` via `progs.src`. It handles teams, spawns and respawning after falling off the island.
-- `veritas/glsl/veritas_stars.glsl` is the sky shader. Surface shaders are in `veritas/scripts/veritas.shader`.
+- **Shaders (all our own code; no assets from other games):** `veritas/scripts/veritas.shader` gives every surface an entry, and the GLSL programs are in `veritas/glsl/`:
+  - `veritas_wall`: every solid surface, with baked vertex light, `GRIME=x`, `MOSS`, and `VOID` (the obelisk).
+  - `veritas_relief`: surfaces with a `_norm` relief map (the sand, and the bark with `UPRIGHT`).
+  - `veritas_water`: rivers, moats and the lake.
+  - `veritas_glass`: the pure-glass dome (no ribs or frame, by the user's choice).
+  - `veritas_shield`: the Key's shield (`#DARK` for the inner shell).
+  - `veritas_stars`: the violet nebula sky.
+  - `veritas_gloom`: the whole-screen look. `autoexec.cfg` defines `look_gloomwood`, `look_gothic` and `look_plain`, and sets `r_renderscale`.
+
+  Program options are passed in the name: `program veritas_wall#GRIME=0.45#MOSS`. FTEQW defines `!!cvardf` values with `%g`, so wrap them in `float()`. The engine source in the FTEQW repository (`engine/gl/gl_shader.c`, `engine/shaders/glsl/defaultwall.glsl`) is the reference for what shaders can use.
+- **Generated textures** (`fteqw/tools/`, our own code, made to match the user's reference pictures):
+  - `make_sand.py`: `sand_orange` and its `_norm`.
+  - `make_bark.py`: `bark` and its `_norm`.
+  - `make_marble.py`: `obelisk_black`. Its `STONE` and `VEINS` constants are set to the user's chosen 55% darker stone and 55% whiter veins.
+  - `make_fx_textures.py`: `fx_noise` and `fx_streaks`.
+
+  Copy `sand_orange`, `bark` and `obelisk_black` into `godot/textures/` as well. Don't rerun `make_textures.py` over these three, or it will overwrite them with the old LibreQuake versions.
+- **Shader changes don't need a map recompile.** Only the generator, `surfaceparm` lines or `quake_export.inc` do.
 - `default.cfg` sets `sv_cheats 1` only so that the engine's chase camera works. A client-side QuakeC camera is planned to replace it.
 - `veritas/progs.dat` and `veritas/maps/luxarena.bsp` are **committed build outputs**. Rebuild and commit them when you change the QuakeC or the map.
 
@@ -83,6 +100,12 @@ Don't commit them unzipped. Regenerate them, or update the zips.
 
 - The textures come from LibreQuake (BSD 3-clause). Keep `LIBREQUAKE_LICENSE.txt` and `TEXTURE_CREDITS.txt` alongside them (in both `fteqw/veritas/` and `godot/textures/`).
 - The QuakeC game code is GPL-2.
+
+## Working with the user
+
+- **Deliverables:** the user wants each change as a downloadable zip plus plain setup steps.
+- **Testing:** don't run or test the game unless the user asks; they test it and report back. When they do ask for screenshots, FTEQW runs headless under `xvfb-run`, and `setpos` must stay inside the sky box (roughly ±10,000 units).
+- **Repository:** keep `Helel731/The-Veritas` in sync after every change.
 
 ## Style
 
