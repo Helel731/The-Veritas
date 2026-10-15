@@ -10,13 +10,16 @@ A third-person 5v5 MOBA in the style of Smite and Nosgoth. The champions are cal
 | `generator/` | The original arena generator (`lux_arena.cpp`, C++), which builds the whole Lux Arena as a 3D model, with Blender setup (`setup_blender.py`) and materials. |
 | `godot/` | The Godot 4.7 test project (GDScript), kept for engine testing. |
 | `archive/unity/` | The Unity starter kit (C#). Set aside; kept for reference. |
+| `backups/` | Zipped copies of the two large generated files (see below). |
 | `screenshots/` | Pictures of the arena: `original/` from the generator, `fteqw/` from the engine. |
 
-## Large files that are not stored here
+## The two large generated files
 
-These are produced by the code, so they're left out to keep the repository small:
-- **`luxarena.map`** (the FTEQW map source, 55 MB). Run `lux_arena_q --detail low --quake <game>/veritas` from `fteqw/tools/` to make it.
-- **`lux_arena.obj`** (the arena model, 46 MB). Run the generator in `generator/` to make it.
+These are stored **zipped** in `backups/`, because unzipped they are too big to keep in the repository's history:
+- **`backups/luxarena_map_source.zip`** contains `luxarena.map`, the FTEQW map source (55 MB unzipped). It goes in `fteqw/veritas/maps/`. It is needed only to recompile the map.
+- **`backups/lux_arena_model.zip`** contains `lux_arena.obj` and `lux_arena.mtl`, the full arena model with Solis and Luna (46 MB unzipped), along with the generator and the Blender setup that made it.
+
+Both files can also be remade from the code: run `lux_arena_q --detail low --quake <game>/veritas` (in `fteqw/tools/`) for the map, or the generator in `generator/` for the model.
 
 The compiled FTEQW map (`fteqw/veritas/maps/luxarena.bsp`) and the Godot arena model (`godot/art/lux_arena.glb`) **are** stored here, so both can be played straight away.
 
