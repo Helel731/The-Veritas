@@ -1,0 +1,5 @@
+#pragma progs_dat "../progs.dat"
+#includelist
+defs.qc         // engine definitions, from LibreQuake (GPL-2)
+veritas.qc      // The Veritas game code
+#endlist

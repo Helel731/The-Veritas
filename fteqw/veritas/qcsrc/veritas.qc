@@ -1,0 +1,243 @@
+/*
+ * The Veritas - game code for FTEQW (QuakeC, server side).
+ * Licence: GPL-2 (built on LibreQuake's defs.qc, which is GPL-2).
+ *
+ * Milestone 1: the Lux Arena as a two-team multiplayer map.
+ *   - players are shared out between two teams as they join;
+ *   - each team spawns on its own platform in its base ward, facing the centre;
+ *   - Pugiles have 600 health, walk, jump and fall like normal;
+ *   - anyone who falls off the floating island is put back at their base.
+ * The camera is third-person (set in default.cfg). Pugil abilities, the Key's
+ * shield, climbing, the Vampire cloak and Solis/Luna come in later milestones.
+ */
+
+.float pugil_team;       // 1 = west base (concentric castle), 2 = east base (bastion fort)
+.float next_hint;
+
+float PUGIL_HEALTH = 600;
+float FALL_LIMIT = -6000;   // below the island's underside: respawn
+
+// ---------------------------------------------------------------- the world
+
+void() main = {};
+
+void() worldspawn =
+{
+	precache_model ("progs/player.mdl");
+	precache_sound ("player/plyrjmp8.wav");
+	precache_sound ("player/land.wav");
+	precache_sound ("player/land2.wav");
+	precache_sound ("misc/water1.wav");
+	precache_sound ("misc/water2.wav");
+
+	// light style 0 = normal light; 1 = gentle torch flicker (for later use)
+	lightstyle (0, "m");
+	lightstyle (1, "mmnmmommommnonmmonqnmmo");
+};
+
+// Map entities that are only for the map compiler or for us to read.
+void() info_player_start = {};
+void() info_player_deathmatch = {};    // keeps its "team" key (1 or 2)
+void() light = { remove (self); };
+void() misc_model = { remove (self); };
+
+void() StartFrame = {};
+void() SetNewParms = {};
+void() SetChangeParms = {};
+
+// ---------------------------------------------------------------- teams
+
+float(float t) TeamCount =
+{
+	local entity e;
+	local float n;
+	n = 0;
+	e = find (world, classname, "player");
+	while (e)
+	{
+		if (e.pugil_team == t)
+			n = n + 1;
+		e = find (e, classname, "player");
+	}
+	return n;
+};
+
+string(float t) TeamName =
+{
+	if (t == 1)
+		return "the West (Concentric Castle)";
+	return "the East (Bastion Fort)";
+};
+
+// A free-ish spawn point for team t, picked at random among its five.
+entity(float t) PickSpawn =
+{
+	local entity e, best;
+	local float n, r;
+	n = 0;
+	e = find (world, classname, "info_player_deathmatch");
+	while (e)
+	{
+		if (e.team == t)
+			n = n + 1;
+		e = find (e, classname, "info_player_deathmatch");
+	}
+	if (n == 0)
+		return find (world, classname, "info_player_start");
+	r = floor (random () * n);
+	best = world;
+	e = find (world, classname, "info_player_deathmatch");
+	while (e)
+	{
+		if (e.team == t)
+		{
+			if (r <= 0)
+				return e;
+			r = r - 1;
+			best = e;
+		}
+		e = find (e, classname, "info_player_deathmatch");
+	}
+	return best;
+};
+
+// ---------------------------------------------------------------- clients
+
+void() ClientConnect =
+{
+	bprint (PRINT_HIGH, self.netname);
+	bprint (PRINT_HIGH, " entered the Lux Arena\n");
+};
+
+void() ClientDisconnect =
+{
+	bprint (PRINT_HIGH, self.netname);
+	bprint (PRINT_HIGH, " left the Lux Arena\n");
+	self.pugil_team = 0;
+};
+
+void() PutClientInServer =
+{
+	local entity spot;
+
+	if (!self.pugil_team)
+	{
+		self.classname = "player";
+		if (TeamCount (1) <= TeamCount (2))
+			self.pugil_team = 1;
+		else
+			self.pugil_team = 2;
+		// Quake colours: team 1 in crimson, team 2 in blue
+		if (self.pugil_team == 1)
+			stuffcmd (self, "color 4 4\n");
+		else
+			stuffcmd (self, "color 13 13\n");
+	}
+	spot = PickSpawn (self.pugil_team);
+
+	self.classname = "player";
+	self.health = PUGIL_HEALTH;
+	self.max_health = PUGIL_HEALTH;
+	self.takedamage = DAMAGE_AIM;
+	self.solid = SOLID_SLIDEBOX;
+	self.movetype = MOVETYPE_WALK;
+	self.flags = FL_CLIENT | FL_JUMPRELEASED;
+	self.deadflag = DEAD_NO;
+	self.view_ofs = '0 0 22';
+	self.velocity = '0 0 0';
+	self.angles = spot.angles;
+	self.fixangle = TRUE;
+	self.weapon = 0;
+	self.items = 0;
+	self.frame = 0;
+
+	setmodel (self, "progs/player.mdl");
+	setsize (self, VEC_HULL_MIN, VEC_HULL_MAX);
+	setorigin (self, spot.origin + '0 0 1');
+
+	centerprint3 (self, "The Lux Arena\n\nYou fight for ", TeamName (self.pugil_team), "");
+};
+
+void() ClientKill =
+{
+	PutClientInServer ();
+};
+
+void() PlayerJump =
+{
+	if (self.waterlevel >= 2)
+	{
+		self.velocity_z = 100;
+		return;
+	}
+	if (!(self.flags & FL_ONGROUND))
+		return;
+	if (!(self.flags & FL_JUMPRELEASED))
+		return;    // no pogo-sticking
+	self.flags = self.flags - (self.flags & FL_JUMPRELEASED);
+	// With QuakeWorld-style physics (sv_nqplayerphysics 0, our default) the engine does the
+	// jump itself; with classic NetQuake physics the game code has to.
+	if (cvar ("sv_nqplayerphysics") != 0)
+	{
+		self.flags = self.flags - (self.flags & FL_ONGROUND);
+		self.button2 = 0;
+		self.velocity_z = self.velocity_z + 270;
+	}
+	sound (self, CHAN_AUTO, "player/plyrjmp8.wav", 1, ATTN_NORM);
+};
+
+void() PlayerPreThink =
+{
+	if (self.button2)
+		PlayerJump ();
+	else
+		self.flags = self.flags | FL_JUMPRELEASED;
+
+	// Fell off the floating island: back to your base.
+	if (self.origin_z < FALL_LIMIT)
+	{
+		centerprint (self, "You fell from the Lux Arena.\nBack to your base.");
+		PutClientInServer ();
+	}
+};
+
+void() DebugTraceAhead;
+
+void() PlayerPostThink =
+{
+	if (self.impulse == 99)
+		DebugTraceAhead ();
+	self.impulse = 0;
+};
+
+// ---------------------------------------------------------------- debug tools
+
+void(vector start, vector mn, vector mx, vector end, float nomonsters, entity forent) tracebox = #90;
+
+// impulse 99: trace the Pugil's collision box half a metre forward and report what it hits.
+void() DebugTraceAhead =
+{
+	local vector dir;
+	makevectors (self.v_angle);
+	dir = v_forward;
+	dir_z = 0;
+	dir = normalize (dir);
+	tracebox (self.origin, self.mins, self.maxs, self.origin + dir * 16, FALSE, self);
+	bprint (PRINT_HIGH, "TRACE origin ");
+	bprint (PRINT_HIGH, vtos (self.origin));
+	bprint (PRINT_HIGH, " frac ");
+	bprint (PRINT_HIGH, ftos (trace_fraction));
+	bprint (PRINT_HIGH, " startsolid ");
+	bprint (PRINT_HIGH, ftos (trace_startsolid));
+	bprint (PRINT_HIGH, " allsolid ");
+	bprint (PRINT_HIGH, ftos (trace_allsolid));
+	bprint (PRINT_HIGH, " normal ");
+	bprint (PRINT_HIGH, vtos (trace_plane_normal));
+	bprint (PRINT_HIGH, " ent ");
+	bprint (PRINT_HIGH, trace_ent.classname);
+	bprint (PRINT_HIGH, " flags ");
+	bprint (PRINT_HIGH, ftos (self.flags));
+	bprint (PRINT_HIGH, " movetype ");
+	bprint (PRINT_HIGH, ftos (self.movetype));
+	bprint (PRINT_HIGH, "\n");
+};

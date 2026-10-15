@@ -1,0 +1,6 @@
+FTEMANIFEST 1
+GAME veritas
+NAME "The Veritas"
+PROTOCOLNAME "TheVeritas"
+BASEGAME lq1
+GAMEDIR veritas
