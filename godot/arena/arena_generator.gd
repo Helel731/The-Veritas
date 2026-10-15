@@ -141,7 +141,6 @@ func build() -> Node3D:
 
 	# detail pass
 	_build_underside_details()
-	_build_dome_details()
 	m.stone_alias = "plazastone"
 	_build_plaza_details()
 	m.stone_alias = ""
@@ -811,8 +810,7 @@ func _underside_pt(a: float, th: float) -> Vector3:
 	return Vector3(r * cos(th), y, r * sin(th))
 
 
-## A dome of clear glass: an outer and an inner surface, a fine frame between the
-## panes, and a glowing base ring.
+## A dome of pure, clear glass: an outer and an inner surface, nothing else.
 static func dome_pt(a: float, th: float, k: float) -> Vector3:
 	var phi := a * PI / 2
 	var rr := DOME_R * sin(phi) * k
@@ -832,24 +830,7 @@ func _build_dome() -> void:
 	m.use("dome")
 	m.grid(D(40), D(160), _dome_outer, 0, inside)   # outer surface
 	m.grid(D(40), D(160), _dome_inner, 2, inside)   # inner surface (the glass has real thickness)
-	m.use("domerib")
-	m.torus(Vector3(0, DOME_Y0, 0), DOME_R - 0.4, 0.9, false, 192, 8)   # glowing base ring seals the edge
-	m.use("glassframe")
-	var kk := 1.002
-	for k in 16:   # meridians
-		var th := TAU * k / 16
-		var w := 0.0025
-		for i in 32:
-			var a0 := i / 32.0
-			var a1 := (i + 1) / 32.0
-			m.face_away(PackedInt32Array([m.vert(dome_pt(a0, th - w, kk)), m.vert(dome_pt(a0, th + w, kk)),
-					m.vert(dome_pt(a1, th + w, kk)), m.vert(dome_pt(a1, th - w, kk))]), inside)
-	for a: float in [0.2, 0.4, 0.6, 0.8]:   # parallels
-		for j in 128:
-			var t0 := TAU * j / 128
-			var t1 := TAU * (j + 1) / 128
-			m.face_away(PackedInt32Array([m.vert(dome_pt(a - 0.002, t0, kk)), m.vert(dome_pt(a + 0.002, t0, kk)),
-					m.vert(dome_pt(a + 0.002, t1, kk)), m.vert(dome_pt(a - 0.002, t1, kk))]), inside)
+	# Pure glass: no frame, ribs or rings on the dome.
 
 	# Cloud banks along the far horizon, high above the north lane.
 	m.use("cloud")
@@ -1375,23 +1356,6 @@ func _build_underside_details() -> void:
 			var l := U(3, 9)
 			var w := U(0.4, 0.9)
 			m.beam(p, p + Vector3(U(-3, 3), -l, U(-3, 3)), w, w)
-
-
-# ---- dome: secondary ribs and crown (the floating lanterns are left out) ----
-func _build_dome_details() -> void:
-	var inside := Vector3(0, DOME_Y0 + 1, 0)
-	m.use("glassframe")   # finer secondary frame between the meridians
-	for k in 16:
-		var th := TAU * (k + 0.5) / 16
-		var w := 0.0015
-		for i in range(4, 32):   # stop short of the apex so the crown stays clean
-			var a0 := i / 32.0
-			var a1 := (i + 1) / 32.0
-			m.face_away(PackedInt32Array([m.vert(dome_pt(a0, th - w, 1.002)), m.vert(dome_pt(a0, th + w, 1.002)),
-					m.vert(dome_pt(a1, th + w, 1.002)), m.vert(dome_pt(a1, th - w, 1.002))]), inside)
-	m.use("domerib")   # glowing crown rings resting on top of the glass
-	m.torus(Vector3(0, DOME_TOP + 0.35, 0), 6.0, 0.4, false, 32, 6)
-	m.torus(Vector3(0, DOME_TOP + 0.05, 0), 11.0, 0.3, false, 48, 6)
 
 
 # ---- plaza stairways, braziers, and the rings around the Key ----

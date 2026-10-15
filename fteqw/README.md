@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 1
+# The Veritas: FTEQW edition, Checkpoint 2.3 (the Gloomwood look, red sand, old glass, bark, water, nebula sky, marble obelisk)
 
 This is the Lux Arena as a two-team multiplayer map in the **FTEQW** engine, built on the free **LibreQuake** assets.
 
@@ -34,6 +34,51 @@ This is the Lux Arena as a two-team multiplayer map in the **FTEQW** engine, bui
   - The map compiles and runs in FTEQW.
   - A Pugil walks from the west spawn through the castle gate, over the moat bridge and along the mid lane up onto the plaza.
   - Players connect to a dedicated server over the network and are put on opposite teams.
+
+## The look (Checkpoint 2)
+
+The whole game is restyled in the spirit of Gloomwood, with our own shaders only (nothing of theirs):
+
+- **The screen:** the world is drawn at about a third of the screen resolution with crisp, square pixels, then graded:
+  - drained colours and deep shadows, so light falls in hard pools;
+  - cold blue-green shadows and warm amber lamplight;
+  - a few shades per colour, blended with a dither pattern;
+  - dark corners and a faint film grain.
+- **Stone, sand, roofs and wood:** dirt and damp stains wander across every surface, so no wall looks like one texture repeated. Moss creeps up the lowest few metres of castles, houses, the rim wall, rocks and trunks.
+- **Fire:** torches, braziers, lit windows and doorways flicker like real flames, never in step. Gas lamps sputter faintly. The ember lines along the paths breathe slowly.
+- **The forest:** the tree crowns rustle and sway in the wind. The willow strands swing the most.
+- **Tree bark:** old, deeply furrowed bark, made from code (`tools/make_bark.py`) and lit in 3D. It has thick plates broken into blocks, dark furrows with pale stringy wood showing in them, olive lichen, knots, and moss low down on the trunks.
+- **Water:** dark teal. Its surface breaks into soft rounded cells rimmed with thin lines of cold blue light, in two layers that drift and change shape; where the rims cross, the light gathers into bright knots. The waterfalls off the rim rush down in strands.
+- **Mist:** low mist creeps between the trunks. Dark haze turns slowly in the shadow groves.
+- **The Key's shield:** gold-white light and violet-black dark matter swirl in opposite directions, pulsing in turn, with crackling arcs.
+- **The sand:** red-orange powdery earth full of crumbs and clods, made from code (`tools/make_sand.py`). It's lit in 3D: each crumb catches the light on one side and shades on the other, and the hollows between them sink into shadow. A second, larger copy blends in across the arena, so the pattern never visibly repeats.
+- **The dome:** pure old glass. Almost invisible straight on, with a cold blue-grey sheen where you look along its curve. Dust, smudges and old rain streaks show on it. A warm flickering shimmer low down reflects the arena's fires, and specks of starlight caught in the glass twinkle, most of all toward its edges.
+- **The Dark Obelisk:** polished black marble, made from code (`tools/make_marble.py`): deep blue-black stone with long branching silver veins and a web of fine cracks. A slow shadow climbs it, the veins hold a faint cold light that pulses slowly upward (so it stands out against the night), and its faces catch a cold polished sheen and violet glints.
+- **The sky:** a violet-black night with violet nebulae (folded clouds of gas with fine filaments, blue fringes and glowing pink-white hearts). Stars come in many colours, the brightest with four-pointed crosses of light, and faint dark wisps drift across them.
+
+**Switch the look** from the console (~) at any time:
+
+| Command | Look |
+|---|---|
+| `look_gloomwood` | The default: square pixels, dithered colours, cold shadows, warm light |
+| `look_gothic` | Full resolution, murky warm sepia-brown, like Gothic 1 |
+| `look_plain` | No filter |
+
+To fine-tune the Gloomwood look, type a setting and a value, then `vid_reload`:
+- `r_gloom_levels` (9): shades per colour.
+- `r_gloom_dither` (1): dither strength.
+- `r_gloom_contrast` (1.3): how deep the shadows sink.
+- `r_gloom_saturation` (0.6): colour strength.
+- `r_gloom_vignette` (0.6): dark corners.
+- `r_gloom_grain` (0.03): film grain.
+- `r_renderscale` (-0.36): pixel size. Smaller means chunkier; the minus sign keeps pixels square.
+
+**Where it lives:**
+- Programs: `veritas/glsl/` (`veritas_wall`, `veritas_relief`, `veritas_water`, `veritas_glass`, `veritas_shield`, `veritas_gloom`, `veritas_stars`).
+- The sand and bark textures: `veritas/textures/veritas/sand_orange.png`, `bark.png` and their `_norm.png` partners, made by `tools/make_sand.py` and `tools/make_bark.py`.
+- Every surface's entry: `veritas/scripts/veritas.shader`.
+- Effect textures: `veritas/textures/veritas/fx_noise.png` and `fx_streaks.png`, made by `tools/make_fx_textures.py`.
+- The look switches: `veritas/autoexec.cfg`.
 
 ## Run it on Windows
 
