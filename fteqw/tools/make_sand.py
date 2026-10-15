@@ -124,7 +124,7 @@ def main(out_dir, n=256):
     diffuse = np.clip(nrm @ light, 0, 1)
     col *= (0.62 + 0.55 * diffuse)[..., None] * ao[..., None] ** 1.2
     col *= 0.96 + 0.08 * grain[..., None]            # fine speckle
-    col *= np.array([1.26, 1.14, 1.04])              # sunlit-powder brightness, a deeper red
+    col *= np.array([1.32, 0.90, 0.78])              # sunlit-powder brightness, red earth
 
     os.makedirs(out_dir, exist_ok=True)
     rgb = (np.clip(col, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
