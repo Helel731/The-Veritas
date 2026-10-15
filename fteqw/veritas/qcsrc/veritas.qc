@@ -69,10 +69,40 @@ string(float t) TeamName =
 	return "the East (Bastion Fort)";
 };
 
-// A free-ish spawn point for team t, picked at random among its five.
+// The next spawn point of team t after e, going round to the first again at the end.
+entity(entity e, float t) NextSpawn =
+{
+	local entity start;
+	start = e;
+	do
+	{
+		e = find (e, classname, "info_player_deathmatch");
+		if (e.team == t)
+			return e;
+	} while (e != start);
+	return start;
+};
+
+// Is another Pugil standing on this spawn point?
+float(entity spot) SpawnTaken =
+{
+	local entity e;
+	e = findradius (spot.origin, 48);
+	while (e)
+	{
+		if (e.classname == "player" && e != self)
+			return TRUE;
+		e = e.chain;
+	}
+	return FALSE;
+};
+
+// A free spawn point for team t: start at a random one of its five and take the first
+// that nobody is standing on, so two Pugiles never spawn inside each other. If all
+// five are taken, the random one is used anyway.
 entity(float t) PickSpawn =
 {
-	local entity e, best;
+	local entity e, first;
 	local float n, r;
 	n = 0;
 	e = find (world, classname, "info_player_deathmatch");
@@ -84,21 +114,22 @@ entity(float t) PickSpawn =
 	}
 	if (n == 0)
 		return find (world, classname, "info_player_start");
+
+	first = NextSpawn (world, t);
 	r = floor (random () * n);
-	best = world;
-	e = find (world, classname, "info_player_deathmatch");
-	while (e)
+	while (r > 0)
 	{
-		if (e.team == t)
-		{
-			if (r <= 0)
-				return e;
-			r = r - 1;
-			best = e;
-		}
-		e = find (e, classname, "info_player_deathmatch");
+		first = NextSpawn (first, t);
+		r = r - 1;
 	}
-	return best;
+	e = first;
+	do
+	{
+		if (!SpawnTaken (e))
+			return e;
+		e = NextSpawn (e, t);
+	} while (e != first);
+	return first;
 };
 
 // ---------------------------------------------------------------- clients
@@ -114,6 +145,7 @@ void() ClientDisconnect =
 	bprint (PRINT_HIGH, self.netname);
 	bprint (PRINT_HIGH, " left the Lux Arena\n");
 	self.pugil_team = 0;
+	self.solid = SOLID_NOT;   // no longer blocks a spawn point (see SpawnTaken)
 };
 
 void() PutClientInServer =
@@ -196,8 +228,9 @@ void() PlayerPreThink =
 	// Fell off the floating island: back to your base.
 	if (self.origin_z < FALL_LIMIT)
 	{
-		centerprint (self, "You fell from the Lux Arena.\nBack to your base.");
 		PutClientInServer ();
+		// after respawning, so it replaces the "You fight for..." greeting
+		centerprint (self, "You fell from the Lux Arena.\nBack to your base.");
 	}
 };
 
@@ -214,7 +247,8 @@ void() PlayerPostThink =
 
 void(vector start, vector mn, vector mx, vector end, float nomonsters, entity forent) tracebox = #90;
 
-// impulse 99: trace the Pugil's collision box half a metre forward and report what it hits.
+// impulse 99: trace the Pugil's collision box half a metre forward and report what it hits
+// (to that player only).
 void() DebugTraceAhead =
 {
 	local vector dir;
@@ -223,21 +257,21 @@ void() DebugTraceAhead =
 	dir_z = 0;
 	dir = normalize (dir);
 	tracebox (self.origin, self.mins, self.maxs, self.origin + dir * 16, FALSE, self);
-	bprint (PRINT_HIGH, "TRACE origin ");
-	bprint (PRINT_HIGH, vtos (self.origin));
-	bprint (PRINT_HIGH, " frac ");
-	bprint (PRINT_HIGH, ftos (trace_fraction));
-	bprint (PRINT_HIGH, " startsolid ");
-	bprint (PRINT_HIGH, ftos (trace_startsolid));
-	bprint (PRINT_HIGH, " allsolid ");
-	bprint (PRINT_HIGH, ftos (trace_allsolid));
-	bprint (PRINT_HIGH, " normal ");
-	bprint (PRINT_HIGH, vtos (trace_plane_normal));
-	bprint (PRINT_HIGH, " ent ");
-	bprint (PRINT_HIGH, trace_ent.classname);
-	bprint (PRINT_HIGH, " flags ");
-	bprint (PRINT_HIGH, ftos (self.flags));
-	bprint (PRINT_HIGH, " movetype ");
-	bprint (PRINT_HIGH, ftos (self.movetype));
-	bprint (PRINT_HIGH, "\n");
+	sprint (self, PRINT_HIGH, "TRACE origin ");
+	sprint (self, PRINT_HIGH, vtos (self.origin));
+	sprint (self, PRINT_HIGH, " frac ");
+	sprint (self, PRINT_HIGH, ftos (trace_fraction));
+	sprint (self, PRINT_HIGH, " startsolid ");
+	sprint (self, PRINT_HIGH, ftos (trace_startsolid));
+	sprint (self, PRINT_HIGH, " allsolid ");
+	sprint (self, PRINT_HIGH, ftos (trace_allsolid));
+	sprint (self, PRINT_HIGH, " normal ");
+	sprint (self, PRINT_HIGH, vtos (trace_plane_normal));
+	sprint (self, PRINT_HIGH, " ent ");
+	sprint (self, PRINT_HIGH, trace_ent.classname);
+	sprint (self, PRINT_HIGH, " flags ");
+	sprint (self, PRINT_HIGH, ftos (self.flags));
+	sprint (self, PRINT_HIGH, " movetype ");
+	sprint (self, PRINT_HIGH, ftos (self.movetype));
+	sprint (self, PRINT_HIGH, "\n");
 };

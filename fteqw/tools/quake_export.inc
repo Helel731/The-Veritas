@@ -41,6 +41,7 @@ const QMat kMats[] = {
     {"trail",      "gravel",         3.0f, kLightmapped, 3.0f},
     {"earth",      "earth",          4.0f, kSolid | kTerrain | kLightmapped, 3.0f},
     {"rock",       "rock",           6.0f, kLightmapped, 4.0f},   // spires under the island and boulders: no collision (keeps the map small)
+    {"rubble",     "rock",           6.0f, kSolid | kLightmapped, 4.0f},   // the heap at the obelisk's foot: solid
     // stone of every kind
     {"stone",      "castle_stone",   3.0f, kSolid | kLightmapped, 2.0f},
     {"rimstone",   "rim_stone",      5.0f, kSolid | kLightmapped, 3.0f},

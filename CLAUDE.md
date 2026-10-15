@@ -38,7 +38,12 @@ Godot:
 - Build the arena: run `tools/build_arena.gd` as an EditorScript (Script editor → File → Run). It saves `res://art/lux_arena.scn`. Its `SEED`, `DETAIL` and `WITH_SOLIS_LUNA` constants are at the top. Rebuild after changing anything in `arena/`, the textures, or those constants. If the scene is missing, `main.gd` builds the arena at startup instead, which takes a minute or two.
 - **Self-test:** `godot --path godot -- --tour=<output_dir>`. `scripts/tour.gd` checks walking, the canopy cloak, the phase effects, the Key's zap and climbing. It prints `PASS`/`FAIL` lines and a `TOUR SUMMARY:` line, saves screenshots in each look, and then quits. This is the only automated test. There is no linter or unit-test framework.
 
-Neither Godot nor FTEQW is installed in the cloud container by default.
+Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQW tools can be built from source:
+- **fteqcc:** clone `fte-team/fteqw`, then run `make qcc` in `engine/qclib`. This gives `fteqcc.bin`.
+- **q3map2:** clone `Garux/netradiant-custom`, then run `make BUILD=release DOWNLOAD_GAMEPACKS=no DEPENDENCIES_CHECK=off ASSIMP_INTERNAL=yes binaries-q3map2`. This gives `install/q3map2.x86_64`.
+  - It needs `libxml2-dev` and `libjpeg-dev`.
+  - Under GCC 13, change `.xyz{ 0 }`, `.st{ 0 }` and `.normal{ 0 }` in `c_bspDrawVert_t0` (`tools/quake3/q3map2/q3map2.h`) to `= Vector3( 0 )` / `= Vector2( 0 )`.
+- **Dedicated server, for testing:** run `make sv-rel FTE_TARGET=linux64` in `engine`. Start it with `-basedir <dir>`, where `<dir>` holds `default.fmf`, an `lq1/` folder (it can be empty) and `veritas/`. Bots can be added from QuakeC with `spawnclient()` (#454).
 
 ## Architecture (Godot)
 
