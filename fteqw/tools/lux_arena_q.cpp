@@ -960,25 +960,7 @@ void buildDome(Mesh& m, Rand& U) {
     m.grid(D(40), D(160), [](float a, float th) { return domePt(a, th, 1.0f); }, 0, inside);    // outer surface
     m.grid(D(40), D(160), [](float a, float th) { return domePt(a, th, 0.995f); }, 2, inside);  // inner surface
 
-    m.use("domerib");
-    m.torus({0, kDomeY0, 0}, kDomeR - 0.4f, 0.9f, false, 192, 8);  // glowing base ring seals the glass edge
-    m.use("glassframe");
-    const float K = 1.002f;
-    for (int k = 0; k < 16; ++k) {  // meridians
-        float th = 2 * PI * k / 16, w = 0.0025f;
-        for (int i = 0; i < 32; ++i) {
-            float a0 = i / 32.0f, a1 = (i + 1) / 32.0f;
-            m.faceAway({m.vert(domePt(a0, th - w, K)), m.vert(domePt(a0, th + w, K)),
-                        m.vert(domePt(a1, th + w, K)), m.vert(domePt(a1, th - w, K))}, inside);
-        }
-    }
-    for (float a : {0.2f, 0.4f, 0.6f, 0.8f}) {  // parallels
-        for (int j = 0; j < 128; ++j) {
-            float t0 = 2 * PI * j / 128, t1 = 2 * PI * (j + 1) / 128;
-            m.faceAway({m.vert(domePt(a - 0.002f, t0, K)), m.vert(domePt(a + 0.002f, t0, K)),
-                        m.vert(domePt(a + 0.002f, t1, K)), m.vert(domePt(a - 0.002f, t1, K))}, inside);
-        }
-    }
+    // Pure glass: no frame, ribs or rings on the dome.
 
     // Cloud banks along the far horizon, high above the north lane.
     m.use("cloud");
@@ -1476,30 +1458,8 @@ void buildUndersideDetails(Mesh& m, Rand& U) {
     }
 }
 
-// ---- dome: secondary ribs, crown, floating lanterns ----
-void buildDomeDetails(Mesh& m, Rand& U) {
-    const V3 inside{0, kDomeY0 + 1, 0};
-    m.use("glassframe");  // finer secondary frame between the meridians
-    for (int k = 0; k < 16; ++k) {
-        float th = 2 * PI * (k + 0.5f) / 16, w = 0.0015f;
-        for (int i = 4; i < 32; ++i) {  // stop short of the apex so the crown stays clean
-            float a0 = i / 32.0f, a1 = (i + 1) / 32.0f;
-            m.faceAway({m.vert(domePt(a0, th - w, 1.002f)), m.vert(domePt(a0, th + w, 1.002f)),
-                        m.vert(domePt(a1, th + w, 1.002f)), m.vert(domePt(a1, th - w, 1.002f))}, inside);
-        }
-    }
-    m.use("domerib");  // glowing crown rings resting on top of the glass
-    m.torus({0, kDomeTop + 0.35f, 0}, 6.0f, 0.4f, false, 32, 6);
-    m.torus({0, kDomeTop + 0.05f, 0}, 11.0f, 0.3f, false, 48, 6);
-    for (int i = 0; i < D(80); ++i) {  // floating lanterns
-        float r = U(14, 85) * S, th = U(0, 2 * PI), yy = U(35, 120);
-        V3 p{r * std::cos(th), yy, r * std::sin(th)};
-        m.use("glow");
-        m.box(p, {0.6f, 0.8f, 0.6f}, th);
-        m.use("gold");
-        m.frustum(p + V3{0, 0.4f, 0}, 0.45f, 0, 0.5f, 4, th);
-    }
-}
+// ---- dome details (removed: the dome is pure glass) ----
+void buildDomeDetails(Mesh&, Rand&) {}   // the dome is pure glass now: no ribs or crown rings
 
 // ---- plaza, obelisk and key ----
 void buildPlazaDetails(Mesh& m) {
