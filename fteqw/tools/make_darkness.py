@@ -452,7 +452,7 @@ def tube(path, radii, sides=6):
     return np.array(verts), np.array(faces), np.array(nrms), np.array(uv)
 
 
-def build_claws():
+def build_claws(sides=6, steps=8):
     """Long clawed fingers: four fingers and a thumb on each hand, curling towards the palm and
     ending in sharp points (the hands hang with the palms facing the thighs)."""
     pieces = []
@@ -464,21 +464,21 @@ def build_claws():
         for dx, ln in fingers:
             p0 = palm + np.array([dx * 0.9, 0.0, 0.4])
             pts, rad = [], []
-            for i in range(9):
-                t = i / 8
+            for i in range(steps + 1):
+                t = i / steps
                 curl = t ** 2 * 1.9                       # bending towards the palm
                 p = p0 + np.array([dx * 0.7 * t, 0, 0]) + np.array([0, 0, -1]) * 7.2 * ln * t + inward * curl
                 pts.append(p)
                 rad.append(0.42 * (1 - t) ** 0.6 + 0.02)
             pieces.append((pts, rad, J[side + "_hand"]))
         t0 = wr + np.array([1.2, -0.1 * s, -1.6])            # the thumb, forwards and down
-        pts = [t0 + np.array([0.9 * t, -0.5 * s * t * t, -3.6 * t]) for t in np.linspace(0, 1, 7)]
-        rad = [0.45 * (1 - t) ** 0.6 + 0.02 for t in np.linspace(0, 1, 7)]
+        pts = [t0 + np.array([0.9 * t, -0.5 * s * t * t, -3.6 * t]) for t in np.linspace(0, 1, steps - 1)]
+        rad = [0.45 * (1 - t) ** 0.6 + 0.02 for t in np.linspace(0, 1, steps - 1)]
         pieces.append((pts, rad, J[side + "_hand"]))
     V, F, N, U, W = [], [], [], [], []
     base = 0
     for pts, rad, j in pieces:
-        v, f, n, u = tube(pts, rad)
+        v, f, n, u = tube(pts, rad, sides)
         w = np.zeros((len(v), NJ))
         w[:, j] = 1.0
         V.append(v); F.append(f + base); N.append(n); U.append(u); W.append(w)
@@ -486,7 +486,7 @@ def build_claws():
     return np.concatenate(V), np.concatenate(F), np.concatenate(N), np.concatenate(U), np.concatenate(W)
 
 
-def build_tendrils(bv, bn, bw, seed=31):
+def build_tendrils(bv, bn, bw, seed=31, density=1.0, segs=10):
     """Wisps of shadow curling off the body like smoke or dark flame, as on the design sheet:
     a crown of flame-like wisps on the head, wisps off the shoulders, arms and sides, and a
     skirt of long trailing wisps where the legs dissolve. Each wisp is two crossed ribbons
@@ -510,6 +510,7 @@ def build_tendrils(bv, bn, bw, seed=31):
         idx = np.nonzero(mask)[0]
         if len(idx) == 0:
             continue
+        count = int(round(count * density))
         for r in rng.choice(idx, size=min(count, len(idx)), replace=False):
             root = bv[r] - bn[r] * 0.3
             d = bn[r] + up * lift + rng.normal(0, 0.25, 3)
@@ -519,7 +520,6 @@ def build_tendrils(bv, bn, bw, seed=31):
             f = np.cross(d, e)
             L = rng.uniform(l0, l1)
             curl = rng.uniform(c0, c1) * rng.choice([-1, 1])
-            segs = 10
             pts = []
             for i in range(segs + 1):
                 t = i / segs

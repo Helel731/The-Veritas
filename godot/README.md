@@ -48,6 +48,18 @@ Two settings at the top of `arena/arena_materials.gd` change every texture at on
 - **`TEXTURE_SHADE`** sets how bright the textures look (0.6 now, up to 1.0).
 - **`RETRO_PIXELS`** gives crisp blocky pixels up close when on, smooth textures when off.
 
+## The Darkness (the model on its own)
+
+`darkness/` holds The Darkness at the highest detail, built from your official design sheet (`fteqw/reference/darkness_design_sheet.png`). It's only the model: it isn't in the arena or the game yet.
+
+- **To see it:** open `darkness/darkness.tscn` in the editor. It comes alive in the 3D view: the storm of shadow churns, lightning flickers inside it every couple of seconds, smoke boils off it and the wisps writhe. Select the `TheDarkness` node to change it in the Inspector:
+  - `animation`: hover, fly, stand_up, sit_down, sit, sit_float.
+  - `storm_speed`: 1 is medium; higher is wilder.
+  - `lightning` and `smoke`: on or off.
+- **Glowing eyes:** the eyes bloom when the scene has glow on (a WorldEnvironment with Glow enabled).
+- **The parts:** `darkness.glb` (the shape, skeleton and animations: about 126,000 triangles), `darkness.gd` (brings it to life), and the shaders `darkness_body`, `darkness_shell` (the soft boiling edge), `darkness_wisps`, `darkness_eyes`, `darkness_smoke` (all `.gdshader`, sharing `darkness_storm.gdshaderinc`).
+- **Rebuild the model:** `python3 fteqw/tools/make_darkness_godot.py godot` (needs numpy and scikit-image). It uses the same skeleton, shape and animations as the FTEQW version (`make_darkness.py`), at a much finer level of detail.
+
 ## Controls
 
 | Key | What it does |

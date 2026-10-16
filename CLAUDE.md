@@ -60,6 +60,7 @@ Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQ
   - `PhaseTuning` (a Resource) holds the faction × phase multipliers. The Vampire's Solis debuff fades with level.
   - `Concealment` raycasts up to the canopy layer and samples nearby lights in the `"conceal_lights"` group (`ConcealLight`) to compute how hidden a Vampire is from enemies.
 - The look is chosen from the `STYLES` table in `main.gd` (gothic, gloomwood, blend) and applied through `shaders/retro.gdshader`. `TEXTURE_SHADE` and `RETRO_PIXELS` in `arena/arena_materials.gd` affect every texture at once.
+- **The Darkness** (model only, not in the game yet): `godot/darkness/darkness.tscn` instances `darkness.glb` (written by `fteqw/tools/make_darkness_godot.py`, which reuses `make_darkness.py` at high detail and converts to Godot axes and metres). `darkness.gd` is a `@tool` script that assigns the shaders by material name, runs the lightning (the same timing as the FTEQW shaders) through shader parameters, and adds smoke emitters and lights on BoneAttachment3Ds at runtime (unowned, so not saved). The project treats GDScript warnings as errors, so type everything (`floorf`, not `floor`).
 - `arena/arena_mesh.gd` is the mesh-building helper used by the generator. The generator itself is one large file (~2,200 lines) of layout constants and builders for each feature (castles, forest, rivers, dome, obelisk and so on).
 
 ## Architecture (FTEQW)
