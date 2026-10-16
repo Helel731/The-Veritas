@@ -3,11 +3,11 @@
  * Licence: GPL-2.
  *
  * This runs on every player's computer, but does something only on the Author's own copy of
- * the game, the one with the private file darkness_key.cfg (which sets the cvar darkness_key):
+ * the game, the one whose private settings set the cvar darkness_key:
  *
  *   dk_challenge <random>   sent by the server when a player asks to be The Darkness.
- *                           If this copy holds the key and the player chose "The Darkness"
- *                           in the menu (cvar darkness_want 1), it answers with the SHA-256
+ *                           If this copy holds the key and is asking to be The Darkness
+ *                           (cvar darkness_want 1), it answers with the SHA-256
  *                           fingerprint of key + ":" + challenge. The key itself is never sent.
  *   dk_role darkness        sent by the server when the player becomes The Darkness: its
  *                           camera (further back), flying speeds, SPACE to rise, R for the

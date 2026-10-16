@@ -13,3 +13,6 @@ godot/art/
 __pycache__/
 fteqw/veritas/darkness_key.cfg
 *.lno
+# The Author's private files: only in the Author's own copy, never in the repository
+fteqw/veritas/user.cfg
+fteqw/veritas/darkness.cfg

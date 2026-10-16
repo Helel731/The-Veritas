@@ -9,8 +9,8 @@
  *
  * Who becomes The Darkness: only the Author. Proof is a secret key that never leaves the
  * Author's own computers, checked like a password without ever being sent:
- *   1. The Author chooses "The Darkness" in the main menu; that sets the userinfo flag
- *      "_darkness 1" (a request, not the key) and the client cvar darkness_want.
+ *   1. The Author's own copy asks for it at every start (its private settings set the
+ *      userinfo flag "_darkness 1", a request, not the key, and the client cvar darkness_want).
  *   2. The server, if it has the key (cvar darkness_key, from the private file
  *      darkness_key.cfg), holds the joining player in the dark and sends a fresh random
  *      challenge: "dk_challenge <random>".
@@ -20,7 +20,7 @@
  *      A wrong answer, or none within 6 seconds, and the player joins as a normal Pugil.
  * The key itself is never sent over the network, never stored in userinfo and never saved
  * in the game's settings; a fingerprint is useless for any other challenge. Copies of the
- * game without darkness_key.cfg have no menu option and cannot answer. Only one Darkness at
+ * game without the key cannot answer. Only one Darkness at
  * a time.
  *
  * Controls (set by the client-side code when the player becomes The Darkness, and put back
