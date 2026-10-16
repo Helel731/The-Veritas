@@ -106,7 +106,8 @@ Don't commit them unzipped. Regenerate them, or update the zips.
 
 ## Working with the user
 
-- **Deliverables:** the user wants each change as a downloadable zip plus plain setup steps.
+- **Every change goes to two places, always:** the GitHub repository `Helel731/The-Veritas` (commit and push) **and** the user's own game folder `D:\The Veritas_plus The Darkness` (the Author's copy, reached through the linked computer: copy the changed files into its `veritas\` folder). A downloadable zip plus plain setup steps only when the user asks for one.
+- **The Author's key never leaves the Author's copy (the user's standing command):** `darkness_key.cfg`, or any key value, must never be committed, pushed, zipped, printed in chat or written into any other file. Before every commit, check that no key is staged (`git diff --cached` for `darkness_key`). The user's own folder keeps its key untouched: never overwrite, move or delete `veritas\darkness_key.cfg` there. When the user enters their own copy, they enter as The Darkness; people playing the distributed version must not find any sign that the option exists.
 - **Testing:** don't run or test the game unless the user asks; they test it and report back. When they do ask for screenshots, FTEQW runs headless under `xvfb-run`, and `setpos` must stay inside the sky box (roughly x −17,000..19,000, y −17,500..18,500, z −19,000..13,000 units).
 - **Repository:** keep `Helel731/The-Veritas` in sync after every change.
 
