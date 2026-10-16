@@ -21,11 +21,12 @@ float FALL_LIMIT = -6000;   // below the island's underside: respawn
 
 // The Darkness (darkness.qc)
 .float is_darkness;
+.float dk_pending;
 void() DarknessPrecache;
-float(entity e) DarknessWanted;
-void() DarknessSpawn;
+float() DarknessJoin;
 void() DarknessPostThink;
-void() DarknessDisconnect;
+void() DarknessPendingThink;
+void(float left) DarknessDisconnect;
 
 // ---------------------------------------------------------------- the world
 
@@ -156,7 +157,7 @@ void() ClientDisconnect =
 {
 	bprint (PRINT_HIGH, self.netname);
 	bprint (PRINT_HIGH, " left the Lux Arena\n");
-	DarknessDisconnect ();
+	DarknessDisconnect (TRUE);
 	self.pugil_team = 0;
 	self.solid = SOLID_NOT;   // no longer blocks a spawn point (see SpawnTaken)
 };
@@ -166,12 +167,9 @@ void() PutClientInServer =
 	local entity spot;
 
 	// the user's alter ego, watching from space (darkness.qc)
-	if (DarknessWanted (self))
-	{
-		DarknessSpawn ();
+	if (DarknessJoin ())
 		return;
-	}
-	DarknessDisconnect ();   // in case this player was The Darkness until now
+	DarknessDisconnect (FALSE);   // in case this player was The Darkness until now
 
 	if (!self.pugil_team)
 	{
@@ -242,6 +240,11 @@ void() PlayerJump =
 
 void() PlayerPreThink =
 {
+	if (self.dk_pending)
+	{
+		DarknessPendingThink ();   // waiting for the answer to the key's challenge
+		return;
+	}
 	if (self.is_darkness)
 		return;          // The Darkness flies: no jumping, no falling off
 

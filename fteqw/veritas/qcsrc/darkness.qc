@@ -7,17 +7,30 @@
  * Arena's dome, watching the Pugiles fight. Everyone in the session can see it. For now it
  * only watches: it has no powers and cannot be hurt.
  *
- * Who becomes The Darkness: a player whose (private) userinfo key "_darkness" matches the
- * server's cvar "darkness_key". Both are set by darkness.cfg, which only the user's own copy
- * of the game has; the main menu's "The Darkness" option sets the userinfo key before
- * joining or hosting a session. Only one Darkness at a time.
+ * Who becomes The Darkness: only the Author. Proof is a secret key that never leaves the
+ * Author's own computers, checked like a password without ever being sent:
+ *   1. The Author chooses "The Darkness" in the main menu; that sets the userinfo flag
+ *      "_darkness 1" (a request, not the key) and the client cvar darkness_want.
+ *   2. The server, if it has the key (cvar darkness_key, from the private file
+ *      darkness_key.cfg), holds the joining player in the dark and sends a fresh random
+ *      challenge: "dk_challenge <random>".
+ *   3. The client-side game code (qcsrc/csqc/darkness_cs.qc), only on a copy of the game that
+ *      has the key, answers with the SHA-256 fingerprint of key + challenge: "cmd dk_answer".
+ *   4. The server works out the same fingerprint; only a match makes the player The Darkness.
+ *      A wrong answer, or none within 6 seconds, and the player joins as a normal Pugil.
+ * The key itself is never sent over the network, never stored in userinfo and never saved
+ * in the game's settings; a fingerprint is useless for any other challenge. Copies of the
+ * game without darkness_key.cfg have no menu option and cannot answer. Only one Darkness at
+ * a time.
  *
- * Controls (bound by the menu option):
+ * Controls (set by the client-side code when the player becomes The Darkness, and put back
+ * when it stops being The Darkness):
  *   mouse        look; the throne turns with you while you sit
  *   W A S D      move (seated: the throne levitates along with you)
  *   SPACE / E    rise,  C / CTRL  sink
- *   R            stand up from the throne / sit back down. If the throne is far away it
- *                flies to you first.
+ *   R            stand up from the throne / sit back down. Away from the throne, R calls
+ *                it: it dissolves into dark mist where it was and rises out of the shadows
+ *                78 cm beside you; press R again to sit.
  * Standing, The Darkness hovers upright; moving fast, it flies in the superman pose.
  *
  * The models and animations: models/darkness/ (made by tools/make_darkness.py).
@@ -40,7 +53,6 @@ float DK_RISE_TIME = 1.5;  // seconds the stand_up / sit_down animations last
 float DK_SEATED = 1;
 float DK_RISING = 2;
 float DK_STANDING = 3;
-float DK_SUMMONING = 4;    // calling the throne over
 float DK_SITTING = 5;
 
 // Where the throne waits when The Darkness arrives: in space south of the dome, a little
@@ -51,6 +63,12 @@ float DK_SEAT_YAW = 90;
 // Standing up moves The Darkness this far from the seat (forwards, up), as in the model.
 float DK_STAND_FWD = 22;
 float DK_STAND_UP_Z = 16;
+
+// Calling the throne: its near side appears 78 cm (25 units) from The Darkness's side.
+// The Darkness is about 12 units wide on each side of its centre, the throne about 24.
+float DK_CALL_GAP = 25;
+float DK_SIT_REACH = 110;        // this close to the throne's seat, R sits down
+float DK_CHALLENGE_TIME = 6;     // seconds to answer the key's challenge
 
 float DK_SPEED_SEATED = 450;     // units per second (32 = 1 m)
 float DK_SPEED_STANDING = 1400;
@@ -63,6 +81,14 @@ float PFLAGS_FULLDYNAMIC = 128;
 string(entity e, string key) infokey = #80;
 string(string s) cvar_string = #448;
 float(string effectname) particleeffectnum = #335;
+void(float effectnum, vector org, optional vector dir, optional float count) pointparticles = #337;
+string(string digest, string data, ...) digest_hex = #639;
+string(string s, ...) strzone = #118;
+void(string s) strunzone = #119;
+string(string s1, optional string s2, optional string s3, optional string s4) strcat = #115;
+float(string s) tokenize_console = #514;
+string(float n) argv = #442;
+void(entity e, string s) clientcommand = #440;
 .float emiteffectnum;      // a particle effect the entity gives off all the time
 .vector color;             // colour of the entity's own light (light_lev = its radius)
 .float pflags;
@@ -74,8 +100,17 @@ float(string effectname) particleeffectnum = #335;
 .float dk_yaw;             // the throne's facing during a transition
 .float dk_moved;           // last time the seated Darkness moved (keeps the throne floating)
 .entity dk_throne;         // the empty throne, while The Darkness is up
+.float dk_verified;        // this player has proved it holds the key (for this session)
+// .dk_pending (declared in veritas.qc): waiting for its answer to the challenge
+.float dk_refused;         // the answer was wrong or late: a normal Pugil this session
+.float dk_deadline;
+.string dk_nonce;          // the challenge sent to it
+
+void() DkNothing = {};
+void() DkThroneRiseThink;
 
 float dk_mist;             // the particle effect "darkness.mist"
+float dk_vanish;           // "darkness.vanish": the throne dissolving into / rising from shadow
 
 void() DarknessPrecache =
 {
@@ -83,6 +118,7 @@ void() DarknessPrecache =
 	precache_model (DK_STANDING_MDL);
 	precache_model (DK_THRONE_MDL);
 	dk_mist = particleeffectnum ("darkness.mist");
+	dk_vanish = particleeffectnum ("darkness.vanish");
 };
 
 float(float a) DkAngle =
@@ -103,27 +139,130 @@ float() DkScale =
 	return s;
 };
 
-// Does this joining player get to be The Darkness?
-float(entity e) DarknessWanted =
+// Is somebody else already The Darkness?
+float(entity e) DkTaken =
 {
-	local string key;
 	local entity o;
-	key = cvar_string ("darkness_key");
-	if (key == "")
-		return FALSE;
-	if (infokey (e, "_darkness") != key)
-		return FALSE;
 	o = find (world, classname, "player");
 	while (o)
 	{
 		if (o != e && o.is_darkness)
-		{
-			sprint (e, PRINT_HIGH, "The Darkness is already watching this session.\n");
-			return FALSE;
-		}
+			return TRUE;
 		o = find (o, classname, "player");
 	}
+	return FALSE;
+};
+
+// The answer the key's holder must give to this challenge.
+string(string nonce) DkExpected =
+{
+	return digest_hex ("SHA256", cvar_string ("darkness_key"), ":", nonce);
+};
+
+void() DkClearNonce =
+{
+	if (self.dk_nonce != "")
+		strunzone (self.dk_nonce);
+	self.dk_nonce = "";
+};
+
+void() DarknessSpawn;
+
+// Called first thing in PutClientInServer. TRUE: this player is (or may be) The Darkness and
+// has been placed; FALSE: carry on and make it a normal Pugil.
+float() DarknessJoin =
+{
+	if (self.dk_verified)
+	{
+		if (DkTaken (self))
+		{
+			sprint (self, PRINT_HIGH, "The Darkness is already watching this session.\n");
+			return FALSE;
+		}
+		DarknessSpawn ();
+		return TRUE;
+	}
+	if (self.dk_refused || self.dk_pending)
+		return self.dk_pending;
+	if (infokey (self, "_darkness") != "1")
+		return FALSE;
+	if (cvar_string ("darkness_key") == "")
+	{
+		sprint (self, PRINT_HIGH, "This session holds no place for The Darkness.\n");
+		self.dk_refused = TRUE;
+		return FALSE;
+	}
+	if (DkTaken (self))
+	{
+		sprint (self, PRINT_HIGH, "The Darkness is already watching this session.\n");
+		return FALSE;
+	}
+
+	// hold the player in the dark at the throne's place, and send the challenge
+	self.classname = "player";
+	self.pugil_team = 0;
+	self.takedamage = DAMAGE_NO;
+	self.solid = SOLID_NOT;
+	self.movetype = MOVETYPE_NONE;
+	self.modelindex = 0;
+	self.velocity = '0 0 0';
+	self.view_ofs = '0 0 30';
+	setorigin (self, DK_SEAT + '0 260 40');
+	self.angles = '0 270 0';
+	self.fixangle = TRUE;
+	DkClearNonce ();
+	self.dk_nonce = strzone (digest_hex ("SHA256", ftos (random ()), ftos (random ()), ftos (time), self.netname));
+	self.dk_pending = TRUE;
+	self.dk_deadline = time + DK_CHALLENGE_TIME;
+	stuffcmd (self, strcat ("dk_challenge ", self.dk_nonce, "\n"));
+	centerprint (self, "The Darkness stirs...");
 	return TRUE;
+};
+
+// A player's own commands ("cmd ..."): the answer to the challenge; anything else goes on to
+// the engine as usual.
+void(string command) SV_ParseClientCommand =
+{
+	local string ans;
+	tokenize_console (command);
+	if (argv (0) != "dk_answer")
+	{
+		clientcommand (self, command);
+		return;
+	}
+	if (!self.dk_pending)
+		return;
+	ans = argv (1);
+	self.dk_pending = FALSE;
+	if (cvar_string ("darkness_key") != "" && ans == DkExpected (self.dk_nonce))
+	{
+		self.dk_verified = TRUE;
+		if (DkTaken (self))
+		{
+			sprint (self, PRINT_HIGH, "The Darkness is already watching this session.\n");
+			self.dk_verified = FALSE;
+			self.dk_refused = TRUE;
+		}
+	}
+	else
+	{
+		self.dk_refused = TRUE;
+		sprint (self, PRINT_HIGH, "The Darkness does not answer to you.\n");
+	}
+	DkClearNonce ();
+	PutClientInServer ();
+};
+
+// Every frame while waiting for the answer: give up after a few seconds.
+void() DarknessPendingThink =
+{
+	if (time < self.dk_deadline)
+		return;
+	self.dk_pending = FALSE;
+	self.dk_refused = TRUE;
+	DkClearNonce ();
+	sprint (self, PRINT_HIGH, "No answer from the Darkness's key: you join as a Pugil.\n");
+	PutClientInServer ();
 };
 
 void(entity e) DarknessRemoveThrone =
@@ -180,11 +319,10 @@ void() DarknessSpawn =
 	DkModel (TRUE, DK_SIT);
 	setorigin (self, DK_SEAT);
 
-	// its own camera and controls (fast flight; space rises)
-	stuffcmd (self, "chase_active 1\n");
-	stuffcmd (self, "chase_back 170\nchase_up 40\n");
-	stuffcmd (self, "cl_forwardspeed 1400\ncl_backspeed 900\ncl_sidespeed 900\ncl_upspeed 900\n");
-	centerprint (self, "You are The Darkness.\n\nWatch from your throne.\nR: stand up / sit down\nSPACE, E: rise   C, CTRL: sink");
+	// its own camera and controls (fast flight; space rises; R for the throne), set by the
+	// client-side code, which also puts them back when the player stops being The Darkness
+	stuffcmd (self, "dk_role darkness\n");
+	centerprint (self, "You are The Darkness.\n\nWatch from your throne.\nR: stand up / sit down / call the throne\nSPACE, E: rise   C, CTRL: sink");
 	bprint (PRINT_HIGH, "The Darkness is watching.\n");
 };
 
@@ -231,6 +369,12 @@ vector() DkSeatSpot =
 
 void() DkBeginSitting =
 {
+	if (self.dk_throne.think == DkThroneRiseThink)
+	{
+		self.dk_throne.velocity = '0 0 0';
+		setorigin (self.dk_throne, self.dk_throne.oldorigin);
+		self.dk_throne.think = DkNothing;
+	}
 	self.dk_yaw = self.dk_throne.angles_y;
 	self.dk_throne.velocity = '0 0 0';
 	setorigin (self, DkSeatSpot ());
@@ -244,7 +388,38 @@ void() DkBeginSitting =
 	self.dk_until = time + DK_RISE_TIME;
 };
 
-// R pressed while standing: sit down if the throne is right here; otherwise call it over.
+// The called throne rising out of the shadows: it climbs into place, then stops.
+void() DkThroneRiseThink =
+{
+	self.velocity = '0 0 0';
+	setorigin (self, self.oldorigin);
+	self.think = DkNothing;
+};
+
+// R pressed while standing, away from the throne: it dissolves into dark mist where it was
+// and rises out of the shadows 78 cm beside The Darkness (to its right), facing the same way.
+void() DkCallThrone =
+{
+	local entity t;
+	local vector a, dest;
+	local float s;
+	t = self.dk_throne;
+	s = self.scale;
+	pointparticles (dk_vanish, t.origin + '0 0 20' * s, '0 0 1', 1);
+	a = '0 0 0';
+	a_y = self.angles_y;
+	makevectors (a);
+	dest = self.origin + v_right * (12 + DK_CALL_GAP + 24) * s;
+	t.angles = a;
+	t.oldorigin = dest;
+	setorigin (t, dest - '0 0 30' * s);           // starts low in the shadows...
+	t.velocity = '0 0 37.5' * s;                  // ...and rises 30 units in 0.8 seconds
+	t.think = DkThroneRiseThink;
+	t.nextthink = time + 0.8;
+	pointparticles (dk_vanish, dest + '0 0 10' * s, '0 0 1', 1);
+};
+
+// R pressed while standing: sit down if the throne is near; otherwise call it.
 void() DkSitDown =
 {
 	if (!self.dk_throne)
@@ -252,48 +427,13 @@ void() DkSitDown =
 		DarknessSpawn ();
 		return;
 	}
-	if (vlen (DkSeatSpot () - self.origin) < 48 * self.scale)
+	if (vlen (DkSeatSpot () - self.origin) < DK_SIT_REACH * self.scale)
 	{
+		pointparticles (dk_mist, self.origin, '0 0 1', 1);
 		DkBeginSitting ();
 		return;
 	}
-	self.dk_yaw = self.angles_y;
-	self.velocity = '0 0 0';
-	self.movetype = MOVETYPE_NONE;   // waits in the air while the throne comes
-	self.dk_state = DK_SUMMONING;
-	sprint (self, PRINT_HIGH, "Your throne is coming.\n");
-};
-
-// The throne flying to The Darkness: it ends up behind and below it, facing the same way.
-void() DkSummonThink =
-{
-	local entity t;
-	local vector a, dest, d;
-	local float dist, spd, turn;
-	t = self.dk_throne;
-	a = '0 0 0';
-	a_y = self.dk_yaw;
-	makevectors (a);
-	dest = self.origin - v_forward * DK_STAND_FWD * self.scale - '0 0 1' * DK_STAND_UP_Z * self.scale;
-	d = dest - t.origin;
-	dist = vlen (d);
-
-	// turn to face the same way as The Darkness, a bit each frame
-	turn = DkAngle (self.dk_yaw - t.angles_y);
-	t.angles_y = t.angles_y + turn * 0.12;
-
-	if (dist < 6 * self.scale && fabs (turn) < 3)
-	{
-		t.angles_y = self.dk_yaw;
-		DkBeginSitting ();
-		return;
-	}
-	spd = dist * 2.5;
-	if (spd > 1600)
-		spd = 1600;
-	if (spd < 60)
-		spd = 60;
-	t.velocity = normalize (d) * spd;
+	DkCallThrone ();
 };
 
 // Every frame, after the player has moved: pick the animation and run the transitions.
@@ -341,11 +481,6 @@ void() DarknessPostThink =
 		else
 			anim = DK_HOVER;
 	}
-	else if (self.dk_state == DK_SUMMONING)
-	{
-		anim = DK_HOVER;
-		DkSummonThink ();
-	}
 	else if (self.dk_state == DK_SITTING)
 	{
 		self.fixangle = TRUE;
@@ -368,8 +503,19 @@ void() DarknessPostThink =
 	self.angles_x = 0;               // the body stays upright when you look up or down
 };
 
-void() DarknessDisconnect =
+// Called when the player leaves (left = TRUE) or is about to become a normal Pugil.
+void(float left) DarknessDisconnect =
 {
+	if (self.dk_pending)
+	{
+		self.dk_pending = FALSE;
+		DkClearNonce ();
+	}
+	if (left)
+	{
+		self.dk_verified = FALSE;
+		self.dk_refused = FALSE;
+	}
 	if (!self.is_darkness)
 		return;
 	DarknessRemoveThrone (self);
@@ -379,5 +525,7 @@ void() DarknessDisconnect =
 	self.pflags = 0;
 	self.scale = 0;
 	self.modelindex = 0;
+	if (!left)
+		stuffcmd (self, "dk_role pugil\n");     // the Pugil's camera and keys back
 	bprint (PRINT_HIGH, "The Darkness has gone.\n");
 };

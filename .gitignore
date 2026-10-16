@@ -11,3 +11,5 @@ archive/unity/Temp/
 # Built in the Godot editor by tools/build_arena.gd
 godot/art/
 __pycache__/
+fteqw/veritas/darkness_key.cfg
+*.lno

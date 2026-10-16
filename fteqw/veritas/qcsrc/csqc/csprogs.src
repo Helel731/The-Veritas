@@ -1,0 +1,6 @@
+#pragma progs_dat "../../csprogs.dat"
+#define CSQC
+#includelist
+fteextensions.qc   // the engine's definitions for client-side QuakeC (written by FTEQW: pr_dumpplatform)
+darkness_cs.qc     // The Darkness: answering the key's challenge, its camera and controls
+#endlist
