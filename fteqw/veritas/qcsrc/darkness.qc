@@ -39,6 +39,7 @@
 string DK_SEATED_MDL = "models/darkness/darkness_seated.iqm";
 string DK_STANDING_MDL = "models/darkness/darkness.iqm";
 string DK_THRONE_MDL = "models/darkness/throne.iqm";
+string DK_CROW_MDL = "models/darkness/huginn.iqm";   // Huginn, the Dark Crow (companion)
 
 // animations (the order in the models)
 float DK_SIT = 0;          // darkness_seated.iqm
@@ -77,6 +78,13 @@ float DK_SPEED_SEATED = 450;     // units per second (32 = 1 m)
 float DK_SPEED_STANDING = 1400;
 float DK_FLY_SPEED = 520;        // faster than this, standing: the superman pose
 
+// ---- Huginn, the Dark Crow: perched on the left upper edge of the throne while seated ----
+float HU_PERCH = 0;             // huginn.iqm animations
+float HU_FLAP = 1;
+vector DK_CROW_OFS = '-15 15 66';  // the left upper edge of the throne (model units: x back, y left, z up)
+float HU_FLAP_GAP = 90;         // seconds between wing-beats (every minute and a half)
+float HU_FLAP_TIME = 1.3;       // how long a wing-beat lasts
+
 float PFLAGS_NOSHADOW = 1;
 float PFLAGS_FULLDYNAMIC = 128;
 
@@ -101,6 +109,8 @@ float PFLAGS_FULLDYNAMIC = 128;
 .float dk_refused;         // the answer was wrong or late: a normal Pugil this session
 .float dk_deadline;
 .string dk_nonce;          // the challenge sent to it
+.entity dk_crow;           // Huginn, while The Darkness is seated
+.float hu_flap_next;       // when Huginn next beats his wings
 
 void() DkNothing = {};
 void() DkThroneRiseThink;
@@ -113,6 +123,7 @@ void() DarknessPrecache =
 	precache_model (DK_SEATED_MDL);
 	precache_model (DK_STANDING_MDL);
 	precache_model (DK_THRONE_MDL);
+	precache_model (DK_CROW_MDL);
 	dk_mist = particleeffectnum ("darkness.mist");
 	dk_vanish = particleeffectnum ("darkness.vanish");
 };
@@ -483,6 +494,82 @@ void() DkSitDown =
 	DkCallThrone ();
 };
 
+// ---- Huginn, the Dark Crow ----------------------------------------------------------------
+// He perches on the left upper edge of the throne and watches while The Darkness is seated.
+// When The Darkness rises, flies or levitates, he bursts into mist and is gone; when The
+// Darkness sits again, he appears once more at his usual spot. Every minute and a half he
+// beats his wings once. He is a separate entity, so everyone in the session sees him.
+
+// Put Huginn on the throne's left upper edge, upright, turned the way the throne faces.
+void() HuginnPlace =
+{
+	local vector o;
+	makevectors (self.angles_y * '0 1 0');     // the throne's facing, kept level
+	o = self.origin
+	  + v_forward * (DK_CROW_OFS_x * self.scale)
+	  - v_right   * (DK_CROW_OFS_y * self.scale)
+	  + v_up      * (DK_CROW_OFS_z * self.scale);
+	self.dk_crow.angles = self.angles_y * '0 1 0';
+	self.dk_crow.scale = self.scale;
+	setorigin (self.dk_crow, o);
+};
+
+// Huginn bursts into mist and is gone.
+void() HuginnVanish =
+{
+	if (!self.dk_crow)
+		return;
+	pointparticles (dk_vanish, self.dk_crow.origin, '0 0 0', 40);
+	remove (self.dk_crow);
+	self.dk_crow = world;
+};
+
+// Huginn appears at his spot in a puff of mist.
+void() HuginnAppear =
+{
+	local entity c;
+	if (self.dk_crow)
+		return;
+	c = spawn ();
+	c.classname = "huginn";
+	c.owner = self;
+	c.solid = SOLID_NOT;
+	c.movetype = MOVETYPE_NONE;
+	setmodel (c, DK_CROW_MDL);
+	c.frame = HU_PERCH;
+	self.dk_crow = c;
+	HuginnPlace ();
+	pointparticles (dk_vanish, c.origin, '0 0 0', 40);
+	self.hu_flap_next = time + HU_FLAP_GAP;
+};
+
+// Each frame: keep Huginn on his edge while seated (and flapping on his timer), gone otherwise.
+void() HuginnThink =
+{
+	if (self.dk_state == DK_SEATED)
+	{
+		if (!self.dk_crow)
+			HuginnAppear ();
+		else
+		{
+			HuginnPlace ();
+			if (self.dk_crow.frame == HU_FLAP)
+			{
+				if (time >= self.dk_crow.dk_until)
+					self.dk_crow.frame = HU_PERCH;
+			}
+			else if (time >= self.hu_flap_next)
+			{
+				self.dk_crow.frame = HU_FLAP;
+				self.dk_crow.dk_until = time + HU_FLAP_TIME;
+				self.hu_flap_next = time + HU_FLAP_GAP;
+			}
+		}
+	}
+	else if (self.dk_crow)
+		HuginnVanish ();
+};
+
 // Every frame, after the player has moved: pick the animation and run the transitions.
 void() DarknessPostThink =
 {
@@ -575,6 +662,7 @@ void() DarknessPostThink =
 	if (anim != self.frame)
 		self.frame = anim;
 	self.angles_x = 0;               // the body stays upright when you look up or down
+	HuginnThink ();                  // Huginn perches while seated, gone while up and about
 };
 
 // Called when the player leaves (left = TRUE) or is about to become a normal Pugil.
@@ -592,6 +680,7 @@ void(float left) DarknessDisconnect =
 	}
 	if (!self.is_darkness)
 		return;
+	HuginnVanish ();
 	DarknessRemoveThrone (self);
 	self.is_darkness = FALSE;
 	self.emiteffectnum = 0;
