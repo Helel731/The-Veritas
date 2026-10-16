@@ -30,9 +30,11 @@ How it is built:
     limbs meet, so elbows and knees bend smoothly;
   - the eyes are two small curved patches lying on the face; the shader draws the glowing
     almond shapes and their halo on them;
+  - the storm around it is a set of torn bands of cloud circling the body;
   - each animation is a list of poses (joint rotations), blended smoothly in time.
-The mist itself - the drifting darkness, the frayed edges, the dissolving feet - is drawn by
-the shader (glsl/darkness_mist.glsl) and the particles (particles/darkness.cfg).
+The storm itself - churning inside the body, spilling out of it, swirling around it, with
+lightning flickering deep inside - is drawn by the shaders (glsl/darkness_mist.glsl and
+darkness_storm.glsl) and the particles (particles/darkness.cfg).
 
 Units: Quake units, 32 = 1 metre. The Darkness stands 2.4 m tall (77 units); the throne is
 3.3 m tall. X is forwards, Y is to the left, Z is up. The model's origin is the player's.
@@ -370,6 +372,7 @@ def top4(wj):
         wj = np.concatenate([wj, np.zeros((len(wj), 4 - wj.shape[1]))], axis=1)
     idx = np.argsort(-wj, axis=1, kind="stable")[:, :4]
     ww = np.take_along_axis(wj, idx, axis=1)
+    idx = np.where(ww > 0, idx, 0)                    # unused slots point at joint 0
     ww = ww / ww.sum(axis=1, keepdims=True)
     wb = np.round(ww * 255).astype(int)
     wb[:, 0] += 255 - wb.sum(axis=1)                  # the weights must add up to 255
@@ -408,6 +411,48 @@ def build_eyes():
     wj = np.zeros((len(verts), NJ))
     wj[:, J["head"]] = 1.0
     return verts, np.array(faces), np.array(nrm), np.array(uv, dtype=np.float64), wj
+
+
+def build_storm(seed=77):
+    """The storm swirling around The Darkness: torn bands of cloud circling its body at
+    different heights, each tilted its own way and broken off somewhere (never a full ring).
+    They follow the body's root, so they go wherever it goes. The shader (darkness_storm)
+    makes the clouds stream round them, boil and flicker with the lightning.
+    Texture coordinates: u = which band (its whole number) + how far along it (the fraction),
+    v = across the band (0 = bottom edge, 1 = top edge)."""
+    rng = np.random.default_rng(seed)
+    bands = [  # (height, radius, band height, tilt in degrees)
+        (-36.0, 12.0, 14.0, 8.0), (-24.0, 14.0, 15.0, 14.0), (-11.0, 16.5, 16.0, 10.0),
+        (1.0, 18.0, 17.0, 16.0), (12.0, 19.5, 16.0, 9.0), (22.0, 20.0, 14.0, 18.0),
+        (-18.0, 21.0, 11.0, 22.0), (7.0, 23.5, 11.0, 25.0),
+    ]
+    V, F, N, U = [], [], [], []
+    for b, (z, r, h, tilt) in enumerate(bands):
+        segs = 48
+        arc = rng.uniform(1.25, 1.75) * math.pi           # 225..315 degrees: torn somewhere
+        a0 = rng.uniform(0, 2 * math.pi)
+        tq = q_mul(q_axis((0, 0, 1), rng.uniform(0, 360)), q_axis((1, 0, 0), tilt))
+        rows = 4
+        base = len(V)
+        for i in range(segs + 1):
+            fr = i / segs
+            a = a0 + arc * fr
+            for j in range(rows):
+                v = j / (rows - 1)
+                bulge = 1.0 + 0.12 * math.sin(v * math.pi)  # a little rounder in the middle
+                p = np.array([math.cos(a) * r * bulge, math.sin(a) * r * bulge, (v - 0.5) * h])
+                n = np.array([math.cos(a), math.sin(a), 0.0])
+                V.append(q_rot(tq, p) + np.array([0.0, 0.0, z]))
+                N.append(q_rot(tq, n))
+                U.append((b + min(fr, 0.999), v))
+        for i in range(segs):
+            for j in range(rows - 1):
+                k = base + i * rows + j
+                F += [(k, k + rows, k + rows + 1), (k, k + rows + 1, k + 1)]
+    V = np.array(V)
+    wj = np.zeros((len(V), NJ))
+    wj[:, J["root"]] = 1.0
+    return V, np.array(F), np.array(N), np.array(U), wj
 
 
 # ------------------------------------------------------------------ the throne (placeholder)
@@ -680,10 +725,12 @@ def main(game):
     bv, bf, bn, bw = build_body()
     buv = np.stack([bv[:, 1] / 48.0 + 0.5, -bv[:, 2] / 48.0], axis=-1)
     ev, ef, en, euv, ew = build_eyes()
+    sv, sf, sn, suv, sw = build_storm()
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
     throne = ("throne", "darkness/throne", tv, tf, tn, tuv, tw)
+    storm = ("storm", "darkness/storm", sv, sf, sn, suv, sw)
 
     def sit(t):
         return seated(head_twist=12 * math.sin(t * 2 * math.pi), breathe=math.sin(t * 4 * math.pi))
@@ -697,10 +744,10 @@ def main(game):
     stand_up = [keyed(stand, i / 29) for i in range(30)]
     sit_down = list(reversed(stand_up))
 
-    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, body, eyes],
+    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, body, storm, eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
-    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, eyes],
+    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, storm, eyes],
               [("hover", frames_of(hover, 60), 20, True),
                ("fly", frames_of(fly, 40), 20, True),
                ("stand_up", stand_up, 20, False),
