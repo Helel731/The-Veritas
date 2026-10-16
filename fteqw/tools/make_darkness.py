@@ -337,6 +337,15 @@ def body_parts():
     return parts
 
 
+def body_field(p):
+    """The body's signed distance at points p (negative inside), as used to build it."""
+    out = None
+    for f, _ in body_parts():
+        d = f(p)
+        out = d if out is None else smin(out, d, 2.0)
+    return out
+
+
 def smin(a, b, k):
     h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
     return b + (a - b) * h - k * h * (1.0 - h)
@@ -411,7 +420,7 @@ def build_eyes():
                 q = q / np.linalg.norm(q)
                 n = q / head_r
                 n = n / np.linalg.norm(n)
-                verts.append(head_c + q * head_r + n * 0.25)
+                verts.append(head_c + q * head_r)
                 nrm.append(n)
                 uv.append((u, 1 - v))
         for j in range(nv):
@@ -419,9 +428,17 @@ def build_eyes():
                 a = base + j * (nu + 1) + i
                 faces += [(a, a + 1, a + nu + 2), (a, a + nu + 2, a + nu + 1)]
     verts = np.array(verts)
+    nrm = np.array(nrm)
+    # the brow and the soft blending of the head's parts push the face out a little: move
+    # every point of the eyes out until it sits just above the real surface of the body
+    for _ in range(80):
+        inside = body_field(verts) < 0.3
+        if not inside.any():
+            break
+        verts[inside] += nrm[inside] * 0.05
     wj = np.zeros((len(verts), NJ))
     wj[:, J["head"]] = 1.0
-    return verts, np.array(faces), np.array(nrm), np.array(uv, dtype=np.float64), wj
+    return verts, np.array(faces), nrm, np.array(uv, dtype=np.float64), wj
 
 
 def tube(path, radii, sides=6):

@@ -110,6 +110,7 @@ void main()
 	float region = exp(-pow((bind.z - hz) / 15.0, 2.0));
 	float bn = vnoise3(bind * 0.22 + vec3(L.y * 40.0));
 	float bolt = pow(1.0 - abs(bn * 2.0 - 1.0), 22.0);
+	bolt *= smoothstep(0.5, 0.7, vnoise3(bind * 0.06 + vec3(L.y * 23.0)));   // one forked bolt, not a web
 	float flash = L.x * (0.25 + 0.75 * region);
 	vec3 litcol = vec3(0.62, 0.62, 0.85);
 

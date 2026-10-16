@@ -33,8 +33,8 @@ void fragment() {
 
 	// the bolt: a thin forked line, only while the lightning flashes
 	float bn = vnoise3(qp * 0.22 + vec3(strike_seed * 40.0));
-	float bn2 = vnoise3(qp * 0.5 + vec3(strike_seed * 17.0));
-	float bolt = pow(1.0 - abs(bn * 2.0 - 1.0), 26.0) + 0.5 * pow(1.0 - abs(bn2 * 2.0 - 1.0), 30.0);
+	float bolt = pow(1.0 - abs(bn * 2.0 - 1.0), 26.0);
+	bolt *= smoothstep(0.5, 0.7, vnoise3(qp * 0.06 + vec3(strike_seed * 23.0)));   // one forked bolt, not a web
 	float lit = strike_light(qp.z);
 	float region = exp(-pow((qp.z - strike_z) / 15.0, 2.0));
 

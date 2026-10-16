@@ -28,10 +28,12 @@ void fragment() {
 	p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);
 	float r = length(p) * 2.0;
 	float n = fbm(vec3(p * 3.5, seed * 13.0 + storm_time * 0.4));
-	float a = smoothstep(0.05, 0.12, n - r * 0.75 + 0.15);   // crisp, torn edge
-	a *= 1.0 - smoothstep(0.7, 1.0, r);
+	float n2 = vnoise3(vec3(p * 9.0, seed * 7.0 + storm_time * 0.6));
+	// thin torn curls of smoke rather than round puffs
+	float curl = 1.0 - abs((n + n2 * 0.4) * 2.0 - 1.1);
+	float a = smoothstep(0.55, 0.75, curl) * smoothstep(1.0, 0.3, r);
 	vec3 col = vec3(0.014, 0.013, 0.02) + vec3(0.05, 0.05, 0.065) * n * (1.0 - r);
 	col += LIGHTNING * flash * 0.22;
 	ALBEDO = col;
-	ALPHA = a * COLOR.a * 0.75;
+	ALPHA = a * COLOR.a * 0.6;
 }

@@ -94,11 +94,11 @@ func _dress(mi: MeshInstance3D) -> void:
 			var near_layer := ShaderMaterial.new()
 			near_layer.shader = SHELL
 			near_layer.set_shader_parameter("shell", 1.6)
-			near_layer.set_shader_parameter("thickness", 0.6)
+			near_layer.set_shader_parameter("thickness", 0.45)
 			var far_layer := ShaderMaterial.new()
 			far_layer.shader = SHELL
 			far_layer.set_shader_parameter("shell", 3.8)
-			far_layer.set_shader_parameter("thickness", 0.35)
+			far_layer.set_shader_parameter("thickness", 0.22)
 			near_layer.next_pass = far_layer
 			m.next_pass = near_layer
 			_mats.append(m)
@@ -109,6 +109,7 @@ func _dress(mi: MeshInstance3D) -> void:
 			_mats.append(m)
 		else:
 			m.shader = EYES
+			m.render_priority = 100                  # drawn after the shadow's soft layers
 		mi.set_surface_override_material(i, m)
 
 
@@ -118,7 +119,7 @@ func _add_smoke(skel: Skeleton3D) -> void:
 	smoke_mat.shader = SMOKE
 	_mats.append(smoke_mat)
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.55, 0.55)
+	quad.size = Vector2(0.4, 0.4)
 	quad.material = smoke_mat
 
 	var proc := ParticleProcessMaterial.new()
