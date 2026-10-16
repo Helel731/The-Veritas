@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 3 (The Darkness)
+# The Veritas: FTEQW edition, Checkpoint 3.1 (The Darkness)
 
 Checkpoint 3 adds **The Darkness**, your own alter ego, watching the arena from a throne in space (see below). Checkpoint 2 brought the Gloomwood look, red sand, old glass, bark, water, the nebula sky and the marble obelisk.
 

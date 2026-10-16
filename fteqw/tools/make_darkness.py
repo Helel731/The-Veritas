@@ -28,8 +28,8 @@ How it is built:
     melted together (a "signed distance field") and turned into triangles (marching cubes);
     every point of the surface follows the joints closest to it, with soft blending where
     limbs meet, so elbows and knees bend smoothly;
-  - the eyes are two small cards in front of the face; the shader draws the glowing almond
-    shapes and their halo on them;
+  - the eyes are two small curved patches lying on the face; the shader draws the glowing
+    almond shapes and their halo on them;
   - each animation is a list of poses (joint rotations), blended smoothly in time.
 The mist itself - the drifting darkness, the frayed edges, the dissolving feet - is drawn by
 the shader (glsl/darkness_mist.glsl) and the particles (particles/darkness.cfg).
@@ -377,22 +377,33 @@ def top4(wj):
 
 
 def build_eyes():
-    """Two cards in front of the face, tilted a little outwards. The shader draws the eyes."""
+    """The two eyes: small curved patches lying on the face (a grid wrapped onto the head's
+    egg shape, a quarter of a unit above its surface), so they follow the face and disappear behind it when
+    seen from the side or behind. The shader draws the glowing almonds and their halo."""
+    head_c = np.array([0.6, 0.0, 32.0])
+    head_r = np.array([4.4, 3.7, 5.4])
     verts, faces, nrm, uv = [], [], [], []
+    nu, nv = 12, 6
     for s in (1, -1):
         cx, cy, cz = 4.75, 1.75 * s, 32.4
-        hw, hh = 2.6, 1.5
-        yaw = math.radians(16) * s                    # facing a little to its own side
-        right = np.array([-math.sin(yaw), math.cos(yaw), 0.0]) * s   # across the eye, outwards
-        fwd = np.array([math.cos(yaw), math.sin(yaw), 0.0])
-        up = np.array([0.0, 0.0, 1.0])
+        hw, hh = 2.0, 1.1
         base = len(verts)
-        for (u, v) in ((0, 0), (1, 0), (1, 1), (0, 1)):
-            p = np.array([cx, cy, cz]) + right * (u - 0.5) * 2 * hw + up * (v - 0.5) * 2 * hh
-            verts.append(p)
-            nrm.append(fwd)
-            uv.append((u, 1 - v))
-        faces += [(base, base + 1, base + 2), (base, base + 2, base + 3)]
+        for j in range(nv + 1):
+            for i in range(nu + 1):
+                u, v = i / nu, j / nv
+                p = np.array([cx, cy + s * (u - 0.5) * 2 * hw, cz + (v - 0.5) * 2 * hh])
+                # wrap onto the head: move along the line from the head's centre
+                q = (p - head_c) / head_r
+                q = q / np.linalg.norm(q)
+                n = q / head_r
+                n = n / np.linalg.norm(n)
+                verts.append(head_c + q * head_r + n * 0.25)
+                nrm.append(n)
+                uv.append((u, 1 - v))
+        for j in range(nv):
+            for i in range(nu):
+                a = base + j * (nu + 1) + i
+                faces += [(a, a + 1, a + nu + 2), (a, a + nu + 2, a + nu + 1)]
     verts = np.array(verts)
     wj = np.zeros((len(verts), NJ))
     wj[:, J["head"]] = 1.0
