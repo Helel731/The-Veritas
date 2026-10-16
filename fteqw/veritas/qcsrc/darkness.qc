@@ -89,6 +89,9 @@ string(string s1, optional string s2, optional string s3, optional string s4) st
 float(string s) tokenize_console = #514;
 string(float n) argv = #442;
 void(entity e, string s) clientcommand = #440;
+string(string info, string key) infoget = #227;   // read a key from an info string (e.g. userinfo)
+void(entity player) dropclient = #453;             // disconnect a player
+float maxclients;                                  // how many client slots the server has
 .float emiteffectnum;      // a particle effect the entity gives off all the time
 .vector color;             // colour of the entity's own light (light_lev = its radius)
 .float pflags;
@@ -167,6 +170,50 @@ void() DkClearNonce =
 };
 
 void() DarknessSpawn;
+
+// How many client slots are in use right now (Pugiles, and The Darkness if present).
+float() DkClientCount =
+{
+	local entity e;
+	local float n;
+	e = find (world, classname, "player");
+	while (e)
+	{
+		n = n + 1;
+		e = find (e, classname, "player");
+	}
+	return n;
+};
+
+// Reserve the last slot for The Darkness, so the Author can enter any match, even a full one.
+// Only on an official server (one that holds the key): when a single slot is left, a player
+// who is not asking to be The Darkness is turned away, and the place is kept. A player who
+// does ask but cannot answer the key's challenge is dropped again (see the refused paths
+// below), so the slot cannot be squatted. A server without the key keeps every slot open to
+// everyone (an empty return value lets the connection in).
+string(string addr, string uinfo, string features) SV_CheckRejectConnection =
+{
+	if (cvar_string ("darkness_key") == "")
+		return "";
+	if (infoget (uinfo, "_darkness") == "1")
+		return "";
+	if (DkClientCount () >= maxclients - 1)
+		return "The Lux Arena is full.\n";
+	return "";
+};
+
+// On an official server, a player who asked to be The Darkness but failed the challenge is an
+// impostor sitting in the reserved slot: drop them so the place is free again. Returns TRUE
+// if the player was dropped (the caller must then stop). Elsewhere, or for a player who never
+// asked, it does nothing and they join as a normal Pugil.
+float() DkDropImpostor =
+{
+	if (cvar_string ("darkness_key") == "" || infokey (self, "_darkness") != "1")
+		return FALSE;
+	sprint (self, PRINT_HIGH, "The Darkness does not answer to you.\n");
+	dropclient (self);
+	return TRUE;
+};
 
 // Called first thing in PutClientInServer. TRUE: this player is (or may be) The Darkness and
 // has been placed; FALSE: carry on and make it a normal Pugil.
@@ -247,7 +294,12 @@ void(string command) SV_ParseClientCommand =
 	else
 	{
 		self.dk_refused = TRUE;
+		DkClearNonce ();
+		if (DkDropImpostor ())    // official server: free the reserved slot
+			return;
 		sprint (self, PRINT_HIGH, "The Darkness does not answer to you.\n");
+		PutClientInServer ();
+		return;
 	}
 	DkClearNonce ();
 	PutClientInServer ();
@@ -261,6 +313,8 @@ void() DarknessPendingThink =
 	self.dk_pending = FALSE;
 	self.dk_refused = TRUE;
 	DkClearNonce ();
+	if (DkDropImpostor ())    // official server: free the reserved slot
+		return;
 	sprint (self, PRINT_HIGH, "No answer from the Darkness's key: you join as a Pugil.\n");
 	PutClientInServer ();
 };
