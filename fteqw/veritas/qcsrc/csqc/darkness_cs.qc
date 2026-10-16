@@ -23,7 +23,7 @@
 
 void() DkRolePugil =
 {
-	localcmd ("chase_back 120\nchase_up 36\n");
+	localcmd ("set cam_dist 150\nset cam_height 45\nset cam_eye 22\n");   // the Pugil's camera
 	localcmd ("cl_forwardspeed 400\ncl_backspeed \"\"\ncl_sidespeed 400\ncl_upspeed 400\n");
 	localcmd ("bind SPACE +jump\nunbind r\n");
 	localcmd ("set dk_active 0\n");
@@ -31,7 +31,7 @@ void() DkRolePugil =
 
 void() DkRoleDarkness =
 {
-	localcmd ("chase_active 1\nchase_back 170\nchase_up 40\n");
+	localcmd ("set cam_dist 260\nset cam_height 70\nset cam_eye 30\n");   // further back, to take him in
 	localcmd ("cl_forwardspeed 1400\ncl_backspeed 900\ncl_sidespeed 900\ncl_upspeed 900\n");
 	localcmd ("bind SPACE +moveup\nbind r \"impulse 100\"\n");
 	localcmd ("set dk_active 1\n");
@@ -72,6 +72,3 @@ float(string cmd) CSQC_ConsoleCommand =
 	}
 	return FALSE;
 };
-
-// Required by the definitions file; nothing to do here (the player's input is untouched).
-void() CSQC_Input_Frame = {};

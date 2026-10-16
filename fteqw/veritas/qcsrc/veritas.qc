@@ -266,10 +266,26 @@ void() PlayerPreThink =
 
 void() DebugTraceAhead;
 
+// A Pugil's body faces the way it is travelling (not the way the camera looks), so with the
+// free-orbit camera you can turn right around and see its front. Other players see this too.
+// Standing still, it keeps its facing.
+void() PugilFacing =
+{
+	local vector hv;
+	hv = self.velocity;
+	hv_z = 0;
+	if (vlen (hv) > 40)
+		self.angles = vectoangles (hv);
+	self.angles_x = 0;
+	self.angles_z = 0;
+};
+
 void() PlayerPostThink =
 {
 	if (self.is_darkness)
 		DarknessPostThink ();
+	else
+		PugilFacing ();
 	if (self.impulse == 99)
 		DebugTraceAhead ();
 	self.impulse = 0;

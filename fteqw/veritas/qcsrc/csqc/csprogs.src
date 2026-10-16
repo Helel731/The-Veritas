@@ -2,5 +2,6 @@
 #define CSQC
 #includelist
 fteextensions.qc   // the engine's definitions for client-side QuakeC (written by FTEQW: pr_dumpplatform)
-darkness_cs.qc     // The Darkness: answering the key's challenge, its camera and controls
+camera_cs.qc       // the third-person free-orbit camera (for every character) and a small HUD
+darkness_cs.qc     // The Darkness: answering the key's challenge, its controls
 #endlist
