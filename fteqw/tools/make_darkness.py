@@ -455,7 +455,7 @@ def build_storm(seed=77):
     return V, np.array(F), np.array(N), np.array(U), wj
 
 
-# ------------------------------------------------------------------ the throne (placeholder)
+# ------------------------------------------------------------------ the throne (the user's design)
 class Mesh:
     def __init__(self):
         self.v, self.n, self.uv, self.f = [], [], [], []
