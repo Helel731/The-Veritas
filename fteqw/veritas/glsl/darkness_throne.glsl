@@ -4,7 +4,7 @@
 #include "sys/defs.h"
 #include "sys/fog.h"
 
-// The Veritas - the throne of The Darkness: ruined dark stone (models/darkness/*.iqm).
+// The Veritas - the throne of The Darkness: ruined, slightly dark grey stone (models/darkness/*.iqm).
 // Lit here, not by the map, so it looks the same wherever it floats in space:
 //   - a cold, dim light from above and in front, and a faint violet light from behind (the
 //     nebulae), so its broken edges and carvings read against the night;
@@ -55,15 +55,15 @@ void main()
 	vec3 n = normalize(mnorm);
 	vec3 key = normalize(vec3(0.55, 0.35, 0.75));
 	vec3 back = normalize(vec3(-0.8, -0.2, 0.3));
-	vec3 light = vec3(0.24, 0.24, 0.29)                                   // the night
-	           + vec3(0.80, 0.80, 0.88) * max(dot(n, key), 0.0)          // cold light above
+	vec3 light = vec3(0.24, 0.245, 0.27)                                  // the night
+	           + vec3(0.80, 0.81, 0.84) * max(dot(n, key), 0.0)          // cold light above
 	           + vec3(0.22, 0.14, 0.32) * max(dot(n, back), 0.0);        // violet from behind
 #ifndef EMPTY
 	// the eyes' golden glow
 	vec3 eyes = vec3(-2.5, 0.0, 28.5);
 	vec3 te = eyes - bind;
 	float de = length(te);
-	light += vec3(0.85, 0.55, 0.12) * max(dot(n, te / de), 0.0) * exp(-de / 12.0) * 1.6;
+	light += vec3(0.85, 0.55, 0.12) * max(dot(n, te / de), 0.0) * exp(-de / 12.0) * 1.1;
 	// the lightning inside The Darkness
 	vec2 L = lightning(e_time);
 	vec3 body = vec3(-3.0, 0.0, 4.0);
@@ -71,6 +71,6 @@ void main()
 	float db = length(tb);
 	light += vec3(0.58, 0.58, 0.85) * L.x * (0.35 + max(dot(n, tb / db), 0.0)) * exp(-db / 30.0) * 1.4;
 #endif
-	gl_FragColor = fog4(vec4(stone * light * 2.3, 1.0));
+	gl_FragColor = fog4(vec4(stone * light * 1.85, 1.0));
 }
 #endif
