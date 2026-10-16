@@ -78,6 +78,10 @@ void(float vw, float vh, float notmenu) CSQC_UpdateView =
 	}
 
 	addentities (MASK_ENGINE);
+	// The engine marks the local player (the view entity) as a mirror-only model, so it is
+	// hidden in the normal view. Clearing the view entity (0) un-hides it, so we actually see
+	// our own character - The Darkness, or a Pugil - in third person.
+	setproperty (VF_VIEWENTITY, 0);
 
 	// the camera orbits the character, in the direction the mouse is looking
 	vang = getproperty (VF_CL_VIEWANGLES);
