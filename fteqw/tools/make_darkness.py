@@ -192,8 +192,9 @@ def fly(t=0.0):
         chest=rot(-4),
         neck=rot(-28),                                        # head up, looking ahead
         head=rot(-14),
-        r_arm=limb(172, -6, side=-1), r_fore=limb(4, side=-1), r_hand=limb(-6, side=-1),   # fist ahead
-        l_arm=limb(-12, 6 + 2 * s, side=1), l_fore=limb(10, side=1), l_hand=limb(8, side=1),  # along the side
+        # both arms trail back by his sides (no raised superman fist)
+        l_arm=limb(-12, 6 + 2 * s, side=1), l_fore=limb(10, side=1), l_hand=limb(8, side=1),
+        r_arm=limb(-12, 6 - 2 * s, side=-1), r_fore=limb(10, side=-1), r_hand=limb(8, side=-1),
         l_thigh=limb(-6 + 4 * s2, 2, side=1), l_shin=limb(-6, side=1), l_foot=rot(70),
         r_thigh=limb(-6 - 4 * s2, 2, side=-1), r_shin=limb(-10, side=-1), r_foot=rot(72),
     )
@@ -963,6 +964,12 @@ def main(game):
     stand_up = [keyed(stand, i / 29) for i in range(30)]
     sit_down = list(reversed(stand_up))
 
+    # short transitions between floating upright and flying, so crossing into and out of
+    # flight tips forward (and back) smoothly instead of snapping. ~0.6 s at 20 fps.
+    turn = [(0.0, hover(0.0)), (1.0, fly(0.0))]
+    take_off = [keyed(turn, i / 11) for i in range(12)]
+    settle = list(reversed(take_off))
+
     write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body, storm, eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
@@ -970,7 +977,9 @@ def main(game):
               [("hover", frames_of(hover, 60), 20, True),
                ("fly", frames_of(fly, 40), 20, True),
                ("stand_up", stand_up, 20, False),
-               ("sit_down", sit_down, 20, False)])
+               ("sit_down", sit_down, 20, False),
+               ("take_off", take_off, 20, False),
+               ("settle", settle, 20, False)])
 
     def throne_float(t):
         p = pose()

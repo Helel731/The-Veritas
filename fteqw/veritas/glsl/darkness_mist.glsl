@@ -3,23 +3,22 @@
 #include "sys/defs.h"
 #include "sys/fog.h"
 
-// The Veritas - The Darkness: a humanoid apparition of dark mist with a storm living in it.
-// One program, drawn in layers by scripts/darkness.shader:
-//   (no SHELL)  the core: dark storm clouds churning inside the body, rolling over each
-//               other and pulled in different directions; every couple of seconds light
-//               flickers deep inside them, as lightning lights a thundercloud from within;
-//               a thin cold rim so the outline reads against the night; the eyes' glow on
-//               the face; feet that fray away into nothing
-//   SHELL=x     a layer of the storm spilling out of the body, x units out: it boils and is
-//               shoved about by gusts, so the outline is never still, and the outer layers
-//               are torn into ragged scraps; it lights up with the same flickers
-// The storm is anchored to the body (it uses the body's resting shape), so it moves with
-// The Darkness. The storm clouds swirling around it are glsl/darkness_storm.glsl, with the
-// same lightning timing.
+// The Veritas - The Darkness: his body IS the storm.
+// The figure is not a smooth skin of mist with weather added on top; its very substance is
+// thundercloud. One program, drawn in layers by scripts/darkness.shader:
+//   (no SHELL)  the body itself: its surface boils and rolls as storm cloud, its outline
+//               frays and shifts like the edge of a cloud (never a hard edge), and every
+//               couple of seconds lightning lights it from within and washes across the whole
+//               body, sometimes a bright vein crossing it; the eyes' glow sits on the face
+//   SHELL=x     a layer of the storm spilling off the body, x units out: it boils and is
+//               shoved about by gusts and torn into ragged scraps, lit by the same flickers
+// The storm is anchored to the body (it uses the body's resting shape), so it moves with The
+// Darkness. The torn bands swirling further out are glsl/darkness_storm.glsl, same lightning.
 
 varying vec3 bind;    // the point on the body in its resting pose
 varying vec3 mnorm;   // the surface direction (in the model's own space)
 varying vec3 mpos;    // the point in the model's own space
+varying float churn;  // how much this point of the surface is boiling right now
 
 float hash11(float n)
 {
@@ -53,9 +52,21 @@ void main()
 	gl_Position = skeletaltransform_wnst(w, n, s, t);
 	n = normalize(n);
 	bind = v_position.xyz;
-#ifdef SHELL
-	// the storm spilling out: it boils outwards, and gusts shove it sideways
 	float tm = e_time;
+
+	// how hard this patch of the body is boiling now (rolls over the surface in time)
+	churn = vnoise3(bind * 0.13 + vec3(tm * 0.6, -tm * 0.4, -tm * 0.8));
+#ifndef SHELL
+	// the body's own surface is storm: it swells and sinks as the cloud rolls, so the whole
+	// figure is restless. Small, so the humanoid shape still reads.
+	vec3 g = bind * 0.08;
+	vec3 roll = vec3(vnoise3(g + vec3(tm * 0.5, 0.0, 0.0)),
+	                 vnoise3(g + vec3(3.7, tm * 0.45, 0.0)),
+	                 vnoise3(g + vec3(0.0, 6.1, tm * 0.55))) - 0.5;
+	w += n * (churn - 0.5) * 2.4 + roll * 1.3;
+	gl_Position = m_modelviewprojection * vec4(w, 1.0);
+#else
+	// the storm spilling out: it boils outwards, and gusts shove it sideways
 	float boil = vnoise3(bind * 0.15 + vec3(tm * 0.5, -tm * 0.35, -tm * 0.9));
 	vec3 g = bind * 0.06;
 	vec3 gust = vec3(vnoise3(g + vec3(tm * 0.6, 0.0, 0.0)),
@@ -107,7 +118,7 @@ void main()
 	                 fbm(q + vec3(2.1, 3.3, t * 0.34)));
 	float cloud = fbm(q * 1.7 + warp * 2.6 + vec3(t * 0.12, 0.0, -t * 0.4));
 	float cloud2 = fbm(q * 3.1 - warp * 1.8 + vec3(0.0, -t * 0.5, t * 0.2));
-	float billow = smoothstep(0.35, 0.85, cloud) * (0.6 + 0.6 * cloud2);
+	float billow = smoothstep(0.30, 0.85, cloud) * (0.55 + 0.7 * cloud2);
 	float low = smoothstep(-44.0, -22.0, bind.z);    // 0 at the feet, 1 above the knees
 
 	// the flicker deep inside: a patch of the storm lit from within, brightest where the
@@ -122,19 +133,24 @@ void main()
 	vec3 lit = vec3(0.58, 0.58, 0.85);
 
 #ifndef SHELL
-	// the feet fray away
-	if (cloud * 0.8 + low * 0.9 < 0.55)
+	// the body's outline frays like cloud, not only at the feet: where the surface is thin
+	// storm (low billow, boiling away, near the silhouette) it breaks up into nothing
+	float solid = cloud * 0.7 + churn * 0.3 + low * 0.5 - edge * 0.45;
+	if (solid < 0.33)
 		discard;
+	float skin = smoothstep(0.33, 0.6, solid);        // soft, torn edge rather than a hard cut
+
 	vec3 col = vec3(0.010, 0.009, 0.016);
 	col += vec3(0.17, 0.145, 0.25) * billow;                               // the churning clouds
-	col += vec3(0.34, 0.31, 0.48) * pow(smoothstep(0.5, 0.9, cloud2) * billow, 1.5); // pale crests
+	col += vec3(0.36, 0.33, 0.50) * pow(smoothstep(0.5, 0.9, cloud2) * billow, 1.4); // pale crests
 	col += vec3(0.16, 0.13, 0.26) * pow(edge, 2.5);                        // a cold rim
 	col += lit * glow * 1.4;                                               // the flicker inside
-	col += lit * vein * 2.5;
+	col += lit * vein * 2.6;
+	col += lit * L.x * 0.22 * (0.4 + 0.6 * billow);                        // lightning washes over the whole body
 	// the eyes' light caught in the mist of the face
 	float eyes = exp(-length(vec3(bind.x - 4.6, abs(bind.y) - 1.75, bind.z - 32.4)) / 1.7);
 	col += vec3(0.22, 0.14, 0.01) * eyes;
-	gl_FragColor = fog4(vec4(col, 1.0));
+	gl_FragColor = fog4(vec4(col * skin, 1.0));
 #else
 	// ragged scraps of storm: the further out, the more torn
 	float out_ = float(SHELL);
@@ -145,6 +161,7 @@ void main()
 	a *= mix(0.5, 1.0, low);
 	vec3 col = vec3(0.045, 0.04, 0.07) + vec3(0.18, 0.15, 0.27) * billow * (0.4 + 0.6 * edge);
 	col += lit * glow * 1.1;
+	col += lit * L.x * 0.18;
 	gl_FragColor = fog4blend(vec4(col, a));
 #endif
 }
