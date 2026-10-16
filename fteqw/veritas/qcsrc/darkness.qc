@@ -81,7 +81,8 @@ float DK_FLY_SPEED = 520;        // faster than this, standing: the superman pos
 // ---- Huginn, the Dark Crow: perched on the left upper edge of the throne while seated ----
 float HU_PERCH = 0;             // huginn.iqm animations
 float HU_FLAP = 1;
-vector DK_CROW_OFS = '-15 15 66';  // the left upper edge of the throne (model units: x back, y left, z up)
+vector DK_CROW_OFS = '-15 15 66';  // the left upper edge of the throne (throne-bone space: x back, y left, z up)
+float HU_SIZE = 0.6;            // Huginn's size relative to The Darkness (smaller than the figure)
 float HU_FLAP_GAP = 90;         // seconds between wing-beats (every minute and a half)
 float HU_FLAP_TIME = 1.3;       // how long a wing-beat lasts
 
@@ -117,6 +118,7 @@ void() DkThroneRiseThink;
 
 float dk_mist;             // the particle effect "darkness.mist"
 float dk_vanish;           // "darkness.vanish": the throne dissolving into / rising from shadow
+float dk_crowpoof;         // "darkness.crowpoof": the small puff when Huginn comes and goes
 
 void() DarknessPrecache =
 {
@@ -126,6 +128,7 @@ void() DarknessPrecache =
 	precache_model (DK_CROW_MDL);
 	dk_mist = particleeffectnum ("darkness.mist");
 	dk_vanish = particleeffectnum ("darkness.vanish");
+	dk_crowpoof = particleeffectnum ("darkness.crowpoof");
 };
 
 float(float a) DkAngle =
@@ -370,8 +373,8 @@ void() DarknessSpawn =
 
 	// the mist it gives off, and the faint golden light of its eyes
 	self.emiteffectnum = dk_mist;
-	self.light_lev = 140 * self.scale;
-	self.color = '0.55 0.40 0.10';
+	self.light_lev = 185 * self.scale;        // the glow of the eyes, brighter
+	self.color = '0.95 0.78 0.12';            // a stronger, more golden-yellow light
 	self.pflags = PFLAGS_FULLDYNAMIC | PFLAGS_NOSHADOW;
 
 	DkModel (TRUE, DK_SIT);
@@ -500,31 +503,25 @@ void() DkSitDown =
 // Darkness sits again, he appears once more at his usual spot. Every minute and a half he
 // beats his wings once. He is a separate entity, so everyone in the session sees him.
 
-// Put Huginn on the throne's left upper edge, upright, turned the way the throne faces.
-void() HuginnPlace =
+// A small puff of mist at Huginn's place (smaller than the throne's burst).
+void(vector org) HuginnPoof =
 {
-	local vector o;
-	makevectors (self.angles_y * '0 1 0');     // the throne's facing, kept level
-	o = self.origin
-	  + v_forward * (DK_CROW_OFS_x * self.scale)
-	  - v_right   * (DK_CROW_OFS_y * self.scale)
-	  + v_up      * (DK_CROW_OFS_z * self.scale);
-	self.dk_crow.angles = self.angles_y * '0 1 0';
-	self.dk_crow.scale = self.scale;
-	setorigin (self.dk_crow, o);
+	pointparticles (dk_crowpoof, org, '0 0 0', 1);
 };
 
-// Huginn bursts into mist and is gone.
+// Huginn bursts into a small puff of mist and is gone.
 void() HuginnVanish =
 {
 	if (!self.dk_crow)
 		return;
-	pointparticles (dk_vanish, self.dk_crow.origin, '0 0 0', 40);
+	HuginnPoof (self.dk_crow.origin);
 	remove (self.dk_crow);
 	self.dk_crow = world;
 };
 
-// Huginn appears at his spot in a puff of mist.
+// Huginn appears at his spot in a small puff of mist. He is attached to the throne bone, so
+// the engine carries him with the throne every frame (he no longer falls behind when it
+// floats), including the throne's own bob while levitating.
 void() HuginnAppear =
 {
 	local entity c;
@@ -537,33 +534,33 @@ void() HuginnAppear =
 	c.movetype = MOVETYPE_NONE;
 	setmodel (c, DK_CROW_MDL);
 	c.frame = HU_PERCH;
+	c.scale = self.scale * HU_SIZE;         // smaller than The Darkness
+	// ride the throne: the offset is in the throne bone's own space, so it follows every move
+	setattachment (c, self, "throne");
+	setorigin (c, DK_CROW_OFS);
+	c.angles = '0 0 0';
 	self.dk_crow = c;
-	HuginnPlace ();
-	pointparticles (dk_vanish, c.origin, '0 0 0', 40);
+	HuginnPoof (self.origin + DK_CROW_OFS);
 	self.hu_flap_next = time + HU_FLAP_GAP;
 };
 
-// Each frame: keep Huginn on his edge while seated (and flapping on his timer), gone otherwise.
+// Each frame while seated: run Huginn's wing-beat timer (his place is kept by the attachment).
 void() HuginnThink =
 {
 	if (self.dk_state == DK_SEATED)
 	{
 		if (!self.dk_crow)
 			HuginnAppear ();
-		else
+		else if (self.dk_crow.frame == HU_FLAP)
 		{
-			HuginnPlace ();
-			if (self.dk_crow.frame == HU_FLAP)
-			{
-				if (time >= self.dk_crow.dk_until)
-					self.dk_crow.frame = HU_PERCH;
-			}
-			else if (time >= self.hu_flap_next)
-			{
-				self.dk_crow.frame = HU_FLAP;
-				self.dk_crow.dk_until = time + HU_FLAP_TIME;
-				self.hu_flap_next = time + HU_FLAP_GAP;
-			}
+			if (time >= self.dk_crow.dk_until)
+				self.dk_crow.frame = HU_PERCH;
+		}
+		else if (time >= self.hu_flap_next)
+		{
+			self.dk_crow.frame = HU_FLAP;
+			self.dk_crow.dk_until = time + HU_FLAP_TIME;
+			self.hu_flap_next = time + HU_FLAP_GAP;
 		}
 	}
 	else if (self.dk_crow)

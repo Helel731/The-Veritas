@@ -66,27 +66,28 @@ def body_parts():
     e = md.sd_ellipsoid
     c = md.sd_round_cone
     parts = [
-        (lambda p: e(p, (-0.5, 0.0, 8.0), (8.5, 5.2, 5.4)), "root"),     # the body
-        (lambda p: e(p, (4.0, 0.0, 9.4), (4.6, 4.6, 5.0)), "chest"),      # the breast
-        (lambda p: c(p, (4.8, 0.0, 10.6), (6.9, 0.0, 12.7), 2.3, 1.9), "neck"),
-        (lambda p: e(p, (7.1, 0.0, 12.9), (2.9, 2.6, 2.9)), "head"),      # the head
-        (lambda p: c(p, (8.2, 0.0, 12.9), (12.2, 0.0, 12.2), 1.35, 0.18), "beak"),   # upper beak
-        (lambda p: c(p, (8.2, 0.0, 12.1), (11.6, 0.0, 12.0), 0.95, 0.16), "beak"),   # lower beak
-        (lambda p: e(p, (-10.0, 0.0, 8.3), (7.5, 3.6, 1.3)), "tail"),     # the flat tail fan
-        # the folded wings: a flattened blade lying along each side, swept back
-        (lambda p: e(p, (-1.5, 3.7, 9.6), (7.4, 1.35, 4.2)), "l_wing"),
-        (lambda p: e(p, (-1.5, -3.7, 9.6), (7.4, 1.35, 4.2)), "r_wing"),
+        (lambda p: e(p, (-1.0, 0.0, 8.0), (8.6, 4.0, 4.6)), "root"),     # a leaner, longer body
+        (lambda p: e(p, (4.2, 0.0, 9.6), (3.9, 3.6, 4.4)), "chest"),      # the breast
+        (lambda p: c(p, (4.8, 0.0, 10.6), (7.3, 0.0, 13.0), 2.1, 1.6), "neck"),      # a longer neck
+        (lambda p: e(p, (7.5, 0.0, 13.1), (2.7, 2.3, 2.5)), "head"),      # smaller, flatter head
+        (lambda p: c(p, (8.2, 0.0, 13.2), (13.6, 0.0, 12.6), 1.55, 0.16), "beak"),   # heavy, long upper beak
+        (lambda p: c(p, (8.2, 0.0, 12.3), (12.8, 0.0, 12.4), 1.05, 0.14), "beak"),   # lower beak
+        # a long wedge tail, reaching back and a little down (the raven's shape)
+        (lambda p: c(p, (-6.0, 0.0, 8.2), (-20.5, 0.0, 6.4), 2.5, 0.7), "tail"),
+        # the folded wings: slim blades lying along each side, swept back
+        (lambda p: e(p, (-2.0, 3.5, 9.6), (8.2, 1.15, 3.8)), "l_wing"),
+        (lambda p: e(p, (-2.0, -3.5, 9.6), (8.2, 1.15, 3.8)), "r_wing"),
         # the legs
-        (lambda p: c(p, (1.2, 1.8, 5.2), (1.2, 1.8, 0.4), 0.9, 0.55), "l_leg"),
-        (lambda p: c(p, (1.2, -1.8, 5.2), (1.2, -1.8, 0.4), 0.9, 0.55), "r_leg"),
+        (lambda p: c(p, (1.2, 1.7, 5.0), (1.2, 1.7, 0.3), 0.8, 0.5), "l_leg"),
+        (lambda p: c(p, (1.2, -1.7, 5.0), (1.2, -1.7, 0.3), 0.8, 0.5), "r_leg"),
     ]
     return parts
 
 
-def build_body(step=0.6):
+def build_body(step=0.45):
     parts = body_parts()
-    lo = np.array([-18.0, -8.0, -1.0])
-    hi = np.array([13.0, 8.0, 18.0])
+    lo = np.array([-22.0, -8.0, -1.0])
+    hi = np.array([15.0, 8.0, 18.0])
     n = np.ceil((hi - lo) / step).astype(int) + 1
     gx, gy, gz = [lo[i] + np.arange(n[i]) * step for i in range(3)]
     pts = np.stack(np.meshgrid(gx, gy, gz, indexing="ij"), axis=-1)
@@ -138,6 +139,59 @@ def build_eyes():
     wj = np.zeros((len(verts), HNJ))
     wj[:, HJ["head"]] = 1.0
     return verts, np.array(faces), np.array(nrm), np.array(uv, dtype=np.float64), wj
+
+
+# ------------------------------------------------------------------ the feathers
+def feather(root, tip, width):
+    """A single tapered feather quad from root to tip (wide at the root, a point at the tip)."""
+    root = np.array(root, float)
+    tip = np.array(tip, float)
+    axis = tip - root
+    up = np.array([0.0, 0.0, 1.0])
+    side = np.cross(axis, up)
+    if np.linalg.norm(side) < 1e-6:
+        side = np.array([0.0, 1.0, 0.0])
+    side = side / np.linalg.norm(side)
+    w0, w1 = width * 0.5, width * 0.12
+    v = [root + side * w0, root - side * w0, tip - side * w1, tip + side * w1]
+    n = np.cross(v[1] - v[0], v[2] - v[0])
+    n = n / (np.linalg.norm(n) + 1e-9)
+    return v, [(0, 1, 2), (0, 2, 3)], [n, n, n, n], [(0, 0), (1, 0), (1, 1), (0, 1)]
+
+
+def build_feathers():
+    """Overlapping feathers on the folded wings and the wedge tail, so his outline reads as a
+    raven rather than a smooth blob. Each feather follows the wing or tail joint it sits on."""
+    V, F, N, U, JIDX = [], [], [], [], []
+    base = [0]
+
+    def add(verts, faces, nrm, uv, joint):
+        for p in verts: V.append(p)
+        for f in faces: F.append((f[0] + base[0], f[1] + base[0], f[2] + base[0]))
+        for nn in nrm: N.append(nn)
+        for t in uv: U.append(t)
+        for _ in verts: JIDX.append(HJ[joint])
+        base[0] += len(verts)
+
+    # the wings: a row of primaries sweeping back and a little out along each side
+    for s, jn in ((1, "l_wing"), (-1, "r_wing")):
+        for k in range(6):
+            f = k / 5.0
+            root = (2.0 - 8.5 * f, s * (3.3 + 0.4 * f), 10.8 - 1.4 * f)
+            tip = (-9.0 - 6.5 * f, s * (4.4 + 1.3 * f), 8.4 - 2.4 * f)
+            add(*feather(root, tip, 1.9 - 0.55 * f), jn)
+
+    # the tail: a wedge fan, the middle feather longest
+    for k in range(7):
+        f = (k - 3) / 3.0                       # -1 .. 1 across the fan
+        root = (-6.0, 2.6 * f, 8.1)
+        tip = (-20.5 + 4.5 * abs(f), 7.0 * f, 6.2 - 1.1 * abs(f))
+        add(*feather(root, tip, 2.1 - 0.6 * abs(f)), "tail")
+
+    wj = np.zeros((len(V), HNJ))
+    for i, j in enumerate(JIDX):
+        wj[i, j] = 1.0
+    return np.array(V), np.array(F), np.array(N), np.array(U, dtype=np.float64), wj
 
 
 # ------------------------------------------------------------------ poses
@@ -216,9 +270,11 @@ def main(game):
     mdir = os.path.join(game, "models", "darkness")
     bv, bf, bn, buv, bw = build_body()
     ev, ef, en, euv, ew = build_eyes()
+    fv, ff, fn, fuv, fw = build_feathers()
     body = ("body", "huginn/body", bv, bf, bn, buv, bw)
+    feathers = ("feathers", "huginn/body", fv, ff, fn, fuv, fw)
     eyes = ("eyes", "huginn/eyes", ev, ef, en, euv, ew)
-    md.write_iqm(os.path.join(mdir, "huginn.iqm"), [body, eyes],
+    md.write_iqm(os.path.join(mdir, "huginn.iqm"), [body, feathers, eyes],
                  [("perch", frames_of(perch, 160), 20, True),
                   ("flap", frames_of(flap, 26), 20, False)],
                  joints_used=HNJ)

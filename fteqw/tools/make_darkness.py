@@ -942,12 +942,12 @@ def main(game):
     bv, bf, bn, bw = build_body()
     buv = np.stack([bv[:, 1] / 48.0 + 0.5, -bv[:, 2] / 48.0], axis=-1)
     ev, ef, en, euv, ew = build_eyes()
-    sv, sf, sn, suv, sw = build_storm()
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
     throne = ("throne", "darkness/throne", tv, tf, tn, tuv, tw)
-    storm = ("storm", "darkness/storm", sv, sf, sn, suv, sw)
+    # The storm bands that used to swirl around him are gone: the mist now lives within the
+    # skin (glsl/darkness_mist.glsl). build_storm() is kept for reference but no longer used.
     dv, df, dn, duv, dw, dc = build_debris()
     debris = ("debris", "darkness/debris", dv, df, dn, duv, dw, dc)
     debris_empty = ("debris", "darkness/debris_empty", dv, df, dn, duv, dw, dc)
@@ -970,10 +970,10 @@ def main(game):
     take_off = [keyed(turn, i / 11) for i in range(12)]
     settle = list(reversed(take_off))
 
-    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body, storm, eyes],
+    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body, eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
-    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, storm, eyes],
+    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, eyes],
               [("hover", frames_of(hover, 60), 20, True),
                ("fly", frames_of(fly, 40), 20, True),
                ("stand_up", stand_up, 20, False),

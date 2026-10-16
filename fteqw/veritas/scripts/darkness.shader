@@ -1,13 +1,11 @@
 // The Veritas - The Darkness: the watcher in space (models/darkness/*.iqm).
 // Programs (GLSL) in ../glsl/:
-//   darkness_mist   the body of dark mist with a storm living in it: a churning core with
-//                   lightning flickering deep inside, and layers of storm spilling out of it
-//   darkness_storm  the torn bands of storm cloud swirling around the body
+//   darkness_mist   the skin that is mist: cold grey-violet gloom drifting within the body
 //   darkness_eyes   the glowing yellow eyes
 //   darkness_throne the throne, ruined dark stone after the user's design (its texture
 //                   textures/darkness/throne_stone.png is made by tools/make_darkness.py)
 
-// ---- the body: a churning core, then three layers of storm spilling out of it ----
+// ---- the body: one pass, the skin that is mist (no storm aura, no spilling shells) ----
 darkness/body
 {
 	cull none
@@ -15,32 +13,6 @@ darkness/body
 		program darkness_mist
 		map $whiteimage
 		depthWrite
-	}
-	{
-		program darkness_mist#SHELL=1.6
-		map $whiteimage
-		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-	}
-	{
-		program darkness_mist#SHELL=3.8
-		map $whiteimage
-		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-	}
-	{
-		program darkness_mist#SHELL=7.0
-		map $whiteimage
-		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-	}
-}
-
-// ---- the storm swirling around the body ----
-darkness/storm
-{
-	cull none
-	{
-		program darkness_storm
-		map $whiteimage
-		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
 	}
 }
 
