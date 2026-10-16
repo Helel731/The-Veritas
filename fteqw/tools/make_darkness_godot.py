@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Veritas - The Darkness for Godot, at the highest detail (godot/darkness/darkness.glb).
 
-Builds the same Darkness as make_darkness.py (the same skeleton, shape and animations, from
+Builds the Darkness of make_darkness_sheet.py (the same skeleton, shape and animations, from
 the user's official design sheet), but much finer, for Godot 4 instead of FTEQW:
   - the body's surface is measured three times as finely (about ten times the triangles);
   - three times as many wisps of shadow, each twice as smooth;
@@ -25,7 +25,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import make_darkness as D  # noqa: E402
+import make_darkness_sheet as D  # noqa: E402  (the design-sheet version)
 
 SCALE = 1.0 / 32.0
 # Quake (x forward, y left, z up) -> Godot (x right, y up, -z forward)

@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """The Veritas - The Darkness, the watcher in space, generated from code (no model or photo used).
 
-The Darkness is a humanoid apparition of living shadow with glowing yellow eyes: no mouth,
-no ears. Its shape follows the user's official design sheet (reference/darkness_design_sheet.png):
-tall and lean, broad shoulders, narrow waist, a small head with a pointed chin and a crown of
-flame-like wisps, very long arms with long clawed fingers, legs fusing below the knees into
-one column of mist that trails away, and wisps of shadow curling off it everywhere. It
-watches the Lux Arena from a throne of dark stone, floating in space outside the dome. This
-tool builds everything the game needs for it:
+The Darkness is a humanoid apparition of dark mist with glowing yellow eyes: no mouth, no
+ears, no other features. It watches the Lux Arena from a throne of dark stone, floating in
+space outside the dome. This tool builds everything the game needs for it:
 
   models/darkness/darkness_seated.iqm   The Darkness sitting on its throne (one model, so the
                                         throne moves with it)
@@ -32,14 +28,11 @@ How it is built:
     melted together (a "signed distance field") and turned into triangles (marching cubes);
     every point of the surface follows the joints closest to it, with soft blending where
     limbs meet, so elbows and knees bend smoothly;
-  - the clawed fingers are tubes that curl towards the palm and end in sharp points;
-  - the wisps are crossed ribbons along curling paths, rooted on the body's surface;
   - the eyes are two small curved patches lying on the face; the shader draws the glowing
-    slanted eyes and their halo on them;
+    almond shapes and their halo on them;
   - each animation is a list of poses (joint rotations), blended smoothly in time.
-The storm itself - the churning shadow, the flowing strands, the lightning flickering inside,
-the writhing wisps - is drawn by the shaders (glsl/darkness_mist.glsl, darkness_wisps.glsl)
-and the particles (particles/darkness.cfg).
+The mist itself - the drifting darkness, the frayed edges, the dissolving feet - is drawn by
+the shader (glsl/darkness_mist.glsl) and the particles (particles/darkness.cfg).
 
 Units: Quake units, 32 = 1 metre. The Darkness stands 2.4 m tall (77 units); the throne is
 3.3 m tall. X is forwards, Y is to the left, Z is up. The model's origin is the player's.
@@ -62,23 +55,23 @@ from skimage.measure import marching_cubes
 JOINTS = [
     ("throne", -1, (0.0, 0.0, 0.0)),     # the throne (and everything on it)
     ("root", 0, (0.0, 0.0, 0.0)),        # the whole body: where it floats, how it leans
-    ("pelvis", 1, (0.0, 0.0, 2.0)),
-    ("spine", 2, (0.0, 0.0, 9.0)),
-    ("chest", 3, (0.0, 0.0, 17.0)),
-    ("neck", 4, (0.0, 0.0, 25.5)),
-    ("head", 5, (0.0, 0.0, 29.0)),
-    ("l_arm", 4, (0.0, 7.8, 24.0)),      # shoulder
-    ("l_fore", 7, (-0.4, 11.2, 11.0)),   # elbow
-    ("l_hand", 8, (0.2, 12.4, -1.5)),    # wrist
-    ("r_arm", 4, (0.0, -7.8, 24.0)),
-    ("r_fore", 10, (-0.4, -11.2, 11.0)),
-    ("r_hand", 11, (0.2, -12.4, -1.5)),
-    ("l_thigh", 2, (0.0, 3.6, 0.5)),     # hip
-    ("l_shin", 13, (0.3, 3.0, -14.0)),   # knee
-    ("l_foot", 14, (0.0, 1.8, -30.0)),   # where the legs dissolve into the trailing mist
-    ("r_thigh", 2, (0.0, -3.6, 0.5)),
-    ("r_shin", 16, (0.3, -3.0, -14.0)),
-    ("r_foot", 17, (0.0, -1.8, -30.0)),
+    ("pelvis", 1, (0.0, 0.0, -4.0)),
+    ("spine", 2, (0.0, 0.0, 5.0)),
+    ("chest", 3, (0.0, 0.0, 14.0)),
+    ("neck", 4, (0.0, 0.0, 24.0)),
+    ("head", 5, (0.0, 0.0, 28.0)),
+    ("l_arm", 4, (0.0, 8.6, 22.0)),      # shoulder
+    ("l_fore", 7, (0.0, 12.0, 8.0)),     # elbow
+    ("l_hand", 8, (0.5, 14.0, -4.5)),    # wrist
+    ("r_arm", 4, (0.0, -8.6, 22.0)),
+    ("r_fore", 10, (0.0, -12.0, 8.0)),
+    ("r_hand", 11, (0.5, -14.0, -4.5)),
+    ("l_thigh", 2, (0.0, 4.4, -7.0)),    # hip
+    ("l_shin", 13, (0.4, 4.8, -23.5)),   # knee
+    ("l_foot", 14, (0.0, 5.0, -37.5)),   # ankle
+    ("r_thigh", 2, (0.0, -4.4, -7.0)),
+    ("r_shin", 16, (0.4, -4.8, -23.5)),
+    ("r_foot", 17, (0.0, -5.0, -37.5)),
 ]
 J = {name: i for i, (name, _, _) in enumerate(JOINTS)}
 NJ = len(JOINTS)
@@ -151,7 +144,7 @@ def pose(**kw):
     return p
 
 
-SEAT_T = np.array([-4.5, 0.0, -7.0])     # where the body sits on the throne
+SEAT_T = np.array([-4.5, 0.0, -3.0])     # where the body sits on the throne
 STAND_FROM_SEAT = np.array([22.0, 0.0, 16.0])   # standing up moves the player this far
 
 
@@ -163,10 +156,10 @@ def seated(head_twist=0.0, breathe=0.0):
         chest=rot(-1 - breathe),
         neck=rot(8),
         head=rot(7, twist=head_twist),
-        l_arm=limb(30, 4, side=1), l_fore=limb(58, -2, side=1), l_hand=limb(-30, side=1),
-        r_arm=limb(30, 4, side=-1), r_fore=limb(58, -2, side=-1), r_hand=limb(-30, side=-1),
-        l_thigh=limb(88, 4, side=1), l_shin=limb(-86, side=1), l_foot=limb(62, side=1),
-        r_thigh=limb(88, 4, side=-1), r_shin=limb(-86, side=-1), r_foot=limb(62, side=-1),
+        l_arm=limb(14, 8, side=1), l_fore=limb(70, -4, side=1), l_hand=limb(-25, side=1),
+        r_arm=limb(14, 8, side=-1), r_fore=limb(70, -4, side=-1), r_hand=limb(-25, side=-1),
+        l_thigh=limb(88, 4, side=1), l_shin=limb(-86, side=1), l_foot=rot(10),
+        r_thigh=limb(88, 4, side=-1), r_shin=limb(-86, side=-1), r_foot=rot(10),
     )
 
 
@@ -180,10 +173,10 @@ def hover(t=0.0):
         chest=rot(2 - 1.5 * s),
         neck=rot(4),
         head=rot(6 + 1.5 * c),
-        l_arm=limb(6 + 3 * s, 2 + 1.5 * c, side=1), l_fore=limb(18 + 4 * s, side=1), l_hand=limb(10, side=1),
-        r_arm=limb(6 - 3 * s, 2 + 1.5 * c, side=-1), r_fore=limb(18 - 4 * s, side=-1), r_hand=limb(10, side=-1),
-        l_thigh=limb(6 + 2 * s, 1, side=1), l_shin=limb(-8 - 2 * s, side=1), l_foot=rot(-4 + 3 * c),
-        r_thigh=limb(6 + 2 * s, 1, side=-1), r_shin=limb(-8 - 2 * s, side=-1), r_foot=rot(-4 + 3 * c),
+        l_arm=limb(8 + 3 * s, 14 + 2 * c, side=1), l_fore=limb(18 + 4 * s, side=1), l_hand=limb(10, side=1),
+        r_arm=limb(8 - 3 * s, 14 + 2 * c, side=-1), r_fore=limb(18 - 4 * s, side=-1), r_hand=limb(10, side=-1),
+        l_thigh=limb(10 + 4 * s, 3, side=1), l_shin=limb(-14 - 3 * s, side=1), l_foot=rot(55),
+        r_thigh=limb(-4 - 3 * s, 3, side=-1), r_shin=limb(-8 + 3 * s, side=-1), r_foot=rot(62),
     )
 
 
@@ -199,8 +192,8 @@ def fly(t=0.0):
         head=rot(-14),
         r_arm=limb(172, -6, side=-1), r_fore=limb(4, side=-1), r_hand=limb(-6, side=-1),   # fist ahead
         l_arm=limb(-12, 6 + 2 * s, side=1), l_fore=limb(10, side=1), l_hand=limb(8, side=1),  # along the side
-        l_thigh=limb(-6 + 2 * s2, 1, side=1), l_shin=limb(-6, side=1), l_foot=rot(-6 + 6 * s2),
-        r_thigh=limb(-6 + 2 * s2, 1, side=-1), r_shin=limb(-6, side=-1), r_foot=rot(-6 + 6 * s2),
+        l_thigh=limb(-6 + 4 * s2, 2, side=1), l_shin=limb(-6, side=1), l_foot=rot(70),
+        r_thigh=limb(-6 - 4 * s2, 2, side=-1), r_shin=limb(-10, side=-1), r_foot=rot(72),
     )
 
 
@@ -305,45 +298,30 @@ def sd_ellipsoid(p, c, r):
 
 
 def body_parts():
-    """(distance function, joint) for every part of the body, in the bind pose. The shape
-    follows the user's design sheet: a tall, lean figure with broad shoulders, a narrow waist,
-    a small head with a pointed chin and a frowning brow, very long arms, and legs that fuse
-    below the knees into one column of mist, flaring at the bottom."""
+    """(distance function, joint) for every part of the body, in the bind pose."""
     P = BIND
     parts = [
-        (lambda p: sd_ellipsoid(p, (0.0, 0, 1.5), (4.3, 5.4, 4.5)), "pelvis"),
-        (lambda p: sd_round_cone(p, (0, 0, 3.0), (0.2, 0, 13.0), 4.0, 4.8), "spine"),
-        (lambda p: sd_ellipsoid(p, (0.3, 0, 18.5), (4.6, 7.0, 6.5)), "chest"),
-        (lambda p: sd_round_cone(p, (-0.3, -7.6, 23.3), (-0.3, 7.6, 23.3), 2.6, 2.6), "chest"),
-        (lambda p: sd_round_cone(p, (0, 0, 24.0), (0.3, 0, 29.0), 1.8, 1.6), "neck"),
-        (lambda p: sd_ellipsoid(p, (0.5, 0, 32.6), (3.5, 2.9, 4.3)), "head"),
-        (lambda p: sd_round_cone(p, (0.8, 0, 31.0), (2.3, 0, 28.3), 2.2, 0.7), "head"),   # chin
-        (lambda p: sd_round_cone(p, (3.5, 0, 33.0), (2.9, 2.1, 34.0), 0.75, 0.55), "head"),   # brow
-        (lambda p: sd_round_cone(p, (3.5, 0, 33.0), (2.9, -2.1, 34.0), 0.75, 0.55), "head"),
+        (lambda p: sd_ellipsoid(p, (0.0, 0, -5.0), (5.0, 6.6, 5.0)), "pelvis"),
+        (lambda p: sd_round_cone(p, (0, 0, -3.0), (0.2, 0, 10.5), 4.6, 5.4), "spine"),
+        (lambda p: sd_ellipsoid(p, (0.5, 0, 16.5), (5.3, 7.4, 7.6)), "chest"),
+        (lambda p: sd_round_cone(p, (-0.4, -8.0, 21.0), (-0.4, 8.0, 21.0), 3.3, 3.3), "chest"),
+        (lambda p: sd_round_cone(p, (0, 0, 21.5), (0.3, 0, 28.5), 2.6, 2.2), "neck"),
+        (lambda p: sd_ellipsoid(p, (0.6, 0, 32.0), (4.4, 3.7, 5.4)), "head"),
     ]
     for s, side in ((1, "l"), (-1, "r")):
         sh, el, wr = P[J[side + "_arm"]], P[J[side + "_fore"]], P[J[side + "_hand"]]
         hip, kn, an = P[J[side + "_thigh"]], P[J[side + "_shin"]], P[J[side + "_foot"]]
-        palm = wr + np.array([0.3, 0.4 * s, -3.3])
-        base = np.array([0.0, 1.4 * s, -38.5])
+        tip = wr + np.array([0.9, 0.5 * s, -6.8])
+        toe = an + np.array([6.8, 0.3 * s, -2.6])
         parts += [
-            (lambda p, a=sh, b=el: sd_round_cone(p, a, b, 2.4, 1.9), side + "_arm"),
-            (lambda p, a=el, b=wr: sd_round_cone(p, a, b, 1.9, 1.35), side + "_fore"),
-            (lambda p, a=wr, b=palm: sd_round_cone(p, a, b, 1.3, 1.05), side + "_hand"),
-            (lambda p, a=hip, b=kn: sd_round_cone(p, a, b, 3.8, 2.8), side + "_thigh"),
-            (lambda p, a=kn, b=an: sd_round_cone(p, a, b, 2.8, 3.1), side + "_shin"),
-            (lambda p, a=an, b=base: sd_round_cone(p, a, b, 3.1, 4.6), side + "_foot"),
+            (lambda p, a=sh, b=el: sd_round_cone(p, a, b, 3.1, 2.3), side + "_arm"),
+            (lambda p, a=el, b=wr: sd_round_cone(p, a, b, 2.3, 1.7), side + "_fore"),
+            (lambda p, a=wr, b=tip: sd_round_cone(p, a, b, 1.75, 0.8), side + "_hand"),
+            (lambda p, a=hip, b=kn: sd_round_cone(p, a, b, 4.1, 2.9), side + "_thigh"),
+            (lambda p, a=kn, b=an: sd_round_cone(p, a, b, 2.9, 1.7), side + "_shin"),
+            (lambda p, a=an, b=toe: sd_round_cone(p, a, b, 1.7, 0.45), side + "_foot"),
         ]
     return parts
-
-
-def body_field(p):
-    """The body's signed distance at points p (negative inside), as used to build it."""
-    out = None
-    for f, _ in body_parts():
-        d = f(p)
-        out = d if out is None else smin(out, d, 2.0)
-    return out
 
 
 def smin(a, b, k):
@@ -351,10 +329,10 @@ def smin(a, b, k):
     return b + (a - b) * h - k * h * (1.0 - h)
 
 
-def build_body(step=0.6):
+def build_body(step=0.75):
     parts = body_parts()
-    lo = np.array([-9.0, -19.0, -45.0])
-    hi = np.array([10.0, 19.0, 39.0])
+    lo = np.array([-9.0, -21.0, -43.0])
+    hi = np.array([12.0, 21.0, 39.0])
     n = np.ceil((hi - lo) / step).astype(int) + 1
     gx, gy, gz = [lo[i] + np.arange(n[i]) * step for i in range(3)]
     pts = np.stack(np.meshgrid(gx, gy, gz, indexing="ij"), axis=-1)
@@ -400,16 +378,15 @@ def top4(wj):
 
 def build_eyes():
     """The two eyes: small curved patches lying on the face (a grid wrapped onto the head's
-    egg shape, a quarter of a unit above its surface), so they follow the face and disappear
-    behind it when seen from the side or behind. The shader draws the glowing, slanted eyes
-    and their halo on them."""
-    head_c = np.array([0.5, 0.0, 32.6])
-    head_r = np.array([3.5, 2.9, 4.3])
+    egg shape, a quarter of a unit above its surface), so they follow the face and disappear behind it when
+    seen from the side or behind. The shader draws the glowing almonds and their halo."""
+    head_c = np.array([0.6, 0.0, 32.0])
+    head_r = np.array([4.4, 3.7, 5.4])
     verts, faces, nrm, uv = [], [], [], []
     nu, nv = 12, 6
     for s in (1, -1):
-        cx, cy, cz = 3.9, 1.3 * s, 32.9
-        hw, hh = 1.6, 0.9
+        cx, cy, cz = 4.75, 1.75 * s, 32.4
+        hw, hh = 2.0, 1.1
         base = len(verts)
         for j in range(nv + 1):
             for i in range(nu + 1):
@@ -420,7 +397,7 @@ def build_eyes():
                 q = q / np.linalg.norm(q)
                 n = q / head_r
                 n = n / np.linalg.norm(n)
-                verts.append(head_c + q * head_r)
+                verts.append(head_c + q * head_r + n * 0.25)
                 nrm.append(n)
                 uv.append((u, 1 - v))
         for j in range(nv):
@@ -428,144 +405,9 @@ def build_eyes():
                 a = base + j * (nu + 1) + i
                 faces += [(a, a + 1, a + nu + 2), (a, a + nu + 2, a + nu + 1)]
     verts = np.array(verts)
-    nrm = np.array(nrm)
-    # the brow and the soft blending of the head's parts push the face out a little: move
-    # every point of the eyes out until it sits just above the real surface of the body
-    for _ in range(80):
-        inside = body_field(verts) < 0.3
-        if not inside.any():
-            break
-        verts[inside] += nrm[inside] * 0.05
     wj = np.zeros((len(verts), NJ))
     wj[:, J["head"]] = 1.0
-    return verts, np.array(faces), nrm, np.array(uv, dtype=np.float64), wj
-
-
-def tube(path, radii, sides=6):
-    """A tube along a list of points, its radius changing along the way (0 = a sharp point)."""
-    path = np.asarray(path, dtype=np.float64)
-    n = len(path)
-    verts, nrms, faces, uv = [], [], [], []
-    ref = np.array([0.0, 0.0, 1.0])
-    for i in range(n):
-        t = path[min(i + 1, n - 1)] - path[max(i - 1, 0)]
-        t /= np.linalg.norm(t)
-        if abs(np.dot(t, ref)) > 0.9:
-            ref = np.array([1.0, 0.0, 0.0])
-        a = np.cross(t, ref)
-        a /= np.linalg.norm(a)
-        b = np.cross(t, a)
-        for k in range(sides):
-            ang = 2 * math.pi * k / sides
-            d = a * math.cos(ang) + b * math.sin(ang)
-            verts.append(path[i] + d * radii[i])
-            nrms.append(d)
-            uv.append((k / sides, i / (n - 1)))
-    for i in range(n - 1):
-        for k in range(sides):
-            a0 = i * sides + k
-            a1 = i * sides + (k + 1) % sides
-            faces += [(a0, a1, a1 + sides), (a0, a1 + sides, a0 + sides)]
-    return np.array(verts), np.array(faces), np.array(nrms), np.array(uv)
-
-
-def build_claws(sides=6, steps=8):
-    """Long clawed fingers: four fingers and a thumb on each hand, curling towards the palm and
-    ending in sharp points (the hands hang with the palms facing the thighs)."""
-    pieces = []
-    for s, side in ((1, "l"), (-1, "r")):
-        wr = BIND[J[side + "_hand"]]
-        palm = wr + np.array([0.3, 0.4 * s, -3.3])
-        inward = np.array([0.0, -s, 0.0])
-        fingers = [(-0.95, 0.85), (-0.32, 1.0), (0.32, 1.05), (0.95, 0.9)]
-        for dx, ln in fingers:
-            p0 = palm + np.array([dx * 0.9, 0.0, 0.4])
-            pts, rad = [], []
-            for i in range(steps + 1):
-                t = i / steps
-                curl = t ** 2 * 1.9                       # bending towards the palm
-                p = p0 + np.array([dx * 0.7 * t, 0, 0]) + np.array([0, 0, -1]) * 7.2 * ln * t + inward * curl
-                pts.append(p)
-                rad.append(0.42 * (1 - t) ** 0.6 + 0.02)
-            pieces.append((pts, rad, J[side + "_hand"]))
-        t0 = wr + np.array([1.2, -0.1 * s, -1.6])            # the thumb, forwards and down
-        pts = [t0 + np.array([0.9 * t, -0.5 * s * t * t, -3.6 * t]) for t in np.linspace(0, 1, steps - 1)]
-        rad = [0.45 * (1 - t) ** 0.6 + 0.02 for t in np.linspace(0, 1, steps - 1)]
-        pieces.append((pts, rad, J[side + "_hand"]))
-    V, F, N, U, W = [], [], [], [], []
-    base = 0
-    for pts, rad, j in pieces:
-        v, f, n, u = tube(pts, rad, sides)
-        w = np.zeros((len(v), NJ))
-        w[:, j] = 1.0
-        V.append(v); F.append(f + base); N.append(n); U.append(u); W.append(w)
-        base += len(v)
-    return np.concatenate(V), np.concatenate(F), np.concatenate(N), np.concatenate(U), np.concatenate(W)
-
-
-def build_tendrils(bv, bn, bw, seed=31, density=1.0, segs=10):
-    """Wisps of shadow curling off the body like smoke or dark flame, as on the design sheet:
-    a crown of flame-like wisps on the head, wisps off the shoulders, arms and sides, and a
-    skirt of long trailing wisps where the legs dissolve. Each wisp is two crossed ribbons
-    along a curling path; the shader frays them and makes them writhe in the storm."""
-    rng = np.random.default_rng(seed)
-    up = np.array([0.0, 0.0, 1.0])
-    dom = np.argmax(bw, axis=1)
-    y, z = bv[:, 1], bv[:, 2]
-    regions = [
-        # (which vertices, how many, lift, length range, curl range, width)
-        ((z > 34.0), 16, 2.2, (4.0, 9.0), (0.25, 0.7), 1.0),                    # the crown
-        ((np.abs(y) > 5.5) & (z > 19.0) & (z < 27.0), 16, 0.9, (3.5, 8.0), (0.5, 1.1), 0.9),   # shoulders
-        (np.isin(dom, [J["l_arm"], J["r_arm"], J["l_fore"], J["r_fore"]]) & (np.abs(y) > 9.0), 16, 0.4, (2.5, 6.0), (0.6, 1.3), 0.7),
-        ((np.abs(y) > 3.0) & (z > 0.0) & (z < 17.0), 10, 0.5, (2.5, 6.0), (0.5, 1.2), 0.7),  # sides
-        ((z > -28.0) & (z < -8.0), 14, 0.2, (3.0, 7.0), (0.6, 1.4), 0.8),       # legs
-        ((z < -32.0), 22, -0.5, (5.0, 11.0), (0.6, 1.5), 1.2),                  # the trailing base
-    ]
-    V, F, N, U, W = [], [], [], [], []
-    base = 0
-    for mask, count, lift, (l0, l1), (c0, c1), width in regions:
-        idx = np.nonzero(mask)[0]
-        if len(idx) == 0:
-            continue
-        count = int(round(count * density))
-        for r in rng.choice(idx, size=min(count, len(idx)), replace=False):
-            root = bv[r] - bn[r] * 0.3
-            d = bn[r] + up * lift + rng.normal(0, 0.25, 3)
-            d /= np.linalg.norm(d)
-            e = np.cross(d, rng.normal(0, 1, 3))
-            e /= np.linalg.norm(e)
-            f = np.cross(d, e)
-            L = rng.uniform(l0, l1)
-            curl = rng.uniform(c0, c1) * rng.choice([-1, 1])
-            pts = []
-            for i in range(segs + 1):
-                t = i / segs
-                ph = curl * 2 * math.pi * t * t
-                rad = L * 0.22 * t
-                pts.append(root + d * L * t + (e * (math.cos(ph) - 1) + f * math.sin(ph)) * rad)
-            pts = np.array(pts)
-            for k in range(2):                            # two crossed ribbons
-                verts, uvs, nrms = [], [], []
-                for i in range(segs + 1):
-                    t = i / segs
-                    tg = pts[min(i + 1, segs)] - pts[max(i - 1, 0)]
-                    tg /= np.linalg.norm(tg)
-                    side = np.cross(tg, e if k == 0 else f)
-                    side /= max(np.linalg.norm(side), 1e-6)
-                    w = width * (0.25 + 0.75 * math.sin(math.pi * min(t * 1.6, 1.0) * 0.5 + 0.4)) * (1 - t) ** 0.8 + 0.05
-                    for sgn, u in ((-1, 0.0), (1, 1.0)):
-                        verts.append(pts[i] + side * w * sgn)
-                        uvs.append((u, t))
-                        nrms.append(np.cross(tg, side))
-                faces = []
-                for i in range(segs):
-                    a0 = 2 * i
-                    faces += [(a0, a0 + 1, a0 + 3), (a0, a0 + 3, a0 + 2)]
-                wt = np.tile(bw[r], (len(verts), 1))
-                V.append(np.array(verts)); F.append(np.array(faces) + base); N.append(np.array(nrms))
-                U.append(np.array(uvs)); W.append(wt)
-                base += len(verts)
-    return np.concatenate(V), np.concatenate(F), np.concatenate(N), np.concatenate(U), np.concatenate(W)
+    return verts, np.array(faces), np.array(nrm), np.array(uv, dtype=np.float64), wj
 
 
 # ------------------------------------------------------------------ the throne (placeholder)
@@ -837,16 +679,11 @@ def main(game):
     mdir = os.path.join(game, "models", "darkness")
     bv, bf, bn, bw = build_body()
     buv = np.stack([bv[:, 1] / 48.0 + 0.5, -bv[:, 2] / 48.0], axis=-1)
-    wv, wf, wn, wuv, ww = build_tendrils(bv, bn, bw)
-    cv, cf, cn, cuv, cw = build_claws()
-    bf = np.concatenate([bf, cf + len(bv)])
-    bv, bn, buv, bw = (np.concatenate(x) for x in ((bv, cv), (bn, cn), (buv, cuv), (bw, cw)))
     ev, ef, en, euv, ew = build_eyes()
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
     throne = ("throne", "darkness/throne", tv, tf, tn, tuv, tw)
-    wisps = ("wisps", "darkness/wisps", wv, wf, wn, wuv, ww)
 
     def sit(t):
         return seated(head_twist=12 * math.sin(t * 2 * math.pi), breathe=math.sin(t * 4 * math.pi))
@@ -860,10 +697,10 @@ def main(game):
     stand_up = [keyed(stand, i / 29) for i in range(30)]
     sit_down = list(reversed(stand_up))
 
-    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, body, wisps, eyes],
+    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, body, eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
-    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, wisps, eyes],
+    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, eyes],
               [("hover", frames_of(hover, 60), 20, True),
                ("fly", frames_of(fly, 40), 20, True),
                ("stand_up", stand_up, 20, False),

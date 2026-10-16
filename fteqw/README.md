@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 3.3 (The Darkness)
+# The Veritas: FTEQW edition, Checkpoint 3.4 (The Darkness)
 
 Checkpoint 3 adds **The Darkness**, your own alter ego, watching the arena from a throne in space (see below). Checkpoint 2 brought the Gloomwood look, red sand, old glass, bark, water, the nebula sky and the marble obelisk.
 
@@ -84,7 +84,7 @@ To fine-tune the Gloomwood look, type a setting and a value, then `vid_reload`:
 
 ## The Darkness (your own copy of the game only)
 
-The Darkness is a humanoid apparition of living shadow with glowing yellow eyes, built from your official design sheet (`reference/darkness_design_sheet.png`): tall and lean, long clawed hands, a crown of dark flame, legs fusing into trailing mist, wisps of shadow curling off it. Its shadow behaves like a thunderstorm at medium speed: it churns and billows, grey strands flow through it, the wisps writhe as if in gusts, and every couple of seconds lightning flickers inside it. It sits on a throne of dark stone floating in space outside the dome and watches the Pugiles fight. Everyone in the session can see it. For now it only watches: no powers, and it can't be hurt.
+The Darkness is a humanoid apparition of dark mist with glowing yellow eyes: the first design, the one you chose to perfect. It sits on a throne of dark stone floating in space outside the dome and watches the Pugiles fight. Everyone in the session can see it. For now it only watches: no powers, and it can't be hurt.
 
 - **Join as The Darkness:** in the main menu choose **The Darkness**, then **Join a session as The Darkness** and pick a server, or **Host a session as The Darkness**. **Play as a Pugil instead** switches back.
 - **Controls:**
@@ -97,7 +97,7 @@ The Darkness is a humanoid apparition of living shadow with glowing yellow eyes,
 - **The throne is a placeholder.** It will be rebuilt from your own design when you send the pictures.
 - **`veritas/darkness.cfg` is what makes it yours.** It holds the menu option and a secret key. Leave this file out of any copy of the game you give to other players. A server only lets you in as The Darkness if it has the same file: your own game does when you host. A dedicated server needs the file in its `veritas` folder and `exec darkness.cfg` in its `server.cfg`.
 - **Size:** `darkness_scale` in `darkness.cfg` (1 = 2.4 m tall; try 4 for a colossus over the dome).
-- **The files:** `veritas/models/darkness/` (the models and animations), `veritas/glsl/darkness_mist.glsl` and `darkness_eyes.glsl` (the mist and the eyes), `veritas/scripts/darkness.shader`, `veritas/particles/darkness.cfg` (the drifting mist), `veritas/qcsrc/darkness.qc` (the game code). `tools/make_darkness.py` rebuilds the models and the throne's texture.
+- **The files:** `veritas/models/darkness/` (the models and animations), `veritas/glsl/darkness_mist.glsl` and `darkness_eyes.glsl` (the mist and the eyes), `veritas/scripts/darkness.shader`, `veritas/particles/darkness.cfg` (the drifting mist), `veritas/qcsrc/darkness.qc` (the game code). `tools/make_darkness.py` rebuilds the models and the throne's texture. (`tools/make_darkness_sheet.py` is the version built from your design sheet, kept for reference.)
 - The sky now reaches 256 m beyond the arena on every side, so there is room to fly around the dome.
 
 ## Run it on Windows
