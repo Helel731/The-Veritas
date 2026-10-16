@@ -4,8 +4,8 @@
 //                   lightning flickering deep inside, and layers of storm spilling out of it
 //   darkness_storm  the torn bands of storm cloud swirling around the body
 //   darkness_eyes   the glowing yellow eyes
-// The throne is a placeholder of dark stone (textures/darkness/throne_stone.png, made by
-// tools/make_darkness.py); it will be replaced by the user's own design.
+//   darkness_throne the throne, ruined dark stone after the user's design (its texture
+//                   textures/darkness/throne_stone.png is made by tools/make_darkness.py)
 
 // ---- the body: a churning core, then three layers of storm spilling out of it ----
 darkness/body
@@ -56,13 +56,22 @@ darkness/eyes
 	}
 }
 
-// ---- the throne (placeholder): dark stone, lit like any other model ----
+// ---- the throne: ruined dark stone, after the user's design (darkness_throne lights it) ----
 darkness/throne
 {
 	cull none
-	diffusemap textures/darkness/throne_stone.png
-	program defaultskin
 	{
-		map $diffuse
+		program darkness_throne
+		map textures/darkness/throne_stone.png
+	}
+}
+
+// the same throne standing empty while The Darkness is up and about
+darkness/throne_empty
+{
+	cull none
+	{
+		program darkness_throne#EMPTY
+		map textures/darkness/throne_stone.png
 	}
 }

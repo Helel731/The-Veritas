@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 3.5 (The Darkness)
+# The Veritas: FTEQW edition, Checkpoint 3.6 (The Darkness and his throne)
 
 Checkpoint 3 adds **The Darkness**, your own alter ego, watching the arena from a throne in space (see below). Checkpoint 2 brought the Gloomwood look, red sand, old glass, bark, water, the nebula sky and the marble obelisk.
 
@@ -94,7 +94,7 @@ The Darkness is a humanoid apparition of dark mist with glowing yellow eyes: the
   - **R**: stand up from the throne, or sit back down. If the throne is far away, it flies to you first.
   - Standing, The Darkness hovers upright. Moving fast, it flies in the superman pose.
 - **Animations:** sitting, levitating with the throne, standing up, hovering, flying, and sitting back down.
-- **The throne is a placeholder.** It will be rebuilt from your own design when you send the pictures.
+- **The throne** follows your official design (`reference/throne_design_sheet.png`): a ruined gothic throne of cracked dark stone, its tall back broken into jagged peaks, a pointed arch carved in it holding the emblem (a ring crossed by a blade), broken spires either side, heavy armrests with lancet arches, a stepped dais, and rubble heaped round its foot. It catches the golden glow of his eyes and flickers with the lightning inside him.
 - **`veritas/darkness.cfg` is what makes it yours.** It holds the menu option and a secret key. Leave this file out of any copy of the game you give to other players. A server only lets you in as The Darkness if it has the same file: your own game does when you host. A dedicated server needs the file in its `veritas` folder and `exec darkness.cfg` in its `server.cfg`.
 - **Size:** `darkness_scale` in `darkness.cfg` (1 = 2.4 m tall; try 4 for a colossus over the dome).
 - **The files:** `veritas/models/darkness/` (the models and animations), `veritas/glsl/darkness_mist.glsl`, `darkness_storm.glsl` and `darkness_eyes.glsl` (the storm in the body, the storm around it, and the eyes), `veritas/scripts/darkness.shader`, `veritas/particles/darkness.cfg` (the drifting mist), `veritas/qcsrc/darkness.qc` (the game code). `tools/make_darkness.py` rebuilds the models and the throne's texture. (`tools/make_darkness_sheet.py` is the version built from your design sheet, kept for reference.)

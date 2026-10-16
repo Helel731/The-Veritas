@@ -17,8 +17,8 @@ space outside the dome. This tool builds everything the game needs for it:
   models/darkness/throne.iqm            the empty throne, left floating while The Darkness
                                         is up and about
                                           anims: 0 float
-  textures/darkness/throne_stone.png    dark stone for the throne (a placeholder: the throne
-                                        will be rebuilt from the user's own design)
+  textures/darkness/throne_stone.png    the throne's cracked dark stone (the throne follows the
+                                        user's official design: reference/throne_design_sheet.png)
   textures/darkness/mist_puff.png       one soft puff of mist, for the particles
 
 How it is built:
@@ -513,24 +513,175 @@ class Mesh:
         self.quad((x1, y1, z0), (x0, y1, z0), (x0, cy, top), (x1, cy, top), (0, (top - z0), (cy - y0)))
 
 
-def build_throne():
+def _face(m, pts, want=None):
+    """A flat face through a list of 3 or 4 corner points, its normal from their winding
+    (turned to face the direction `want`, when given)."""
+    pts = [np.asarray(p, dtype=np.float64) for p in pts]
+    nrm = np.cross(pts[1] - pts[0], pts[2] - pts[0])
+    if np.linalg.norm(nrm) < 1e-9:
+        return
+    if want is not None and np.dot(nrm, want) < 0:
+        pts = pts[::-1]
+        nrm = -nrm
+    if len(pts) == 3:
+        m.quad(pts[0], pts[1], pts[2], pts[2], nrm)
+    else:
+        m.quad(pts[0], pts[1], pts[2], pts[3], nrm)
+
+
+def slab(m, x0, x1, z0, profile):
+    """A block running across Y whose top edge is broken: profile = [(y, top), ...] from the
+    left edge to the right. Thick in X from x0 (back) to x1 (front), standing on z0."""
+    for (ya, za), (yb, zb) in zip(profile, profile[1:]):
+        _face(m, [(x1, ya, z0), (x1, yb, z0), (x1, yb, zb), (x1, ya, za)])     # front
+        _face(m, [(x0, yb, z0), (x0, ya, z0), (x0, ya, za), (x0, yb, zb)])     # back
+        _face(m, [(x1, ya, za), (x1, yb, zb), (x0, yb, zb), (x0, ya, za)])     # the broken top
+        _face(m, [(x0, ya, z0), (x0, yb, z0), (x1, yb, z0), (x1, ya, z0)])     # bottom
+    (yl, zl), (yr, zr) = profile[0], profile[-1]
+    _face(m, [(x0, yl, z0), (x1, yl, z0), (x1, yl, zl), (x0, yl, zl)])         # left end
+    _face(m, [(x1, yr, z0), (x0, yr, z0), (x0, yr, zr), (x1, yr, zr)])         # right end
+
+
+def ridge(m, pts2, to3d, out, depth=0.7, width=1.1):
+    """A raised carved line along a path of 2D points on a flat face: to3d maps a 2D point onto
+    the face, out is the face's outward direction. Used for the arches and the emblem."""
+    out = np.asarray(out, dtype=np.float64)
+    for p, q in zip(pts2, pts2[1:]):
+        p, q = np.asarray(p, dtype=np.float64), np.asarray(q, dtype=np.float64)
+        d = q - p
+        ln = np.linalg.norm(d)
+        if ln < 1e-6:
+            continue
+        nn = np.array([-d[1], d[0]]) / ln * width * 0.5
+        c = [to3d(p - nn), to3d(q - nn), to3d(q + nn), to3d(p + nn)]
+        t = [x + out * depth for x in c]
+        mid = (c[0] + c[1] + c[2] + c[3]) / 4
+        _face(m, t, out)                                           # the raised face
+        for i in range(4):
+            j = (i + 1) % 4
+            _face(m, [c[i], c[j], t[j], t[i]], (c[i] + c[j]) / 2 - mid)   # its sides
+
+
+def pointed_arch(a, z_spring, z_bottom, steps=8):
+    """The outline of a gothic (pointed) arch, half-width a, as 2D points (across, up)."""
+    pts = [(-a, z_bottom), (-a, z_spring)]
+    for i in range(1, steps + 1):
+        ang = math.pi - (math.pi / 3) * i / steps                  # 180 -> 120 degrees
+        pts.append((a + 2 * a * math.cos(ang), z_spring + 2 * a * math.sin(ang)))
+    for i in range(steps - 1, -1, -1):
+        ang = (math.pi / 3) * i / steps                            # 60 -> 0 degrees
+        pts.append((-a + 2 * a * math.cos(ang), z_spring + 2 * a * math.sin(ang)))
+    pts.append((a, z_bottom))
+    return pts
+
+
+def rock(m, centre, size, rng):
+    """A broken chunk of stone: a lumpy, many-faced boulder with flat facets."""
+    from scipy.spatial import ConvexHull
+    k = rng.integers(9, 15)
+    d = rng.normal(0, 1, (k, 3))
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    scale = np.array(size) * rng.uniform(0.75, 1.15, 3)
+    pts = d * scale * rng.uniform(0.7, 1.0, (k, 1)) + np.asarray(centre)
+    hull = ConvexHull(pts)
+    c0 = pts.mean(axis=0)
+    for simplex in hull.simplices:
+        a, b, c = pts[simplex]
+        if np.dot(np.cross(b - a, c - a), a - c0) < 0:
+            b, c = c, b
+        _face(m, [a, b, c])
+
+
+def build_throne(seed=1313):
+    """The Darkness's throne, after the user's official design: a ruined gothic throne of dark,
+    cracked stone. A tall back with a broken, jagged top and a pointed arch carved into it,
+    holding an emblem (a ring crossed by a long blade); broken spires on either side; heavy
+    stone armrests with lancet arches carved in their sides; a stepped dais in front; and
+    rubble heaped round its foot. The seat, armrests and steps keep the placeholder's sizes,
+    so The Darkness still sits on it exactly."""
+    rng = np.random.default_rng(seed)
     m = Mesh()
-    m.box(-22, 22, -24, 24, -36, -30)        # lower plinth
-    m.box(-18, 20, -20, 20, -30, -26)        # upper step (the feet rest on it)
-    m.box(-13, 12, -14.5, 14.5, -26, -16)    # the seat's block
-    m.box(-13, 14, -15, 15, -16, -12.5)      # the seat slab (the front lip overhangs)
-    m.box(-17, -12, -15.5, 15.5, -12.5, 46)  # the back
-    m.gable(-17, -12, -15.5, 15.5, 46, 62)   # its pointed top
-    m.box(-16, -13, -2, 2, 58, 74)           # a spike rising from the point
-    m.pyramid(-16, -13, -2, 2, 74, 82)
+    # ---- the dais and the steps (feet rest on the top step at -26)
+    m.box(-22, 14, -23, 23, -36, -26)                 # the dais under the seat and back
+    m.box(12, 19, -9, 9, -30, -26)                    # top step
+    m.box(19, 25, -9.5, 9.5, -33, -30)                # middle step
+    m.box(25, 31, -10, 10, -36, -33)                  # bottom step
     for s in (1, -1):
-        y0, y1 = (15.5, 20.5) if s > 0 else (-20.5, -15.5)
-        m.box(-18.5, -10.5, y0, y1, -26, 54)          # side pillars of the back
-        m.pyramid(-18.5, -10.5, y0, y1, 54, 66)
-        a0, a1 = (11.5, 18.0) if s > 0 else (-18.0, -11.5)
-        m.box(-12, 14, a0, a1, 1.0, 4.0)              # armrests
-        m.box(8.5, 13.5, a0 + 0.5, a1 - 0.5, -16, 1.0)  # their front posts
-        m.box(12.5, 16.5, a0 - 0.5, a1 + 0.5, -1.5, 6.5)  # knuckle-like end blocks
+        y0, y1 = (9.0, 18.0) if s > 0 else (-18.0, -9.0)
+        prof = [(y0, -28.0), ((y0 + y1) / 2, -26.5), (y1, -28.5)]
+        slab(m, 12, 27, -36, prof)                    # the blocks flanking the steps
+        ridge(m, pointed_arch(2.2, -31.5, -35.5, 5),
+              lambda p, s=s: np.array([27.0, s * 13.5 + p[0], p[1]]), (1, 0, 0), 0.5, 0.8)
+
+    # ---- the seat
+    m.box(-13, 12, -13, 13, -26, -16)
+    slab(m, -13, 13.5, -16, [(-14, -12.8), (-9, -12.5), (-3, -12.3), (4, -12.6), (10, -12.4), (14, -13.0)])
+
+    # ---- the back: tall, cracked, its top broken into jagged peaks
+    back = [(-13, 52), (-11, 57), (-9, 55), (-7, 63), (-5.5, 61), (-3.5, 80), (-1.5, 86),
+            (0.5, 79), (2, 72), (3.5, 74), (5, 66), (7, 68), (9, 60), (11, 62), (13, 55)]
+    slab(m, -18, -12, -26, back)
+    # the pointed arch carved on its front, and the emblem in it: a ring crossed by a blade
+    front = lambda p: np.array([-12.0, p[0], p[1]])
+    ridge(m, pointed_arch(8.0, 40.0, -12.5), front, (1, 0, 0), 0.8, 1.3)
+    ring = [(4.2 * math.cos(a), 39.0 + 4.2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 21)]
+    ridge(m, ring, front, (1, 0, 0), 0.9, 1.1)
+    ridge(m, [(0.0, 8.0), (0.0, 54.0)], front, (1, 0, 0), 1.0, 1.0)     # the blade
+    ridge(m, [(-6.5, 39.0), (6.5, 39.0)], front, (1, 0, 0), 1.0, 0.9)   # the cross-guard
+    for d in ((0, 1), (0, -1), (1, 0), (-1, 0)):                        # the star's points
+        tip = (d[0] * 2.6, 39.0 + d[1] * 2.6)
+        ridge(m, [(0.0, 39.0), tip], front, (1, 0, 0), 1.2, 1.6)
+    # ribs down its back
+    for y in (-6.5, 7.0):
+        m.box(-19.3, -18, y - 1.1, y + 1.1, -26, 50 + rng.uniform(-4, 8))
+
+    # ---- broken spires either side of the back, the outer ones lower
+    for s in (1, -1):
+        sgn = lambda y: s * y
+        inner = [(13.0, 66), (14.5, 72 if s > 0 else 64), (16, 69), (17.5, 74 if s > 0 else 61), (19, 63)]
+        prof = sorted([(sgn(y), z) for y, z in inner])
+        slab(m, -19.5, -11.5, -30, prof)
+        outer = [(19.5, 40), (20.5, 46 if s > 0 else 41), (21.5, 44), (22.5, 50 if s > 0 else 47), (23.5, 42)]
+        prof = sorted([(sgn(y), z) for y, z in outer])
+        slab(m, -18, -12, -30, prof)
+
+    # ---- the armrests: heavy stone with lancet arches in their sides
+    for s in (1, -1):
+        a0, a1 = (11.5, 19.0) if s > 0 else (-19.0, -11.5)
+        m.box(-12, 12, a0, a1, -26, 1.0)
+        top = [(a0 - 0.5, 3.6), ((a0 + a1) / 2, 4.6), (a1 + 0.5, 3.4)]
+        slab(m, -12, 14.5, 1.0, top)                                     # the capstone
+        m.box(9, 14, a0 - 0.6, a1 + 0.6, -26, -18)                       # a heavy foot
+        yo = a1 if s > 0 else a0
+        side = lambda p, yo=yo: np.array([p[0], yo, p[1]])
+        ridge(m, pointed_arch(3.0, -6.0, -24.0, 6), lambda p, yo=yo, s=s: np.array([0.0 + p[0], yo, p[1]]),
+              (0, s, 0), 0.6, 0.9)
+        ridge(m, pointed_arch(2.0, -10.0, -24.0, 5), lambda p, yo=yo, s=s: np.array([-8.0 + p[0], yo, p[1]]),
+              (0, s, 0), 0.6, 0.8)
+        ridge(m, pointed_arch(1.8, -9.0, -24.0, 5), lambda p, a0=a0, a1=a1: np.array([12.0, (a0 + a1) / 2 + p[0], p[1]]),
+              (1, 0, 0), 0.5, 0.7)
+        rock(m, (2.0 + rng.uniform(-4, 6), (a0 + a1) / 2, 5.5), (2.2, 2.0, 1.6), rng)   # broken pieces on top
+
+    # ---- rubble heaped round its foot, thicker at the back corners and beside the steps
+    spots = []
+    for _ in range(46):
+        side = rng.integers(0, 4)
+        if side == 0:      # behind
+            spots.append((rng.uniform(-26, -18), rng.uniform(-24, 24)))
+        elif side == 1:    # left
+            spots.append((rng.uniform(-22, 26), rng.uniform(19, 27)))
+        elif side == 2:    # right
+            spots.append((rng.uniform(-22, 26), rng.uniform(-27, -19)))
+        else:              # in front, beside the steps
+            spots.append((rng.uniform(26, 33), rng.choice([-1, 1]) * rng.uniform(10.5, 22)))
+    for x, y in spots:
+        big = rng.uniform(1.4, 4.2)
+        corner = 1.0 + 0.8 * (x < -16 and abs(y) > 14)
+        rock(m, (x, y, -36 + big * 0.5), (big * corner, big * corner * rng.uniform(0.7, 1.2), big * rng.uniform(0.6, 1.3) * corner), rng)
+    for s in (1, -1):      # tall shards leaning against the back corners
+        rock(m, (-20, s * 21, -24), (3.5, 3.0, 9.0), rng)
+        rock(m, (-22, s * 15, -27), (3.0, 3.0, 6.0), rng)
+
     v = np.array(m.v)
     wj = np.zeros((len(v), NJ))
     wj[:, J["throne"]] = 1.0
@@ -691,16 +842,35 @@ def make_textures(game):
     tdir = os.path.join(game, "textures", "darkness")
     os.makedirs(tdir, exist_ok=True)
 
-    # dark basalt: near-black blue-grey, mottled, with fine pale specks and a few cracks
+    # the throne's stone, after the user's design: dark charcoal rock, mottled, broken by a
+    # network of cracks (dark in the crack, a pale chipped lip along one side), with pale specks
     n = 256
     base = periodic_noise(n, 4, 5, rng)
     fine = periodic_noise(n, 32, 2, rng)
-    crack = np.abs(periodic_noise(n, 6, 4, rng) - 0.5)
-    crack = np.clip(1 - crack / 0.018, 0, 1) * (periodic_noise(n, 3, 2, rng) > 0.5)
-    speck = (rng.random((n, n)) > 0.993) * rng.random((n, n))
-    v = 0.055 + 0.06 * base + 0.02 * fine - 0.035 * crack + 0.12 * speck
-    col = np.dstack([v * 0.92, v * 0.95, v * 1.12])
-    Image.fromarray((np.clip(col, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8), "RGB").save(
+    yy, xx = np.mgrid[0:n, 0:n] / n
+    cells = 6
+    pts = rng.random((cells, cells, 2))
+    f1 = np.full((n, n), 9.0)
+    f2 = np.full((n, n), 9.0)
+    wx = (periodic_noise(n, 8, 3, rng) - 0.5) * 0.25          # bend the cracks
+    wy = (periodic_noise(n, 8, 3, rng) - 0.5) * 0.25
+    gx = ((xx + wx) % 1.0) * cells
+    gy = ((yy + wy) % 1.0) * cells
+    ix, iy = np.floor(gx).astype(int), np.floor(gy).astype(int)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            cx, cy = ix + dx, iy + dy
+            p_ = pts[cy % cells, cx % cells]
+            d = np.sqrt((cx + p_[..., 0] - gx) ** 2 + (cy + p_[..., 1] - gy) ** 2)
+            f2 = np.where(d < f1, f1, np.minimum(f2, d))
+            f1 = np.minimum(f1, d)
+    edge = (f2 - f1) * n / cells                                  # distance to a crack, in pixels
+    crack = np.exp(-(edge / 1.3) ** 2)
+    lip = np.exp(-((edge - 2.5) / 1.6) ** 2) * (periodic_noise(n, 16, 2, rng) > 0.45)
+    speck = (rng.random((n, n)) > 0.992) * rng.random((n, n))
+    v = 0.15 + 0.07 * base + 0.035 * fine - 0.11 * crack + 0.07 * lip + 0.14 * speck
+    col = np.dstack([v * 0.97, v * 0.98, v * 1.05])
+    Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8), "RGB").save(
         os.path.join(tdir, "throne_stone.png"))
 
     # a puff of mist: a soft, ragged round blob in white (the particles tint it)
@@ -757,7 +927,8 @@ def main(game):
         p = pose()
         p["T_throne"], p["throne"] = seated_throne(t)
         return p
-    write_iqm(os.path.join(mdir, "throne.iqm"), [throne],
+    empty = ("throne", "darkness/throne_empty", tv, tf, tn, tuv, tw)
+    write_iqm(os.path.join(mdir, "throne.iqm"), [empty],
               [("float", frames_of(throne_float, 60), 20, True)], joints_used=1)
     make_textures(game)
 
