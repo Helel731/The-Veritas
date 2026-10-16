@@ -1,6 +1,8 @@
 // The Veritas - The Darkness: the watcher in space (models/darkness/*.iqm).
 // Programs (GLSL) in ../glsl/:
-//   darkness_mist   the body of dark mist: a core and two soft layers of mist around it
+//   darkness_mist   the body of living shadow, churning like a thunderstorm: a core and
+//                   two soft layers around it, lit from inside by flickers of lightning
+//   darkness_wisps  the wisps of shadow curling off it, writhing in the storm
 //   darkness_eyes   the glowing yellow eyes
 // The throne is a placeholder of dark stone (textures/darkness/throne_stone.png, made by
 // tools/make_darkness.py); it will be replaced by the user's own design.
@@ -21,6 +23,17 @@ darkness/body
 	}
 	{
 		program darkness_mist#SHELL=3.8
+		map $whiteimage
+		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
+	}
+}
+
+// ---- the wisps: tattered ribbons of shadow, whipping about ----
+darkness/wisps
+{
+	cull none
+	{
+		program darkness_wisps
 		map $whiteimage
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
 	}
