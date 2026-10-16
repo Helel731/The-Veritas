@@ -75,3 +75,22 @@ darkness/throne_empty
 		map textures/darkness/throne_stone.png
 	}
 }
+
+// the broken pieces of the throne floating around it (they drift, turn and sway)
+darkness/debris
+{
+	cull none
+	{
+		program darkness_throne#DEBRIS
+		map textures/darkness/throne_stone.png
+	}
+}
+
+darkness/debris_empty
+{
+	cull none
+	{
+		program darkness_throne#DEBRIS#EMPTY
+		map textures/darkness/throne_stone.png
+	}
+}

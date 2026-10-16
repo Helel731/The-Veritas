@@ -11,7 +11,11 @@
 //   - while The Darkness sits on it: the golden glow of its eyes on the stone nearby, and
 //     the flicker of the lightning inside it (the same timing as glsl/darkness_mist.glsl)
 //     lighting the faces turned towards it.
-//   EMPTY  the throne left standing on its own (no eyes, no lightning).
+//   EMPTY   the throne left standing on its own (no eyes, no lightning).
+//   DEBRIS  the broken pieces floating around the throne: each one rises and sinks, turns
+//           slowly about itself and sways a little round the throne, on its own rhythm
+//           (its centre and rhythm are packed into its texture coordinates by
+//           tools/make_darkness.py; the stone texture is then laid on by its own position).
 
 varying vec2 tc;
 varying vec3 bind;
@@ -24,12 +28,48 @@ float hash11(float n)
 
 #ifdef VERTEX_SHADER
 #include "sys/skeletal.h"
+vec3 turn(vec3 v, vec3 ax, float a)
+{
+	return v * cos(a) + cross(ax, v) * sin(a) + ax * dot(ax, v) * (1.0 - cos(a));
+}
+
 void main()
 {
 	vec3 w, n, s, t;
 	gl_Position = skeletaltransform_wnst(w, n, s, t);
 	tc = v_texcoord;
 	bind = v_position.xyz;
+#ifdef DEBRIS
+	float tm = e_time;
+	vec3 c = vec3(floor(v_texcoord.x) / 8.0 - 64.0, floor(v_texcoord.y) / 8.0 - 64.0,
+	              fract(v_texcoord.x) * 128.0 - 64.0);
+	c += w - v_position.xyz;                                      // its centre, moving with the throne
+	float ph = fract(v_texcoord.y) * 6.2831;
+	// the stone texture, laid on by the chunk's own faces (as on the throne)
+	vec3 an = abs(v_normal);
+	vec3 p0 = v_position.xyz - c + (w - v_position.xyz);
+	if (an.z >= an.x && an.z >= an.y)
+		tc = vec2(p0.x, -p0.y) / 48.0;
+	else if (an.x >= an.y)
+		tc = vec2(p0.y, -p0.z) / 48.0;
+	else
+		tc = vec2(p0.x, -p0.z) / 48.0;
+	tc += fract(v_texcoord) * 3.0;
+	// turning slowly about itself
+	vec3 ax = normalize(vec3(sin(ph * 3.1), cos(ph * 1.7), sin(ph * 2.3) + 0.3));
+	float a = tm * (0.12 + 0.25 * fract(ph * 7.0)) + ph;
+	w = c + turn(w - c, ax, a);
+	n = turn(n, ax, a);
+	// rising and sinking
+	w.z += sin(tm * 0.45 + ph) * 3.5 + sin(tm * 0.21 + ph * 2.0) * 2.0;
+	// swaying a little round the throne
+	float sway = sin(tm * 0.12 + ph * 2.0) * 0.12;
+	vec2 r = w.xy - vec2(-4.0, 0.0);
+	w.xy = vec2(-4.0, 0.0) + vec2(r.x * cos(sway) - r.y * sin(sway), r.x * sin(sway) + r.y * cos(sway));
+	n.xy = vec2(n.x * cos(sway) - n.y * sin(sway), n.x * sin(sway) + n.y * cos(sway));
+	gl_Position = m_modelviewprojection * vec4(w, 1.0);
+	bind = w;
+#endif
 	mnorm = n;
 }
 #endif

@@ -662,30 +662,71 @@ def build_throne(seed=1313):
               (1, 0, 0), 0.5, 0.7)
         rock(m, (2.0 + rng.uniform(-4, 6), (a0 + a1) / 2, 5.5), (2.2, 2.0, 1.6), rng)   # broken pieces on top
 
-    # ---- rubble heaped round its foot, thicker at the back corners and beside the steps
+    # ---- rubble heaped against its foot: every chunk rests on the dais or leans on the throne
     spots = []
-    for _ in range(46):
+    for _ in range(34):
         side = rng.integers(0, 4)
-        if side == 0:      # behind
-            spots.append((rng.uniform(-26, -18), rng.uniform(-24, 24)))
-        elif side == 1:    # left
-            spots.append((rng.uniform(-22, 26), rng.uniform(19, 27)))
-        elif side == 2:    # right
-            spots.append((rng.uniform(-22, 26), rng.uniform(-27, -19)))
-        else:              # in front, beside the steps
-            spots.append((rng.uniform(26, 33), rng.choice([-1, 1]) * rng.uniform(10.5, 22)))
+        if side == 0:      # against the back
+            spots.append((rng.uniform(-24, -20), rng.uniform(-22, 22)))
+        elif side == 1:    # along the left
+            spots.append((rng.uniform(-20, 12), rng.uniform(21, 24)))
+        elif side == 2:    # along the right
+            spots.append((rng.uniform(-20, 12), rng.uniform(-24, -21)))
+        else:              # beside the steps
+            spots.append((rng.uniform(24, 28), rng.choice([-1, 1]) * rng.uniform(11, 17)))
     for x, y in spots:
-        big = rng.uniform(1.4, 4.2)
-        corner = 1.0 + 0.8 * (x < -16 and abs(y) > 14)
-        rock(m, (x, y, -36 + big * 0.5), (big * corner, big * corner * rng.uniform(0.7, 1.2), big * rng.uniform(0.6, 1.3) * corner), rng)
+        big = rng.uniform(1.6, 3.8)
+        corner = 1.0 + 0.7 * (x < -18 and abs(y) > 15)
+        rock(m, (x, y, -36 + big * 0.6), (big * corner, big * corner * rng.uniform(0.7, 1.2), big * rng.uniform(0.6, 1.3) * corner), rng)
     for s in (1, -1):      # tall shards leaning against the back corners
-        rock(m, (-20, s * 21, -24), (3.5, 3.0, 9.0), rng)
-        rock(m, (-22, s * 15, -27), (3.0, 3.0, 6.0), rng)
+        rock(m, (-20, s * 20.5, -24), (3.5, 3.0, 9.0), rng)
+        rock(m, (-21.5, s * 15, -27), (3.0, 3.0, 6.0), rng)
 
     v = np.array(m.v)
     wj = np.zeros((len(v), NJ))
     wj[:, J["throne"]] = 1.0
     return v, np.array(m.f), np.array(m.n), np.array(m.uv), wj
+
+
+def build_debris(seed=4242, count=34):
+    """Broken pieces of the throne floating around it: chunks of the same dark stone, from
+    pebbles to slabs, hanging in space at every height around it, a few beneath it. The shader
+    (darkness_throne #DEBRIS) makes each one drift: rising and sinking, turning slowly, and
+    swaying a little round the throne, each on its own rhythm.
+    Each chunk's centre and its rhythm are packed into its texture coordinates, so the shader
+    can turn it about itself: s = whole number (x + 64) * 8, plus (z + 64) / 128 as its
+    fraction; t = whole number (y + 64) * 8, plus the rhythm (0..1) as its fraction. The
+    shader works out the stone texture's coordinates itself."""
+    rng = np.random.default_rng(seed)
+    V, F, N, UV, C = [], [], [], [], []
+    placed = []
+    tries = 0
+    while len(placed) < count and tries < 2000:
+        tries += 1
+        ang = rng.uniform(0, 2 * math.pi)
+        rad = rng.uniform(31, 48)
+        cx, cy = -4 + math.cos(ang) * rad, math.sin(ang) * rad * 0.95
+        cz = rng.choice([rng.uniform(-52, -20), rng.uniform(-20, 20), rng.uniform(20, 44)], p=[0.4, 0.4, 0.2])
+        if cx > 18 and abs(cy) < 22 and cz < -20:
+            continue                                  # keep clear of the steps
+        big = rng.uniform(2.0, 5.0) if rng.random() > 0.18 else rng.uniform(6.0, 9.0)
+        c = np.array([cx, cy, cz])
+        if any(np.linalg.norm(c - q) < (big + r) * 1.3 for q, r in placed):
+            continue
+        placed.append((c, big))
+    for c, big in placed:
+        m = Mesh()
+        rock(m, c, (big, big * rng.uniform(0.6, 1.1), big * rng.uniform(0.5, 1.0)), rng)
+        base = sum(len(v) for v in V)
+        V.append(np.array(m.v)); F.append(np.array(m.f) + base); N.append(np.array(m.n))
+        packed = (np.floor((c[0] + 64.0) * 8.0) + min((c[2] + 64.0) / 128.0, 0.999),
+                  np.floor((c[1] + 64.0) * 8.0) + rng.uniform(0.0, 0.999))
+        UV.append(np.tile(packed, (len(m.v), 1)))
+        C.append(np.ones((len(m.v), 4)))
+    V, F, N, UV, C = (np.concatenate(x) for x in (V, F, N, UV, C))
+    wj = np.zeros((len(V), NJ))
+    wj[:, J["throne"]] = 1.0
+    return V, F, N, UV, wj, C
 
 
 # ------------------------------------------------------------------ IQM writer
@@ -705,7 +746,10 @@ def write_iqm(path, meshes, anims, joints_used=NJ):
     pos, nrm, uv, bi, bw, tris, mesh_rec = [], [], [], [], [], [], []
     vbase = 0
     tbase = 0
-    for name, mat, v, f, n, t, wj in meshes:
+    cols = []
+    for mesh in meshes:
+        name, mat, v, f, n, t, wj = mesh[:7]
+        cols.append(mesh[7] if len(mesh) > 7 else np.ones((len(v), 4)))
         idx, ww = top4(wj[:, :joints_used])
         pos.append(v.astype(np.float32))
         nrm.append(n.astype(np.float32))
@@ -757,12 +801,13 @@ def write_iqm(path, meshes, anims, joints_used=NJ):
     off = hdr_size
     ofs_text = off; off += len(text)
     ofs_meshes = off; off += 24 * len(mesh_rec)
-    ofs_va = off; off += 20 * 5
+    ofs_va = off; off += 20 * 6
     ofs_pos = off; off += nv * 12
     ofs_uv = off; off += nv * 8
     ofs_nrm = off; off += nv * 12
     ofs_bi = off; off += nv * 4
     ofs_bw = off; off += nv * 4
+    ofs_col = off; off += nv * 4
     ofs_tri = off; off += nt * 12
     ofs_joints = off; off += 48 * joints_used
     ofs_poses = off; off += 88 * joints_used
@@ -777,7 +822,7 @@ def write_iqm(path, meshes, anims, joints_used=NJ):
     struct.pack_into("<16s27I", b, 0, b"INTERQUAKEMODEL\0", 2, size, 0,
                      len(text), ofs_text,
                      len(mesh_rec), ofs_meshes,
-                     5, nv, ofs_va,
+                     6, nv, ofs_va,
                      nt, ofs_tri, 0,
                      joints_used, ofs_joints,
                      joints_used, ofs_poses,
@@ -788,7 +833,7 @@ def write_iqm(path, meshes, anims, joints_used=NJ):
     for i, m in enumerate(mesh_rec):
         struct.pack_into("<6I", b, ofs_meshes + 24 * i, *m)
     va = [(0, 0, 7, 3, ofs_pos), (1, 0, 7, 2, ofs_uv), (2, 0, 7, 3, ofs_nrm),
-          (4, 0, 1, 4, ofs_bi), (5, 0, 1, 4, ofs_bw)]
+          (4, 0, 1, 4, ofs_bi), (5, 0, 1, 4, ofs_bw), (6, 0, 1, 4, ofs_col)]
     for i, r in enumerate(va):
         struct.pack_into("<5I", b, ofs_va + 20 * i, *r)
     b[ofs_pos:ofs_pos + nv * 12] = pos.astype("<f4").tobytes()
@@ -796,6 +841,7 @@ def write_iqm(path, meshes, anims, joints_used=NJ):
     b[ofs_nrm:ofs_nrm + nv * 12] = nrm.astype("<f4").tobytes()
     b[ofs_bi:ofs_bi + nv * 4] = bi.astype(np.uint8).tobytes()
     b[ofs_bw:ofs_bw + nv * 4] = bw.astype(np.uint8).tobytes()
+    b[ofs_col:ofs_col + nv * 4] = np.clip(np.round(np.concatenate(cols) * 255), 0, 255).astype(np.uint8).tobytes()
     b[ofs_tri:ofs_tri + nt * 12] = tris.astype("<u4").tobytes()
     for j in range(joints_used):
         name, par, _ = JOINTS[j]
@@ -901,6 +947,9 @@ def main(game):
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
     throne = ("throne", "darkness/throne", tv, tf, tn, tuv, tw)
     storm = ("storm", "darkness/storm", sv, sf, sn, suv, sw)
+    dv, df, dn, duv, dw, dc = build_debris()
+    debris = ("debris", "darkness/debris", dv, df, dn, duv, dw, dc)
+    debris_empty = ("debris", "darkness/debris_empty", dv, df, dn, duv, dw, dc)
 
     def sit(t):
         return seated(head_twist=12 * math.sin(t * 2 * math.pi), breathe=math.sin(t * 4 * math.pi))
@@ -914,7 +963,7 @@ def main(game):
     stand_up = [keyed(stand, i / 29) for i in range(30)]
     sit_down = list(reversed(stand_up))
 
-    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, body, storm, eyes],
+    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body, storm, eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
     write_iqm(os.path.join(mdir, "darkness.iqm"), [body, storm, eyes],
@@ -928,7 +977,7 @@ def main(game):
         p["T_throne"], p["throne"] = seated_throne(t)
         return p
     empty = ("throne", "darkness/throne_empty", tv, tf, tn, tuv, tw)
-    write_iqm(os.path.join(mdir, "throne.iqm"), [empty],
+    write_iqm(os.path.join(mdir, "throne.iqm"), [empty, debris_empty],
               [("float", frames_of(throne_float, 60), 20, True)], joints_used=1)
     make_textures(game)
 
