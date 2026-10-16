@@ -1,4 +1,4 @@
-# The Veritas: FTEQW edition, Checkpoint 3.8 (The Darkness and his throne)
+# The Veritas: FTEQW edition, Checkpoint 3.8.1 (The Darkness and his throne)
 
 Checkpoint 3 adds **The Darkness**, your own alter ego, watching the arena from a throne in space (see below). Checkpoint 2 brought the Gloomwood look, red sand, old glass, bark, water, the nebula sky and the marble obelisk.
 
@@ -123,7 +123,7 @@ The Darkness is a humanoid apparition of dark mist with glowing yellow eyes: the
 - **To host:** type `map luxarena`. Friends on your network type `connect <your IP address>` in their console. Open UDP port 27500 for players over the internet.
 - **For a dedicated server:** run `fteqw64.exe -dedicated +map luxarena`.
 
-**Controls:** the usual Quake keys (WASD, mouse, Space to jump).
+**Controls:** the usual Quake keys (WASD, mouse, Space to jump; the console opens with ~, F1 or Shift+Esc). They are set at every start by `veritas/binds.cfg`; edit that file to change a key.
 
 **The camera:** this build uses FTEQW's built-in third-person camera (`chase_active 1`). FTEQW only allows that camera when the server permits cheats, so `default.cfg` sets `sv_cheats 1` for now. The Veritas's own third-person camera, written in client-side QuakeC, comes in the next milestone and removes the need for it.
 
