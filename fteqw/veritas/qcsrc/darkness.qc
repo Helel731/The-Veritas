@@ -115,6 +115,7 @@ float PFLAGS_FULLDYNAMIC = 128;
 
 void() DkNothing = {};
 void() DkThroneRiseThink;
+void() HuginnVanish;        // Huginn, the Dark Crow (defined further down)
 
 float dk_mist;             // the particle effect "darkness.mist"
 float dk_vanish;           // "darkness.vanish": the throne dissolving into / rising from shadow
@@ -392,6 +393,7 @@ void() DkStandUp =
 {
 	local entity t;
 	local float s;
+	HuginnVanish ();                 // the crow leaves (cleanly, before the model swaps away)
 	s = self.scale;
 	self.dk_yaw = self.angles_y;
 
@@ -503,10 +505,21 @@ void() DkSitDown =
 // Darkness sits again, he appears once more at his usual spot. Every minute and a half he
 // beats his wings once. He is a separate entity, so everyone in the session sees him.
 
-// A small puff of mist at Huginn's place (smaller than the throne's burst).
-void(vector org) HuginnPoof =
+// Huginn's perch, in world space (his own .origin is a local offset now that he is attached
+// to the throne, so it cannot be used as a world position for the mist puff).
+vector() HuginnSpot =
 {
-	pointparticles (dk_crowpoof, org, '0 0 0', 1);
+	makevectors (self.angles_y * '0 1 0');     // the throne's facing, kept level
+	return self.origin
+	     + v_forward * (DK_CROW_OFS_x * self.scale)
+	     - v_right   * (DK_CROW_OFS_y * self.scale)
+	     + v_up      * (DK_CROW_OFS_z * self.scale);
+};
+
+// A small puff of mist at Huginn's place (smaller than the throne's burst).
+void() HuginnPoof =
+{
+	pointparticles (dk_crowpoof, HuginnSpot (), '0 0 0', 1);
 };
 
 // Huginn bursts into a small puff of mist and is gone.
@@ -514,7 +527,7 @@ void() HuginnVanish =
 {
 	if (!self.dk_crow)
 		return;
-	HuginnPoof (self.dk_crow.origin);
+	HuginnPoof ();
 	remove (self.dk_crow);
 	self.dk_crow = world;
 };
@@ -540,7 +553,7 @@ void() HuginnAppear =
 	setorigin (c, DK_CROW_OFS);
 	c.angles = '0 0 0';
 	self.dk_crow = c;
-	HuginnPoof (self.origin + DK_CROW_OFS);
+	HuginnPoof ();
 	self.hu_flap_next = time + HU_FLAP_GAP;
 };
 
