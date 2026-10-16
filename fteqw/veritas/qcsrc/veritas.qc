@@ -1,6 +1,8 @@
 /*
  * The Veritas - game code for FTEQW (QuakeC, server side).
- * Licence: GPL-2 (built on LibreQuake's defs.qc, which is GPL-2).
+ * Copyright (c) 2026 The Veritas (Helel731). All rights reserved.
+ * This file is our own code. It no longer uses LibreQuake's GPL-2 defs.qc: the engine's own
+ * generated definitions (csqc/fteextensions.qc) and our veritas_defs.qc provide what it needs.
  *
  * Milestone 1: the Lux Arena as a two-team multiplayer map.
  *   - players are shared out between two teams as they join;
@@ -149,14 +151,14 @@ entity(float t) PickSpawn =
 
 void() ClientConnect =
 {
-	bprint (PRINT_HIGH, self.netname);
-	bprint (PRINT_HIGH, " entered the Lux Arena\n");
+	bprint (self.netname);
+	bprint (" entered the Lux Arena\n");
 };
 
 void() ClientDisconnect =
 {
-	bprint (PRINT_HIGH, self.netname);
-	bprint (PRINT_HIGH, " left the Lux Arena\n");
+	bprint (self.netname);
+	bprint (" left the Lux Arena\n");
 	DarknessDisconnect (TRUE);
 	self.pugil_team = 0;
 	self.solid = SOLID_NOT;   // no longer blocks a spawn point (see SpawnTaken)
@@ -287,21 +289,21 @@ void() DebugTraceAhead =
 	dir_z = 0;
 	dir = normalize (dir);
 	tracebox (self.origin, self.mins, self.maxs, self.origin + dir * 16, FALSE, self);
-	sprint (self, PRINT_HIGH, "TRACE origin ");
-	sprint (self, PRINT_HIGH, vtos (self.origin));
-	sprint (self, PRINT_HIGH, " frac ");
-	sprint (self, PRINT_HIGH, ftos (trace_fraction));
-	sprint (self, PRINT_HIGH, " startsolid ");
-	sprint (self, PRINT_HIGH, ftos (trace_startsolid));
-	sprint (self, PRINT_HIGH, " allsolid ");
-	sprint (self, PRINT_HIGH, ftos (trace_allsolid));
-	sprint (self, PRINT_HIGH, " normal ");
-	sprint (self, PRINT_HIGH, vtos (trace_plane_normal));
-	sprint (self, PRINT_HIGH, " ent ");
-	sprint (self, PRINT_HIGH, trace_ent.classname);
-	sprint (self, PRINT_HIGH, " flags ");
-	sprint (self, PRINT_HIGH, ftos (self.flags));
-	sprint (self, PRINT_HIGH, " movetype ");
-	sprint (self, PRINT_HIGH, ftos (self.movetype));
-	sprint (self, PRINT_HIGH, "\n");
+	sprint (self, "TRACE origin ");
+	sprint (self, vtos (self.origin));
+	sprint (self, " frac ");
+	sprint (self, ftos (trace_fraction));
+	sprint (self, " startsolid ");
+	sprint (self, ftos (trace_startsolid));
+	sprint (self, " allsolid ");
+	sprint (self, ftos (trace_allsolid));
+	sprint (self, " normal ");
+	sprint (self, vtos (trace_plane_normal));
+	sprint (self, " ent ");
+	sprint (self, trace_ent.classname);
+	sprint (self, " flags ");
+	sprint (self, ftos (self.flags));
+	sprint (self, " movetype ");
+	sprint (self, ftos (self.movetype));
+	sprint (self, "\n");
 };

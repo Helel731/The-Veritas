@@ -1,6 +1,6 @@
 /*
  * The Veritas - client-side game code (CSQC) for The Darkness.
- * Licence: GPL-2.
+ * Copyright (c) 2026 The Veritas (Helel731). All rights reserved. Our own code.
  *
  * This runs on every player's computer, but does something only on the Author's own copy of
  * the game, the one whose private settings set the cvar darkness_key:

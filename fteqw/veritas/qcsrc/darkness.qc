@@ -1,6 +1,6 @@
 /*
  * The Veritas - The Darkness: the watcher in space (QuakeC, server side).
- * Licence: GPL-2.
+ * Copyright (c) 2026 The Veritas (Helel731). All rights reserved. Our own code.
  *
  * The Darkness is the user's own alter ego: a humanoid apparition of dark mist with glowing
  * yellow eyes, sitting on a throne of dark stone that floats in space outside the Lux
@@ -78,20 +78,10 @@ float PFLAGS_NOSHADOW = 1;
 float PFLAGS_FULLDYNAMIC = 128;
 
 // engine extensions used here (FTEQW)
-string(entity e, string key) infokey = #80;
-string(string s) cvar_string = #448;
-float(string effectname) particleeffectnum = #335;
-void(float effectnum, vector org, optional vector dir, optional float count) pointparticles = #337;
-string(string digest, string data, ...) digest_hex = #639;
-string(string s, ...) strzone = #118;
-void(string s) strunzone = #119;
-string(string s1, optional string s2, optional string s3, optional string s4) strcat = #115;
-float(string s) tokenize_console = #514;
-string(float n) argv = #442;
-void(entity e, string s) clientcommand = #440;
-string(string info, string key) infoget = #227;   // read a key from an info string (e.g. userinfo)
-void(entity player) dropclient = #453;             // disconnect a player
-float maxclients;                                  // how many client slots the server has
+// The engine builtins and globals used below (infokey, cvar_string, particleeffectnum,
+// pointparticles, digest_hex, strzone, strunzone, strcat, tokenize_console, argv,
+// clientcommand, infoget, dropclient, maxplayers, ...) are all declared in the engine's own
+// generated definitions (csqc/fteextensions.qc), included ahead of this file by progs.src.
 .float emiteffectnum;      // a particle effect the entity gives off all the time
 .vector color;             // colour of the entity's own light (light_lev = its radius)
 .float pflags;
@@ -197,7 +187,7 @@ string(string addr, string uinfo, string features) SV_CheckRejectConnection =
 		return "";
 	if (infoget (uinfo, "_darkness") == "1")
 		return "";
-	if (DkClientCount () >= maxclients - 1)
+	if (DkClientCount () >= cvar ("maxplayers") - 1)
 		return "The Lux Arena is full.\n";
 	return "";
 };
@@ -210,7 +200,7 @@ float() DkDropImpostor =
 {
 	if (cvar_string ("darkness_key") == "" || infokey (self, "_darkness") != "1")
 		return FALSE;
-	sprint (self, PRINT_HIGH, "The Darkness does not answer to you.\n");
+	sprint (self, "The Darkness does not answer to you.\n");
 	dropclient (self);
 	return TRUE;
 };
@@ -223,7 +213,7 @@ float() DarknessJoin =
 	{
 		if (DkTaken (self))
 		{
-			sprint (self, PRINT_HIGH, "The Darkness is already watching this session.\n");
+			sprint (self, "The Darkness is already watching this session.\n");
 			return FALSE;
 		}
 		DarknessSpawn ();
@@ -235,13 +225,13 @@ float() DarknessJoin =
 		return FALSE;
 	if (cvar_string ("darkness_key") == "")
 	{
-		sprint (self, PRINT_HIGH, "This session holds no place for The Darkness.\n");
+		sprint (self, "This session holds no place for The Darkness.\n");
 		self.dk_refused = TRUE;
 		return FALSE;
 	}
 	if (DkTaken (self))
 	{
-		sprint (self, PRINT_HIGH, "The Darkness is already watching this session.\n");
+		sprint (self, "The Darkness is already watching this session.\n");
 		return FALSE;
 	}
 
@@ -286,7 +276,7 @@ void(string command) SV_ParseClientCommand =
 		self.dk_verified = TRUE;
 		if (DkTaken (self))
 		{
-			sprint (self, PRINT_HIGH, "The Darkness is already watching this session.\n");
+			sprint (self, "The Darkness is already watching this session.\n");
 			self.dk_verified = FALSE;
 			self.dk_refused = TRUE;
 		}
@@ -297,7 +287,7 @@ void(string command) SV_ParseClientCommand =
 		DkClearNonce ();
 		if (DkDropImpostor ())    // official server: free the reserved slot
 			return;
-		sprint (self, PRINT_HIGH, "The Darkness does not answer to you.\n");
+		sprint (self, "The Darkness does not answer to you.\n");
 		PutClientInServer ();
 		return;
 	}
@@ -315,7 +305,7 @@ void() DarknessPendingThink =
 	DkClearNonce ();
 	if (DkDropImpostor ())    // official server: free the reserved slot
 		return;
-	sprint (self, PRINT_HIGH, "No answer from the Darkness's key: you join as a Pugil.\n");
+	sprint (self, "No answer from the Darkness's key: you join as a Pugil.\n");
 	PutClientInServer ();
 };
 
@@ -377,7 +367,7 @@ void() DarknessSpawn =
 	// client-side code, which also puts them back when the player stops being The Darkness
 	stuffcmd (self, "dk_role darkness\n");
 	centerprint (self, "You are The Darkness.\n\nWatch from your throne.\nR: stand up / sit down / call the throne\nSPACE, E: rise   C, CTRL: sink");
-	bprint (PRINT_HIGH, "The Darkness is watching.\n");
+	bprint ("The Darkness is watching.\n");
 };
 
 // R pressed while seated: the throne stays where it is, The Darkness rises from it.
@@ -581,5 +571,5 @@ void(float left) DarknessDisconnect =
 	self.modelindex = 0;
 	if (!left)
 		stuffcmd (self, "dk_role pugil\n");     // the Pugil's camera and keys back
-	bprint (PRINT_HIGH, "The Darkness has gone.\n");
+	bprint ("The Darkness has gone.\n");
 };

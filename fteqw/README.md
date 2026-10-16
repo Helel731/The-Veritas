@@ -130,4 +130,4 @@ The generator and the tools are in `tools/`:
 ## Licences
 
 - **Textures and models:** LibreQuake, BSD 3-clause; see `veritas/LIBREQUAKE_LICENSE.txt` and `veritas/TEXTURE_CREDITS.txt`. Keep these with the game.
-- **Game code:** the QuakeC in `veritas/qcsrc` is GPL-2, because it builds on LibreQuake's `defs.qc`. FTEQW itself is GPL-2. Your own map, art, story and design remain yours.
+- **Game code:** the QuakeC in `veritas/qcsrc` is the author's own (© 2026 The Veritas, all rights reserved); it builds on the engine's own generated definitions, not on LibreQuake's GPL `defs.qc`. The FTEQW engine itself is GPL-2 (its source is public), and LibreQuake's textures and assets keep their own licences. Your map, art, story and design remain yours.

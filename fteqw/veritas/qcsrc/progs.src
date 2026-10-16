@@ -1,6 +1,7 @@
 #pragma progs_dat "../progs.dat"
 #includelist
-defs.qc         // engine definitions, from LibreQuake (GPL-2)
-veritas.qc      // The Veritas game code
-darkness.qc     // The Darkness, the watcher in space
+csqc/fteextensions.qc   // the engine's own generated definitions (FTEQW, pr_dumpplatform)
+veritas_defs.qc         // our own extra Quake definitions (replaces LibreQuake's GPL defs.qc)
+veritas.qc              // The Veritas game code
+darkness.qc             // The Darkness, the watcher in space
 #endlist

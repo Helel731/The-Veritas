@@ -66,7 +66,7 @@ Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQ
 ## Architecture (FTEQW)
 
 - `fteqw/default.fmf` is the game manifest. It sets the base game `lq1` (LibreQuake) and the game directory `veritas`.
-- The game code is `veritas/qcsrc/veritas.qc`, built on LibreQuake's `defs.qc` via `progs.src`. It handles teams, spawns and respawning after falling off the island.
+- The game code is `veritas/qcsrc/veritas.qc`. It is built via `progs.src` on the engine's own generated definitions (`csqc/fteextensions.qc`, from FTEQW's `pr_dumpplatform`) plus our own `veritas_defs.qc` (the few standard Quake constants, fields and helpers our code uses). It no longer uses LibreQuake's GPL-2 `defs.qc`, so our QuakeC carries no copyleft. It handles teams, spawns and respawning after falling off the island.
 - **Shaders (all our own code; no assets from other games):** `veritas/scripts/veritas.shader` gives every surface an entry, and the GLSL programs are in `veritas/glsl/`:
   - `veritas_wall`: every solid surface, with baked vertex light, `GRIME=x`, `MOSS`, and `VOID` (the obelisk).
   - `veritas_relief`: surfaces with a `_norm` relief map (the sand, and the bark with `UPRIGHT`).
@@ -102,13 +102,14 @@ Don't commit them unzipped. Regenerate them, or update the zips.
 ## Licences
 
 - The textures come from LibreQuake (BSD 3-clause). Keep `LIBREQUAKE_LICENSE.txt` and `TEXTURE_CREDITS.txt` alongside them (in both `fteqw/veritas/` and `godot/textures/`).
-- The QuakeC game code is GPL-2.
+- **The QuakeC game code is our own** (`© 2026 The Veritas (Helel731), all rights reserved`), built on the engine's generated definitions and our `veritas_defs.qc`, not on LibreQuake's GPL `defs.qc`. So the game code need not be published.
+- Still not ours, and still carrying their own terms for a Steam release (get a person to review before selling): the **FTEQW engine** binary is GPL-2 (its source is public upstream at `fte-team/fteqw`, which satisfies it), LibreQuake **textures** are BSD-3 (keep the credit files), and LibreQuake **assets** the game loads — above all `progs/player.mdl` and anything from the `lq1` base — keep LibreQuake's own licence. `fteextensions.qc` is the engine's generated interface file, not LibreQuake source.
 
 ## Working with the user
 
 - **Every change goes to two places, always:** the GitHub repository `Helel731/The-Veritas` (commit and push) **and** the user's own game folder `D:\The Veritas_plus The Darkness` (the Author's copy, reached through the linked computer: copy the changed files into its `veritas\` folder). A downloadable zip plus plain setup steps only when the user asks for one.
 - **The Author's key never leaves the Author's copy (the user's standing command):** `darkness_key.cfg`, or any key value, must never be committed, pushed, zipped, printed in chat or written into any other file. Before every commit, check that no key is staged (`git diff --cached` for `darkness_key`). The user's own folder keeps its key untouched: never overwrite, move or delete `veritas\darkness_key.cfg` there. When the user enters their own copy, they enter as The Darkness; people playing the distributed version must not find any sign that the option exists.
-- **Steam release (the user's plan):** build the Steam copy from a clean folder of game files, never from the repository with its history or from the Author's folder (it holds the private files). Before release, advise on the remaining traces: the Darkness code and its messages are inside every `progs.dat`/`csprogs.dat`, and the QuakeC is GPL-2 through LibreQuake's `defs.qc`, so its source must be offered to players.
+- **Steam release (the user's plan):** build the Steam copy from a clean folder of game files, never from the repository with its history or from the Author's folder (it holds the private files). Before release, advise on the remaining traces: the Darkness code and its messages are inside every `progs.dat`/`csprogs.dat` (nobody can use the role without the key, but a careful reader could tell it exists). The QuakeC is now the author's own, so it need not be published; the engine and LibreQuake assets keep their own licences (see Licences).
 - **Testing:** don't run or test the game unless the user asks; they test it and report back. When they do ask for screenshots, FTEQW runs headless under `xvfb-run`, and `setpos` must stay inside the sky box (roughly x −17,000..19,000, y −17,500..18,500, z −19,000..13,000 units).
 - **Repository:** keep `Helel731/The-Veritas` in sync after every change.
 
