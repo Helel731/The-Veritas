@@ -184,6 +184,7 @@ float() DkClientCount =
 {
 	local entity e;
 	local float n;
+	n = 0;      // the engine does not clear a function's own numbers between calls
 	e = find (world, classname, "player");
 	while (e)
 	{
