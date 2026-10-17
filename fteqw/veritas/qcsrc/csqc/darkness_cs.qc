@@ -17,7 +17,7 @@
  * If the player left a session while being The Darkness, the normal settings come back the
  * next time the game connects anywhere (CSQC_Init).
  *
- * The engine still draws the game and the status bar itself: this code only adds commands.
+ * The view itself (the orbit camera and the small HUD) is drawn by camera_cs.qc.
  * Build: fteqcc -srcfile veritas/qcsrc/csqc/csprogs.src  (writes veritas/csprogs.dat)
  */
 
