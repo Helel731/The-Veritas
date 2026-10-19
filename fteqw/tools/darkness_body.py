@@ -18,7 +18,7 @@
 ##   5. Give him two small almond eyes lying in the face's own eye sockets; they glow by the
 ##      standard engine shading (an added golden colour).
 ##   6. Paint his skin texture onto the mesh's own layout (bake_skin), for the standard
-##      Quake-style model rendering: a lit, partly see-through skin, plus a faint inner glow.
+##      Quake-style model rendering: a lit, partly see-through skin.
 ##   7. Make the darkness that moves inside him (make_within): two seamless textures built
 ##      from LibreQuake's sky_galx and sky5_dismal, which the shader scrolls beneath the skin.
 import json
@@ -313,8 +313,7 @@ def bake_skin(v, f, uv, folder, res=1024):
     point's place on the body (so the pattern flows across the layout's seams):
       darkness_body.png       the skin: deep grey-violet shadow, mottled like slow smoke,
                               darker in thin cracks
-      darkness_body_glow.png  a faint violet light that seems to come from within, along
-                              those cracks and in the densest mist (added on top, unlit)"""
+    """
     pos = np.zeros((res, res, 3))
     have = np.zeros((res, res), dtype=bool)
     for tri in f:
@@ -357,8 +356,6 @@ def bake_skin(v, f, uv, folder, res=1024):
     crack = np.clip(1 - vein / 0.045, 0, 1) ** 2
     shade = 0.13 + 0.10 * (smoke - 0.5) * 2 + 0.03 * (grain - 0.5) * 2 - 0.05 * crack
     skin = np.stack([shade * 0.92, shade * 0.88, shade * 1.15], -1)
-    glow_amt = crack * 0.45 + np.clip((smoke - 0.62) / 0.2, 0, 1) * 0.15
-    glow = np.stack([glow_amt * 0.32, glow_amt * 0.20, glow_amt * 0.55], -1)
     # how solid the skin is: mostly solid, thinner along the cracks and where the mist is
     # densest, so the moving darkness inside him (make_within) shows through there
     solid = np.clip(0.85 - 0.6 * crack - 0.35 * np.clip((smoke - 0.55) / 0.25, 0, 1), 0.2, 0.9)

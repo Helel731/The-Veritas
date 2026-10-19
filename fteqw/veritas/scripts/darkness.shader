@@ -1,6 +1,6 @@
 // The Veritas - The Darkness: the watcher in space (models/darkness/*.iqm).
-// Standard engine shading only (no custom programs): the body wears its painted skin (lit, with
-// a faint inner glow added), the eyes glow by being added on top, and the throne uses its stone texture
+// Standard engine shading only (no custom programs): the body's skin is the moving darkness (lit),
+// the eyes glow by being added on top, and the throne uses its stone texture
 // (textures/darkness/throne_stone.png, made by tools/make_darkness.py).
 
 // ---- the body: his skin is the moving darkness itself ----
