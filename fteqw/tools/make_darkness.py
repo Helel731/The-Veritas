@@ -24,12 +24,12 @@ space. This tool builds everything the game needs for it:
 How it is built:
   - a skeleton of 19 joints (the throne, the body's root, pelvis, spine, chest, neck, head,
     and three joints in each arm and each leg);
-  - the body is one smooth surface: rounded limbs, chest, hips and an egg-shaped head are
-    melted together (a "signed distance field") and turned into triangles (marching cubes);
-    every point of the surface follows the joints closest to it, with soft blending where
-    limbs meet, so elbows and knees bend smoothly;
-  - the eyes are two small curved patches lying on the face; the shader draws the glowing
-    almond shapes and their halo on them;
+  - the body is a real human base mesh, "Human Base Mesh Male" by WillHenniker94 (CC-BY-4.0:
+    the credit in reference/base_mesh/CREDITS.txt must ship with the game). darkness_body.py
+    fits it to the skeleton: it scales it to his height, works out which joints each point of
+    the skin follows, and brings its arms and legs into the skeleton's resting pose;
+  - the eyes are two filled almonds set into the face's eye sockets, glowing golden;
+  (build_body() and build_eyes() below are the earlier smooth mist figure, kept for reference.)
   - the storm around it is a set of torn bands of cloud circling the body;
   - each animation is a list of poses (joint rotations), blended smoothly in time.
 The storm itself - churning inside the body, spilling out of it, swirling around it, with
@@ -63,11 +63,11 @@ JOINTS = [
     ("neck", 4, (0.0, 0.0, 24.0)),
     ("head", 5, (0.0, 0.0, 28.0)),
     ("l_arm", 4, (0.0, 8.6, 22.0)),      # shoulder
-    ("l_fore", 7, (0.0, 12.0, 8.0)),     # elbow
-    ("l_hand", 8, (0.5, 14.0, -4.5)),    # wrist
+    ("l_fore", 7, (0.0, 11.6, 9.6)),     # elbow (arms sized to the base mesh: 12.8 + 11.2)
+    ("l_hand", 8, (0.4, 13.4, -1.5)),    # wrist
     ("r_arm", 4, (0.0, -8.6, 22.0)),
-    ("r_fore", 10, (0.0, -12.0, 8.0)),
-    ("r_hand", 11, (0.5, -14.0, -4.5)),
+    ("r_fore", 10, (0.0, -11.6, 9.6)),
+    ("r_hand", 11, (0.4, -13.4, -1.5)),
     ("l_thigh", 2, (0.0, 4.4, -7.0)),    # hip
     ("l_shin", 13, (0.4, 4.8, -23.5)),   # knee
     ("l_foot", 14, (0.0, 5.0, -37.5)),   # ankle
@@ -158,8 +158,9 @@ def seated(head_twist=0.0, breathe=0.0):
         chest=rot(-1 - breathe),
         neck=rot(8),
         head=rot(7, twist=head_twist),
-        l_arm=limb(14, 8, side=1), l_fore=limb(70, -4, side=1), l_hand=limb(-25, side=1),
-        r_arm=limb(14, 8, side=-1), r_fore=limb(70, -4, side=-1), r_hand=limb(-25, side=-1),
+        # arms re-aimed for the base-mesh arm lengths, so the hands still rest on the armrests
+        l_arm=limb(24.8, 7.8, side=1), l_fore=limb(47.3, -2.4, side=1), l_hand=limb(-25, side=1),
+        r_arm=limb(24.8, 7.8, side=-1), r_fore=limb(47.3, -2.4, side=-1), r_hand=limb(-25, side=-1),
         l_thigh=limb(88, 4, side=1), l_shin=limb(-86, side=1), l_foot=rot(10),
         r_thigh=limb(88, 4, side=-1), r_shin=limb(-86, side=-1), r_foot=rot(10),
     )
@@ -938,10 +939,10 @@ def frames_of(fn, count):
 
 
 def main(game):
+    import darkness_body                     # the base-mesh body (it imports this file)
     mdir = os.path.join(game, "models", "darkness")
-    bv, bf, bn, bw = build_body()
-    buv = np.stack([bv[:, 1] / 48.0 + 0.5, -bv[:, 2] / 48.0], axis=-1)
-    ev, ef, en, euv, ew = build_eyes()
+    bv, bf, bn, buv, bw = darkness_body.build_body()
+    ev, ef, en, euv, ew = darkness_body.build_eyes(bv)
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)

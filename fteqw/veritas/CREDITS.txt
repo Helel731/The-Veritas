@@ -1,0 +1,10 @@
+The Veritas - credits
+
+The Darkness's body is based on "Human Base Mesh Male"
+(https://sketchfab.com/3d-models/human-base-mesh-male-7811b46b26cc41fdb7c32b48693d8af0)
+by WillHenniker94 (https://sketchfab.com/WillHenniker94),
+licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+It was reshaped and rigged for The Darkness.
+
+The base game is LibreQuake (BSD 3-clause); see LIBREQUAKE_LICENSE.txt.
+The FTEQW engine is GPL-2; its source is public at https://github.com/fte-team/fteqw.

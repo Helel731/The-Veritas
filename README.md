@@ -14,4 +14,4 @@ Everything removed with the arena (the generators, the map, its textures, the Go
 
 ## Licences
 
-LibreQuake, the base game, is BSD 3-clause (see `fteqw/veritas/LIBREQUAKE_LICENSE.txt`). The QuakeC game code is the author's own (© 2026 The Veritas, all rights reserved). The FTEQW engine is GPL-2. The world, story and design of The Veritas are the author's own.
+LibreQuake, the base game, is BSD 3-clause (see `fteqw/veritas/LIBREQUAKE_LICENSE.txt`). The Darkness's body is based on "Human Base Mesh Male" by WillHenniker94 (CC-BY-4.0; the credit in `fteqw/veritas/CREDITS.txt` must ship with the game). The QuakeC game code is the author's own (© 2026 The Veritas, all rights reserved). The FTEQW engine is GPL-2. The world, story and design of The Veritas are the author's own.

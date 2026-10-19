@@ -1,0 +1,16 @@
+The Darkness is built on top of a third-party human base mesh.
+
+This work is based on "Human Base Mesh Male"
+(https://sketchfab.com/3d-models/human-base-mesh-male-7811b46b26cc41fdb7c32b48693d8af0)
+by WillHenniker94 (https://sketchfab.com/WillHenniker94)
+licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+CC-BY-4.0 allows commercial use (so this is fine to sell on Steam), but it
+REQUIRES that the author be credited wherever the work is distributed. The
+credit line above must appear in the shipped game's credits/attribution screen
+or an accompanying NOTICES/CREDITS file. Keep this file beside the mesh, and
+keep the credit in the game's own attribution list.
+
+This obligation covers the base body geometry only. The reshaping into The
+Darkness, the eyes, the skeleton, the animations, the shaders and the textures
+are our own work.

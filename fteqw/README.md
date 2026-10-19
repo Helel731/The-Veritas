@@ -5,7 +5,7 @@ The Veritas in the **FTEQW** engine, built on the free **LibreQuake** base game.
 ## What's in it
 
 - **Empty space** (`veritas/maps/darkspace.map`, written by `tools/make_space_map.py`): stars on every side, a throne of dark stone floating at the centre, and a floating slab of dark stone in front of it where players arrive. 32 Quake units = 1 m.
-- **The Darkness**: a dark humanoid figure with glowing golden eyes who sits on the throne and watches. He cannot be fought and cannot be hurt. Broken pieces of the throne float around it.
+- **The Darkness**: a dark humanoid figure with glowing golden almond eyes who sits on the throne and watches. His body is built on a human base mesh (see Licences). He cannot be fought and cannot be hurt. Broken pieces of the throne float around it.
 - **Huginn**, a dark raven with crimson eyes, perched on the throne.
 - **The engine's own standard graphics.** Every surface uses plain engine shading; there is no whole-screen filter.
 - **The game code** (QuakeC, `veritas/qcsrc/`):
@@ -42,9 +42,10 @@ The tools are in `tools/`:
 
 1. **The map:** `make_space_map.py` writes `veritas/maps/darkspace.map`; `compile_map.sh` compiles and lights it with q3map2 (from netradiant-custom) in seconds.
 2. **Game code:** `fteqcc -srcfile veritas/qcsrc/progs.src`, and `fteqcc -srcfile veritas/qcsrc/csqc/csprogs.src` for the client-side part.
-3. **The Darkness and the throne:** `make_darkness.py <game>/veritas` builds the models, animations and the throne's texture; `make_huginn.py` builds Huginn (Python with numpy, Pillow and scikit-image).
+3. **The Darkness and the throne:** `make_darkness.py <game>/veritas` builds the models, animations and the throne's texture (the body comes from `reference/base_mesh/`, fitted by `darkness_body.py`); `make_huginn.py` builds Huginn (Python with numpy, Pillow and scikit-image).
 
 ## Licences
 
 - **LibreQuake** (the base game in `lq1`): BSD 3-clause; see `veritas/LIBREQUAKE_LICENSE.txt`. Keep it with the game.
+- **The Darkness's body** is based on "Human Base Mesh Male" by WillHenniker94, CC-BY-4.0: commercial use is allowed, but the credit in `veritas/CREDITS.txt` must ship with the game (and belongs in any in-game credits).
 - **Game code:** the QuakeC in `veritas/qcsrc` is the author's own (© 2026 The Veritas, all rights reserved); it builds on the engine's own generated definitions, not on LibreQuake's GPL `defs.qc`. The FTEQW engine itself is GPL-2 (its source is public). The models, textures, story and design of The Veritas are the author's own.
