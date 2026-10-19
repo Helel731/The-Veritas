@@ -256,6 +256,36 @@ def make_idle():
 WALK_CLIP = "35_01"                 # CMU subject 35, a natural, even walk
 
 
+def _m(q):
+    x, y, z, w = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+def arms_at_sides(poses, elbow=0.2):
+    """Let the arms hang at his sides through a walk: each upper arm still swings forwards
+    and back as the recording's did, but around straight down rather than around the
+    actor's slightly raised arms, and the elbows keep only a little of their bend."""
+    for s in "lr":
+        arm, fore = s + "_arm", s + "_fore"
+        par = md.JOINTS[J[arm]][1]
+        dirs = []
+        for p in poses:
+            wr, _, _, _ = md.solve(p)
+            dirs.append(_m(wr[J[arm]]) @ BIND_DIR[arm])
+        mean = np.mean(dirs, axis=0)
+        k = 1 if s == "l" else -1
+        hang = np.array([0.0, 0.1 * k, -1.0])           # hanging close by his side
+        fix = _swing(mean, hang / np.linalg.norm(hang))  # the average arm, back to hanging
+        for p in poses:
+            wr, _, _, _ = md.solve(p)
+            Wp = _m(wr[par])
+            p[arm] = _quat(Wp.T @ fix @ Wp @ _m(p[arm]))
+            p[fore] = md.q_slerp(md.IDQ, p[fore], elbow)
+    return poses
+
+
 def make_glide(clip=None):
     """A real walk, one full stride (a left and a right step) looping in place."""
     clip = clip or WALK_CLIP
@@ -279,7 +309,7 @@ def make_glide(clip=None):
         p["T_root"] = d
         poses.append(p)
     print("glide: %.2f-%.2f s of %s (%d frames)" % (t0, t1, clip, n))
-    return poses
+    return arms_at_sides(poses)
 
 
 def make_rise(idle0, down=False, n=30):
