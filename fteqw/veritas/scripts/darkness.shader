@@ -1,20 +1,21 @@
 // The Veritas - The Darkness: the watcher in space (models/darkness/*.iqm).
-// Standard engine shading only (no custom programs): the body is a dark, lit surface, the eyes
-// glow by being added on top, and the throne uses its stone texture
+// Standard engine shading only (no custom programs): the body wears its painted skin (lit, with
+// a faint inner glow added), the eyes glow by being added on top, and the throne uses its stone texture
 // (textures/darkness/throne_stone.png, made by tools/make_darkness.py).
 
-// ---- the body: lit by the scene, then darkened to a deep grey-violet ----
+// ---- the body: its painted skin, lit by the scene, with a faint inner light added on top ----
+// (both textures are painted by tools/make_darkness.py onto the base mesh's own layout)
 darkness/body
 {
 	cull none
 	{
-		map $whiteimage
+		map textures/darkness/darkness_body.png
 		rgbGen lightingDiffuse
 	}
 	{
-		map $whiteimage
-		blendFunc GL_DST_COLOR GL_ZERO
-		rgbGen const ( 0.16 0.15 0.20 )
+		map textures/darkness/darkness_body_glow.png
+		blendFunc GL_ONE GL_ONE
+		rgbGen identity
 	}
 }
 

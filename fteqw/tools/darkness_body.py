@@ -15,8 +15,10 @@
 ##   4. Move the arms and legs from the mesh's pose onto the skeleton's resting pose (the arms
 ##      come down from the "A", the shins straighten under the knees), stretching each limb a
 ##      little along its length where the bones differ. The torso and head are left as they are.
-##   5. Give him two almond eyes, set into the face's own eye sockets; they glow by the
+##   5. Give him two small almond eyes lying in the face's own eye sockets; they glow by the
 ##      standard engine shading (an added golden colour).
+##   6. Paint his skin texture onto the mesh's own layout (bake_skin), for the standard
+##      Quake-style model rendering: a lit skin, plus a faint unlit inner glow on top.
 import json
 import math
 import os
@@ -39,10 +41,11 @@ SRC = {
     "l_foot":  (-2.3, 6.1, -35.5),   # ankle
 }
 X_SHIFT = 0.6        # nudge forwards so the torso sits on the skeleton's spine
-EYE_W, EYE_H = 2.2, 1.0       # almond width and height (units; 32 = 1 m)
-EYE_SEP = 2.7                 # centre to centre
-EYE_RAISE = 1.1               # how far above the nose tip the eyes sit
-EYE_PROUD = 0.35              # how far they stand out of the sockets
+EYE_W, EYE_H = 1.4, 0.55      # almond width and height (units; 32 = 1 m)
+EYE_Y, EYE_Z = 1.75, 32.05     # the centre of each eye socket (read off the mesh's face)
+EYE_PROUD = 0.12               # how far the almond stands out of the socket
+# the corners of the left eye socket on the mesh (y, z, x): inner, outer, below, above
+SOCKET = [(0.80, 32.65, 2.64), (2.89, 32.47, 1.38), (2.54, 31.08, 1.86), (2.38, 33.39, 2.12)]
 
 
 def load_mesh():
@@ -203,34 +206,60 @@ def smooth_normals(v, f):
     return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
 
 
+def atlas_layout(nt, res=1024, margin=2.0):
+    """Our own texture layout: the mesh's built-in ones are squashed almost flat, so every
+    triangle gets its own small patch of the texture, two triangles to a square. (The skin is
+    painted from each point's place on the body, so neighbouring triangles still match.)"""
+    cells = int(math.ceil(math.sqrt((nt + 1) // 2)))
+    size = res / cells
+    m = margin / size                         # the gap kept around each triangle, in cell units
+    uv = np.zeros((nt, 3, 2))
+    for t in range(nt):
+        c = t // 2
+        cx, cy = c % cells, c // cells
+        if t % 2 == 0:
+            corners = ((m, m), (1 - 2 * m, m), (m, 1 - 2 * m))
+        else:
+            corners = ((1 - m, 1 - m), (2 * m, 1 - m), (1 - m, 2 * m))
+        for k, (u, w) in enumerate(corners):
+            uv[t, k] = ((cx + u) * size / res, (cy + w) * size / res)
+    return uv.reshape(-1, 2)
+
+
 def build_body():
-    """The Darkness's body: (verts, faces, normals, uvs, weights) in the skeleton's bind pose."""
-    v, f, uv = load_mesh()
+    """The Darkness's body: (verts, faces, normals, uvs, weights) in the skeleton's bind pose.
+    Each triangle has its own three corners here, so it can have its own patch of texture."""
+    v, f, _ = load_mesh()
     src = md.BIND.copy()
     for name, p in _mirror(SRC).items():
         src[md.J[name]] = p
     wj = skin_weights(v, src)
     v = repose(v, wj, src, md.BIND)
-    return v, f, smooth_normals(v, f), uv, wj
+    n = smooth_normals(v, f)                  # smooth shading, worked out before the split
+    flat = f.reshape(-1)
+    faces = np.arange(len(flat)).reshape(-1, 3)
+    return v[flat], faces, n[flat], atlas_layout(len(f)), wj[flat]
 
 
-def build_eyes(body_v):
-    """Two filled almonds standing just proud of the eye sockets, following the head."""
-    head = body_v[body_v[:, 2] > 24]
-    centre = head[np.abs(head[:, 1]) < 0.8]
-    nose = centre[np.argmax(centre[:, 0])]
-    z = nose[2] + EYE_RAISE
+def build_eyes(body_v=None):
+    """Two small filled almonds lying in the eye sockets, following the socket's slope, and
+    following the head. They glow golden (darkness.shader adds the colour on top)."""
+    # the socket's surface, as a plane: x = a + b*|y| + c*z, fitted to its four corners
+    A = np.array([[1, y, z] for y, z, _ in SOCKET])
+    a, b, c = np.linalg.lstsq(A, np.array([x for _, _, x in SOCKET]), rcond=None)[0]
+
+    def surface(y, z):
+        return a + b * abs(y) + c * z
+
     verts, faces, nrm, uvs = [], [], [], []
     cols = 16
+    tilt = math.radians(6)                   # the outer corner lifted a little
     for side in (1, -1):
-        y = side * EYE_SEP / 2
-        near = head[(np.abs(head[:, 1] - y) < 1.4) & (np.abs(head[:, 2] - z) < 1.4) & (head[:, 0] > 0)]
-        x = (near[:, 0].max() if len(near) else nose[0] - 1.0) + EYE_PROUD
+        y0, z0 = side * EYE_Y, EYE_Z
         base = len(verts)
-        verts.append((x + 0.25, y, z))
+        verts.append((surface(y0, z0) + EYE_PROUD + 0.1, y0, z0))     # the domed middle
         nrm.append((1, 0, 0))
         uvs.append((0.5, 0.5))
-        tilt = math.radians(8)               # the outer corner lifted a little
         for i in range(cols):
             u = 2 * math.pi * i / cols
             ex = math.cos(u)
@@ -238,7 +267,8 @@ def build_eyes(body_v):
             oy, oz = ex * EYE_W / 2, ey * EYE_H / 2
             ry = oy * math.cos(tilt) - oz * math.sin(tilt)
             rz = oy * math.sin(tilt) + oz * math.cos(tilt)
-            verts.append((x, y + side * ry, z + rz))
+            y, z = y0 + side * ry, z0 + rz
+            verts.append((surface(y, z) + EYE_PROUD, y, z))
             nrm.append((1, 0, 0))
             uvs.append((0.5 + ex * 0.5, 0.5 + ey * 0.5))
         for i in range(cols):
@@ -247,3 +277,91 @@ def build_eyes(body_v):
     wj = np.zeros((len(verts), md.NJ))
     wj[:, md.J["head"]] = 1.0
     return verts, np.array(faces), np.array(nrm, dtype=np.float64), np.array(uvs, dtype=np.float64), wj
+
+
+# ------------------------------------------------------------------ the skin texture
+def _noise3(p, scale, seed):
+    """Smooth 3D value noise (0..1) at points p, with features about 1/scale units apart."""
+    rng = np.random.default_rng(seed)
+    lat = rng.random((64, 64, 64))
+    q = p * scale
+    i0 = np.floor(q).astype(int)
+    t = q - i0
+    t = t * t * (3 - 2 * t)
+    out = 0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (t[:, 0] if dx else 1 - t[:, 0]) * (t[:, 1] if dy else 1 - t[:, 1]) * (t[:, 2] if dz else 1 - t[:, 2])
+                out = out + w * lat[(i0[:, 0] + dx) % 64, (i0[:, 1] + dy) % 64, (i0[:, 2] + dz) % 64]
+    return out
+
+
+def _fbm(p, scale, octaves, seed):
+    tot, amp, out = 0.0, 1.0, 0.0
+    for o in range(octaves):
+        out = out + amp * _noise3(p, scale * 2 ** o, seed + o)
+        tot += amp
+        amp *= 0.5
+    return out / tot
+
+
+def bake_skin(v, f, uv, folder, res=1024):
+    """Paint The Darkness's skin onto the mesh's own texture layout, working from each
+    point's place on the body (so the pattern flows across the layout's seams):
+      darkness_body.png       the skin: deep grey-violet shadow, mottled like slow smoke,
+                              darker in thin cracks
+      darkness_body_glow.png  a faint violet light that seems to come from within, along
+                              those cracks and in the densest mist (added on top, unlit)"""
+    pos = np.zeros((res, res, 3))
+    have = np.zeros((res, res), dtype=bool)
+    for tri in f:
+        a, b, c = uv[tri] * res
+        lo = np.floor(np.minimum(np.minimum(a, b), c)).astype(int)
+        hi = np.ceil(np.maximum(np.maximum(a, b), c)).astype(int)
+        lo = np.clip(lo, 0, res - 1)
+        hi = np.clip(hi, 0, res - 1)
+        xs, ys = np.meshgrid(np.arange(lo[0], hi[0] + 1) + 0.5, np.arange(lo[1], hi[1] + 1) + 0.5)
+        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(d) < 1e-12:
+            continue
+        l1 = ((b[1] - c[1]) * (xs - c[0]) + (c[0] - b[0]) * (ys - c[1])) / d
+        l2 = ((c[1] - a[1]) * (xs - c[0]) + (a[0] - c[0]) * (ys - c[1])) / d
+        l3 = 1 - l1 - l2
+        inside = (l1 >= -0.02) & (l2 >= -0.02) & (l3 >= -0.02)
+        if not inside.any():
+            continue
+        px = (xs[inside] - 0.5).astype(int)
+        py = (ys[inside] - 0.5).astype(int)
+        p3 = l1[inside, None] * v[tri[0]] + l2[inside, None] * v[tri[1]] + l3[inside, None] * v[tri[2]]
+        pos[py, px] = p3
+        have[py, px] = True
+    # spread the painted islands out a few texels, so no dark seams show at their edges
+    for _ in range(3):
+        grow = np.zeros_like(have)
+        acc = np.zeros_like(pos)
+        cnt = np.zeros((res, res))
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            sh = np.roll(np.roll(have, dy, 0), dx, 1)
+            acc += np.roll(np.roll(pos, dy, 0), dx, 1) * sh[..., None]
+            cnt += sh
+        new = (~have) & (cnt > 0)
+        pos[new] = acc[new] / cnt[new, None]
+        have |= new
+    pts = pos[have] + 100.0                       # (positive, for the noise lattice)
+    smoke = _fbm(pts, 0.09, 4, 11)                # broad, slow billows
+    grain = _fbm(pts, 0.6, 2, 31)                 # fine grain
+    vein = np.abs(_fbm(pts, 0.16, 3, 51) - 0.5)   # thin wandering cracks (where this is near 0)
+    crack = np.clip(1 - vein / 0.045, 0, 1) ** 2
+    shade = 0.13 + 0.10 * (smoke - 0.5) * 2 + 0.03 * (grain - 0.5) * 2 - 0.05 * crack
+    skin = np.stack([shade * 0.92, shade * 0.88, shade * 1.15], -1)
+    glow_amt = crack * 0.7 + np.clip((smoke - 0.62) / 0.2, 0, 1) * 0.25
+    glow = np.stack([glow_amt * 0.32, glow_amt * 0.20, glow_amt * 0.55], -1)
+    from PIL import Image
+    os.makedirs(folder, exist_ok=True)
+    for name, data, fill in (("darkness_body.png", skin, (0.1, 0.09, 0.12)), ("darkness_body_glow.png", glow, (0, 0, 0))):
+        img = np.zeros((res, res, 3))
+        img[:] = fill
+        img[have] = data
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB").save(os.path.join(folder, name))
+    print("wrote darkness_body.png and darkness_body_glow.png into", folder)

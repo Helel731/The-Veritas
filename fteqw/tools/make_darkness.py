@@ -28,7 +28,9 @@ How it is built:
     the credit in reference/base_mesh/CREDITS.txt must ship with the game). darkness_body.py
     fits it to the skeleton: it scales it to his height, works out which joints each point of
     the skin follows, and brings its arms and legs into the skeleton's resting pose;
-  - the eyes are two filled almonds set into the face's eye sockets, glowing golden;
+  - the eyes are two small filled almonds lying in the face's eye sockets, glowing golden;
+  - the skin is a texture painted onto the mesh's own layout (textures/darkness/darkness_body.png),
+    with a faint inner violet light added on top (darkness_body_glow.png);
   (build_body() and build_eyes() below are the earlier smooth mist figure, kept for reference.)
   - the storm around it is a set of torn bands of cloud circling the body;
   - each animation is a list of poses (joint rotations), blended smoothly in time.
@@ -943,6 +945,7 @@ def main(game):
     mdir = os.path.join(game, "models", "darkness")
     bv, bf, bn, buv, bw = darkness_body.build_body()
     ev, ef, en, euv, ew = darkness_body.build_eyes(bv)
+    darkness_body.bake_skin(bv, bf, buv, os.path.join(game, "textures", "darkness"))
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
