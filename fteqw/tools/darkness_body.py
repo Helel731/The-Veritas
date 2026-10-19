@@ -195,6 +195,29 @@ def repose(v, wj, src, dst):
     return out
 
 
+def _ramp(x, a, b):
+    return np.clip((x - a) / (b - a), 0, 1)
+
+
+def finger_weights(v, wj):
+    """Split the left hand's skin between the hand, the fingers (two joints) and the thumb, so
+    the hand can close into a fist round the Stone Wand and snap. Measured on the mesh in the
+    skeleton's resting pose: the hand hangs down, palm towards the thigh, thumb forwards; the
+    knuckles are at height -6.2 and the fingers' middle joints at -8.4."""
+    J = md.J
+    hand = wj[:, J["l_hand"]].copy()
+    x, z = v[:, 0], v[:, 2]
+    thumb = _ramp(x, 4.2, 4.8) * _ramp(z, -6.6, -6.0) * (z < -2.8)
+    fingers = _ramp(-z, 5.6, 6.4) * (1 - thumb)
+    tips = fingers * _ramp(-z, 7.9, 8.7)
+    wj = wj.copy()
+    wj[:, J["l_thumb"]] += hand * thumb
+    wj[:, J["l_tips"]] += hand * tips
+    wj[:, J["l_fingers"]] += hand * (fingers - tips)
+    wj[:, J["l_hand"]] = hand * (1 - thumb - fingers)
+    return wj
+
+
 def smooth_normals(v, f):
     """Vertex normals, shared across the mesh's seams (points in the same place)."""
     key = np.round(v * 1000).astype(np.int64)
@@ -237,6 +260,7 @@ def build_body():
         src[md.J[name]] = p
     wj = skin_weights(v, src)
     v = repose(v, wj, src, md.BIND)
+    wj = finger_weights(v, wj)                # the left hand's fingers and thumb can bend
     n = smooth_normals(v, f)                  # smooth shading, worked out before the split
     flat = f.reshape(-1)
     faces = np.arange(len(flat)).reshape(-1, 3)
@@ -308,12 +332,9 @@ def _fbm(p, scale, octaves, seed):
     return out / tot
 
 
-def bake_skin(v, f, uv, folder, res=1024):
-    """Paint The Darkness's skin onto the mesh's own texture layout, working from each
-    point's place on the body (so the pattern flows across the layout's seams):
-      darkness_body.png       the skin: deep grey-violet shadow, mottled like slow smoke,
-                              darker in thin cracks
-    """
+def texel_positions(v, f, uv, res):
+    """For each texel of a per-triangle texture layout, the point on the model it covers
+    (and which texels are covered), spread out a few texels so no seams show."""
     pos = np.zeros((res, res, 3))
     have = np.zeros((res, res), dtype=bool)
     for tri in f:
@@ -349,6 +370,16 @@ def bake_skin(v, f, uv, folder, res=1024):
         new = (~have) & (cnt > 0)
         pos[new] = acc[new] / cnt[new, None]
         have |= new
+    return pos, have
+
+
+def bake_skin(v, f, uv, folder, res=1024):
+    """Paint The Darkness's skin onto the mesh's own texture layout, working from each
+    point's place on the body (so the pattern flows across the layout's seams):
+      darkness_body.png       the skin: deep grey-violet shadow, mottled like slow smoke,
+                              darker in thin cracks
+    """
+    pos, have = texel_positions(v, f, uv, res)
     pts = pos[have] + 100.0                       # (positive, for the noise lattice)
     smoke = _fbm(pts, 0.09, 4, 11)                # broad, slow billows
     grain = _fbm(pts, 0.6, 2, 31)                 # fine grain

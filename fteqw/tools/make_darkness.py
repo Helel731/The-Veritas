@@ -19,6 +19,9 @@ space. This tool builds everything the game needs for it:
                                                  5 settle     tipping back upright
                                                  6 glide      a real walk, for moving slowly
                                                               (motion capture)
+                                                 7-20         the same with the Stone Wand in his
+                                                              left fist, and everything he does with
+                                                              it (see darkness_wand.py)
   models/darkness/throne.iqm            the empty throne, left floating while The Darkness
                                         is up and about
                                           anims: 0 float
@@ -81,6 +84,13 @@ JOINTS = [
     ("r_thigh", 2, (0.0, -4.4, -7.0)),
     ("r_shin", 16, (0.4, -4.8, -23.5)),
     ("r_foot", 17, (0.0, -5.0, -37.5)),
+    # the left hand's fingers, so he can close it round the Stone Wand and snap them
+    ("l_fingers", 9, (2.0, 12.0, -6.2)),    # the knuckles (all four fingers move together)
+    ("l_tips", 19, (2.0, 11.9, -8.4)),      # the fingers' middle joints
+    ("l_thumb", 9, (3.9, 12.5, -3.4)),      # the root of the thumb
+    # two places for the Stone Wand (no skin, just positions the game attaches it to):
+    ("wand_hip", 13, (0.6, 8.7, -7.6)),     # in its holster on the left hip, star down
+    ("wand_hand", 9, (2.0, 10.7, -5.4)),    # in the left fist
 ]
 J = {name: i for i, (name, _, _) in enumerate(JOINTS)}
 NJ = len(JOINTS)
@@ -264,6 +274,34 @@ def keyed(keys, t):
 
 
 # ------------------------------------------------------------------ forward kinematics
+def _q_from_cols(x, y, z):
+    """The rotation (as a quaternion) whose columns are x, y, z."""
+    m = np.stack([x, y, z], 1).astype(np.float64)
+    t = np.trace(m)
+    if t > 0:
+        s = math.sqrt(t + 1) * 2
+        q = [(m[2, 1] - m[1, 2]) / s, (m[0, 2] - m[2, 0]) / s, (m[1, 0] - m[0, 1]) / s, 0.25 * s]
+    elif m[0, 0] > m[1, 1] and m[0, 0] > m[2, 2]:
+        s = math.sqrt(1 + m[0, 0] - m[1, 1] - m[2, 2]) * 2
+        q = [0.25 * s, (m[0, 1] + m[1, 0]) / s, (m[0, 2] + m[2, 0]) / s, (m[2, 1] - m[1, 2]) / s]
+    elif m[1, 1] > m[2, 2]:
+        s = math.sqrt(1 + m[1, 1] - m[0, 0] - m[2, 2]) * 2
+        q = [(m[0, 1] + m[1, 0]) / s, 0.25 * s, (m[1, 2] + m[2, 1]) / s, (m[0, 2] - m[2, 0]) / s]
+    else:
+        s = math.sqrt(1 + m[2, 2] - m[0, 0] - m[1, 1]) * 2
+        q = [(m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, 0.25 * s, (m[1, 0] - m[0, 1]) / s]
+    q = np.array(q)
+    return q / np.linalg.norm(q)
+
+
+_X, _Y, _Z = np.eye(3)
+# How the Stone Wand lies at its two places (the wand's own axes: Z along it towards the star,
+# X the way the star's face looks). In the fist (hand hanging): along the hand, star forwards
+# past the thumb. On the hip: star straight down, its face turned outwards.
+TAG_ROT = {"wand_hand": _q_from_cols(_Y, _Z, _X),
+           "wand_hip": _q_from_cols(_Y, _X, -_Z)}
+
+
 def solve(p):
     """World rotation and position of every joint for pose p."""
     wr = [None] * NJ
@@ -271,7 +309,7 @@ def solve(p):
     loc_r = []
     loc_t = []
     for i, (name, par, _) in enumerate(JOINTS):
-        lr = p.get(name, IDQ)
+        lr = p.get(name, TAG_ROT.get(name, IDQ))
         lt = LOCAL_OFS[i].copy()
         if name == "root":
             lt = lt + p["T_root"]
@@ -984,17 +1022,20 @@ def main(game):
     take_off = [keyed(turn, i / 11) for i in range(12)]
     settle = list(reversed(take_off))
 
+    import darkness_wand                     # everything he does with the Stone Wand
+    fly_frames = frames_of(fly, 40)
     write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body, eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
     write_iqm(os.path.join(mdir, "darkness.iqm"), [body, eyes],
               [("hover", idle, 20, True),
-               ("fly", frames_of(fly, 40), 20, True),
+               ("fly", fly_frames, 20, True),
                ("stand_up", real["stand_up"], 20, False),
                ("sit_down", real["sit_down"], 20, False),
                ("take_off", take_off, 20, False),
                ("settle", settle, 20, False),
-               ("glide", real["glide"], 20, True)])
+               ("glide", real["glide"], 20, True)]
+              + darkness_wand.build(real, fly_frames, take_off, settle))
 
     def throne_float(t):
         p = pose()
@@ -1004,6 +1045,8 @@ def main(game):
     write_iqm(os.path.join(mdir, "throne.iqm"), [empty, debris_empty],
               [("float", frames_of(throne_float, 60), 20, True)], joints_used=1)
     make_textures(game)
+    import make_stone_wand                   # the Stone Wand itself
+    make_stone_wand.make_model(game)
 
     # a few joint positions, to check the seated pose against the throne
     _, wp, _, _ = solve(seated())

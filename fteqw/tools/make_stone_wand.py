@@ -18,14 +18,18 @@
 ## is LENGTH Quake units long (32 units = 1 metre). The surface is cut into many small facets,
 ## each nudged a little at random, so it looks hammered and chipped like the painting.
 ##
-## For now this only makes the shape and a preview sheet (preview()); the game model comes
-## once the user has refined it.
+## make_model() writes the game's files: models/darkness/stone_wand.iqm (its origin is the
+## middle of the grip, where the fist closes; animation 0 "held" lies along +Z, star up;
+## animation 1 "flight" points it along +X, star first, spinning about its length as it
+## flies) and textures/darkness/stone_wand.png (the stone, painted onto the model).
+## preview() draws the presentation sheet.
 import math
 import os
 
 import numpy as np
 
-LENGTH = 42.0                      # the whole wand, tip of the star to the pommel's point (1.3 m)
+LENGTH = 20.0                      # the whole wand, pommel to star tip: 62 cm, so it hangs from
+                                   # his hip like a gun without reaching below the knee
 SHEET_TOP, SHEET_BOTTOM = 28, 1142 # the same, in the design sheet's pixels
 SCALE = LENGTH / (SHEET_BOTTOM - SHEET_TOP)
 STAR_CENTRE = 156                  # sheet row of the star's middle
@@ -213,6 +217,7 @@ def _cells(p, seed):
 def stone_colour(p):
     """The grey stone at points p (Quake units): mottled grey, a few fine pale cracks with a
     dark hairline down the middle, small dark pits and a faint hammered grain."""
+    p = p * (42.0 / LENGTH) ** 0.6       # the pattern was drawn for a 42-unit wand: keep its look
     warp = np.stack([_value_noise(p * 0.7, 40 + k) for k in range(3)], -1) - 0.5
     q = p + warp * 1.2                                # bends the cracks so they wander
     g = 0.40
@@ -232,6 +237,43 @@ def stone_colour(p):
     return np.stack([g * 1.0, g * 0.985, g * 0.97], -1)
 
 
+GRIP = 5.2                          # the middle of the fist, measured up from the pommel's point
+
+
+def make_model(game, res=1024):
+    """The game model and its texture (see the top of this file)."""
+    import darkness_body as db
+    import make_darkness as md
+    V, F = build()
+    V = V - np.array([0, 0, GRIP])
+    flat = F.reshape(-1)
+    v = V[flat]
+    f = np.arange(len(flat)).reshape(-1, 3)
+    fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+    n = np.repeat(fn, 3, axis=0)                     # flat facets, like hewn stone
+    uv = db.atlas_layout(len(F), res)
+    pos, have = db.texel_positions(v + np.array([0, 0, GRIP]), f, uv, res)
+    img = np.zeros((res, res, 3))
+    img[:] = 0.4
+    img[have] = stone_colour(pos[have])
+    from PIL import Image
+    tdir = os.path.join(game, "textures", "darkness")
+    os.makedirs(tdir, exist_ok=True)
+    Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB").save(os.path.join(tdir, "stone_wand.png"))
+    w = np.zeros((len(v), md.NJ))
+    w[:, 0] = 1.0
+    held = [md.pose()]
+    flight = []
+    for i in range(10):                              # one full turn in half a second
+        p = md.pose()
+        p["throne"] = md.q_mul(md.q_axis((1, 0, 0), 36 * i), md.q_axis((0, 1, 0), 90))
+        flight.append(p)
+    md.write_iqm(os.path.join(game, "models", "darkness", "stone_wand.iqm"),
+                 [("wand", "darkness/wand", v, f, n, uv, w)],
+                 [("held", held, 20, True), ("flight", flight, 20, True)], joints_used=1)
+
+
 # ------------------------------------------------------------------ the preview sheet
 def _camera(f, up, roll=0.0):
     f = np.asarray(f, float) / np.linalg.norm(f)
@@ -243,9 +285,10 @@ def _camera(f, up, roll=0.0):
     return f, r * c + u * s, u * c - r * s
 
 
-def render(V, F, f, up, size, centre, span, roll=0.0, eye_dist=None, ss=2):
+def render(V, F, f, up, size, centre, span, roll=0.0, eye_dist=None, ss=2, colour=None):
     """Draw the mesh into a size (w, h) picture. Orthographic, unless eye_dist is given
-    (then a camera that far back from centre, seeing span units across)."""
+    (then a camera that far back from centre, seeing span units across). colour, if given,
+    paints each point: colour(points, triangle numbers); otherwise the wand's stone."""
     W, H = size[0] * ss, size[1] * ss
     f, r, u = _camera(f, up, roll)
     centre = np.asarray(centre, float)
@@ -265,6 +308,7 @@ def render(V, F, f, up, size, centre, span, roll=0.0, eye_dist=None, ss=2):
     zbuf = np.full((H, W), np.inf)
     pos = np.zeros((H, W, 3))
     nrm = np.zeros((H, W, 3))
+    tid = np.zeros((H, W), dtype=np.int64)
     fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
     fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
     for t, (a, b, c) in enumerate(F):
@@ -297,6 +341,7 @@ def render(V, F, f, up, size, centre, span, roll=0.0, eye_dist=None, ss=2):
         P = (w0[..., None] * V[a] + w1[..., None] * V[b] + w2[..., None] * V[c])
         pos[y0:y1 + 1, x0:x1 + 1][hit] = P[hit]
         nrm[y0:y1 + 1, x0:x1 + 1][hit] = fn[t]
+        tid[y0:y1 + 1, x0:x1 + 1][hit] = t
     mask = np.isfinite(zbuf)
     img = np.zeros((H, W, 3))
     P = pos[mask]
@@ -315,7 +360,7 @@ def render(V, F, f, up, size, centre, span, roll=0.0, eye_dist=None, ss=2):
     hv = key + (view if eye_dist else -f)
     hv = hv / np.linalg.norm(hv, axis=-1, keepdims=True)
     spec = np.clip(np.sum(N * hv, axis=-1), 0, 1) ** 24
-    alb = stone_colour(P)
+    alb = stone_colour(P) if colour is None else colour(P, tid[mask])
     light = 0.24 + 0.90 * nk + 0.28 * nf + 0.28 * rim
     img[mask] = alb * light[:, None] + 0.10 * spec[:, None]
     from PIL import Image
@@ -356,6 +401,7 @@ def preview(path, V=None, F=None):
         sheet.alpha_composite(pic, (x, y))
 
     mid = (0, 0, LENGTH / 2)
+    k = LENGTH / 42.0                    # the close-ups were framed for a 42-unit wand
     # the large front view
     put(render(V, F, (-1, 0, 0), (0, 0, 1), (330, 1120), mid, LENGTH * 330 / 1120 * 1.02), 10, 30)
     label("FRONT VIEW", 175, 1170)
@@ -366,19 +412,19 @@ def preview(path, V=None, F=None):
     # the star up close
     zc = z_of(STAR_CENTRE)
     box = Image.new("RGBA", (420, 420), (0, 0, 0, 0))
-    box.alpha_composite(render(V, F, (-0.85, -0.35, -0.38), (0, 0, 1), (420, 420), (0, 0, zc - 0.5), 9.5,
-                               eye_dist=16))
+    box.alpha_composite(render(V, F, (-0.85, -0.35, -0.38), (0, 0, 1), (420, 420), (0, 0, zc - 0.5 * k), 9.5 * k,
+                               eye_dist=16 * k))
     put(box, 1120, 35)
     d.rectangle((1118, 33, 1541, 456), outline=(110, 110, 110, 255))
     label("STAR DETAIL", 1220, 468)
     # the ring and pommel up close
     zr = z_of(1045)
-    put(render(V, F, (-0.75, -0.45, 0.35), (0, 0, 1), (420, 330), (0, 0, zr), 9.0, roll=-60, eye_dist=18),
+    put(render(V, F, (-0.75, -0.45, 0.35), (0, 0, 1), (420, 330), (0, 0, zr), 9.0 * k, roll=-60, eye_dist=18 * k),
         1120, 505)
     d.rectangle((1118, 503, 1541, 836), outline=(110, 110, 110, 255))
     label("BASE DETAIL", 1220, 848)
     # a perspective view
-    put(render(V, F, (-0.55, -0.62, -0.56), (0, 0, 1), (440, 330), mid, 46, roll=-38, eye_dist=70),
+    put(render(V, F, (-0.55, -0.62, -0.56), (0, 0, 1), (440, 330), mid, 46 * k, roll=-38, eye_dist=70 * k),
         1110, 880)
     label("PERSPECTIVE VIEW", 1270, 1200)
     label("THE STONE WAND", 640, 70, big)
