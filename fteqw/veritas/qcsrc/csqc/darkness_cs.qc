@@ -41,6 +41,7 @@ void(float apilevel, string enginename, float engineversion) CSQC_Init =
 {
 	registercommand ("dk_challenge");
 	registercommand ("dk_role");
+	registercommand ("setface");      // the server turning the body (see camera_cs.qc)
 	if (cvar ("dk_active"))
 		DkRolePugil ();     // left a session as The Darkness: back to normal first
 };
@@ -60,6 +61,11 @@ float(string cmd) CSQC_ConsoleCommand =
 			return TRUE;
 		}
 		localcmd (strcat ("cmd dk_answer ", digest_hex ("SHA256", key, ":", argv (1)), "\n"));
+		return TRUE;
+	}
+	if (argv (0) == "setface")
+	{
+		CamSetFace (stof (argv (1)), argv (2) == "cam");
 		return TRUE;
 	}
 	if (argv (0) == "dk_role")

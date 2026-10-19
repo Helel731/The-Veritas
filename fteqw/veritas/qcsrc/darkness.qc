@@ -385,6 +385,7 @@ void() DarknessSpawn =
 	// its own camera and controls (fast flight; space rises; R for the throne), set by the
 	// client-side code, which also puts them back when the player stops being The Darkness
 	stuffcmd (self, "dk_role darkness\n");
+	stuffcmd (self, strcat ("setface ", ftos (DK_SEAT_YAW), " cam\n"));
 	centerprint (self, "You are The Darkness.\n\nWatch from your throne.\nR: stand up / sit down / call the throne\nSPACE, E: rise   C, CTRL: sink");
 	bprint ("The Darkness is watching.\n");
 };
@@ -446,7 +447,7 @@ void() DkBeginSitting =
 	self.movetype = MOVETYPE_NONE;
 	self.angles = '0 0 0';
 	self.angles_y = self.dk_yaw;
-	self.fixangle = TRUE;
+	stuffcmd (self, strcat ("setface ", ftos (self.dk_yaw), "\n"));   // turn to the throne; the camera stays free
 	DkModel (FALSE, DK_SIT_DOWN);
 	self.dk_state = DK_SITTING;
 	self.dk_until = time + DK_RISE_TIME;
@@ -608,8 +609,7 @@ void() DarknessPostThink =
 	}
 	else if (self.dk_state == DK_RISING)
 	{
-		self.fixangle = TRUE;        // facing the way the throne faces until upright
-		self.angles = '0 0 0';
+		self.angles = '0 0 0';       // facing the way the throne faces until upright
 		self.angles_y = self.dk_yaw;
 		if (time >= self.dk_until)
 		{
@@ -655,7 +655,6 @@ void() DarknessPostThink =
 	}
 	else if (self.dk_state == DK_SITTING)
 	{
-		self.fixangle = TRUE;
 		self.angles = '0 0 0';
 		self.angles_y = self.dk_yaw;
 		if (time >= self.dk_until)

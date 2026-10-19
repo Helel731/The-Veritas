@@ -202,6 +202,7 @@ void() PutClientInServer =
 	self.angles = spot.angles;
 	self.face_yaw = spot.angles_y;
 	self.fixangle = TRUE;
+	stuffcmd (self, strcat ("setface ", ftos (spot.angles_y), " cam\n"));   // body and camera face the throne
 	self.weapon = 0;
 	self.items = 0;
 	self.frame = 0;
