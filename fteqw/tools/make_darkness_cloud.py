@@ -13,6 +13,14 @@
 ## rather than at a surface. A small skeleton of "billow" joints sits among the puffs; the
 ## shells follow them, and as the joints drift the cloud swells, rolls and churns.
 ##
+## THE SHAPE (the user's latest direction): the cloud keeps the silhouette of the engine's own
+## base player model, LibreQuake's progs/player.mdl (BSD; a copy is in
+## reference/librequake_player/), standing, without its gun, scaled to The Darkness's height.
+## The model's inside is filled, softened and roughened with small billows, and the shells are
+## cut through that, so the cloud stands in the player's outline. Its churning joints sit at the
+## head, chest, hips, hands, knees and feet, so the outline holds while the cloud boils, and the
+## settled form bends the knees to sit.
+##
 ## Writes models/darkness/darkness_cloud.iqm:
 ##   anims 0 drift    floating free, slowly boiling (loops)
 ##         1 settled  sunk onto the throne's seat, spread and spilling down it (loops)
@@ -96,6 +104,134 @@ def build_shells():
     return shells, ps
 
 
+
+# ------------------------------------------------------------------ the player's silhouette
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLAYER_MDL = os.path.join(HERE, "..", "reference", "librequake_player", "player.mdl")
+PLAYER_FRAME = 12                 # "stand1", the player standing
+PLAYER_SCALE = 1.5                # the player is 51 units tall; The Darkness about 77
+PLAYER_SHELLS = (0.80, 0.55, 0.36, 0.22, 0.12)
+
+
+def load_mdl(path, frame):
+    """One frame of a Quake MDL model: (vertices, triangles)."""
+    import struct
+    d = open(path, "rb").read()
+    h = struct.unpack("<4si3f3ff3f8if", d[:84])
+    scale, trans = np.array(h[2:5]), np.array(h[5:8])
+    nskins, sw_, sh_, nv, nt, nf = h[12:18]
+    o = 84
+    for _ in range(nskins):
+        t = struct.unpack("<i", d[o:o + 4])[0]
+        o += 4
+        if t == 0:
+            o += sw_ * sh_
+        else:
+            n = struct.unpack("<i", d[o:o + 4])[0]
+            o += 4 + 4 * n + n * sw_ * sh_
+    o += nv * 12
+    tris = np.array(struct.unpack("<%di" % (nt * 4), d[o:o + nt * 16])).reshape(nt, 4)[:, 1:]
+    o += nt * 16
+    frames = []
+    for _ in range(nf):
+        t = struct.unpack("<i", d[o:o + 4])[0]
+        o += 4
+        groups = 1
+        if t != 0:
+            groups = struct.unpack("<i", d[o:o + 4])[0]
+            o += 4 + 8 + 4 * groups
+        for _ in range(groups):
+            o += 24
+            v = np.frombuffer(d[o:o + nv * 4], dtype=np.uint8).reshape(nv, 4)[:, :3].astype(float)
+            o += nv * 4
+            frames.append(v * scale + trans)
+    return frames[frame], tris
+
+
+def body_without_gun(v, tris):
+    """The player's own body: the gun (its parts reach out in front of the chest) is left out."""
+    parent = list(range(len(v)))
+
+    def root(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for t in tris:
+        parent[root(t[0])] = root(t[1])
+        parent[root(t[1])] = root(t[2])
+    seen = {}
+    for i, p in enumerate(np.round(v, 2)):
+        k = tuple(p)
+        if k in seen:
+            parent[root(i)] = root(seen[k])
+        else:
+            seen[k] = i
+    comp = np.array([root(i) for i in range(len(v))])
+    keep = set()
+    for c in set(comp):
+        pts = v[comp == c]
+        if pts[:, 0].max() < 12.0:                    # the gun's parts reach x > 12
+            keep.add(c)
+    return tris[[comp[t[0]] in keep for t in tris]]
+
+
+def winding(points, v, tris, chunk=4000):
+    """How many times the surface wraps round each point (about 1 inside, 0 outside)."""
+    a, b, c = v[tris[:, 0]], v[tris[:, 1]], v[tris[:, 2]]
+    out = np.zeros(len(points))
+    for s0 in range(0, len(points), chunk):
+        p = points[s0:s0 + chunk, None, :]
+        A, B, C = a[None] - p, b[None] - p, c[None] - p
+        la, lb, lc = (np.linalg.norm(X, axis=2) for X in (A, B, C))
+        det = np.einsum("ijk,ijk->ij", A, np.cross(B, C))
+        den = la * lb * lc + np.einsum("ijk,ijk->ij", A, B) * lc + \
+            np.einsum("ijk,ijk->ij", B, C) * la + np.einsum("ijk,ijk->ij", C, A) * lb
+        out[s0:s0 + chunk] = np.arctan2(det, den).sum(1) / (2 * math.pi)
+    return np.abs(out)
+
+
+def build_player_shells():
+    from scipy.ndimage import gaussian_filter
+    v, tris = load_mdl(PLAYER_MDL, PLAYER_FRAME)
+    tris = body_without_gun(v, tris)
+    v = v * PLAYER_SCALE
+    step = 2.1
+    xs = np.arange(-34, 30, step)
+    ys = np.arange(-30, 24, step)
+    zs = np.arange(-44, 46, step)
+    g = np.stack(np.meshgrid(xs, ys, zs, indexing="ij"), -1)
+    inside = (winding(g.reshape(-1, 3), v, tris) > 0.5).reshape(g.shape[:3]).astype(float)
+    dens = gaussian_filter(inside, 1.0)
+    # small billows all over the surface, so the outline boils like cloud
+    rng = np.random.default_rng(RNG_SEED)
+    used = np.unique(tris)
+    for _ in range(260):
+        c = v[rng.choice(used)] + rng.normal(0, 1.0, 3)
+        r = rng.uniform(2.0, 4.5)
+        dens += 0.55 * np.exp(-np.sum((g - c) ** 2, -1) / (r * r))
+    dens *= 1 + 0.22 * noise(g)
+    shells = []
+    for lvl in PLAYER_SHELLS:
+        sv, sf, sn, _ = marching_cubes(dens, level=lvl, spacing=(step, step, step))
+        sv = sv + np.array([xs[0], ys[0], zs[0]])
+        shells.append((sv, sf[:, ::-1], -sn))
+        print("player-shaped cloud shell at %.2f: %d triangles" % (lvl, len(sf)))
+    # where the body's parts are, for the churning joints, the eyes and the wand
+    used_v = v[used]
+    x, y, z = used_v.T
+
+    def centre(m):
+        return used_v[m].mean(0)
+    parts = {"head": centre(z > 26), "chest": centre((z > 8) & (z < 26) & (x < 5)),
+             "hips": centre((z > -9) & (z < 8)), "hands": centre((z > 0) & (z < 22) & (x > 5)),
+             "l_knee": centre((z < -9) & (z > -26) & (y > -3)), "r_knee": centre((z < -9) & (z > -26) & (y <= -3)),
+             "l_foot": centre((z <= -26) & (y > -3)), "r_foot": centre((z <= -26) & (y <= -3))}
+    head = used_v[z > 26]
+    eye = np.array([head[:, 0].max() - 0.4, parts["head"][1], parts["head"][2] + 1.0])
+    return shells, parts, eye
+
+
 def billow_joints(rng):
     """The joints that churn the cloud: placed through its height."""
     out = []
@@ -123,9 +259,9 @@ def use_cloud_skeleton(points):
     md.TAG_ROT = {}
 
 
-def weights(v, points):
+def weights(v, points, reach=14.0):
     d = np.stack([np.linalg.norm(v - p, axis=1) for p in points], 1)
-    w = np.exp(-(d / 14.0) ** 2)
+    w = np.exp(-(d / reach) ** 2)
     w /= w.sum(1, keepdims=True) + 1e-9
     full = np.zeros((len(v), md.NJ))
     for i in range(len(points)):
@@ -171,15 +307,18 @@ def wand_mesh():
     return vv, ff, np.repeat(fn, 3, axis=0), uv, w
 
 
-def drift(t, points, settled=False):
-    """One moment of the cloud's churning (t from 0 to 1 round the loop)."""
+def drift(t, points, settled=False, sit=None, churn=2.2):
+    """One moment of the cloud's churning (t from 0 to 1 round the loop). sit: for the
+    player-shaped cloud, how far each churning joint moves to sit on the throne."""
     p = md.pose()
     tau = 2 * math.pi
     for i, b in enumerate(points):
         ph = i * 1.7
-        off = np.array([2.2 * math.sin(tau * t + ph), 2.2 * math.cos(tau * t * 2 + ph * 0.7),
-                        1.8 * math.sin(tau * t * 1 + ph * 1.3)])
-        if settled:
+        off = np.array([churn * math.sin(tau * t + ph), churn * math.cos(tau * t * 2 + ph * 0.7),
+                        churn * 0.8 * math.sin(tau * t * 1 + ph * 1.3)])
+        if settled and sit is not None:
+            off += sit[i]
+        elif settled:
             # sink towards the seat, the lower part spreading forwards and down the steps
             h = (b[2] + 30) / 60
             off += np.array([6 + 10 * (1 - h), 0, -14 - 10 * (1 - h)])
@@ -218,7 +357,41 @@ def _solve_with_offsets():
     return orig
 
 
+SHAPE = "player"        # "player": the base player model's outline; "free": a formless cloud
+
+# sitting on the throne: how far each part of the player-shaped cloud moves (units)
+SIT = {"head": (-2, 0, -14), "chest": (-2, 0, -14), "hips": (-3, 0, -16), "hands": (4, 0, -14),
+       "l_knee": (10, 0, -4), "r_knee": (10, 0, -4), "l_foot": (12, 0, -6), "r_foot": (12, 0, -6)}
+
+
+def main_player(game):
+    global EYE_X, EYE_Y, EYE_Z, WAND_AT
+    shells, parts, eye = build_player_shells()
+    names = list(parts)
+    points = [parts[n] for n in names]
+    EYE_X, EYE_Y, EYE_Z = eye[0], 2.0, eye[2]
+    WAND_AT = parts["hands"] + np.array([1.5, 0, 0])
+    use_cloud_skeleton(points)
+    _solve_with_offsets()
+    meshes = []
+    for k, (v, f, n) in enumerate(shells):
+        meshes.append(("cloud%d" % (k + 1), "darkness/cloud%d" % (k + 1), v, f, n, planar_uv(v),
+                       weights(v, points, reach=9.0)))
+    meshes.append(("wand", "darkness/wand", *wand_mesh()))
+    meshes.append(("eyes", "darkness/eyes", *eyes_mesh()))
+    sit = [np.array(SIT[n], dtype=float) for n in names]
+    frames = [drift(i / 80, points, churn=1.0) for i in range(80)]
+    settled = [drift(i / 80, points, settled=True, sit=sit, churn=1.0) for i in range(80)]
+    for p in settled:
+        p["T_eyes"] = np.array(SIT["head"], dtype=float)
+        p["T_wand"] = np.array(SIT["hands"], dtype=float)
+    md.write_iqm(os.path.join(game, "models", "darkness", "darkness_cloud.iqm"), meshes,
+                 [("drift", frames, 20, True), ("settled", settled, 20, True)], joints_used=md.NJ)
+
+
 def main(game):
+    if SHAPE == "player":
+        return main_player(game)
     shells, ps = build_shells()
     rng = np.random.default_rng(RNG_SEED + 1)
     points = billow_joints(rng)
