@@ -1,0 +1,499 @@
+<title>The Darkness Workshop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a workbench. Moves on the left, the figure in the middle on its stage with the
+   timeline beneath, the adjusting bench on the right. Stacks to one column on a phone. */
+:root {
+  --ground: #0d0c12;        /* the room */
+  --bench: #16141d;         /* panels */
+  --rule: #2a2634;          /* hairlines */
+  --ink: #e6e1ee;           /* text */
+  --muted: #958ea3;         /* secondary text */
+  --gold: #e9bf3d;          /* his eyes: the one accent */
+  --gold-ink: #1a1405;
+  --danger: #d9776a;
+  --display: "Marcellus SC", "Trajan Pro", Georgia, serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr) 300px; grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px; height: 100%; padding-block: 14px; box-sizing: border-box; }
+header { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .06em; margin: 0; text-wrap: balance; }
+h1 b { color: var(--gold); font-weight: 400; }
+.sub { color: var(--muted); }
+.panel { background: var(--bench); border: 1px solid var(--rule); border-radius: 6px; min-height: 0; display: flex; flex-direction: column; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .12em; margin: 0;
+  padding: 12px 14px 8px; color: var(--muted); }
+.moves { overflow-y: auto; padding: 0 6px 10px; display: flex; flex-direction: column; gap: 1px; }
+.group { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 8px 4px; }
+.move { all: unset; cursor: pointer; padding: 7px 8px; border-radius: 4px; display: flex; justify-content: space-between; gap: 8px; }
+.move:hover { background: #1f1c28; }
+.move:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.move[aria-current="true"] { background: #262131; color: var(--gold); }
+.move .n { font-family: var(--mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; margin-left: 4px; vertical-align: middle; }
+.stage { display: flex; flex-direction: column; min-height: 0; }
+.view { position: relative; flex: 1; min-height: 320px; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule);
+  background: radial-gradient(ellipse at 50% 30%, #231f30 0%, #110f17 60%, #0a090e 100%); }
+.view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hint { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; pointer-events: none; }
+.status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--display); letter-spacing: .1em; }
+.timeline { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 2px 0; }
+button, select { font: inherit; color: var(--ink); background: #221e2b; border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+button:hover, select:hover { border-color: #3d3749; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+button.primary { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); font-weight: 600; }
+button.ghost { background: transparent; }
+button:disabled { opacity: .45; cursor: default; }
+.track { position: relative; }
+.track input { width: 100%; accent-color: var(--gold); }
+.marks { position: absolute; left: 8px; right: 8px; top: -6px; height: 6px; pointer-events: none; }
+.marks i { position: absolute; width: 2px; height: 6px; background: var(--gold); transform: translateX(-1px); }
+.clock { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bench { overflow-y: auto; }
+.sec { padding: 4px 14px 14px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--rule); }
+.sec:last-child { border-bottom: 0; }
+label { color: var(--muted); font-size: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.slider { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--gold); }
+.slider output { font-family: var(--mono); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: -2px; }
+.seg { display: flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.seg button { flex: 1; border: 0; border-radius: 0; background: transparent; }
+.seg button[aria-pressed="true"] { background: #2c2638; color: var(--gold); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+textarea { font: inherit; color: var(--ink); background: #110f17; border: 1px solid var(--rule); border-radius: 4px; padding: 8px; resize: vertical; min-height: 54px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.tw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 8px; border: 1px solid var(--rule); border-radius: 4px; background: #121018; }
+.tw .what { min-width: 0; }
+.tw .what b { font-weight: 500; }
+.tw .num { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tw .note { grid-column: 1 / -1; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.msg { font-size: 12px; color: var(--muted); min-height: 1em; }
+.msg.err { color: var(--danger); }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; height: auto; }
+  .moves { max-height: 220px; }
+  .view { min-height: 58vh; }
+  .timeline { grid-template-columns: auto auto minmax(0, 1fr); }
+  .track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>The Darkness <b>Workshop</b></h1>
+    <span class="sub">Watch every move, turn any joint, and save the change. Claude reads what you save and builds it into the game.</span>
+  </header>
+
+  <aside class="panel" aria-label="Moves">
+    <h2>MOVES</h2>
+    <div class="moves" id="moves"></div>
+  </aside>
+
+  <main class="stage">
+    <div class="view" id="view">
+      <div class="status" id="status">Summoning The Darkness…</div>
+      <div class="hint">Drag to circle him · scroll or pinch to zoom · click a gold dot to pick that joint</div>
+    </div>
+    <div class="timeline">
+      <button id="play" aria-label="Pause">Pause</button>
+      <select id="speed" aria-label="Speed">
+        <option value="0.25">¼ speed</option><option value="0.5">½ speed</option>
+        <option value="1" selected>Full speed</option>
+      </select>
+      <div class="track"><div class="marks" id="marks"></div>
+        <input id="time" type="range" min="0" max="1" step="0.001" value="0" aria-label="Moment in the move"></div>
+      <span class="clock" id="clock">0.00 s / 0.00 s</span>
+    </div>
+  </main>
+
+  <aside class="panel bench" aria-label="Adjust">
+    <h2>ADJUST A JOINT</h2>
+    <div class="sec">
+      <div class="field"><label for="joint">Joint</label><select id="joint"></select></div>
+      <div class="field"><label>Turn it</label>
+        <div class="slider"><input id="fwd" type="range" min="-90" max="90" step="1" value="0" aria-label="Forwards or back"><output id="fwdv">0°</output></div>
+        <div class="ends"><span>back</span><span>forwards</span></div>
+        <div class="slider"><input id="side" type="range" min="-90" max="90" step="1" value="0" aria-label="To his right or left"><output id="sidev">0°</output></div>
+        <div class="ends"><span>his right</span><span>his left</span></div>
+        <div class="slider"><input id="twist" type="range" min="-90" max="90" step="1" value="0" aria-label="Twist"><output id="twistv">0°</output></div>
+        <div class="ends"><span>twist right</span><span>twist left</span></div>
+      </div>
+      <div class="field"><label>Change</label>
+        <div class="seg" role="group" aria-label="Change"><button id="scopeMove" aria-pressed="true">The whole move</button><button id="scopeMoment" aria-pressed="false">Just this moment</button></div>
+      </div>
+      <div class="field"><label for="tnote">Note (optional)</label><textarea id="tnote" placeholder="e.g. elbow should sit closer to the body"></textarea></div>
+      <div class="row"><button class="primary" id="save">Save change</button><button class="ghost" id="reset">Reset sliders</button></div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+    <div class="sec">
+      <h2 style="padding:8px 0 0">SAVED FOR THIS MOVE</h2>
+      <div class="list" id="saved"><p class="empty">Nothing saved for this move yet. Turn a joint above and press Save change.</p></div>
+      <label class="row" style="align-items:center;gap:6px"><input type="checkbox" id="showSaved" checked> Show saved changes on the figure</label>
+    </div>
+    <div class="sec">
+      <h2 style="padding:8px 0 0">NOTES ON THIS MOVE</h2>
+      <textarea id="mnote" placeholder="Anything about the whole move: timing, feel, what looks wrong"></textarea>
+      <div class="row"><button id="saveNote">Save note</button></div>
+      <div class="msg" id="nmsg" role="status"></div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const GROUPS = [
+  ["Moving", ["hover", "glide", "fly", "take_off", "settle"]],
+  ["The throne", ["sit", "stand_up", "sit_down"]],
+  ["The Stone Wand", ["draw", "hover_w", "glide_w", "aim_up", "aim", "aim_down", "strike", "raise", "lower", "throw", "snap", "catch", "holster", "fly_w", "take_off_w", "settle_w"]],
+];
+const JOINT_GROUPS = [
+  ["Body", ["root", "pelvis", "spine", "spine2", "chest", "neck", "head"]],
+  ["Left arm", ["l_clav", "l_arm", "l_fore", "l_hand"]],
+  ["Right arm", ["r_clav", "r_arm", "r_fore", "r_hand"]],
+  ["Left leg", ["l_thigh", "l_shin", "l_foot", "l_toe"]],
+  ["Right leg", ["r_thigh", "r_shin", "r_foot", "r_toe"]],
+];
+const PART = { root: "Whole body", pelvis: "Hips", spine: "Lower back", spine2: "Middle back", chest: "Chest", neck: "Neck", head: "Head",
+  clav: "collarbone", arm: "shoulder", fore: "elbow", hand: "wrist", thigh: "hip", shin: "knee", foot: "ankle", toe: "toes",
+  thumb: "thumb", index: "index finger", middle: "middle finger", ring: "ring finger", pinky: "little finger" };
+function jointName(j) {
+  if (PART[j]) return PART[j];
+  const m = j.match(/^([lr])_([a-z]+?)(\d?)$/);
+  if (!m) return j;
+  const side = m[1] === "l" ? "Left" : "Right";
+  const knuckle = { "1": " (base)", "2": " (middle)", "3": " (tip)" }[m[3]] || "";
+  return side + " " + (PART[m[2]] || m[2]) + knuckle;
+}
+
+let meta = null, moves = [], current = null, playing = true, speed = 1, scope = "move";
+let tweaks = [], notes = {}, db = null, canWrite = true;
+const state = { t: 0 };
+
+// ---- the scene
+const view = $("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+camera.position.set(3.4, 0.2, 5.4);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, -0.2, 0);
+controls.enableDamping = true;
+controls.minDistance = 0.4;
+controls.maxDistance = 14;
+scene.add(new THREE.HemisphereLight(0x8f86b8, 0x120f18, 0.32));
+const key = new THREE.DirectionalLight(0xdfe3ff, 0.95); key.position.set(3, 5, 4); scene.add(key);
+const rim = new THREE.DirectionalLight(0xb08cff, 0.8); rim.position.set(-4, 2, -4); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(2.2, 64), new THREE.MeshStandardMaterial({ color: 0x100e15, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -1.32; scene.add(floor);
+const ring = new THREE.Mesh(new THREE.RingGeometry(2.18, 2.2, 96), new THREE.MeshBasicMaterial({ color: 0x3a3348, side: THREE.DoubleSide }));
+ring.rotation.x = -Math.PI / 2; ring.position.y = -1.319; scene.add(ring);
+
+let mixer = null, actions = {}, bones = {}, wand = null, throne = null, top = null;
+const dots = new THREE.Group(); scene.add(dots);
+const dotGeo = new THREE.SphereGeometry(1, 10, 8);
+const dotMat = new THREE.MeshBasicMaterial({ color: 0xe9bf3d, transparent: true, opacity: 0.55, depthTest: false });
+const selMat = new THREE.MeshBasicMaterial({ color: 0xffe08a, depthTest: false });
+const dotMeshes = {};
+
+function resize() {
+  const r = view.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(r.height, 1);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(view);
+
+// ---- turning a joint: forwards/back about his left-right axis, sideways about his
+// front-back axis, twist about the up axis (all in the joint's own resting frame)
+const AX = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+function offsetQuat(fwd, side, twist, w) {
+  const d = Math.PI / 180 * w;
+  const q = new THREE.Quaternion().setFromAxisAngle(AX.z, twist * d);
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(AX.x, side * d));
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(AX.y, -fwd * d));
+  return q;
+}
+function weightAt(tw, t) {
+  if (tw.scope !== "moment") return 1;
+  const k = Math.max(0, 1 - Math.abs(t - tw.at) / 0.25);
+  return k * k * (3 - 2 * k);
+}
+function draft() {
+  return { move: current && current.id, joint: $("joint").value, scope, at: state.t,
+    fwd: +$("fwd").value, side: +$("side").value, twist: +$("twist").value };
+}
+function applyTweaks(t) {
+  const list = $("showSaved").checked ? tweaks.filter((x) => x.move === current.id) : [];
+  const d = draft();
+  const all = (d.fwd || d.side || d.twist) ? list.concat([d]) : list;
+  for (const tw of all) {
+    const b = bones[tw.joint]; if (!b) continue;
+    const w = weightAt(tw, t); if (w <= 0) continue;
+    b.quaternion.multiply(offsetQuat(tw.fwd || 0, tw.side || 0, tw.twist || 0, w));
+  }
+}
+
+// ---- where the wand is
+function wandPlace(t) {
+  for (const [a, b, where] of current.wand) if (t >= a - 1e-4 && t <= b + 1e-4) return where;
+  return "hip";
+}
+function placeWand(t) {
+  if (!wand) return;
+  const where = wandPlace(t);
+  if (where === "away") { wand.visible = false; return; }
+  wand.visible = true;
+  const host = bones[where === "hip" ? "wand_hip" : "wand_hand"];
+  if (wand.parent !== host) host.add(wand);
+  wand.position.set(0, 0, 0); wand.quaternion.identity(); wand.scale.set(1, 1, 1);
+}
+
+// ---- loading
+const loader = new THREE.GLTFLoader();
+Promise.all([fetch("workshop_moves.json").then((r) => { if (!r.ok) throw new Error("moves " + r.status); return r.json(); }),
+             fetch("darkness_model.json").then((r) => { if (!r.ok) throw new Error("model " + r.status); return r.json(); })
+               .then((j) => new Promise((res, rej) => {
+                 const bin = atob(j.data), buf = new Uint8Array(bin.length);
+                 for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+                 loader.parse(buf.buffer, "", res, rej);
+               }))])
+.then(([m, gltf]) => {
+  meta = m; moves = m.moves;
+  top = gltf.scene;
+  scene.add(top);
+  top.traverse((o) => {
+    if (o.isBone) bones[o.name] = o;
+    if (o.isMesh || o.isSkinnedMesh) { o.frustumCulled = false; }
+    if (o.name === "StoneWand") wand = o;
+    if (o.name === "Throne") throne = o;
+  });
+  top.traverse((o) => {
+    if ((o.isMesh || o.isSkinnedMesh) && o.material && o.material.name === "shadow-mist body") {
+      o.material.color.set(0x16131d); o.material.roughness = 1;
+    }
+  });
+  mixer = new THREE.AnimationMixer(top);
+  for (const clip of gltf.animations) {
+    const a = mixer.clipAction(clip); a.setLoop(THREE.LoopRepeat); actions[clip.name] = a;
+  }
+  for (const j of m.joints) if (bones[j] && !j.startsWith("wand_") && j !== "throne") {
+    const s = new THREE.Mesh(dotGeo, dotMat); s.renderOrder = 10; s.scale.setScalar(0.022); dots.add(s); dotMeshes[j] = s;
+  }
+  buildJointList(); buildMoveList();
+  $("status").hidden = true;
+  select(location.hash.slice(1) || "hover_w");
+  resize();
+  connectStore();
+})
+.catch((e) => { $("status").textContent = "The model could not be loaded (" + e.message + ")."; });
+
+function buildMoveList() {
+  const box = $("moves"); box.textContent = "";
+  for (const [g, ids] of GROUPS) {
+    const h = document.createElement("div"); h.className = "group"; h.textContent = g; box.append(h);
+    for (const id of ids) {
+      const mv = moves.find((x) => x.id === id); if (!mv) continue;
+      const b = document.createElement("button"); b.className = "move"; b.dataset.id = id;
+      const n = document.createElement("span"); n.textContent = mv.name;
+      const s = document.createElement("span"); s.className = "n"; s.textContent = mv.duration.toFixed(2) + " s";
+      b.append(n, s); b.addEventListener("click", () => select(id)); box.append(b);
+    }
+  }
+}
+function markMoves() {
+  for (const b of document.querySelectorAll(".move")) {
+    b.setAttribute("aria-current", current && b.dataset.id === current.id ? "true" : "false");
+    const has = tweaks.some((x) => x.move === b.dataset.id) || (notes[b.dataset.id] && notes[b.dataset.id].text);
+    const sp = b.firstChild; const old = sp.querySelector(".dot"); if (old) old.remove();
+    if (has) { const d = document.createElement("i"); d.className = "dot"; d.title = "Has saved changes or notes"; sp.append(d); }
+  }
+}
+function buildJointList() {
+  const sel = $("joint"); sel.textContent = "";
+  const fingers = { l: [], r: [] };
+  for (const j of meta.joints) { const m = j.match(/^([lr])_(thumb|index|middle|ring|pinky)\d$/); if (m) fingers[m[1]].push(j); }
+  const groups = JOINT_GROUPS.concat([["Left hand fingers", fingers.l], ["Right hand fingers", fingers.r]]);
+  for (const [g, js] of groups) {
+    const og = document.createElement("optgroup"); og.label = g;
+    for (const j of js) { const o = document.createElement("option"); o.value = j; o.textContent = jointName(j); og.append(o); }
+    sel.append(og);
+  }
+  sel.value = "l_fore";
+  sel.addEventListener("change", () => { resetSliders(); });
+}
+
+function select(id) {
+  const mv = moves.find((x) => x.id === id) || moves[0];
+  current = mv;
+  for (const n in actions) actions[n].stop();
+  const a = actions[mv.id]; a.reset(); a.play(); a.paused = !playing;
+  state.t = 0;
+  $("time").max = mv.duration;
+  if (throne) {
+    const off = meta.throne_for[mv.id];
+    throne.visible = !!off;
+    if (off) throne.position.set(off[0], off[1], off[2]);
+  }
+  try { history.replaceState(null, "", "#" + mv.id); } catch (e) {}
+  resetSliders();
+  renderSaved(); renderNote(); markMoves();
+}
+
+// ---- the timeline
+$("play").addEventListener("click", () => {
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; $("play").setAttribute("aria-label", playing ? "Pause" : "Play");
+});
+$("speed").addEventListener("change", (e) => { speed = +e.target.value; });
+$("time").addEventListener("input", (e) => {
+  playing = false; $("play").textContent = "Play"; state.t = +e.target.value;
+});
+function setClock() {
+  $("clock").textContent = state.t.toFixed(2) + " s / " + current.duration.toFixed(2) + " s";
+  if (document.activeElement !== $("time")) $("time").value = state.t;
+}
+function drawMarks() {
+  const box = $("marks"); box.textContent = "";
+  for (const tw of tweaks) if (tw.move === current.id && tw.scope === "moment") {
+    const i = document.createElement("i"); i.style.left = (100 * tw.at / Math.max(current.duration, 0.001)) + "%"; box.append(i);
+  }
+}
+
+// ---- sliders
+for (const k of ["fwd", "side", "twist"]) {
+  $(k).addEventListener("input", () => { $(k + "v").textContent = $(k).value + "°"; });
+}
+function resetSliders() { for (const k of ["fwd", "side", "twist"]) { $(k).value = 0; $(k + "v").textContent = "0°"; } $("tnote").value = ""; }
+$("reset").addEventListener("click", resetSliders);
+function setScope(s) { scope = s; $("scopeMove").setAttribute("aria-pressed", s === "move"); $("scopeMoment").setAttribute("aria-pressed", s === "moment"); }
+$("scopeMove").addEventListener("click", () => setScope("move"));
+$("scopeMoment").addEventListener("click", () => { setScope("moment"); playing = false; $("play").textContent = "Play"; });
+
+// ---- picking a joint by clicking its dot
+let downAt = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  let best = null, bestD = 16;
+  const v = new THREE.Vector3();
+  for (const j in dotMeshes) {
+    dotMeshes[j].getWorldPosition(v); v.project(camera);
+    const x = (v.x + 1) / 2 * r.width, y = (1 - v.y) / 2 * r.height;
+    const d = Math.hypot(x - (e.clientX - r.left), y - (e.clientY - r.top));
+    if (d < bestD && v.z < 1) { bestD = d; best = j; }
+  }
+  if (best && best !== $("joint").value) { $("joint").value = best; resetSliders(); }
+});
+
+// ---- the store: saved changes and notes, shared with Claude
+function say(id, text, err) { const m = $(id); m.textContent = text; m.classList.toggle("err", !!err); }
+async function connectStore() {
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { say("msg", "Saving isn't available in this view, so changes last only until you close the page."); return; }
+  db.collection("tweaks").onSnapshot((snap) => {
+    tweaks = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+    renderSaved(); markMoves();
+  }, (e) => say("msg", "Saved changes stopped updating (" + e.code + "). Reload the page.", true));
+  db.collection("notes").onSnapshot((snap) => {
+    notes = {}; for (const d of snap.docs) notes[d.id] = d.data();
+    renderNote(); markMoves();
+  }, () => {});
+}
+$("save").addEventListener("click", async () => {
+  const d = draft();
+  if (!d.fwd && !d.side && !d.twist) { say("msg", "Turn the joint with a slider first.", true); return; }
+  const doc = { move: d.move, joint: d.joint, scope: d.scope, at: Math.round(d.at * 1000) / 1000,
+    fwd: d.fwd, side: d.side, twist: d.twist, note: $("tnote").value.trim(), made: Date.now() };
+  if (!db) { tweaks.push(Object.assign({ id: "local" + Date.now() }, doc)); resetSliders(); renderSaved(); markMoves(); say("msg", "Kept on this page only."); return; }
+  $("save").disabled = true;
+  try { await db.collection("tweaks").add(doc); resetSliders(); say("msg", "Saved. Claude will see it."); }
+  catch (e) { say("msg", e.code === "invalid_argument" ? "You can look but not save here: ask the owner for edit access." : "Couldn't save (" + (e.code || "error") + "). Try again.", true); }
+  finally { $("save").disabled = false; }
+});
+function renderSaved() {
+  if (!current) return;
+  const box = $("saved"); box.textContent = "";
+  const list = tweaks.filter((x) => x.move === current.id).sort((a, b) => (a.made || 0) - (b.made || 0));
+  if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing saved for this move yet. Turn a joint above and press Save change."; box.append(p); }
+  for (const tw of list) {
+    const el = document.createElement("div"); el.className = "tw";
+    const what = document.createElement("div"); what.className = "what";
+    const b = document.createElement("b"); b.textContent = jointName(tw.joint);
+    const n = document.createElement("div"); n.className = "num";
+    const parts = [];
+    if (tw.fwd) parts.push((tw.fwd > 0 ? "forwards " : "back ") + Math.abs(tw.fwd) + "°");
+    if (tw.side) parts.push("to his " + (tw.side > 0 ? "left " : "right ") + Math.abs(tw.side) + "°");
+    if (tw.twist) parts.push("twist " + (tw.twist > 0 ? "left " : "right ") + Math.abs(tw.twist) + "°");
+    n.textContent = parts.join(", ") + (tw.scope === "moment" ? " · at " + (+tw.at).toFixed(2) + " s" : " · whole move");
+    what.append(b, n);
+    const del = document.createElement("button"); del.className = "ghost"; del.textContent = "Remove";
+    del.setAttribute("aria-label", "Remove the change to " + jointName(tw.joint));
+    del.addEventListener("click", async () => {
+      if (!db || String(tw.id).startsWith("local")) { tweaks = tweaks.filter((x) => x !== tw); renderSaved(); markMoves(); return; }
+      try { await db.doc("tweaks/" + tw.id).delete(); } catch (e) { say("msg", "Couldn't remove it (" + (e.code || "error") + ").", true); }
+    });
+    el.append(what, del);
+    if (tw.note) { const p = document.createElement("div"); p.className = "note"; p.textContent = tw.note; el.append(p); }
+    if (tw.scope === "moment") { el.style.cursor = "pointer"; what.addEventListener("click", () => { playing = false; $("play").textContent = "Play"; state.t = +tw.at; }); }
+    box.append(el);
+  }
+  drawMarks();
+}
+function renderNote() {
+  if (!current) return;
+  if (document.activeElement !== $("mnote")) $("mnote").value = (notes[current.id] && notes[current.id].text) || "";
+}
+$("saveNote").addEventListener("click", async () => {
+  const text = $("mnote").value.trim();
+  if (!db) { notes[current.id] = { text }; say("nmsg", "Kept on this page only."); markMoves(); return; }
+  try { await db.doc("notes/" + current.id).set({ move: current.id, text, made: Date.now() }); say("nmsg", "Note saved."); }
+  catch (e) { say("nmsg", "Couldn't save the note (" + (e.code || "error") + ").", true); }
+});
+
+// ---- every frame
+const clock = new THREE.Clock();
+const tmp = new THREE.Vector3();
+function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (mixer && current) {
+    if (playing) { state.t += dt * speed; if (state.t > current.duration) state.t = state.t % Math.max(current.duration, 0.001); }
+    const a = actions[current.id];
+    a.time = state.t; a.paused = false; mixer.update(0); a.paused = true;
+    applyTweaks(state.t);
+    placeWand(state.t);
+    top.updateMatrixWorld(true);
+    const sel = $("joint").value;
+    for (const j in dotMeshes) {
+      bones[j].getWorldPosition(tmp); dotMeshes[j].position.copy(tmp);
+      dotMeshes[j].material = j === sel ? selMat : dotMat;
+      dotMeshes[j].scale.setScalar(j === sel ? 0.032 : (/(thumb|index|middle|ring|pinky)/.test(j) ? 0.009 : 0.02));
+    }
+    setClock();
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+frame();
+})();
+</script>

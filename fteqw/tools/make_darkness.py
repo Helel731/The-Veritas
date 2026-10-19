@@ -817,7 +817,9 @@ def write_iqm(path, meshes, anims, joints_used=NJ):
     """meshes: [(name, material, verts, faces, normals, uvs, weights)]
     anims: [(name, [pose, ...], fps, loop)]"""
     if joints_used == NJ:
+        import workshop_tweaks               # the Author's changes saved in the Workshop
         anims = [(n, [natural_hands(p) for p in poses], fps, loop) for n, poses, fps, loop in anims]
+        anims = workshop_tweaks.apply(anims)
     text = b"\0"
     tofs = {}
 
