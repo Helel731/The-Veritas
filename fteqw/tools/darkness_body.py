@@ -18,7 +18,9 @@
 ##   5. Give him two small almond eyes lying in the face's own eye sockets; they glow by the
 ##      standard engine shading (an added golden colour).
 ##   6. Paint his skin texture onto the mesh's own layout (bake_skin), for the standard
-##      Quake-style model rendering: a lit skin, plus a faint unlit inner glow on top.
+##      Quake-style model rendering: a lit, partly see-through skin, plus a faint inner glow.
+##   7. Make the darkness that moves inside him (make_within): two seamless textures built
+##      from LibreQuake's sky_galx and sky5_dismal, which the shader scrolls beneath the skin.
 import json
 import math
 import os
@@ -355,13 +357,50 @@ def bake_skin(v, f, uv, folder, res=1024):
     crack = np.clip(1 - vein / 0.045, 0, 1) ** 2
     shade = 0.13 + 0.10 * (smoke - 0.5) * 2 + 0.03 * (grain - 0.5) * 2 - 0.05 * crack
     skin = np.stack([shade * 0.92, shade * 0.88, shade * 1.15], -1)
-    glow_amt = crack * 0.7 + np.clip((smoke - 0.62) / 0.2, 0, 1) * 0.25
+    glow_amt = crack * 0.45 + np.clip((smoke - 0.62) / 0.2, 0, 1) * 0.15
     glow = np.stack([glow_amt * 0.32, glow_amt * 0.20, glow_amt * 0.55], -1)
+    # how solid the skin is: mostly solid, thinner along the cracks and where the mist is
+    # densest, so the moving darkness inside him (make_within) shows through there
+    solid = np.clip(0.85 - 0.6 * crack - 0.35 * np.clip((smoke - 0.55) / 0.25, 0, 1), 0.2, 0.9)
+    skin = np.concatenate([skin, solid[:, None]], axis=1)
     from PIL import Image
     os.makedirs(folder, exist_ok=True)
-    for name, data, fill in (("darkness_body.png", skin, (0.1, 0.09, 0.12)), ("darkness_body_glow.png", glow, (0, 0, 0))):
-        img = np.zeros((res, res, 3))
+    for name, data, fill, mode in (("darkness_body.png", skin, (0.1, 0.09, 0.12, 0.85), "RGBA"),
+                                   ("darkness_body_glow.png", glow, (0, 0, 0), "RGB")):
+        img = np.zeros((res, res, len(fill)))
         img[:] = fill
         img[have] = data
-        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB").save(os.path.join(folder, name))
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), mode).save(os.path.join(folder, name))
     print("wrote darkness_body.png and darkness_body_glow.png into", folder)
+
+
+def make_within(folder):
+    """The darkness moving inside him: two seamless, tiling textures made from LibreQuake's
+    skies (BSD licence; the sources are in reference/librequake_skies/):
+      darkness_within.png  the deep layer: sky_galx's glowing nebula and stars, with
+                           sky5_dismal's soft overcast laid in, tinted dark violet
+      darkness_smoke.png   the drifting layer: sky5_dismal's ragged clouds as dark violet
+                           smoke, see-through in the gaps between them
+    darkness.shader maps both through the body from the viewer's angle and scrolls them
+    slowly in different directions; because they tile, the movement loops forever without
+    a seam."""
+    from PIL import Image
+    src = os.path.join(HERE, "..", "reference", "librequake_skies")
+    galx = np.asarray(Image.open(os.path.join(src, "sky_galx_fbr.png")).convert("RGB")).astype(float) / 255
+    dism = np.asarray(Image.open(os.path.join(src, "sky5_dismal.png")).convert("RGB")).astype(float) / 255
+    deep = galx[:, 128:]                          # each Quake sky is two tiling halves:
+    over = dism[:, 128:]                          # the right one is the far layer,
+    rag = dism[:, :128]                           # the left the near one (black = a gap)
+    over_l = over.mean(-1, keepdims=True)
+    within = np.clip(deep * 1.45 + over_l * np.array([0.10, 0.07, 0.17]), 0, 1)
+    rag_l = rag.mean(-1, keepdims=True)
+    gap = rag.max(-1) < 0.02
+    smoke_rgb = np.clip(rag_l * np.array([0.22, 0.18, 0.30]), 0, 1)
+    smoke_a = np.where(gap, 0.0, np.clip(rag_l[..., 0] * 2.2, 0, 0.85))
+    smoke = np.concatenate([smoke_rgb, smoke_a[..., None]], -1)
+
+    def up(a):                                    # twice the size, square pixels (still tiles)
+        return np.repeat(np.repeat(a, 2, 0), 2, 1)
+    Image.fromarray((up(within) * 255).astype(np.uint8), "RGB").save(os.path.join(folder, "darkness_within.png"))
+    Image.fromarray((up(smoke) * 255).astype(np.uint8), "RGBA").save(os.path.join(folder, "darkness_smoke.png"))
+    print("wrote darkness_within.png and darkness_smoke.png into", folder)

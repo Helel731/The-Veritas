@@ -946,6 +946,7 @@ def main(game):
     bv, bf, bn, buv, bw = darkness_body.build_body()
     ev, ef, en, euv, ew = darkness_body.build_eyes(bv)
     darkness_body.bake_skin(bv, bf, buv, os.path.join(game, "textures", "darkness"))
+    darkness_body.make_within(os.path.join(game, "textures", "darkness"))
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
