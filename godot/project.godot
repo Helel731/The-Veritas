@@ -4,8 +4,8 @@ config_version=5
 [application]
 
 config/name="The Veritas"
-config/description="Lux Arena test scene: phases, the Key, the Vampire cloak and the retro look."
-run/main_scene="res://scenes/main.tscn"
+config/description="Reference project: The Darkness model and the gameplay prototypes (phases, the Key, the Vampire cloak, climbing)."
+run/main_scene="res://darkness/darkness.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

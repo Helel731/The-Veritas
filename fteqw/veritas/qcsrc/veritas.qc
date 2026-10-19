@@ -4,22 +4,22 @@
  * This file is our own code. It no longer uses LibreQuake's GPL-2 defs.qc: the engine's own
  * generated definitions (csqc/fteextensions.qc) and our veritas_defs.qc provide what it needs.
  *
- * Milestone 1: the Lux Arena as a two-team multiplayer map.
+ * The world is empty space for now (maps/darkspace.map): the stars, The Darkness's throne at
+ * the centre, and a floating slab of dark stone where players arrive.
  *   - players are shared out between two teams as they join;
- *   - each team spawns on its own platform in its base ward, facing the centre;
+ *   - each team arrives on the slab at its own points, facing the throne;
  *   - Pugiles have 600 health, walk, jump and fall like normal;
- *   - anyone who falls off the floating island is put back at their base.
- * The camera is third-person (set in default.cfg). Pugil abilities, the Key's
- * shield, climbing, the Vampire cloak and Solis/Luna come in later milestones.
+ *   - anyone who falls off the slab is put back on it.
+ * The camera is third-person (our own, in the client-side code).
  *
  * The Darkness, the watcher in space, is in darkness.qc.
  */
 
-.float pugil_team;       // 1 = west base (concentric castle), 2 = east base (bastion fort)
+.float pugil_team;       // 1 or 2 (the map's arrival points carry the team number)
 .float next_hint;
 
 float PUGIL_HEALTH = 600;
-float FALL_LIMIT = -6000;   // below the island's underside: respawn
+float FALL_LIMIT = -1500;   // well below the slab, above the bottom of the sky: respawn
 
 // The Darkness (darkness.qc)
 .float is_darkness;
@@ -80,8 +80,8 @@ float(float t) TeamCount =
 string(float t) TeamName =
 {
 	if (t == 1)
-		return "the West (Concentric Castle)";
-	return "the East (Bastion Fort)";
+		return "the West";
+	return "the East";
 };
 
 // The next spawn point of team t after e, going round to the first again at the end.
@@ -152,13 +152,13 @@ entity(float t) PickSpawn =
 void() ClientConnect =
 {
 	bprint (self.netname);
-	bprint (" entered the Lux Arena\n");
+	bprint (" arrived\n");
 };
 
 void() ClientDisconnect =
 {
 	bprint (self.netname);
-	bprint (" left the Lux Arena\n");
+	bprint (" left\n");
 	DarknessDisconnect (TRUE);
 	self.pugil_team = 0;
 	self.solid = SOLID_NOT;   // no longer blocks a spawn point (see SpawnTaken)
@@ -209,7 +209,7 @@ void() PutClientInServer =
 	setsize (self, VEC_HULL_MIN, VEC_HULL_MAX);
 	setorigin (self, spot.origin + '0 0 1');
 
-	centerprint3 (self, "The Lux Arena\n\nYou fight for ", TeamName (self.pugil_team), "");
+	centerprint3 (self, "The Veritas\n\nYou fight for ", TeamName (self.pugil_team), "");
 };
 
 void() ClientKill =
@@ -255,12 +255,12 @@ void() PlayerPreThink =
 	else
 		self.flags = self.flags | FL_JUMPRELEASED;
 
-	// Fell off the floating island: back to your base.
+	// Fell off the slab into the void: back onto it.
 	if (self.origin_z < FALL_LIMIT)
 	{
 		PutClientInServer ();
 		// after respawning, so it replaces the "You fight for..." greeting
-		centerprint (self, "You fell from the Lux Arena.\nBack to your base.");
+		centerprint (self, "You fell into the void.\nBack onto the stone.");
 	}
 };
 

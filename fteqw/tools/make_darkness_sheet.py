@@ -8,7 +8,7 @@ no ears. Its shape follows the user's official design sheet (reference/darkness_
 tall and lean, broad shoulders, narrow waist, a small head with a pointed chin and a crown of
 flame-like wisps, very long arms with long clawed fingers, legs fusing below the knees into
 one column of mist that trails away, and wisps of shadow curling off it everywhere. It
-watches the Lux Arena from a throne of dark stone, floating in space outside the dome. This
+watches from a throne of dark stone, floating in empty space. This
 tool builds everything the game needs for it:
 
   models/darkness/darkness_seated.iqm   The Darkness sitting on its throne (one model, so the

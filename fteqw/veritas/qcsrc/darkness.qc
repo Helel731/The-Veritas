@@ -3,8 +3,8 @@
  * Copyright (c) 2026 The Veritas (Helel731). All rights reserved. Our own code.
  *
  * The Darkness is the user's own alter ego: a humanoid apparition of dark mist with glowing
- * yellow eyes, sitting on a throne of dark stone that floats in space outside the Lux
- * Arena's dome, watching the Pugiles fight. Everyone in the session can see it. For now it
+ * yellow eyes, sitting on a throne of dark stone that floats in empty space, watching the
+ * Pugiles. Everyone in the session can see it. For now it
  * only watches: it has no powers and cannot be hurt.
  *
  * Who becomes The Darkness: only the Author. Proof is a secret key that never leaves the
@@ -59,9 +59,9 @@ float DK_RISING = 2;
 float DK_STANDING = 3;
 float DK_SITTING = 5;
 
-// Where the throne waits when The Darkness arrives: in space south of the dome, a little
-// above the height of the castles' towers, facing north across the whole arena.
-vector DK_SEAT = '0 -10400 3600';
+// Where the throne waits when The Darkness arrives: the centre of the space map, facing
+// north, towards the slab where the players arrive.
+vector DK_SEAT = '0 0 0';
 float DK_SEAT_YAW = 90;
 
 // Standing up moves The Darkness this far from the seat (forwards, up), as in the model.
@@ -206,7 +206,7 @@ string(string addr, string uinfo, string features) SV_CheckRejectConnection =
 	if (infoget (uinfo, "_darkness") == "1")
 		return "";
 	if (DkClientCount () >= cvar ("maxplayers") - 1)
-		return "The Lux Arena is full.\n";
+		return "The server is full.\n";
 	return "";
 };
 

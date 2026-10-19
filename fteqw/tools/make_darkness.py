@@ -2,8 +2,8 @@
 """The Veritas - The Darkness, the watcher in space, generated from code (no model or photo used).
 
 The Darkness is a humanoid apparition of dark mist with glowing yellow eyes: no mouth, no
-ears, no other features. It watches the Lux Arena from a throne of dark stone, floating in
-space outside the dome. This tool builds everything the game needs for it:
+ears, no other features. It watches from a throne of dark stone, floating in empty
+space. This tool builds everything the game needs for it:
 
   models/darkness/darkness_seated.iqm   The Darkness sitting on its throne (one model, so the
                                         throne moves with it)
