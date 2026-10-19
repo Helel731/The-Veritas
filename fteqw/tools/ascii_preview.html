@@ -1,0 +1,283 @@
+<!-- ## The Veritas - a preview page that draws The Darkness, his throne, Huginn and the Stone Wand in text characters (published as a claude.ai artifact with darkness_model.json, huginn_model.json and workshop_moves.json from the Workshop export). Preview only; nothing here is in the game. -->
+<meta charset="utf-8">
+<title>The Darkness in Text</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* One full-screen stage: the scene drawn in text, a thin control strip at the foot. */
+:root {
+  --void: #050407;
+  --ink: #d9d2c4;
+  --muted: #7d7688;
+  --gold: #f0c445;
+  --rule: #1d1a24;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--void); color: var(--ink); font-family: var(--mono); font-size: 13px; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, rgba(5, 4, 7, .92) 40%); }
+.title { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+select, button { font: inherit; color: var(--ink); background: #0e0c13; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 8px; cursor: pointer; }
+select:focus-visible, button:focus-visible, input:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
+button[aria-pressed="true"] { color: var(--gold); border-color: #4a3d16; }
+input[type=range] { accent-color: var(--gold); width: 90px; }
+.status { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); letter-spacing: .2em; pointer-events: none; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="status" id="status">compiling the darkness…</div>
+<div class="hint">drag to circle · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">The Veritas · in text</span>
+  <label for="move">beside the throne</label>
+  <select id="move"></select>
+  <label for="cell">glyph size <input id="cell" type="range" min="5" max="16" step="1" value="7"></label>
+  <label for="ramp">symbols
+    <select id="ramp">
+      <option value="code">code</option>
+      <option value="classic">classic ASCII</option>
+      <option value="runes">blocks</option>
+    </select>
+  </label>
+  <button id="colour" aria-pressed="true">colour</button>
+  <button id="text" aria-pressed="true">text</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+// ---- the symbols, from faintest to densest
+const RAMPS = {
+  code: " .,'`:;-_~^\"=+<>!?*/\\|()[]{}1lit7rcjvxz#%&$0OQ8BWM@",
+  classic: " .:-=+*#%@",
+  runes: " ░▒▓█",
+};
+function sortByInk(chars) {
+  // order the symbols by how much of their cell they fill, so brightness maps cleanly
+  const c = document.createElement("canvas"); c.width = 24; c.height = 32;
+  const g = c.getContext("2d");
+  const ink = (ch) => { g.clearRect(0, 0, 24, 32); g.fillStyle = "#fff"; g.font = "28px 'IBM Plex Mono', monospace";
+    g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(ch, 12, 16);
+    const d = g.getImageData(0, 0, 24, 32).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s; };
+  const uniq = Array.from(new Set(chars.split("")));
+  return uniq.map((ch) => [ch, ink(ch)]).sort((a, b) => a[1] - b[1]).map((x) => x[0]).join("");
+}
+function glyphAtlas(chars) {
+  const w = 32, h = 48;
+  const c = document.createElement("canvas"); c.width = w * chars.length; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = "#000"; g.fillRect(0, 0, c.width, h);
+  g.fillStyle = "#fff"; g.font = "600 40px 'IBM Plex Mono', monospace"; g.textBaseline = "middle"; g.textAlign = "center";
+  for (let i = 0; i < chars.length; i++) g.fillText(chars[i], i * w + w / 2, h / 2 + 2);
+  const t = new THREE.CanvasTexture(c);
+  t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  return t;
+}
+
+// ---- the scene, drawn first into a picture that the text pass reads
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+stage.append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 200);
+camera.position.set(8.2, 2.4, 6.2);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0.6, 0.8, -0.6); controls.enableDamping = true; controls.minDistance = 0.8; controls.maxDistance = 22;
+
+scene.add(new THREE.HemisphereLight(0x8a86b0, 0x0b0910, 0.55));
+const key = new THREE.DirectionalLight(0xfff1dd, 1.15); key.position.set(4, 6, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9c7cff, 1.2); rim.position.set(-5, 3, -4); scene.add(rim);
+const eyeLight = new THREE.PointLight(0xffc840, 0.8, 3); scene.add(eyeLight);
+
+// stars: little points far away, so space reads as specks of text
+{
+  const n = 900, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = 60;
+    const s = Math.sqrt(1 - u * u);
+    pos.set([r * s * Math.cos(a), r * u, r * s * Math.sin(a)], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.35, sizeAttenuation: true })));
+}
+
+const target = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+const textPass = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: target.texture }, tGlyphs: { value: null }, nGlyphs: { value: 1 },
+    res: { value: new THREE.Vector2(1, 1) }, cell: { value: new THREE.Vector2(8, 13) },
+    useColour: { value: 1 }, useText: { value: 1 }, time: { value: 0 } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tGlyphs; uniform float nGlyphs, useColour, useText, time;
+    uniform vec2 res, cell; varying vec2 vUv;
+    void main() {
+      vec2 px = vUv * res;
+      vec2 c = floor(px / cell);
+      vec2 centre = (c + 0.5) * cell / res;
+      vec3 col = vec3(0.0);
+      for (int i = 0; i < 4; i++) {               // the cell's average colour
+        vec2 o = (vec2(float(i / 2), float(i - (i / 2) * 2)) - 0.5) * 0.5 * cell / res;
+        col += texture2D(tScene, centre + o).rgb;
+      }
+      col *= 0.25;
+      if (useText < 0.5) { gl_FragColor = vec4(texture2D(tScene, vUv).rgb, 1.0); return; }
+      float lum = dot(col, vec3(0.299, 0.587, 0.114));
+      float k = pow(clamp(lum * 2.4, 0.0, 1.0), 0.6);
+      // a faint shimmer, as if the code were being rewritten
+      float flick = fract(sin(dot(c, vec2(12.9898, 78.233)) + floor(time * 6.0) * 0.37) * 43758.5);
+      k = clamp(k + (flick - 0.5) * 0.06 * step(0.04, k), 0.0, 1.0);
+      float idx = floor(k * (nGlyphs - 1.0) + 0.5);
+      vec2 local = fract(px / cell);
+      float g = texture2D(tGlyphs, vec2((idx + local.x) / nGlyphs, local.y)).r;
+      vec3 tint = col / max(max(col.r, max(col.g, col.b)), 0.001);
+      vec3 ink = useColour > 0.5 ? mix(vec3(0.82, 0.8, 0.86), tint, 0.85) * (0.55 + 0.8 * k) : vec3(0.85, 0.83, 0.78) * (0.45 + 0.75 * k);
+      gl_FragColor = vec4(ink * g, 1.0);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const post = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+post.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), textPass));
+
+function setRamp(name) {
+  const chars = sortByInk(RAMPS[name]);
+  if (textPass.uniforms.tGlyphs.value) textPass.uniforms.tGlyphs.value.dispose();
+  textPass.uniforms.tGlyphs.value = glyphAtlas(chars);
+  textPass.uniforms.nGlyphs.value = chars.length;
+}
+function setCell() {
+  const s = +$("cell").value * renderer.getPixelRatio();
+  textPass.uniforms.cell.value.set(s, Math.round(s * 1.6));
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  const pr = renderer.getPixelRatio();
+  target.setSize(Math.floor(w * pr), Math.floor(h * pr));
+  textPass.uniforms.res.value.set(w * pr, h * pr);
+  camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+  setCell();
+}
+new ResizeObserver(resize).observe(stage);
+
+// ---- the models
+const loader = new THREE.GLTFLoader();
+function loadWrapped(url) {
+  return fetch(url).then((r) => { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }).then((j) => new Promise((res, rej) => {
+    const bin = atob(j.data), buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    loader.parse(buf.buffer, "", res, rej);
+  }));
+}
+function dress(root, eye = 0xffc840) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    const m = o.material;
+    if (m.name === "shadow-mist body") { m.color.set(0x3a3448); m.roughness = 0.9; }
+    if (m.name === "eyes") { m.color.set(eye); m.emissive = new THREE.Color(eye); m.emissiveIntensity = 3; }
+    if (m.name === "stone") { m.color.set(0xb9b3a8); }
+    if (m.name === "feathers" || m.name === "body" && m.color.r < 0.2) { m.color.set(0x55506a); m.roughness = 0.35; }
+    if (m.name === "throne stone") { m.color.set(0x5b5664); m.map = null; m.needsUpdate = true; }
+  });
+}
+const mixers = [];
+let movesMeta = null, standing = null, standingClips = null;
+
+Promise.all([fetch("workshop_moves.json").then((r) => r.json()), loadWrapped("darkness_model.json"), loadWrapped("huginn_model.json")])
+.then(([meta, dk, hu]) => {
+  movesMeta = meta;
+  // seated on the throne
+  const seated = dk.scene;
+  dress(seated);
+  seated.getObjectByName("StoneWand") && seated.getObjectByName("wand_hip").add(seated.getObjectByName("StoneWand"));
+  const sw = seated.getObjectByName("StoneWand"); sw.position.set(0, 0, 0); sw.quaternion.identity();
+  scene.add(seated);
+  const m1 = new THREE.AnimationMixer(seated); mixers.push(m1);
+  const sit = dk.animations.find((a) => a.name === "sit"); if (sit) m1.clipAction(sit).play();
+  // Huginn on the back of the throne (the game's own perch: -15 15 66, in the throne's units)
+  const crow = hu.scene; dress(crow, 0xff2a2a);
+  crow.scale.setScalar(0.06);
+  crow.position.set(-0.3, 2.66, 0.0); // on top of the throne's back
+  scene.add(crow);
+  const m2 = new THREE.AnimationMixer(crow); mixers.push(m2);
+  const all = hu.animations[0];
+  if (all) { const perch = THREE.AnimationUtils.subclip(all, "perch", 0, 159, 1); const a = m2.clipAction(perch); a.timeScale = 20; a.play(); }
+  // a second Darkness beside the throne, playing the chosen move
+  standing = THREE.SkeletonUtils.clone(dk.scene);
+  dress(standing);
+  standing.getObjectByName("Throne").visible = false;
+  standing.position.set(1.5, 0.1, -2.1);
+  standing.rotation.y = -0.5;
+  scene.add(standing);
+  standingClips = dk.animations;
+  const m3 = new THREE.AnimationMixer(standing); mixers.push(m3);
+  standing.userData.mixer = m3;
+  const sel = $("move");
+  for (const mv of meta.moves) if (mv.id !== "sit" && mv.id !== "stand_up" && mv.id !== "sit_down") {
+    const o = document.createElement("option"); o.value = mv.id; o.textContent = mv.name.toLowerCase(); sel.append(o);
+  }
+  sel.value = "aim";
+  sel.addEventListener("change", () => playStanding(sel.value));
+  playStanding("aim");
+  $("status").style.display = "none";
+  window.__dbg = { seated, crow, standing };
+})
+.catch((e) => { $("status").textContent = "the models could not be loaded (" + e.message + ")"; });
+
+function playStanding(id) {
+  const m = standing.userData.mixer; m.stopAllAction();
+  const clip = standingClips.find((a) => a.name === id); if (clip) m.clipAction(clip).play();
+  const mv = movesMeta.moves.find((x) => x.id === id);
+  const w = standing.getObjectByName("StoneWand");
+  const where = mv && mv.wand[mv.wand.length - 1][2];
+  const host = standing.getObjectByName(where === "hip" ? "wand_hip" : "wand_hand");
+  w.visible = where !== "away";
+  if (host) { host.add(w); w.position.set(0, 0, 0); w.quaternion.identity(); }
+}
+
+// ---- controls
+$("cell").addEventListener("input", setCell);
+$("ramp").addEventListener("change", (e) => setRamp(e.target.value));
+for (const [id, u] of [["colour", "useColour"], ["text", "useText"]]) {
+  $(id).addEventListener("click", () => {
+    const on = $(id).getAttribute("aria-pressed") !== "true";
+    $(id).setAttribute("aria-pressed", on); textPass.uniforms[u].value = on ? 1 : 0;
+  });
+}
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setRamp("code"));
+setRamp("code");
+resize();
+const clock = new THREE.Clock();
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  for (const m of mixers) m.update(dt);
+  textPass.uniforms.time.value = reduce ? 0 : clock.elapsedTime;
+  if (standing) {
+    const head = standing.getObjectByName("head");
+    if (head) head.getWorldPosition(eyeLight.position).add(new THREE.Vector3(0.15, 0.1, 0));
+  }
+  controls.update();
+  renderer.setRenderTarget(target); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(post, postCam);
+})();
+})();
+</script>
