@@ -584,6 +584,34 @@ veritas_plain
 	}
 }
 
+// the modern finish (look_modern / look_modern_pixel): reads the depth too, for ambient
+// occlusion and haze
+veritas_modern
+{
+	program veritas_modern
+	affine
+	{
+		map $sourcecolour
+		nodepthtest
+	}
+	{
+		map $sourcedepth
+	}
+}
+
+veritas_modern_pixel
+{
+	program veritas_modern#PIXEL
+	affine
+	{
+		map $sourcecolour
+		nodepthtest
+	}
+	{
+		map $sourcedepth
+	}
+}
+
 // ---- invisible collision: the solid columns under the ground (written by the generator) ----
 textures/veritas/collision
 {
