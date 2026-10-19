@@ -29,7 +29,10 @@ textures/veritas/sky_stars
 	// faint silver starlight from high above (one soft sun; the rest is ambient light set in the map)
 	q3map_sun 0.55 0.62 0.95 60 215 62
 	skyParms - 512 -
-	program veritas_stars
+	{
+		map textures/veritas/sky_space.png
+		tcMod scale 3 3
+	}
 }
 
 // ==== ground and paths ====
@@ -37,7 +40,6 @@ textures/veritas/sky_stars
 textures/veritas/sand_orange
 {
 	qer_editorimage textures/veritas/sand_orange.png
-	program veritas_relief#GRIME=0.45
 	diffusemap textures/veritas/sand_orange.png
 	normalmap textures/veritas/sand_orange_norm.png
 	{
@@ -50,7 +52,6 @@ textures/veritas/sand_orange
 textures/veritas/cobble
 {
 	qer_editorimage textures/veritas/cobble.png
-	program veritas_wall#GRIME=0.45#MOSS
 	diffusemap textures/veritas/cobble.png
 	{
 		map $diffuse
@@ -62,7 +63,6 @@ textures/veritas/cobble
 textures/veritas/gravel
 {
 	qer_editorimage textures/veritas/gravel.png
-	program veritas_wall#GRIME=0.35
 	diffusemap textures/veritas/gravel.png
 	{
 		map $diffuse
@@ -74,7 +74,6 @@ textures/veritas/gravel
 textures/veritas/earth
 {
 	qer_editorimage textures/veritas/earth.png
-	program veritas_wall#GRIME=0.40#MOSS
 	diffusemap textures/veritas/earth.png
 	{
 		map $diffuse
@@ -86,7 +85,6 @@ textures/veritas/earth
 textures/veritas/rock
 {
 	qer_editorimage textures/veritas/rock.png
-	program veritas_wall#GRIME=0.45#MOSS
 	diffusemap textures/veritas/rock.png
 	{
 		map $diffuse
@@ -100,7 +98,6 @@ textures/veritas/rock
 textures/veritas/castle_stone
 {
 	qer_editorimage textures/veritas/castle_stone.png
-	program veritas_wall#GRIME=0.50#MOSS
 	diffusemap textures/veritas/castle_stone.png
 	{
 		map $diffuse
@@ -112,7 +109,6 @@ textures/veritas/castle_stone
 textures/veritas/rim_stone
 {
 	qer_editorimage textures/veritas/rim_stone.png
-	program veritas_wall#GRIME=0.55#MOSS
 	diffusemap textures/veritas/rim_stone.png
 	{
 		map $diffuse
@@ -124,7 +120,6 @@ textures/veritas/rim_stone
 textures/veritas/house_stone
 {
 	qer_editorimage textures/veritas/house_stone.png
-	program veritas_wall#GRIME=0.50#MOSS
 	diffusemap textures/veritas/house_stone.png
 	{
 		map $diffuse
@@ -136,7 +131,6 @@ textures/veritas/house_stone
 textures/veritas/plaza_stone
 {
 	qer_editorimage textures/veritas/plaza_stone.png
-	program veritas_wall#GRIME=0.40#MOSS
 	diffusemap textures/veritas/plaza_stone.png
 	{
 		map $diffuse
@@ -148,7 +142,6 @@ textures/veritas/plaza_stone
 textures/veritas/red_brick
 {
 	qer_editorimage textures/veritas/red_brick.png
-	program veritas_wall#GRIME=0.45#MOSS
 	diffusemap textures/veritas/red_brick.png
 	{
 		map $diffuse
@@ -160,7 +153,6 @@ textures/veritas/red_brick
 textures/veritas/plaster_white
 {
 	qer_editorimage textures/veritas/plaster_white.png
-	program veritas_wall#GRIME=0.60#MOSS
 	diffusemap textures/veritas/plaster_white.png
 	{
 		map $diffuse
@@ -172,7 +164,6 @@ textures/veritas/plaster_white
 textures/veritas/scorch
 {
 	qer_editorimage textures/veritas/scorch.png
-	program veritas_wall#GRIME=0.20
 	diffusemap textures/veritas/scorch.png
 	{
 		map $diffuse
@@ -186,7 +177,6 @@ textures/veritas/scorch
 textures/veritas/slate
 {
 	qer_editorimage textures/veritas/slate.png
-	program veritas_wall#GRIME=0.35
 	diffusemap textures/veritas/slate.png
 	{
 		map $diffuse
@@ -198,7 +188,6 @@ textures/veritas/slate
 textures/veritas/green_shingle
 {
 	qer_editorimage textures/veritas/green_shingle.png
-	program veritas_wall#GRIME=0.40
 	diffusemap textures/veritas/green_shingle.png
 	{
 		map $diffuse
@@ -210,7 +199,6 @@ textures/veritas/green_shingle
 textures/veritas/terracotta
 {
 	qer_editorimage textures/veritas/terracotta.png
-	program veritas_wall#GRIME=0.40
 	diffusemap textures/veritas/terracotta.png
 	{
 		map $diffuse
@@ -224,7 +212,6 @@ textures/veritas/terracotta
 textures/veritas/bark
 {
 	qer_editorimage textures/veritas/bark.png
-	program veritas_relief#GRIME=0.30#MOSS#UPRIGHT
 	diffusemap textures/veritas/bark.png
 	normalmap textures/veritas/bark_norm.png
 	{
@@ -237,7 +224,6 @@ textures/veritas/bark
 textures/veritas/iron
 {
 	qer_editorimage textures/veritas/iron.png
-	program veritas_wall#GRIME=0.30
 	diffusemap textures/veritas/iron.png
 	{
 		map $diffuse
@@ -249,7 +235,6 @@ textures/veritas/iron
 textures/veritas/gold
 {
 	qer_editorimage textures/veritas/gold.png
-	program veritas_wall#GRIME=0.20
 	diffusemap textures/veritas/gold.png
 	{
 		map $diffuse
@@ -261,7 +246,6 @@ textures/veritas/gold
 textures/veritas/banner_red
 {
 	qer_editorimage textures/veritas/banner_red.png
-	program veritas_wall#GRIME=0.30
 	diffusemap textures/veritas/banner_red.png
 	{
 		map $diffuse
@@ -274,7 +258,6 @@ textures/veritas/banner_red
 textures/veritas/obelisk_black
 {
 	qer_editorimage textures/veritas/obelisk_black.png
-	program veritas_wall#GRIME=0.20#VOID
 	diffusemap textures/veritas/obelisk_black.png
 	{
 		map $diffuse
@@ -291,7 +274,6 @@ textures/veritas/leaves_pine
 {
 	qer_editorimage textures/veritas/leaves_pine.png
 	deformVertexes wave 96 sin 0 2.5 0 0.35
-	program veritas_wall#GRIME=0.30
 	diffusemap textures/veritas/leaves_pine.png
 	{
 		map $diffuse
@@ -304,7 +286,6 @@ textures/veritas/leaves_shadow
 {
 	qer_editorimage textures/veritas/leaves_shadow.png
 	deformVertexes wave 96 sin 0 2.0 0 0.35
-	program veritas_wall#GRIME=0.20
 	diffusemap textures/veritas/leaves_shadow.png
 	{
 		map $diffuse
@@ -317,7 +298,6 @@ textures/veritas/leaves_red
 {
 	qer_editorimage textures/veritas/leaves_red.png
 	deformVertexes wave 96 sin 0 3.0 0 0.35
-	program veritas_wall#GRIME=0.30
 	diffusemap textures/veritas/leaves_red.png
 	{
 		map $diffuse
@@ -330,7 +310,6 @@ textures/veritas/leaves_cedar
 {
 	qer_editorimage textures/veritas/leaves_cedar.png
 	deformVertexes wave 96 sin 0 2.0 0 0.35
-	program veritas_wall#GRIME=0.30
 	diffusemap textures/veritas/leaves_cedar.png
 	{
 		map $diffuse
@@ -343,7 +322,6 @@ textures/veritas/leaves_willow
 {
 	qer_editorimage textures/veritas/leaves_willow.png
 	deformVertexes wave 96 sin 0 5.0 0 0.35
-	program veritas_wall#GRIME=0.25
 	diffusemap textures/veritas/leaves_willow.png
 	{
 		map $diffuse
@@ -362,10 +340,10 @@ textures/veritas/water
 	surfaceparm nolightmap
 	surfaceparm nomarks
 	cull none
-	program veritas_water
 	{
 		map textures/veritas/water.png
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
+		tcMod turb 0 0.02 0 0.08
 	}
 }
 
@@ -404,7 +382,6 @@ textures/veritas/glass_dome
 	surfaceparm nolightmap
 	surfaceparm nomarks
 	cull none
-	program veritas_glass
 	{
 		map textures/veritas/glass_dome.png
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
@@ -465,7 +442,6 @@ textures/veritas/shield_light
 	surfaceparm nonsolid
 	surfaceparm nolightmap
 	cull none
-	program veritas_shield
 	{
 		map textures/veritas/shield_light.png
 		blendFunc GL_ONE GL_ONE
@@ -478,7 +454,6 @@ textures/veritas/shield_dark
 	surfaceparm nonsolid
 	surfaceparm nolightmap
 	cull none
-	program veritas_shield#DARK
 	{
 		map textures/veritas/shield_dark.png
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA

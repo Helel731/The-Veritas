@@ -67,7 +67,8 @@ Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQ
 
 - `fteqw/default.fmf` is the game manifest. It sets the base game `lq1` (LibreQuake) and the game directory `veritas`.
 - The game code is `veritas/qcsrc/veritas.qc`. It is built via `progs.src` on the engine's own generated definitions (`csqc/fteextensions.qc`, from FTEQW's `pr_dumpplatform`) plus our own `veritas_defs.qc` (the few standard Quake constants, fields and helpers our code uses). It no longer uses LibreQuake's GPL-2 `defs.qc`, so our QuakeC carries no copyleft. It handles teams, spawns and respawning after falling off the island.
-- **Shaders (all our own code; no assets from other games):** `veritas/scripts/veritas.shader` gives every surface an entry, and the GLSL programs are in `veritas/glsl/`:
+- **Shaders: the engine's standard shading (the user's choice).** Every surface in `scripts/veritas.shader`, `darkness.shader` and `huginn.shader` now uses plain engine stages (`map`, `rgbGen vertex` / `lightingDiffuse`, `blendFunc`, `tcMod`), with no `program` lines. The sky is a standard sky layer using `textures/veritas/sky_space.png`. The body and feathers are lit white darkened by a `const` colour; the eyes glow by additive blending; the throne's debris now holds still. The GLSL programs described below remain in `glsl/` for reference but are **not used** (only the unused `look_*` screen looks still reference them). Don't reintroduce custom programs unless the user asks.
+- **The former custom shaders (unused, for reference):** `veritas/scripts/veritas.shader` gives every surface an entry, and the GLSL programs are in `veritas/glsl/`:
   - `veritas_wall`: every solid surface, with baked vertex light, `GRIME=x`, `MOSS`, and `VOID` (the obelisk).
   - `veritas_relief`: surfaces with a `_norm` relief map (the sand, and the bark with `UPRIGHT`).
   - `veritas_water`: rivers, moats and the lake.

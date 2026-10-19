@@ -1,40 +1,42 @@
 // The Veritas - The Darkness: the watcher in space (models/darkness/*.iqm).
-// Programs (GLSL) in ../glsl/:
-//   darkness_mist   the skin that is mist: cold grey-violet gloom drifting within the body
-//   darkness_eyes   the glowing yellow eyes
-//   darkness_throne the throne, ruined dark stone after the user's design (its texture
-//                   textures/darkness/throne_stone.png is made by tools/make_darkness.py)
+// Standard engine shading only (no custom programs): the body is a dark, lit surface, the eyes
+// glow by being added on top, and the throne uses its stone texture
+// (textures/darkness/throne_stone.png, made by tools/make_darkness.py).
 
-// ---- the body: one pass, the skin that is mist (no storm aura, no spilling shells) ----
+// ---- the body: lit by the scene, then darkened to a deep grey-violet ----
 darkness/body
 {
 	cull none
 	{
-		program darkness_mist
 		map $whiteimage
-		depthWrite
+		rgbGen lightingDiffuse
+	}
+	{
+		map $whiteimage
+		blendFunc GL_DST_COLOR GL_ZERO
+		rgbGen const ( 0.16 0.15 0.20 )
 	}
 }
 
-// ---- the eyes: added on top, so they glow ----
+// ---- the eyes: added on top, so they glow golden-yellow ----
 darkness/eyes
 {
 	cull none
 	sort additive
 	{
-		program darkness_eyes
 		map $whiteimage
 		blendFunc GL_ONE GL_ONE
+		rgbGen const ( 1.0 0.82 0.15 )
 	}
 }
 
-// ---- the throne: ruined dark stone, after the user's design (darkness_throne lights it) ----
+// ---- the throne: dark stone, lit by the scene ----
 darkness/throne
 {
 	cull none
 	{
-		program darkness_throne
 		map textures/darkness/throne_stone.png
+		rgbGen lightingDiffuse
 	}
 }
 
@@ -43,18 +45,18 @@ darkness/throne_empty
 {
 	cull none
 	{
-		program darkness_throne#EMPTY
 		map textures/darkness/throne_stone.png
+		rgbGen lightingDiffuse
 	}
 }
 
-// the broken pieces of the throne floating around it (they drift, turn and sway)
+// the broken pieces of the throne around it (they now hold still)
 darkness/debris
 {
 	cull none
 	{
-		program darkness_throne#DEBRIS
 		map textures/darkness/throne_stone.png
+		rgbGen lightingDiffuse
 	}
 }
 
@@ -62,7 +64,7 @@ darkness/debris_empty
 {
 	cull none
 	{
-		program darkness_throne#DEBRIS#EMPTY
 		map textures/darkness/throne_stone.png
+		rgbGen lightingDiffuse
 	}
 }
