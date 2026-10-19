@@ -33,6 +33,8 @@ mesh_entity("huginn", {initial_properties = {
 }})
 mesh_entity("wand", {initial_properties = {
 	mesh = "veritas_wand.glb", textures = {"veritas_wand.png"}, backface_culling = false,
+	-- carried on a bone, it takes on the bone's own scaling as well, so it is enlarged to match
+	visual_size = {x = 3.2, y = 3.2},
 }})
 
 local function play(obj, model, move, loop)
@@ -78,6 +80,7 @@ local VIEWS = {
 	{{x = 6.5, y = 1.2, z = -1.0}, math.pi / 2, 0.08},
 	{{x = 4.0, y = 1.5, z = 3.5}, math.pi * 0.75, 0.15},
 	{{x = 3.6, y = 0.8, z = -4.0}, math.pi * 0.35, 0.05},
+	{{x = 2.6, y = 1.6, z = 0.6}, math.pi * 0.55, 0.2, 0.0},    -- close on the throne, at night
 }
 
 minetest.register_on_joinplayer(function(player)
@@ -96,6 +99,7 @@ minetest.register_on_joinplayer(function(player)
 			player:set_pos({x = base.x + p.x, y = base.y + p.y - 1.5, z = base.z + p.z})
 			player:set_look_horizontal(v[2])
 			player:set_look_vertical(v[3])
+			if v[4] then minetest.set_timeofday(v[4]) end
 		end)
 	end
 end)

@@ -39,6 +39,11 @@ GAP = 2                      # empty frames between moves, so one never blends i
 class Writer(ew.GLB):
     """The Workshop's glTF writer, with textures that name a slot but carry no image."""
 
+    def write(self, path):
+        if not self.g["scenes"]:
+            self.g["scenes"].append({"nodes": [0]})      # node 0 is the top node that turns everything
+        super().write(path)
+
     def slot(self):
         self.g["textures"].append({})
         return len(self.g["textures"]) - 1

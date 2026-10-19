@@ -151,6 +151,8 @@ class GLB:
         while len(self.bin) % 4:
             self.bin.append(0)
         self.g["buffers"] = [{"byteLength": len(self.bin)}]
+        for k in [k for k, v in self.g.items() if isinstance(v, list) and not v]:
+            del self.g[k]                     # glTF forbids empty lists
         js = json.dumps(self.g, separators=(",", ":")).encode()
         while len(js) % 4:
             js += b" "
