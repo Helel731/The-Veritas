@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 ## The Veritas - real motion for The Darkness, from motion capture.
 ##
-## Turns CMU motion-capture clips (read by mocap.py) into poses for The Darkness's 19-joint
+## Turns CMU motion-capture clips (read by mocap.py) into poses for The Darkness's
 ## skeleton (make_darkness.py), so he moves like a real person:
 ##   stand_up   rising from a chair       (CMU clip 113_15, "sit in chair and get up")
 ##   sit_down   settling back into it     (the same clip, the sitting-down part)
 ##   idle       breathing and shifting weight while still, looping seamlessly
 ##              (CMU 139_02, "shifting weight"), with a slow float added because he hovers
-##   glide      a real walk, one stride looping seamlessly (CMU 16_15, "walk"), for moving slowly
+##   glide      a real walk, one stride looping seamlessly (CMU 35_01, "walk"), for moving slowly
 ##
-## How a frame is carried over: for each of his bones, find the matching part of the recorded
-## person (thigh to thigh, forearm to forearm...) and turn the bone so it points the same way.
-## The hips, spine and chest also take their twist from the line between the hips or the
-## shoulders. The recorded hips' path moves his body; for standing up and sitting down it is
+## How a frame is carried over: every recorded joint's turn is measured from the recording's
+## own resting pose (a T-pose). Each of his bones (thigh to thigh, forearm to forearm...) is
+## first lined up with the recorded bone in that resting pose, then given exactly the same
+## turn - twist included - so his arms, back and hands move as the person's did, without the
+## leaning back and bent wrists that copying directions alone gave. The recorded hips' path moves his body; for standing up and sitting down it is
 ## stretched to start and end exactly where his seat and his standing place are, and the first
 ## and last moments blend into his own seated pose and the idle, so nothing jumps.
 import math
@@ -44,7 +45,6 @@ for _s, _S in (("l", "Left"), ("r", "Right")):
             (_s + "_shin", _S + "Leg", _S + "Foot"),
             (_s + "_foot", _S + "Foot", _S + "ToeBase"),
             (_s + "_toe", _S + "ToeBase", _S + "ToeBase:end")]
-TWIST = {"pelvis": "hips", "spine": "hips", "chest": "shoulders"}   # full turn, with twist
 
 J, B = md.J, md.BIND
 
@@ -127,6 +127,27 @@ class Source:
     def raw(self, f):
         return self.clip.game(f)
 
+    def rest_points(self):
+        """Every named point in the recording's resting pose (game directions)."""
+        if getattr(self, "_rest", None) is not None:
+            return self._rest
+        p, ends = self.clip.game(None)
+        pts = {n: p[k] for n, k in self.clip.index.items()}
+        for j, e in ends.items():
+            pts[self.clip.names[j] + ":end"] = e
+        self._rest = pts
+        return pts
+
+    def frame_at(self, t):
+        """Points and joint turns at time t, turned to face +X."""
+        f = min(int(round(t * self.clip.fps)), len(self.clip.frames) - 1)
+        p, ends, rot = self.clip.game(f, rotations=True)
+        pts = {n: self.turn @ p[k] for n, k in self.clip.index.items()}
+        for j, e in ends.items():
+            pts[self.clip.names[j] + ":end"] = self.turn @ e
+        rots = {n: self.turn @ rot[k] for n, k in self.clip.index.items()}
+        return pts, rots
+
     def points(self, t):
         """Every named point at time t (seconds), turned to face +X."""
         f = min(int(round(t * self.clip.fps)), len(self.clip.frames) - 1)
@@ -137,8 +158,9 @@ class Source:
         return pts
 
 
-def pose_from(pts):
-    """His pose (joint turns, no body move yet) matching one frame of recorded points."""
+def pose_from(src, pts, rots):
+    """His pose (joint turns, no body move yet) matching one recorded frame."""
+    rest = src.rest_points()
     W = {"throne": np.eye(3), "root": np.eye(3)}
 
     def parent_world(name):
@@ -148,18 +170,17 @@ def pose_from(pts):
         while md.JOINTS[par][0] not in W:
             par = md.JOINTS[par][1]
         return W[md.JOINTS[par][0]]
-    left_of = {"hips": pts["LeftUpLeg"] - pts["RightUpLeg"],
-               "shoulders": pts["LeftArm"] - pts["RightArm"]}
+
     for name, a, b in MAP:
-        Wp = parent_world(name)
-        d = pts[b] - pts[a]
-        if name in TWIST:
-            W[name] = _frame(d, left_of[TWIST[name]]) @ _frame(BIND_DIR[name], np.array([0, 1.0, 0])).T
-        else:
-            W[name] = _swing(Wp @ BIND_DIR[name], d) @ Wp
+        line_up = _swing(BIND_DIR[name], rest[b] - rest[a])   # his bone onto the resting one
+        W[name] = rots[a] @ line_up
     p = md.pose()
     for name, _, _ in MAP:
         p[name] = _quat(parent_world(name).T @ W[name])
+    # the recordings' hands are barely tracked (they flop and bend back), so the hands simply
+    # carry on from the forearms, eased a little towards the palm as a relaxed hand is
+    p["l_hand"] = md.q_axis((1, 0, 0), -8)
+    p["r_hand"] = md.q_axis((1, 0, 0), 8)
     return p
 
 
@@ -168,8 +189,8 @@ def sample(src, t0, t1, n):
     out = []
     for k in range(n):
         t = t0 + (t1 - t0) * k / max(n - 1, 1)
-        pts = src.points(t)
-        out.append((pose_from(pts), pts["Hips"]))
+        pts, rots = src.frame_at(t)
+        out.append((pose_from(src, pts, rots), pts["Hips"]))
     return out
 
 
@@ -232,9 +253,13 @@ def make_idle():
     return _loop_blend(poses, lead, m)
 
 
-def make_glide():
-    """A real walk, one full stride (a left and a right step) looping in place: 16_15."""
-    src = Source("16_15", 1.0)
+WALK_CLIP = "35_01"                 # CMU subject 35, a natural, even walk
+
+
+def make_glide(clip=None):
+    """A real walk, one full stride (a left and a right step) looping in place."""
+    clip = clip or WALK_CLIP
+    src = Source(clip, 1.0)
     k = _hip_scale(src, 1.0)
     dur = len(src.clip.frames) / src.clip.fps
     ts = np.arange(0.3, dur - 0.3, 1 / 120)
@@ -253,7 +278,7 @@ def make_glide():
         d[2] = (h[2] - zmean) * k
         p["T_root"] = d
         poses.append(p)
-    print("glide: %.2f-%.2f s of 16_15 (%d frames)" % (t0, t1, n))
+    print("glide: %.2f-%.2f s of %s (%d frames)" % (t0, t1, clip, n))
     return poses
 
 

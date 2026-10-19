@@ -317,10 +317,15 @@ def _q_from_cols(x, y, z):
 
 _X, _Y, _Z = np.eye(3)
 # How the Stone Wand lies at its two places (the wand's own axes: Z along it towards the star,
-# X the way the star's face looks). In the fist (hand hanging): along the hand, star forwards
-# past the thumb. On the hip: star straight down, its face turned outwards.
-TAG_ROT = {"wand_hand": _q_from_cols(_Y, _Z, _X),
-           "wand_hip": _q_from_cols(_Y, _X, -_Z)}
+# X the way the star's face looks). In the hand (hand hanging, palm to the thigh, thumb
+# forwards): held like a pointer, lying along the fingers and tilted 25 degrees towards the
+# thumb, star beyond the fingertips, its face to the palm. On the hip: star straight down,
+# its face flat against the thigh.
+_TILT = math.radians(25)
+_WZ = np.array([math.sin(_TILT), 0.0, -math.cos(_TILT)])
+_WX = np.array([0.0, -1.0, 0.0])
+TAG_ROT = {"wand_hand": _q_from_cols(_WX, np.cross(_WZ, _WX), _WZ),
+           "wand_hip": _q_from_cols(-_Y, -_X, -_Z)}
 
 
 def solve(p):

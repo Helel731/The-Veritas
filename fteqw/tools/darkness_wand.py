@@ -5,13 +5,17 @@
 ## This file makes every animation that involves it, on The Darkness's skeleton
 ## (make_darkness.py), for the model darkness.iqm:
 ##   hover_w, fly_w, take_off_w, settle_w, glide_w
-##                the usual movements, but with the wand held in the left fist
+##                the usual movements with the wand in hand: held ready, the arm straight and
+##                reaching down and a little forwards, the hand at hip height, the wand pointing
+##                down at the ground (held like a pointer, along the fingers)
 ##   draw         reaching down to the hip, taking the wand and bringing it up
 ##   holster      putting it back (draw backwards)
-##   aim          the arm stretched out, the wand pointing straight ahead (loops; breathing)
+##   aim_up       the hand comes up in front of his face (as in Hogwarts Legacy)
+##   aim          held there, the wand pointing straight ahead (loops; breathing)
+##   aim_down     back down to the ready hold
 ##   strike       raised behind the left shoulder, then a hard downward blow across his front
 ##   raise        lifting the wand high above his head, star to the sky (and lower: back down)
-##   throw        drawn back by the ear and hurled forwards like a javelin; the hand ends empty
+##   throw        from the aim: drawn back by the ear and hurled forwards like a javelin; the hand ends empty
 ##   snap         the empty left hand comes up, the fingers snap, then the hand opens, waiting
 ##                for the wand to fly back into it
 ##   catch        the wand smacks into the open hand, which closes and swings down with it
@@ -39,6 +43,7 @@ DRAW_TIME, DRAW_GRAB = 0.8, 0.35        # the hand closes on the wand at the hip
 HOLSTER_TIME, HOLSTER_LET_GO = 0.8, 0.45
 STRIKE_TIME, STRIKE_HIT = 0.65, 0.32
 RAISE_TIME = 0.5
+AIM_TIME = 0.3                          # bringing the wand up to the face (and back down)
 THROW_TIME, THROW_RELEASE = 0.6, 0.32
 SNAP_TIME, SNAP_CLICK = 0.75, 0.38
 CATCH_TIME = 0.5
@@ -107,6 +112,8 @@ HAND_SHAPES = {
                 "pinky": (-88, -100, -60), "thumb": (-45, -10, -5)},    # middle finger on the thumb
     "snapped": {"index": (-30, -25, -15), "middle": (-95, -100, -60), "ring": (-88, -100, -60),
                 "pinky": (-90, -100, -60), "thumb": (-20, 10, 15)},     # middle finger struck the palm
+    "grip":    {"index": (-22, -18, -8), "middle": (-80, -95, -55), "ring": (-84, -95, -55),
+                "pinky": (-86, -95, -55), "thumb": (-45, -30, -30)},   # the pointer grip
     "point":   {"index": (2, 0, 0), "middle": (-86, -100, -62), "ring": (-88, -100, -62),
                 "pinky": (-90, -100, -60), "thumb": (-40, -30, -30)},
 }
@@ -131,7 +138,7 @@ def fingers(p, kind, side="l"):
 
 
 def armed(p):
-    return fingers(p, "fist")
+    return fingers(p, "grip")
 
 
 # ------------------------------------------------------------------ reaching (the arm works itself out)
@@ -196,92 +203,117 @@ def keys_to_frames(keys, seconds):
     return [md.keyed(keys, i / (n - 1) * seconds) for i in range(n)]
 
 
+def grip_at(p, wrist, wand_dir, thumb_dir, pole=(-0.3, 0.8, -0.6)):
+    """The left hand at `wrist` holding the wand pointing `wand_dir`, the thumb towards
+    `thumb_dir` (the wand lies along the fingers, tilted towards the thumb)."""
+    w = unit(wand_dir)
+    t = unit(np.asarray(thumb_dir, float) - w * (np.asarray(thumb_dir, float) @ w))
+    tilt = md._TILT
+    f = w * math.cos(tilt) - t * math.sin(tilt)        # the fingers, a little off the wand
+    t2 = unit(t - f * (t @ f))
+    return armed(hand_at(p, wrist, f, t2, pole))
+
+
+REACH = 0.985                                          # a straight arm, just short of locked
+
+
 # ------------------------------------------------------------------ the animations
 def build(real, fly, take_off, settle):
     """All the wand animations, in the order the game uses (after the first seven).
     real: the motion-capture animations from retarget.build_all()."""
     idle = real["idle"]
     base = idle[0]
+    fwd, left, up = np.eye(3)
+    L = (L_UP + L_FORE) * REACH
     shoulder = tag(base, "l_arm")[0]
     hip_grip, hip_R = tag(base, "wand_hip")
-    carry = armed(base)
-    carry_grip, carry_R = tag(carry, "wand_hand")
-    fwd, left, up = np.eye(3)
 
-    anims = [("hover_w", [armed(p) for p in idle], True),
+    # Held, ready: the arm straight, reaching down and a little forwards, the hand at hip
+    # height, the wand pointing down and forwards at the ground (the body keeps breathing).
+    def ready(p):
+        sh = tag(p, "l_arm")[0]
+        return grip_at(p, sh + unit(fwd * 0.42 + left * 0.18 - up) * L,
+                       fwd * 0.55 - up * 0.8 + left * 0.1, fwd + up * 0.3, pole=(-0.4, 0.8, 0.2))
+
+    # Aiming (as in Hogwarts Legacy): the hand comes up in front of his face, the elbow bent
+    # and down, the wand pointing straight ahead from just below his eyes.
+    def aiming(p):
+        sh = tag(p, "l_arm")[0]
+        return grip_at(p, sh + fwd * 16.0 - left * 2.0 + up * 2.5, fwd + up * 0.15, up - left * 0.2,
+                       pole=(0.1, 0.5, -0.9))
+
+    carry = ready(base)
+    anims = [("hover_w", [ready(p) for p in idle], True),
              ("fly_w", [armed(p) for p in fly], True),
              ("take_off_w", [armed(p) for p in take_off], False),
              ("settle_w", [armed(p) for p in settle], False),
-             ("glide_w", [armed(p) for p in real["glide"]], True)]
+             ("glide_w", [ready(p) for p in real["glide"]], True)]
 
     # draw: reach down to the hip, close the hand on the grip, lift it out and forwards
     at_hip = fingers(hold(base, hip_grip, hip_R, pole=(-0.6, 0.7, 0.1)), "open")
-    grab = fingers(hold(base, hip_grip, hip_R, pole=(-0.6, 0.7, 0.1)), "fist")
-    out = armed(hold(base, hip_grip + up * 7 + left * 2.5 + fwd * 2,
-                     frame(fwd * 0.5 - up * 0.8 + left * 0.2, left), pole=(-0.5, 0.8, -0.2)))
-    lift = armed(hold(base, shoulder + fwd * 9 + left * 3 - up * 11, frame(fwd + up * 0.5, left)))
+    grab = armed(hold(base, hip_grip, hip_R, pole=(-0.6, 0.7, 0.1)))
+    out = armed(hold(base, hip_grip + up * 5 + left * 1.5 + fwd * 2, frame(-up + fwd * 0.3, -left),
+                     pole=(-0.5, 0.8, 0.0)))
     draw_keys = [(0.0, fingers(base, "relaxed")), (0.27, at_hip), (DRAW_GRAB, grab),
-                 (0.5, out), (0.66, lift), (DRAW_TIME, carry)]
+                 (0.55, out), (DRAW_TIME, carry)]
     draw = keys_to_frames(draw_keys, DRAW_TIME)
     anims.append(("draw", draw, False))
     hol_keys = [(DRAW_TIME - t, p) for t, p in reversed(draw_keys)]
     hol_keys[-1] = (DRAW_TIME, fingers(base, "relaxed"))
     anims.append(("holster", keys_to_frames(hol_keys, HOLSTER_TIME), False))
 
-    # aim: the arm out straight ahead at shoulder height, the wand pointing where he looks
-    aim = []
-    for p in idle:
-        sh = tag(p, "l_arm")[0]
-        aim.append(armed(hold(p, sh + fwd * 21.5 - left * 2.0 - up * 1.0,
-                              frame(fwd, left), pole=(0, 0.6, -0.8))))
-    anims.append(("aim", aim, True))
+    # aim: from the low ready hold up to the face, held there (breathing) while aiming
+    anims.append(("aim", [aiming(p) for p in idle], True))
+    anims.append(("aim_up", keys_to_frames([(0.0, carry), (AIM_TIME, aiming(base))], AIM_TIME), False))
+    anims.append(("aim_down", keys_to_frames([(0.0, aiming(base)), (AIM_TIME, carry)], AIM_TIME), False))
 
-    # strike: back over the left shoulder, then down hard across his front
-    wind = armed(hold(twist(base, 22), shoulder + up * 9 - fwd * 3 + left * 2,
-                      frame(up * 0.8 - fwd * 0.5 + left * 0.2, left), pole=(-0.2, 0.9, 0.1)))
-    blow = armed(hold(twist(base, -18), shoulder + fwd * 17 - left * 9 - up * 8,
-                      frame(fwd * 0.75 - left * 0.35 - up * 0.55, left), pole=(0, 0.8, -0.6)))
-    follow = armed(hold(twist(base, -24), shoulder + fwd * 9 - left * 12 - up * 17,
-                        frame(fwd * 0.2 - left * 0.4 - up * 0.9, left), pole=(0.2, 0.9, -0.4)))
+    # strike: back up over the left shoulder, then down hard across his front
+    wind = grip_at(twist(base, 22), shoulder + up * 9 - fwd * 2 + left * 3,
+                   up * 0.6 - fwd * 0.8, up * 0.8 + fwd * 0.6, pole=(-0.2, 0.9, 0.1))
+    blow = grip_at(twist(base, -18), shoulder + unit(fwd * 0.75 - left * 0.3 - up * 0.45) * L,
+                   fwd * 0.6 - left * 0.3 - up * 0.7, fwd * 0.6 + up * 0.8, pole=(0, 0.8, -0.6))
+    follow = grip_at(twist(base, -24), shoulder + unit(fwd * 0.35 - left * 0.45 - up * 0.82) * L,
+                     -up * 0.8 - left * 0.4 + fwd * 0.2, fwd, pole=(0.2, 0.9, -0.4))
     strike_keys = [(0.0, carry), (0.2, wind), (STRIKE_HIT, blow), (0.45, follow), (STRIKE_TIME, carry)]
     anims.append(("strike", keys_to_frames(strike_keys, STRIKE_TIME), False))
 
-    # raise: high over his head, star to the sky, its face turned to the front
-    high = armed(hold(base, shoulder + up * 22 + fwd * 3 - left * 1.5, frame(up + fwd * 0.08, fwd),
-                      pole=(-0.2, 0.9, 0.0)))
-    mid = armed(hold(base, shoulder + fwd * 10 + up * 6, frame(up + fwd * 0.6, fwd), pole=(-0.2, 0.9, -0.3)))
-    raise_keys = [(0.0, carry), (0.22, mid), (RAISE_TIME, high)]
-    anims.append(("raise", keys_to_frames(raise_keys, RAISE_TIME), False))
-    lower_keys = [(0.0, high), (0.28, mid), (RAISE_TIME, carry)]
-    anims.append(("lower", keys_to_frames(lower_keys, RAISE_TIME), False))
+    # raise: the arm straight up, the wand to the sky
+    high = grip_at(base, shoulder + unit(up + fwd * 0.12 - left * 0.08) * L, up, -left + fwd * 0.3,
+                   pole=(-0.2, 0.9, 0.0))
+    mid = grip_at(base, shoulder + fwd * 14 + up * 6, up + fwd * 0.6, -left + up * 0.2,
+                  pole=(-0.2, 0.9, -0.3))
+    anims.append(("raise", keys_to_frames([(0.0, carry), (0.22, mid), (RAISE_TIME, high)], RAISE_TIME), False))
+    anims.append(("lower", keys_to_frames([(0.0, high), (0.28, mid), (RAISE_TIME, carry)], RAISE_TIME), False))
 
-    # throw: drawn back by the ear, then hurled straight ahead; the hand ends empty
-    back = armed(hold(twist(base, 28), shoulder - fwd * 6 + up * 5 + left * 1.5,
-                      frame(fwd + up * 0.15, left), pole=(-0.4, 0.6, -0.6)))
-    loose = armed(hold(twist(base, -20), shoulder + fwd * 19 - left * 3 + up * 1,
-                       frame(fwd, left), pole=(0, 0.6, -0.8)))
-    after = fingers(hand_at(twist(base, -26), shoulder + fwd * 13 - left * 7 - up * 11,
+    # throw (from the aim): drawn back past the ear, then hurled straight ahead; the hand
+    # ends empty
+    back = grip_at(twist(base, 28), shoulder - fwd * 5 + up * 6 + left * 1.0, fwd + up * 0.15, up,
+                   pole=(-0.4, 0.6, -0.6))
+    loose = grip_at(twist(base, -20), shoulder + unit(fwd - left * 0.15 + up * 0.05) * L, fwd, up,
+                    pole=(0, 0.6, -0.8))
+    after = fingers(hand_at(twist(base, -26), shoulder + unit(fwd * 0.6 - left * 0.35 - up * 0.7) * L,
                             fwd * 0.6 - up * 0.8, -left, pole=(0.1, 0.8, -0.6)), "open")
-    throw_keys = [(0.0, carry), (0.22, back), (THROW_RELEASE, loose), (0.45, after),
+    throw_keys = [(0.0, aiming(base)), (0.22, back), (THROW_RELEASE, loose), (0.45, after),
                   (THROW_TIME, fingers(base, "relaxed"))]
     anims.append(("throw", keys_to_frames(throw_keys, THROW_TIME), False))
 
-    # snap: the hand comes up beside him, fingers pressed, a sharp snap, then it opens, waiting
+    # snap: the hand comes up beside him, middle finger pressed to the thumb, a sharp snap,
+    # then the hand opens, held out, waiting
     raised = hand_at(base, shoulder + fwd * 9 + left * 5 + up * 3, up + fwd * 0.2, -left + fwd * 0.3,
                      pole=(-0.2, 0.9, -0.5))
     snap_keys = [(0.0, fingers(base, "relaxed")), (0.3, fingers(raised, "ready")),
                  (SNAP_CLICK - 0.04, fingers(raised, "ready")),
                  (SNAP_CLICK + 0.04, fingers(raised, "snapped")),
                  (0.52, fingers(raised, "snapped"))]
-    wait = fingers(hand_at(base, shoulder + fwd * 15 + left * 4 + up * 1, fwd * 0.4 + up, -left,
-                           pole=(-0.2, 0.9, -0.5)), "open")
+    wait = fingers(hand_at(base, shoulder + unit(fwd * 0.8 + left * 0.25 - up * 0.2) * L, fwd * 0.9 + up * 0.3,
+                           up, pole=(-0.2, 0.9, -0.5)), "open")
     snap_keys.append((SNAP_TIME, wait))
     anims.append(("snap", keys_to_frames(snap_keys, SNAP_TIME), False))
 
-    # catch: the wand arrives in the waiting hand, which closes on it and swings down
-    wgrip, _ = tag(wait, "wand_hand")
-    caught = armed(hold(base, wgrip, frame(fwd * 0.3 + up, -fwd * 0.2 + left), pole=(-0.2, 0.9, -0.5)))
-    jolt = armed(hold(base, wgrip - fwd * 3 - up * 1, frame(fwd * 0.2 + up, left), pole=(-0.2, 0.9, -0.5)))
+    # catch: the wand smacks into the waiting hand, which closes on it and swings down
+    wpos = tag(wait, "l_hand")[0]
+    caught = grip_at(base, wpos, fwd * 0.9 + up * 0.3, up, pole=(-0.2, 0.9, -0.5))
+    jolt = grip_at(base, wpos - fwd * 3 - up * 1.5, fwd * 0.8 + up * 0.2, up, pole=(-0.2, 0.9, -0.5))
     catch_keys = [(0.0, fingers(wait, "open")), (0.06, caught), (0.16, jolt), (CATCH_TIME, carry)]
     anims.append(("catch", keys_to_frames(catch_keys, CATCH_TIME), False))
     return [(n, f, FPS, loop) for n, f, loop in anims]

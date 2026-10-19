@@ -124,9 +124,10 @@ def wand_where(name, t):
 
 
 ORDER = [("hover", "standing still, wand at the hip"), ("glide", "moving slowly"),
-         ("draw", "F: draw"), ("hover_w", "holding it"), ("aim", "hold right mouse: aim"),
+         ("draw", "F: draw"), ("hover_w", "holding it ready, low"), ("glide_w", "moving, wand ready"),
+         ("aim_up", "right mouse: up to the face"), ("aim", "holding the aim"),
          ("strike", "left mouse: strike"), ("raise", "Q: raise"), ("lower", "Q again: lower"),
-         ("throw", "aiming + left mouse: throw"), ("snap", "X: snap"), ("catch", "the wand returns"),
+         ("aim_down", "right mouse released"), ("throw", "aiming + left mouse: throw"), ("snap", "X: snap"), ("catch", "the wand returns"),
          ("holster", "F: put it away"), ("fly_w", "flying, wand in hand")]
 
 
@@ -195,7 +196,7 @@ def main(out):
     for name, what in ORDER:
         n = len(scene.anims[name])
         dur = (n - 1) / dw.FPS
-        if name in ("hover", "glide", "hover_w", "aim", "fly_w"):
+        if name in ("hover", "glide", "hover_w", "glide_w", "aim", "fly_w"):
             dur = min(dur, 2.0)                 # the loops: two seconds is enough to see them
         steps = max(int(dur * 10), 1)
         for k in range(steps + 1):

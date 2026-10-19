@@ -60,9 +60,11 @@ class Clip:
     def fps(self):
         return 1.0 / self.frame_time
 
-    def world(self, f):
-        """The world position of every joint in frame f (BVH axes), plus end points."""
-        row = self.frames[f]
+    def world(self, f, rotations=False):
+        """The world position of every joint in frame f (BVH axes), plus end points (and,
+        with rotations=True, every joint's world turn as well). f=None gives the resting pose
+        the recording is measured from (every joint unturned: a T-pose, facing forwards)."""
+        row = self.frames[f] if f is not None else np.zeros(self.frames.shape[1])
         c = 0
         rot = [None] * len(self.names)
         pos = [None] * len(self.names)
@@ -93,11 +95,19 @@ class Clip:
                 rot[j] = rot[p] @ r
                 pos[j] = pos[p] + rot[p] @ local_t
         ends = {j: pos[j] + rot[j] @ e for j, e in self.ends.items()}
+        if rotations:
+            return np.array(pos), ends, rot
         return np.array(pos), ends
 
-    def game(self, f):
-        """Like world(), but in the game's directions: CMU's X is the person's left, Y up,
-        Z forwards; the game's X is forwards, Y left, Z up."""
-        pos, ends = self.world(f)
+    # CMU's X is the person's left, Y up, Z forwards; the game's X is forwards, Y left, Z up
+    AXES = np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], dtype=np.float64)
+
+    def game(self, f, rotations=False):
+        """Like world(), but in the game's directions."""
+        pos, ends, rot = self.world(f, rotations=True)
         g = lambda p: np.stack([p[..., 2], p[..., 0], p[..., 1]], -1)
-        return g(pos), {j: g(e) for j, e in ends.items()}
+        out = (g(pos), {j: g(e) for j, e in ends.items()})
+        if rotations:
+            C = self.AXES
+            out += ([C @ r @ C.T for r in rot],)
+        return out
