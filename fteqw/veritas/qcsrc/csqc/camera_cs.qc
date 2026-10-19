@@ -67,10 +67,10 @@ void(float vw, float vh, float notmenu) CSQC_UpdateView =
 	clearscene ();
 	setproperty (VF_AFOV, cvar ("fov"));
 
-	// the body faces its travel, not the camera (so you can look at the front). The Darkness
-	// keeps its own seated/standing facing, so leave it alone.
+	// the body faces its travel, not the camera, so you can orbit round to its front. This
+	// applies to The Darkness too (the server keeps the same facing for everyone else to see).
 	pl = findfloat (world, entnum, player_localentnum);
-	if (pl && !cvar ("dk_active") && g_haveyaw)
+	if (pl && g_haveyaw)
 	{
 		pl.angles_x = 0;
 		pl.angles_y = g_bodyyaw;

@@ -25,7 +25,7 @@
  *
  * Controls (set by the client-side code when the player becomes The Darkness, and put back
  * when it stops being The Darkness):
- *   mouse        look; the throne turns with you while you sit
+ *   mouse        swing the camera round him (he keeps facing the way he last moved)
  *   W A S D      move (seated: the throne levitates along with you)
  *   SPACE / E    rise,  C / CTRL  sink
  *   R            stand up from the throne / sit back down. Away from the throne, R calls
@@ -365,6 +365,7 @@ void() DarknessSpawn =
 	self.maxspeed = DK_SPEED_SEATED;
 	self.angles = '0 0 0';
 	self.angles_y = DK_SEAT_YAW;
+	self.face_yaw = DK_SEAT_YAW;
 	self.fixangle = TRUE;
 	self.weapon = 0;
 	self.items = 0;
@@ -395,7 +396,7 @@ void() DkStandUp =
 	local float s;
 	HuginnVanish ();                 // the crow leaves (cleanly, before the model swaps away)
 	s = self.scale;
-	self.dk_yaw = self.angles_y;
+	self.dk_yaw = self.face_yaw;     // the way he faces, not the camera
 
 	t = spawn ();
 	t.classname = "darkness_throne";
@@ -470,7 +471,7 @@ void() DkCallThrone =
 	s = self.scale;
 	pointparticles (dk_vanish, t.origin + '0 0 20' * s, '0 0 1', 1);
 	a = '0 0 0';
-	a_y = self.angles_y;
+	a_y = self.face_yaw;
 	makevectors (a);
 	dest = self.origin + v_right * (12 + DK_CALL_GAP + 24) * s;
 	t.angles = a;
@@ -509,7 +510,7 @@ void() DkSitDown =
 // to the throne, so it cannot be used as a world position for the mist puff).
 vector() HuginnSpot =
 {
-	makevectors (self.angles_y * '0 1 0');     // the throne's facing, kept level
+	makevectors (self.face_yaw * '0 1 0');     // the throne's facing, kept level
 	return self.origin
 	     + v_forward * (DK_CROW_OFS_x * self.scale)
 	     - v_right   * (DK_CROW_OFS_y * self.scale)
@@ -671,6 +672,12 @@ void() DarknessPostThink =
 	}
 	if (anim != self.frame)
 		self.frame = anim;
+	// seated or standing, he faces the way he travels, not the camera, so you can orbit round
+	// to see his face; while standing up or sitting down he keeps the throne's facing
+	if (self.dk_state == DK_SEATED || self.dk_state == DK_STANDING)
+		KeepFacing ();
+	else
+		self.face_yaw = self.dk_yaw;
 	self.angles_x = 0;               // the body stays upright when you look up or down
 	HuginnThink ();                  // Huginn perches while seated, gone while up and about
 };

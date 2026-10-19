@@ -17,6 +17,7 @@
 
 .float pugil_team;       // 1 or 2 (the map's arrival points carry the team number)
 .float next_hint;
+.float face_yaw;         // the way the body faces (see KeepFacing)
 
 float PUGIL_HEALTH = 600;
 float FALL_LIMIT = -1500;   // well below the slab, above the bottom of the sky: respawn
@@ -199,6 +200,7 @@ void() PutClientInServer =
 	self.view_ofs = '0 0 22';
 	self.velocity = '0 0 0';
 	self.angles = spot.angles;
+	self.face_yaw = spot.angles_y;
 	self.fixangle = TRUE;
 	self.weapon = 0;
 	self.items = 0;
@@ -266,18 +268,20 @@ void() PlayerPreThink =
 
 void() DebugTraceAhead;
 
-// A Pugil's body faces the way it is travelling (not the way the camera looks), so with the
-// free-orbit camera you can turn right around and see its front. Other players see this too.
-// Standing still, it keeps its facing.
-void() PugilFacing =
+// The body faces the way it is travelling (not the way the camera looks), so with the
+// free-orbit camera you can turn right around and see its front. Standing still, it keeps
+// the facing it had. Used for Pugils and The Darkness alike; other players see it too.
+// (The engine would otherwise turn the body to match the camera every frame, so the facing
+// is kept in face_yaw and put back each time.)
+void() KeepFacing =
 {
 	local vector hv;
 	hv = self.velocity;
 	hv_z = 0;
 	if (vlen (hv) > 40)
-		self.angles = vectoangles (hv);
-	self.angles_x = 0;
-	self.angles_z = 0;
+		self.face_yaw = vectoyaw (hv);
+	self.angles = '0 0 0';
+	self.angles_y = self.face_yaw;
 };
 
 void() PlayerPostThink =
@@ -285,7 +289,7 @@ void() PlayerPostThink =
 	if (self.is_darkness)
 		DarknessPostThink ();
 	else
-		PugilFacing ();
+		KeepFacing ();
 	if (self.impulse == 99)
 		DebugTraceAhead ();
 	self.impulse = 0;
