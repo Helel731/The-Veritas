@@ -1017,6 +1017,21 @@ def make_textures(game):
 
 
 # ------------------------------------------------------------------ everything
+SHADOW_VEILS = (0.3, 0.7, 1.2)      # how far each veil of shadow stands out from his skin (units)
+
+
+def make_shadow_wisps(tdir, n=512):
+    """textures/darkness/shadow_wisps.png: tiling wisps of shadow (white = darkest), with
+    gaps between them, for the veils that fray his outline."""
+    rng = np.random.default_rng(1666)
+    a = periodic_noise(n, 4, 5, rng)
+    b = periodic_noise(n, 9, 3, rng)
+    w = np.clip((a * 0.7 + b * 0.3 - 0.42) / 0.3, 0, 1) ** 1.4
+    img = (np.repeat(w[:, :, None], 3, 2) * 255).astype(np.uint8)
+    os.makedirs(tdir, exist_ok=True)
+    Image.fromarray(img, "RGB").save(os.path.join(tdir, "shadow_wisps.png"))
+
+
 def frames_of(fn, count):
     return [fn(i / count) for i in range(count)]
 
@@ -1031,6 +1046,11 @@ def main(game):
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
+    # The living shadow: three thin veils of shadow just outside his skin, each a little
+    # further out and fainter, so his outline frays softly instead of ending in a hard edge.
+    shells = [("shadow%d" % (i + 1), "darkness/shadow%d" % (i + 1), bv + bn * off, bf, bn, buv, bw)
+              for i, off in enumerate(SHADOW_VEILS)]
+    make_shadow_wisps(os.path.join(game, "textures", "darkness"))
     throne = ("throne", "darkness/throne", tv, tf, tn, tuv, tw)
     # The storm bands that used to swirl around him are gone: the mist now lives within the
     # skin (glsl/darkness_mist.glsl). build_storm() is kept for reference but no longer used.
@@ -1062,10 +1082,10 @@ def main(game):
 
     import darkness_wand                     # everything he does with the Stone Wand
     fly_frames = frames_of(fly, 40)
-    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body, eyes],
+    write_iqm(os.path.join(mdir, "darkness_seated.iqm"), [throne, debris, body] + shells + [eyes],
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
-    write_iqm(os.path.join(mdir, "darkness.iqm"), [body, eyes],
+    write_iqm(os.path.join(mdir, "darkness.iqm"), [body] + shells + [eyes],
               [("hover", idle, 20, True),
                ("fly", fly_frames, 20, True),
                ("stand_up", real["stand_up"], 20, False),
