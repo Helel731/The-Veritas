@@ -10,10 +10,15 @@ space. This tool builds everything the game needs for it:
                                           anims: 0 sit        sitting still, watching
                                                  1 sit_float  levitating with the throne
   models/darkness/darkness.iqm          The Darkness alone
-                                          anims: 0 hover      standing upright in the air
-                                                 1 fly        flying, superman pose
-                                                 2 stand_up   rising from the throne
-                                                 3 sit_down   settling back onto it
+                                          anims: 0 hover      still in the air, breathing and
+                                                              shifting his weight (motion capture)
+                                                 1 fly        flying, arms by his sides
+                                                 2 stand_up   rising from the throne (motion capture)
+                                                 3 sit_down   settling back onto it (motion capture)
+                                                 4 take_off   tipping forwards into flight
+                                                 5 settle     tipping back upright
+                                                 6 glide      a real walk, for moving slowly
+                                                              (motion capture)
   models/darkness/throne.iqm            the empty throne, left floating while The Darkness
                                         is up and about
                                           anims: 0 float
@@ -965,13 +970,17 @@ def main(game):
         p["T_throne"], p["throne"] = seated_throne(t)
         return p
 
-    stand = stand_keys()
-    stand_up = [keyed(stand, i / 29) for i in range(30)]
-    sit_down = list(reversed(stand_up))
+    # real human motion, carried over from motion capture (retarget.py, CMU clips): rising
+    # from the throne, sitting back down, breathing and shifting weight while still (this
+    # replaces the hand-made hover) and a walking glide for moving slowly. stand_keys() and
+    # hover() are kept for reference.
+    import retarget
+    real = retarget.build_all()
+    idle = real["idle"]
 
     # short transitions between floating upright and flying, so crossing into and out of
     # flight tips forward (and back) smoothly instead of snapping. ~0.6 s at 20 fps.
-    turn = [(0.0, hover(0.0)), (1.0, fly(0.0))]
+    turn = [(0.0, idle[0]), (1.0, fly(0.0))]
     take_off = [keyed(turn, i / 11) for i in range(12)]
     settle = list(reversed(take_off))
 
@@ -979,12 +988,13 @@ def main(game):
               [("sit", frames_of(sit, 80), 20, True),
                ("sit_float", frames_of(sit_float, 60), 20, True)])
     write_iqm(os.path.join(mdir, "darkness.iqm"), [body, eyes],
-              [("hover", frames_of(hover, 60), 20, True),
+              [("hover", idle, 20, True),
                ("fly", frames_of(fly, 40), 20, True),
-               ("stand_up", stand_up, 20, False),
-               ("sit_down", sit_down, 20, False),
+               ("stand_up", real["stand_up"], 20, False),
+               ("sit_down", real["sit_down"], 20, False),
                ("take_off", take_off, 20, False),
-               ("settle", settle, 20, False)])
+               ("settle", settle, 20, False),
+               ("glide", real["glide"], 20, True)])
 
     def throne_float(t):
         p = pose()

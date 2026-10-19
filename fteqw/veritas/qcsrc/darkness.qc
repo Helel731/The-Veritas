@@ -50,6 +50,8 @@ float DK_STAND_UP = 2;
 float DK_SIT_DOWN = 3;
 float DK_TAKE_OFF = 4;     // floating upright -> flying (tips forward)
 float DK_SETTLE = 5;       // flying -> floating upright (tips back up)
+float DK_GLIDE = 6;        // a real walk (motion capture), for moving slowly
+float DK_GLIDE_SPEED = 40; // faster than this (and not flying) he glides instead of floating still
 float DK_RISE_TIME = 1.5;  // seconds the stand_up / sit_down animations last
 float DK_TURN_TIME = 0.6;  // seconds the take_off / settle transitions last
 
@@ -623,18 +625,21 @@ void() DarknessPostThink =
 		self.maxspeed = DK_SPEED_STANDING;
 		// cross-fade between floating upright and flying through a short tip-forward (and
 		// tip-back) clip, so it never snaps between the two.
+		// Slow movement is a walking glide, standing still is the idle.
 		if (self.frame == DK_TAKE_OFF || self.frame == DK_SETTLE)
 		{
 			if (time < self.dk_until)
 				anim = self.frame;          // let the transition play out
 			else if (speed > DK_FLY_SPEED)
 				anim = DK_FLY;
+			else if (speed > DK_GLIDE_SPEED)
+				anim = DK_GLIDE;
 			else
 				anim = DK_HOVER;
 		}
 		else if (speed > DK_FLY_SPEED)
 		{
-			if (self.frame == DK_HOVER)
+			if (self.frame == DK_HOVER || self.frame == DK_GLIDE)
 			{
 				anim = DK_TAKE_OFF;
 				self.dk_until = time + DK_TURN_TIME;
@@ -649,6 +654,8 @@ void() DarknessPostThink =
 				anim = DK_SETTLE;
 				self.dk_until = time + DK_TURN_TIME;
 			}
+			else if (speed > DK_GLIDE_SPEED)
+				anim = DK_GLIDE;
 			else
 				anim = DK_HOVER;
 		}
