@@ -9,7 +9,6 @@
 //    moves, and drifting slowly on its own
 // 2. dark violet smoke drifting the other way over it, rolling as it goes
 // 3. his earlier painted skin laid in lightly: its mottling and thin cracks, slowly breathing
-// 4. a faint violet light along the cracks
 // The layers tile, so all of this loops forever without a seam. (Textures painted by
 // tools/make_darkness.py.)
 darkness/body
@@ -34,11 +33,6 @@ darkness/body
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
 		rgbGen lightingDiffuse
 		alphaGen wave sin 0.4 0.1 0 0.08
-	}
-	{
-		map textures/darkness/darkness_body_glow.png
-		blendFunc GL_ONE GL_ONE
-		rgbGen identity
 	}
 }
 

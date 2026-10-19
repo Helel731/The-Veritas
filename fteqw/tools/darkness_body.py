@@ -365,13 +365,12 @@ def bake_skin(v, f, uv, folder, res=1024):
     skin = np.concatenate([skin, solid[:, None]], axis=1)
     from PIL import Image
     os.makedirs(folder, exist_ok=True)
-    for name, data, fill, mode in (("darkness_body.png", skin, (0.1, 0.09, 0.12, 0.85), "RGBA"),
-                                   ("darkness_body_glow.png", glow, (0, 0, 0), "RGB")):
+    for name, data, fill, mode in (("darkness_body.png", skin, (0.1, 0.09, 0.12, 0.85), "RGBA"),):
         img = np.zeros((res, res, len(fill)))
         img[:] = fill
         img[have] = data
         Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), mode).save(os.path.join(folder, name))
-    print("wrote darkness_body.png and darkness_body_glow.png into", folder)
+    print("wrote darkness_body.png into", folder)
 
 
 def make_within(folder):
