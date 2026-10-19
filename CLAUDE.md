@@ -16,6 +16,10 @@ The Veritas is the FTEQW prototype of a third-person game. Its champions are cal
 
 In FTEQW, 32 Quake units = 1 m.
 
+## The Darkness's new form (the user's decision, October 2026)
+
+The user has chosen a new design for The Darkness: **no body, a living cloud of darkness** that floats and drifts, with his two golden eyes burning inside it and the Stone Wand turning within. The cloud's motion comes from rules (animated noise), not hand animation; the user doesn't want to do animation. The approved look is the preview page `fteqw/tools/cloud_preview.html` (published at https://claude.ai/artifact/G7JKNuVcEnffCVGNw3roKn). **Change wanted:** the eyes must glow less. That will be done in the new engine, not in the preview. **The game is moving to a new engine**: Godot 4 is recommended, but the user hasn't confirmed it yet. The cloud will be rebuilt there. The FTEQW body, skeleton and moves stay as they are, for reference.
+
 ## Commands
 
 FTEQW (run from `fteqw/`):
