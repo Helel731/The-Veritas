@@ -1017,19 +1017,32 @@ def make_textures(game):
 
 
 # ------------------------------------------------------------------ everything
-SHADOW_VEILS = (0.3, 0.7, 1.2)      # how far each veil of shadow stands out from his skin (units)
+SHADOW_VEILS = (0.35, 0.8, 1.4, 2.1, 2.9)   # how far each veil of misty shadow stands out (units)
 
 
 def make_shadow_wisps(tdir, n=512):
-    """textures/darkness/shadow_wisps.png: tiling wisps of shadow (white = darkest), with
-    gaps between them, for the veils that fray his outline."""
+    """The living shadow's mist, as tiling textures:
+      shadow_wisps.png  wisps of shadow (white = darkest), with gaps between them, for the
+                        veils to darken what lies behind them
+      mist_body.png     thick, rolling mist: dark grey-violet billows (paler on their crests),
+                        nearly solid, for the body itself
+      mist_wisps.png    the same mist torn into ragged wisps, for the veils round him"""
     rng = np.random.default_rng(1666)
     a = periodic_noise(n, 4, 5, rng)
     b = periodic_noise(n, 9, 3, rng)
+    c = periodic_noise(n, 3, 4, rng)
     w = np.clip((a * 0.7 + b * 0.3 - 0.42) / 0.3, 0, 1) ** 1.4
-    img = (np.repeat(w[:, :, None], 3, 2) * 255).astype(np.uint8)
     os.makedirs(tdir, exist_ok=True)
-    Image.fromarray(img, "RGB").save(os.path.join(tdir, "shadow_wisps.png"))
+    Image.fromarray((np.repeat(w[:, :, None], 3, 2) * 255).astype(np.uint8), "RGB").save(
+        os.path.join(tdir, "shadow_wisps.png"))
+    # the mist's colour: deep grey with a cold violet cast, paler where the billows crest
+    shade = 0.08 + 0.52 * np.clip((c * 0.55 + a * 0.3 + b * 0.15 - 0.33) / 0.42, 0, 1) ** 1.5
+    rgb = np.stack([shade * 0.92, shade * 0.88, shade * 1.08], -1)
+    dense = np.clip(0.55 + (a * 0.6 + c * 0.4 - 0.5) * 1.6, 0.35, 0.97)
+    torn = np.clip((a * 0.55 + b * 0.25 + c * 0.2 - 0.47) / 0.25, 0, 1) ** 1.2
+    for name, alpha in (("mist_body.png", dense), ("mist_wisps.png", torn)):
+        img = np.dstack([rgb, alpha])
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA").save(os.path.join(tdir, name))
 
 
 def frames_of(fn, count):
@@ -1046,8 +1059,9 @@ def main(game):
     tv, tf, tn, tuv, tw = build_throne()
     body = ("body", "darkness/body", bv, bf, bn, buv, bw)
     eyes = ("eyes", "darkness/eyes", ev, ef, en, euv, ew)
-    # The living shadow: three thin veils of shadow just outside his skin, each a little
-    # further out and fainter, so his outline frays softly instead of ending in a hard edge.
+    # The living shadow made of thick mist: five thin veils just outside his skin, each a
+    # little further out and fainter, carrying shadow and rolling mist, so his outline billows
+    # and frays softly instead of ending in a hard edge.
     shells = [("shadow%d" % (i + 1), "darkness/shadow%d" % (i + 1), bv + bn * off, bf, bn, buv, bw)
               for i, off in enumerate(SHADOW_VEILS)]
     make_shadow_wisps(os.path.join(game, "textures", "darkness"))
