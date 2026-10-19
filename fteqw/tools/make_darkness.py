@@ -62,36 +62,57 @@ from PIL import Image
 from skimage.measure import marching_cubes
 
 # ------------------------------------------------------------------ the skeleton
-# (name, parent, position in the bind pose). The bind pose is upright with the arms
-# hanging a little away from the body. Parents always come before their children.
-JOINTS = [
-    ("throne", -1, (0.0, 0.0, 0.0)),     # the throne (and everything on it)
-    ("root", 0, (0.0, 0.0, 0.0)),        # the whole body: where it floats, how it leans
-    ("pelvis", 1, (0.0, 0.0, -4.0)),
-    ("spine", 2, (0.0, 0.0, 5.0)),
-    ("chest", 3, (0.0, 0.0, 14.0)),
-    ("neck", 4, (0.0, 0.0, 24.0)),
-    ("head", 5, (0.0, 0.0, 28.0)),
-    ("l_arm", 4, (0.0, 8.6, 22.0)),      # shoulder
-    ("l_fore", 7, (0.0, 11.6, 9.6)),     # elbow (arms sized to the base mesh: 12.8 + 11.2)
-    ("l_hand", 8, (0.4, 13.4, -1.5)),    # wrist
-    ("r_arm", 4, (0.0, -8.6, 22.0)),
-    ("r_fore", 10, (0.0, -11.6, 9.6)),
-    ("r_hand", 11, (0.4, -13.4, -1.5)),
-    ("l_thigh", 2, (0.0, 4.4, -7.0)),    # hip
-    ("l_shin", 13, (0.4, 4.8, -23.5)),   # knee
-    ("l_foot", 14, (0.0, 5.0, -37.5)),   # ankle
-    ("r_thigh", 2, (0.0, -4.4, -7.0)),
-    ("r_shin", 16, (0.4, -4.8, -23.5)),
-    ("r_foot", 17, (0.0, -5.0, -37.5)),
-    # the left hand's fingers, so he can close it round the Stone Wand and snap them
-    ("l_fingers", 9, (2.0, 12.0, -6.2)),    # the knuckles (all four fingers move together)
-    ("l_tips", 19, (2.0, 11.9, -8.4)),      # the fingers' middle joints
-    ("l_thumb", 9, (3.9, 12.5, -3.4)),      # the root of the thumb
-    # two places for the Stone Wand (no skin, just positions the game attaches it to):
-    ("wand_hip", 13, (0.6, 8.7, -7.6)),     # in its holster on the left hip, star down
-    ("wand_hand", 9, (2.0, 10.7, -5.4)),    # in the left fist
+# A full human skeleton: (name, parent's name, position in the bind pose). The bind pose is
+# upright with the arms hanging a little away from the body, palms towards the thighs, thumbs
+# forwards. Parents always come before their children. Every joint can turn freely; the
+# finger joints were measured off the base mesh's own hands, the toes off its feet.
+_SKELETON = [
+    ("throne", None, (0.0, 0.0, 0.0)),       # the throne (and everything on it)
+    ("root", "throne", (0.0, 0.0, 0.0)),     # the whole body: where it floats, how it leans
+    ("pelvis", "root", (0.0, 0.0, -4.0)),
+    ("spine", "pelvis", (0.0, 0.0, 5.0)),    # the small of the back
+    ("spine2", "spine", (0.0, 0.0, 9.5)),    # the middle of the back
+    ("chest", "spine2", (0.0, 0.0, 14.0)),
+    ("neck", "chest", (0.0, 0.0, 24.0)),
+    ("head", "neck", (0.0, 0.0, 28.0)),
 ]
+for _s, _k in (("l", 1), ("r", -1)):
+    _SKELETON += [
+        (_s + "_clav", "chest", (0.6, 1.6 * _k, 21.6)),     # the collarbone: shrugs the shoulder
+        (_s + "_arm", _s + "_clav", (0.0, 8.6 * _k, 22.0)),  # shoulder
+        (_s + "_fore", _s + "_arm", (0.0, 11.6 * _k, 9.6)),  # elbow (arms sized to the mesh)
+        (_s + "_hand", _s + "_fore", (0.4, 13.4 * _k, -1.5)),  # wrist
+    ]
+for _s, _k in (("l", 1), ("r", -1)):
+    _SKELETON += [
+        (_s + "_thigh", "pelvis", (0.0, 4.4 * _k, -7.0)),    # hip
+        (_s + "_shin", _s + "_thigh", (0.4, 4.8 * _k, -23.5)),  # knee
+        (_s + "_foot", _s + "_shin", (0.0, 5.0 * _k, -37.5)),   # ankle
+        (_s + "_toe", _s + "_foot", (5.5, 5.6 * _k, -41.5)),    # the ball of the foot
+    ]
+# The fingers: three joints each (knuckle, middle, end), the thumb three from its root.
+FINGERS = {
+    "thumb": [(3.9, 12.7, -3.0), (5.3, 12.3, -4.2), (6.4, 12.0, -4.9)],
+    "index": [(4.2, 12.9, -6.4), (4.4, 12.5, -8.1), (4.55, 12.1, -9.3)],
+    "middle": [(2.9, 13.2, -6.5), (2.7, 12.4, -8.4), (2.85, 11.8, -9.5)],
+    "ring": [(1.5, 13.2, -6.5), (1.25, 12.3, -8.1), (1.35, 11.6, -9.2)],
+    "pinky": [(-0.3, 12.6, -6.6), (-0.45, 11.8, -7.8), (-0.5, 11.4, -8.5)],
+}
+FINGER_TIPS = {"thumb": (7.4, 11.8, -5.4), "index": (4.65, 11.7, -10.3),
+               "middle": (2.9, 11.3, -10.7), "ring": (1.35, 11.0, -10.1),
+               "pinky": (-0.55, 11.1, -9.0)}
+for _s, _k in (("l", 1), ("r", -1)):
+    for _f, _pts in FINGERS.items():
+        for _i, (_x, _y, _z) in enumerate(_pts):
+            _SKELETON.append(("%s_%s%d" % (_s, _f, _i + 1),
+                              _s + "_hand" if _i == 0 else "%s_%s%d" % (_s, _f, _i), (_x, _y * _k, _z)))
+# two places for the Stone Wand (no skin, just positions the game attaches it to):
+_SKELETON += [
+    ("wand_hip", "l_thigh", (0.6, 8.7, -7.6)),     # in its holster on the left hip, star down
+    ("wand_hand", "l_hand", (2.0, 10.7, -5.4)),    # in the left fist
+]
+_NAMES = [n for n, _, _ in _SKELETON]
+JOINTS = [(n, _NAMES.index(p) if p else -1, pos) for n, p, pos in _SKELETON]
 J = {name: i for i, (name, _, _) in enumerate(JOINTS)}
 NJ = len(JOINTS)
 BIND = np.array([p for _, _, p in JOINTS], dtype=np.float64)
@@ -777,9 +798,21 @@ def build_debris(seed=4242, count=34):
 
 
 # ------------------------------------------------------------------ IQM writer
+def natural_hands(p):
+    """A hand that no animation shapes rests gently curled, as a real hand does (never stiff
+    and flat)."""
+    import darkness_wand
+    for side in "lr":
+        if side + "_index1" not in p:
+            p = darkness_wand.fingers(p, "relaxed", side)
+    return p
+
+
 def write_iqm(path, meshes, anims, joints_used=NJ):
     """meshes: [(name, material, verts, faces, normals, uvs, weights)]
     anims: [(name, [pose, ...], fps, loop)]"""
+    if joints_used == NJ:
+        anims = [(n, [natural_hands(p) for p in poses], fps, loop) for n, poses, fps, loop in anims]
     text = b"\0"
     tofs = {}
 

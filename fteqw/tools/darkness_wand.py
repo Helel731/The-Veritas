@@ -93,14 +93,40 @@ def tag(p, name):
 
 
 # ------------------------------------------------------------------ the fingers
-def fingers(p, kind):
-    """Set the left hand's fingers: open, relaxed, fist, ready (pressed for a snap), snapped."""
-    k = {"open": (8, 4, 18), "relaxed": (-18, -14, 0), "fist": (-88, -100, -55),
-         "ready": (-35, -25, -50), "snapped": (-95, -95, 15)}[kind]
+# How far each finger joint bends (degrees; minus curls it into the palm) for each hand shape:
+# (knuckle, middle, end) for the four fingers, and the thumb's three joints (turned across the
+# palm, then bent).
+HAND_SHAPES = {
+    "open":    {"index": (6, 3, 2), "middle": (6, 3, 2), "ring": (6, 3, 2), "pinky": (8, 3, 2),
+                "thumb": (18, 5, 5)},
+    "relaxed": {"index": (-12, -18, -10), "middle": (-16, -22, -12), "ring": (-20, -24, -14),
+                "pinky": (-24, -26, -16), "thumb": (-8, -10, -10)},
+    "fist":    {"index": (-82, -100, -60), "middle": (-86, -100, -62), "ring": (-88, -100, -62),
+                "pinky": (-90, -100, -60), "thumb": (-48, -35, -40)},
+    "ready":   {"index": (-25, -20, -12), "middle": (-30, -22, -10), "ring": (-85, -100, -60),
+                "pinky": (-88, -100, -60), "thumb": (-45, -10, -5)},    # middle finger on the thumb
+    "snapped": {"index": (-30, -25, -15), "middle": (-95, -100, -60), "ring": (-88, -100, -60),
+                "pinky": (-90, -100, -60), "thumb": (-20, 10, 15)},     # middle finger struck the palm
+    "point":   {"index": (2, 0, 0), "middle": (-86, -100, -62), "ring": (-88, -100, -62),
+                "pinky": (-90, -100, -60), "thumb": (-40, -30, -30)},
+}
+
+
+def fingers(p, kind, side="l"):
+    """Shape a hand (side "l" or "r"): open, relaxed, fist, ready (pressed for a snap),
+    snapped or point."""
+    k = -1 if side == "r" else 1                 # the right hand is the mirror image
     p = dict(p)
-    p["l_fingers"] = md.q_axis((1, 0, 0), k[0])
-    p["l_tips"] = md.q_axis((1, 0, 0), k[1])
-    p["l_thumb"] = md.q_mul(md.q_axis((0, 0, 1), k[2]), md.q_axis((1, 0, 0), k[2] * 0.4))
+    for f, angles in HAND_SHAPES[kind].items():
+        for i, a in enumerate(angles):
+            name = "%s_%s%d" % (side, f, i + 1)
+            if f == "thumb":
+                q = md.q_axis((0, 0, 1), a * k) if i == 0 else md.q_axis((0.3, 0.2 * k, 1), a * k)
+                if i == 0:
+                    q = md.q_mul(q, md.q_axis((1, 0, 0), a * 0.4 * k))
+            else:
+                q = md.q_axis((1, 0, 0), a * k)
+            p[name] = q
     return p
 
 
@@ -120,7 +146,7 @@ def reach(p, wrist, hand_R, pole=(-0.3, 0.8, -0.6)):
     p = dict(p)
     R, P = world(p)
     sh = P[J["l_arm"]]
-    chest = R[J["chest"]]
+    chest = R[md.JOINTS[J["l_arm"]][1]]       # the arm's parent (the collarbone)
     d = np.asarray(wrist, float) - sh
     dist = min(np.linalg.norm(d), (L_UP + L_FORE) * 0.999)
     d = unit(d)

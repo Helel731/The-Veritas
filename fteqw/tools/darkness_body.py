@@ -106,7 +106,8 @@ def _bones(joints):
     J, P = md.J, joints
     up = np.array([0, 0, 1.0])
     b = [(J["pelvis"], P[J["pelvis"]] - up * 3, P[J["spine"]]),
-         (J["spine"], P[J["spine"]], P[J["chest"]]),
+         (J["spine"], P[J["spine"]], P[J["spine2"]]),
+         (J["spine2"], P[J["spine2"]], P[J["chest"]]),
          (J["chest"], P[J["chest"]], P[J["neck"]]),
          (J["neck"], P[J["neck"]], P[J["head"]]),
          (J["head"], P[J["head"]], P[J["head"]] + up * 8)]
@@ -114,9 +115,11 @@ def _bones(joints):
         sh, el, wr = P[J[s + "_arm"]], P[J[s + "_fore"]], P[J[s + "_hand"]]
         hip, kn, an = P[J[s + "_thigh"]], P[J[s + "_shin"]], P[J[s + "_foot"]]
         hand_dir = (wr - el) / np.linalg.norm(wr - el)
-        b += [(J[s + "_arm"], sh, el), (J[s + "_fore"], el, wr), (J[s + "_hand"], wr, wr + hand_dir * 7),
+        cl, toe = P[J[s + "_clav"]], P[J[s + "_toe"]]
+        b += [(J[s + "_clav"], cl, sh), (J[s + "_arm"], sh, el), (J[s + "_fore"], el, wr),
+              (J[s + "_hand"], wr, wr + hand_dir * 7),
               (J[s + "_thigh"], hip, kn), (J[s + "_shin"], kn, an),
-              (J[s + "_foot"], an, an + np.array([6.5, 0, -3.0]))]
+              (J[s + "_foot"], an, toe), (J[s + "_toe"], toe, toe + np.array([3.2, 0, -0.6]))]
     return b
 
 
@@ -142,8 +145,10 @@ def skin_weights(v, joints):
             allow[:, k] &= y < 0.6
         if name[2:] in ("arm", "fore", "hand"):
             allow[:, k] &= arm_zone
-        if name[2:] in ("thigh", "shin", "foot"):
+        if name[2:] in ("thigh", "shin", "foot", "toe"):
             allow[:, k] &= z < -1.0
+        if name[2:] == "clav":
+            allow[:, k] &= (np.abs(y) > 2.0) & (z > 16.0)
     d = np.where(allow, d, 1e6)
     w = np.exp(-(d - d.min(axis=1, keepdims=True)) * 0.9)
     wj = np.zeros((len(v), md.NJ))
@@ -180,7 +185,7 @@ def repose(v, wj, src, dst):
             k = np.linalg.norm(b1 - a1) / np.linalg.norm(b0 - a0)
             moves[J[bone]] = (a0, a1, R, ax, k)
         # hands and feet: turned like the bone above them, not stretched
-        for end, par in ((s + "_hand", s + "_fore"), (s + "_foot", s + "_shin")):
+        for end, par in ((s + "_hand", s + "_fore"), (s + "_foot", s + "_shin"), (s + "_toe", s + "_shin")):
             _, _, R, ax, _ = moves[J[par]]
             moves[J[end]] = (src[J[end]], dst[J[end]], R, ax, 1.0)
     for j in range(md.NJ):
@@ -199,22 +204,55 @@ def _ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
 
 
+def _seg_t(p, a, b):
+    ab = b - a
+    t = np.clip(((p - a) @ ab) / float(ab @ ab), 0, 1)
+    return np.linalg.norm(p - (a + t[:, None] * ab), axis=1), t
+
+
 def finger_weights(v, wj):
-    """Split the left hand's skin between the hand, the fingers (two joints) and the thumb, so
-    the hand can close into a fist round the Stone Wand and snap. Measured on the mesh in the
-    skeleton's resting pose: the hand hangs down, palm towards the thigh, thumb forwards; the
-    knuckles are at height -6.2 and the fingers' middle joints at -8.4."""
+    """Share each hand's skin out to its fingers and thumb (three joints each), so the hands
+    can grip, point, spread and snap like real hands. Measured on the mesh in the skeleton's
+    resting pose: the hands hang down, palms towards the thighs, thumbs forwards; the
+    knuckles are at about height -6.4. Each point of a finger follows the finger whose bones
+    it lies closest to, blended softly across each joint."""
     J = md.J
-    hand = wj[:, J["l_hand"]].copy()
-    x, z = v[:, 0], v[:, 2]
-    thumb = _ramp(x, 4.2, 4.8) * _ramp(z, -6.6, -6.0) * (z < -2.8)
-    fingers = _ramp(-z, 5.6, 6.4) * (1 - thumb)
-    tips = fingers * _ramp(-z, 7.9, 8.7)
     wj = wj.copy()
-    wj[:, J["l_thumb"]] += hand * thumb
-    wj[:, J["l_tips"]] += hand * tips
-    wj[:, J["l_fingers"]] += hand * (fingers - tips)
-    wj[:, J["l_hand"]] = hand * (1 - thumb - fingers)
+    for s, k in (("l", 1), ("r", -1)):
+        hand = wj[:, J[s + "_hand"]].copy()
+        on = hand > 0
+        p = v[on]
+        best = np.full(len(p), 1e9)
+        share = np.zeros((len(p), 15))           # 5 fingers x 3 joints
+        names = []
+        dists = []
+        for fi, (f, pts) in enumerate(md.FINGERS.items()):
+            chain = [np.array([x, y * k, z]) for x, y, z in pts]
+            tip = np.array(md.FINGER_TIPS[f]) * np.array([1, k, 1])
+            ends = chain[1:] + [tip]
+            segs = [_seg_t(p, a, b) for a, b in zip(chain, ends)]
+            d = np.min([sd for sd, _ in segs], axis=0)
+            dists.append(d)
+            # soft blending between the finger's own three joints
+            w = np.stack([np.exp(-(sd - d) * 5.0) for sd, _ in segs], 1)
+            share[:, fi * 3:fi * 3 + 3] = w / w.sum(1, keepdims=True)
+            names += ["%s_%s%d" % (s, f, i + 1) for i in range(3)]
+        dists = np.stack(dists, 1)
+        pick = np.argmin(dists, 1)
+        # how much the point belongs to the fingers rather than the palm: below the
+        # knuckles for the four fingers, out along the thumb for the thumb
+        x, z = p[:, 0], p[:, 2]
+        out_f = _ramp(-z, 5.9, 6.7)
+        out_t = _ramp(x, 4.3, 5.1) * _ramp(z, -6.9, -6.2)
+        amount = np.where(pick == 0, out_t, out_f) * (dists[np.arange(len(p)), pick] < 1.6)
+        sel = np.zeros_like(share)
+        for fi in range(5):
+            m = pick == fi
+            sel[m, fi * 3:fi * 3 + 3] = share[m, fi * 3:fi * 3 + 3]
+        idx = np.nonzero(on)[0]
+        for c, n in enumerate(names):
+            wj[idx, J[n]] += hand[on] * amount * sel[:, c]
+        wj[idx, J[s + "_hand"]] = hand[on] * (1 - amount)
     return wj
 
 
@@ -258,9 +296,11 @@ def build_body():
     src = md.BIND.copy()
     for name, p in _mirror(SRC).items():
         src[md.J[name]] = p
+    for s in "lr":                             # the toes sit where the mesh's feet put them
+        src[md.J[s + "_toe"]] = src[md.J[s + "_foot"]] + md.BIND[md.J[s + "_toe"]] - md.BIND[md.J[s + "_foot"]]
     wj = skin_weights(v, src)
     v = repose(v, wj, src, md.BIND)
-    wj = finger_weights(v, wj)                # the left hand's fingers and thumb can bend
+    wj = finger_weights(v, wj)                # the fingers and thumbs can bend
     n = smooth_normals(v, f)                  # smooth shading, worked out before the split
     flat = f.reshape(-1)
     faces = np.arange(len(flat)).reshape(-1, 3)

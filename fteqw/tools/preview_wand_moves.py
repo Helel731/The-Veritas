@@ -59,6 +59,9 @@ class Scene:
         self.anims = {n: f for n, f, _, _ in dw.build(real, fly, take_off, settle)}
         self.anims["hover"] = real["idle"]
         self.anims["glide"] = real["glide"]
+        self.anims["stand_up"] = real["stand_up"]
+        self.anims["sit_down"] = real["sit_down"]
+        self.anims = {n: [md.natural_hands(p) for p in f] for n, f in self.anims.items()}
 
     def mesh(self, p, wand=None, wand_place=None):
         """All triangles for pose p: (verts, faces, colour per face). wand: None, 'hip' or
@@ -97,7 +100,7 @@ def colours(P, mat):
     return out
 
 
-def render(V, F, M, size=(360, 460), yaw=70, pitch=8, centre=(0, 0, 0), span=95):
+def render(V, F, M, size=(360, 460), yaw=70, pitch=8, centre=(0, 0, 0), span=80):
     """sw.render() with materials: the scene seen from in front of him, turned `yaw` degrees
     towards his left."""
     a, b = math.radians(yaw), math.radians(pitch)
@@ -149,7 +152,7 @@ def frame_at(scene, name, t):
 
 def seated_frame(scene):
     """Seated on the throne, the wand still at his hip (the throne drawn in too)."""
-    p = md.seated()
+    p = md.natural_hands(md.seated())
     V, F, M = scene.mesh(p, wand="hip")
     tv, tf, tn, tuv, tw = md.build_throne()
     T = tv
@@ -165,7 +168,7 @@ def main(out):
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", 15)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", 12)
     # the contact sheet
-    cols, cw, ch = 6, 210, 270
+    cols, cw, ch = 6, 260, 340
     rows = ORDER + [("sit", "seated: the wand stays at his hip")]
     sheet = Image.new("RGB", (cols * cw + 230, len(rows) * ch + 30), (20, 20, 22))
     d = ImageDraw.Draw(sheet)

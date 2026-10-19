@@ -36,12 +36,14 @@ MAP = [
     ("head", "Head", "Head:end"),
 ]
 for _s, _S in (("l", "Left"), ("r", "Right")):
-    MAP += [(_s + "_arm", _S + "Arm", _S + "ForeArm"),
+    MAP += [(_s + "_clav", _S + "Shoulder", _S + "Arm"),
+            (_s + "_arm", _S + "Arm", _S + "ForeArm"),
             (_s + "_fore", _S + "ForeArm", _S + "Hand"),
             (_s + "_hand", _S + "Hand", _S + "HandIndex1"),
             (_s + "_thigh", _S + "UpLeg", _S + "Leg"),
             (_s + "_shin", _S + "Leg", _S + "Foot"),
-            (_s + "_foot", _S + "Foot", _S + "ToeBase")]
+            (_s + "_foot", _S + "Foot", _S + "ToeBase"),
+            (_s + "_toe", _S + "ToeBase", _S + "ToeBase:end")]
 TWIST = {"pelvis": "hips", "spine": "hips", "chest": "shoulders"}   # full turn, with twist
 
 J, B = md.J, md.BIND
@@ -53,6 +55,8 @@ def _bind_dir(name):
     kids = [k for k, (_, p, _) in enumerate(md.JOINTS) if p == j]
     if name == "head":
         return np.array([0, 0, 1.0])
+    if name.endswith("_toe"):
+        return np.array([1.0, 0, -0.2]) / np.linalg.norm([1.0, 0, -0.2])
     if name.endswith("_foot"):
         return np.array([6.5, 0, -3.0]) / np.linalg.norm([6.5, 0, -3.0])
     if name.endswith("_hand"):
@@ -128,18 +132,26 @@ class Source:
         f = min(int(round(t * self.clip.fps)), len(self.clip.frames) - 1)
         p, ends = self.raw(f)
         pts = {n: self.turn @ p[k] for n, k in self.clip.index.items()}
-        pts["Head:end"] = self.turn @ ends[self.i("Head")]
+        for j, e in ends.items():
+            pts[self.clip.names[j] + ":end"] = self.turn @ e
         return pts
 
 
 def pose_from(pts):
     """His pose (joint turns, no body move yet) matching one frame of recorded points."""
     W = {"throne": np.eye(3), "root": np.eye(3)}
+
+    def parent_world(name):
+        # joints the recording has no part for (the middle of the back) simply follow
+        # their parent, so look up the chain to the nearest one that was set
+        par = md.JOINTS[J[name]][1]
+        while md.JOINTS[par][0] not in W:
+            par = md.JOINTS[par][1]
+        return W[md.JOINTS[par][0]]
     left_of = {"hips": pts["LeftUpLeg"] - pts["RightUpLeg"],
                "shoulders": pts["LeftArm"] - pts["RightArm"]}
     for name, a, b in MAP:
-        par = md.JOINTS[J[name]][1]
-        Wp = W[md.JOINTS[par][0]]
+        Wp = parent_world(name)
         d = pts[b] - pts[a]
         if name in TWIST:
             W[name] = _frame(d, left_of[TWIST[name]]) @ _frame(BIND_DIR[name], np.array([0, 1.0, 0])).T
@@ -147,8 +159,7 @@ def pose_from(pts):
             W[name] = _swing(Wp @ BIND_DIR[name], d) @ Wp
     p = md.pose()
     for name, _, _ in MAP:
-        par = md.JOINTS[J[name]][1]
-        p[name] = _quat(W[md.JOINTS[par][0]].T @ W[name])
+        p[name] = _quat(parent_world(name).T @ W[name])
     return p
 
 
