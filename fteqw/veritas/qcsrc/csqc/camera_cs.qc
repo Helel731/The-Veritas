@@ -20,6 +20,8 @@
  *
  * Tunables (cvars, safe to change live): cam_dist (how far back), cam_height (how high above),
  * cam_eye (the eye height on the body). The Darkness sits further back (set in darkness_cs.qc).
+ * Zoom: the mouse wheel moves the camera in (up) or out (down), gliding smoothly, from close
+ * enough to see the face (ZOOM_MIN of the normal distance) to far out (ZOOM_MAX).
  * The server can turn the body with the console command "setface <yaw> [cam]" (cam: put the
  * camera behind it too), sent when a player arrives or The Darkness sits back on his throne.
  */
@@ -32,6 +34,12 @@ float g_campitch;
 float g_setyaw;                  // the "look" direction we last handed to the engine
 float g_setpitch;
 float g_started;                 // have the angles above been set up yet?
+
+float ZOOM_MIN = 0.3;            // closest: 0.3 of the normal camera distance
+float ZOOM_MAX = 3;              // furthest: three times the normal distance
+float ZOOM_STEP = 1.15;          // each wheel notch moves in or out by this much
+var float g_zoom = 1;                // the zoom now (it glides towards g_zoomwant)
+var float g_zoomwant = 1;            // the zoom the wheel has asked for
 
 // An angle brought into -180..180.
 float(float a) AngleNorm =
@@ -122,6 +130,25 @@ void() CSQC_Input_Frame =
 	input_angles_z = 0;
 };
 
+// The mouse wheel zooms the camera in and out. (Called only while playing, not in menus or
+// the console.)
+float(float evtype, float scanx, float chary, float devid) CSQC_InputEvent =
+{
+	if (evtype != IE_KEYDOWN)
+		return FALSE;
+	if (scanx == K_MWHEELUP)
+	{
+		g_zoomwant = max (ZOOM_MIN, g_zoomwant / ZOOM_STEP);
+		return TRUE;
+	}
+	if (scanx == K_MWHEELDOWN)
+	{
+		g_zoomwant = min (ZOOM_MAX, g_zoomwant * ZOOM_STEP);
+		return TRUE;
+	}
+	return FALSE;
+};
+
 // A small crosshair and, for a Pugil, the health.
 void(float vw, float vh) CamHud =
 {
@@ -159,6 +186,10 @@ void(float vw, float vh, float notmenu) CSQC_UpdateView =
 	if (dist <= 0)
 		dist = 150;
 	hgt = cvar ("cam_height");
+	// zoom: glide towards the distance the wheel asked for
+	g_zoom = g_zoom + (g_zoomwant - g_zoom) * min (1, clframetime * 10);
+	dist = dist * g_zoom;
+	hgt = hgt * g_zoom;
 	makevectors (vang);
 	want = eye - v_forward * dist + '0 0 1' * hgt;
 
