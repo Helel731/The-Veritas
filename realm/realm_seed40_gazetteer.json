@@ -1062,7 +1062,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,
@@ -1086,6 +1087,7 @@
     "silver",
     "tin",
     "iron",
+    "graphite",
     "frost shards",
     "heartshards"
    ],
@@ -1198,7 +1200,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -1242,7 +1245,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,
@@ -1356,7 +1360,9 @@
     "silver",
     "iron",
     "silver (rich veins)",
+    "graphite",
     "cinnabar (quicksilver)",
+    "sunderstone (pitchblende)",
     "dark shards",
     "heartshards"
    ],
@@ -1425,7 +1431,9 @@
     "silver",
     "iron",
     "silver (rich veins)",
+    "graphite",
     "cinnabar (quicksilver)",
+    "sunderstone (pitchblende)",
     "dark shards",
     "heartshards"
    ],
@@ -1564,6 +1572,7 @@
     "silver",
     "tin",
     "iron",
+    "graphite",
     "frost shards",
     "heartshards"
    ],
@@ -1658,7 +1667,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -2199,7 +2209,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,
@@ -2296,6 +2307,7 @@
     "silver",
     "tin",
     "iron",
+    "graphite",
     "frost shards",
     "heartshards"
    ],
@@ -2388,6 +2400,7 @@
     "silver",
     "tin",
     "iron",
+    "graphite",
     "frost shards",
     "heartshards"
    ],
@@ -2482,7 +2495,8 @@
     "gold",
     "copper",
     "lead",
-    "blackmarrow (deepest)"
+    "blackmarrow (deepest)",
+    "sunderstone (pitchblende)"
    ],
    "tomb": null,
    "lord": null,
@@ -2746,7 +2760,9 @@
     "silver",
     "iron",
     "silver (rich veins)",
+    "graphite",
     "cinnabar (quicksilver)",
+    "sunderstone (pitchblende)",
     "dark shards",
     "heartshards"
    ],
@@ -2955,7 +2971,8 @@
     "gold",
     "copper",
     "lead",
-    "blackmarrow (deepest)"
+    "blackmarrow (deepest)",
+    "sunderstone (pitchblende)"
    ],
    "tomb": "a great tomb of the Forgotten",
    "lord": null,
@@ -3000,7 +3017,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -3090,7 +3108,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -3138,7 +3157,9 @@
     "silver",
     "iron",
     "silver (rich veins)",
+    "graphite",
     "cinnabar (quicksilver)",
+    "sunderstone (pitchblende)",
     "dark shards",
     "heartshards"
    ],
@@ -3164,6 +3185,7 @@
     "silver",
     "tin",
     "iron",
+    "graphite",
     "frost shards",
     "heartshards"
    ],
@@ -3236,7 +3258,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -3371,7 +3394,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,
@@ -3394,7 +3418,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,
@@ -3622,7 +3647,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -3808,7 +3834,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,
@@ -4191,6 +4218,7 @@
     "silver",
     "tin",
     "iron",
+    "graphite",
     "frost shards",
     "heartshards"
    ],
@@ -4310,7 +4338,8 @@
    "ores": [
     "silver",
     "iron",
-    "silver (rich veins)"
+    "silver (rich veins)",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -4766,7 +4795,8 @@
     "gold",
     "copper",
     "lead",
-    "blackmarrow (deepest)"
+    "blackmarrow (deepest)",
+    "sunderstone (pitchblende)"
    ],
    "tomb": "a great tomb of the Forgotten, guarded by its Lord",
    "lord": "the Sandmaw",
@@ -5131,7 +5161,8 @@
     "gold",
     "copper",
     "lead",
-    "blackmarrow (deepest)"
+    "blackmarrow (deepest)",
+    "sunderstone (pitchblende)"
    ],
    "tomb": null,
    "lord": null,
@@ -5178,7 +5209,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": null,
    "lord": null,
@@ -5246,7 +5278,8 @@
    "ores": [
     "silver",
     "tin",
-    "iron"
+    "iron",
+    "graphite"
    ],
    "tomb": "a first tomb of the Forgotten",
    "lord": null,

@@ -403,9 +403,9 @@ def detail(w):
     ORES = {    # common (shallows), uncommon (the deep), rare (the abyss): the Codex's one table of cave metals
         "forest": (["iron", "copper"], ["tin", "silver"], ["forest shards", "heartshards"]),
         "jungle": (["copper"], ["gold"], ["jungle shards", "heartshards"]),
-        "frost": (["silver", "tin"], ["iron"], ["frost shards", "heartshards"]),
-        "dark": (["silver"], ["iron", "silver (rich veins)"], ["cinnabar (quicksilver)", "dark shards", "heartshards"]),
-        "desert": (["iron", "gold"], ["copper", "lead"], ["blackmarrow (deepest)"]),
+        "frost": (["silver", "tin"], ["iron", "graphite"], ["frost shards", "heartshards"]),
+        "dark": (["silver"], ["iron", "silver (rich veins)", "graphite"], ["cinnabar (quicksilver)", "sunderstone (pitchblende)", "dark shards", "heartshards"]),
+        "desert": (["iron", "gold"], ["copper", "lead"], ["blackmarrow (deepest)", "sunderstone (pitchblende)"]),
         "demonic": (["iron", "sulphur"], ["gold"], ["blackmarrow", "cinnabar (quicksilver)", "demonic shards", "heartshards"]),
         "heavenly": (["silver", "cloudstone"], ["gold"], ["heavenly shards", "heartshards"]),
         "water": (["copper", "salt"], ["iron", "lead"], ["water shards", "pearls of the deep", "heartshards"]),
