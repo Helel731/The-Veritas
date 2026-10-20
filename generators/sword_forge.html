@@ -1,31 +1,30 @@
+<meta charset="utf-8">
 <title>The Sword Forge</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--
-## The Veritas - the sword forge: a generator that makes daggers, swords and great swords by rules.
+## The Veritas - the sword forge: a generator that makes every sword pattern of the realm by rules.
 
-Every blade is assembled from parts (blade, guard, grip, pommel, and a crystal shard if set),
-shaped by the make of one of the realm's peoples, coloured only from the realm's palette, and
-drawn in the 3D pixel-art look (each art pixel is 2 screen pixels, light in hard steps, a dark
-outline). The same recipe and seed always give the same blade. Each blade is also drawn small
-as its own 32-pixel inventory icon, so no icon ever needs drawing by hand.
+Every blade is built from its pattern's numbers (in swords.py): a centre line that runs straight,
+curves back like a sabre, forward like a kopis, or round into a sickle; an outline that tapers,
+swells like a leaf, flares like a cleaver or waves like a flame; a point, clipped, rounded, square
+or forked; and its guard, grip and pommel. The make of a people colours it, the smith's metal and
+skill finish it, and a crystal shard can be set in its pommel. Every blade is drawn in the 3D
+pixel-art look (each art pixel is 2 screen pixels, light in hard steps, a dark outline), and as
+its own 32-pixel inventory icon. The same recipe and seed always give the same blade.
 
-The rules follow the Codex: iron kills players, silver kills monsters, a silvered blade (iron
-with a silver inlay) harms both at 70%; a master's blade is sharper and lighter, and every
-weapon bears its maker's mark; a blade holding a crystal shard is magical, and the stripped
-cannot wield it.
+This page is built by build_forge.py, which puts the pattern list into this template.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Layout: a forge bench. The turning blade on the left, its recipe and record on the right, the rack of finished blades below. */
+/* Layout: a forge bench. The turning blade on the left, its recipe and record on the right, the armoury of every pattern below. */
 :root {
-  --bg: #0E0D10;        /* behind words */
-  --bench: #17151A;     /* black soil: the bench */
-  --line: #2B2830;      /* stone edge */
-  --fg: #E8E2D4;        /* words */
-  --quiet: #8C8578;     /* quiet words */
-  --gold: #DBA83D;      /* The Darkness's gold */
-  --ember: #E4572E;     /* forge ember */
+  --bg: #0E0D10;
+  --bench: #17151A;
+  --line: #2B2830;
+  --fg: #E8E2D4;
+  --quiet: #8C8578;
+  --gold: #DBA83D;
   --display: "Pixelify Sans", "Courier New", monospace;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
@@ -35,50 +34,51 @@ body { font-family: var(--body); font-size: 15px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 20px 40px; }
-.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 28px; }
-header h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 44px);
-  letter-spacing: 0.02em; margin: 0; line-height: 1.05; color: var(--fg); text-wrap: balance; }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px; }
+header h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 44px); letter-spacing: 0.02em; margin: 0; line-height: 1.05; text-wrap: balance; }
 header h1 span { color: var(--gold); }
-header p { margin: 8px 0 0; color: var(--quiet); max-width: 64ch; }
+header p { margin: 8px 0 0; color: var(--quiet); max-width: 68ch; }
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-@media (max-width: 760px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 780px) { .bench { grid-template-columns: minmax(0, 1fr); } }
 .stage { background: var(--bench); border: 2px solid var(--line); position: relative; }
-#view { display: block; width: 100%; height: 520px; image-rendering: pixelated; cursor: grab; touch-action: none; }
+#view { display: block; width: 100%; height: 560px; image-rendering: pixelated; cursor: grab; touch-action: none; }
 #view:active { cursor: grabbing; }
 .stage .hint { position: absolute; left: 12px; bottom: 8px; font-size: 12px; color: var(--quiet); pointer-events: none; }
-.side { display: grid; gap: 20px; min-width: 0; }
+.side { display: grid; gap: 18px; min-width: 0; }
 .recipe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.recipe .wide { grid-column: 1 / -1; }
 .recipe label { display: grid; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--quiet); }
-select, button, input { font: inherit; color: var(--fg); background: var(--bench); border: 2px solid var(--line); border-radius: 0; padding: 7px 9px; }
+select, button, input { font: inherit; color: var(--fg); background: var(--bench); border: 2px solid var(--line); border-radius: 0; padding: 7px 9px; min-width: 0; }
+select:disabled { opacity: 0.55; }
 select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .seedrow { display: flex; gap: 8px; }
-.seedrow input { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.seedrow input { width: 100%; font-variant-numeric: tabular-nums; }
 button { cursor: pointer; font-family: var(--display); letter-spacing: 0.04em; }
 button:hover { border-color: var(--gold); }
 .record { border-top: 2px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
 .record h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0; line-height: 1.15; text-wrap: balance; }
 .record .sub { color: var(--quiet); margin: 0; }
 .mark { display: flex; gap: 12px; align-items: center; }
-.mark canvas { width: 40px; height: 40px; image-rendering: pixelated; background: var(--bench); border: 2px solid var(--line); }
+.mark canvas { width: 40px; height: 40px; image-rendering: pixelated; background: var(--bench); border: 2px solid var(--line); flex: none; }
 .mark .icon { width: 96px; height: 96px; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
 dt { color: var(--quiet); font-size: 13px; }
 dd { margin: 0; font-variant-numeric: tabular-nums; }
 .harm { color: var(--gold); }
-.rack h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0 0 4px; }
-.rack p { margin: 0 0 14px; color: var(--quiet); max-width: 70ch; }
-.rackgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.armoury h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 4px; }
+.armoury > p { margin: 0 0 8px; color: var(--quiet); max-width: 72ch; }
+.armoury h3 { font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--gold); margin: 22px 0 10px; }
+.rackgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; }
 .tile { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 6px; background: var(--bench); border: 2px solid var(--line); font-family: var(--body); font-size: 12px; color: var(--quiet); line-height: 1.25; text-align: center; }
 .tile canvas { width: 96px; height: 96px; image-rendering: pixelated; }
 .tile[aria-pressed="true"] { border-color: var(--gold); color: var(--fg); }
-footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line); padding-top: 14px; max-width: 80ch; }
-@media (prefers-reduced-motion: reduce) { #view { cursor: default; } }
+footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line); padding-top: 14px; max-width: 82ch; }
 </style>
 
 <div class="wrap">
   <header>
     <h1>The Sword <span>Forge</span></h1>
-    <p>Every blade here is made by rules, not drawn: parts chosen by the make of a people, metal and colour from the realm's palette, shaded in hard steps and outlined like the rest of the realm. Change the recipe or the seed to forge another. Drag the blade to turn it.</p>
+    <p>Every sword pattern of the realm, made by rules rather than drawn: its pattern sets the shape, the make of a people sets its colours, and the smith's metal and skill finish it. Choose a pattern, or pick one from the armoury below. Drag the blade to turn it.</p>
   </header>
 
   <section class="bench">
@@ -86,24 +86,22 @@ footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line)
       <canvas id="view" aria-label="The forged blade, turning"></canvas>
       <div class="hint">drag to turn &middot; ruler in 10 cm steps</div>
     </div>
-
     <div class="side">
       <form class="recipe" id="recipe" onsubmit="return false">
-        <label for="kind">Kind
-          <select id="kind">
-            <option value="dagger">Dagger</option>
-            <option value="sword" selected>Sword</option>
-            <option value="great">Great sword</option>
-          </select>
+        <label for="pattern" class="wide">Pattern
+          <select id="pattern"></select>
         </label>
         <label for="make">Make
           <select id="make"></select>
         </label>
-        <label for="metal">Blade metal
+        <label for="metal">Blade
           <select id="metal">
-            <option value="iron" selected>Iron</option>
+            <option value="iron">Iron</option>
             <option value="silver">Silver</option>
             <option value="silvered">Silvered (iron, silver inlay)</option>
+            <option value="bronze">Bronze</option>
+            <option value="wood">Wood (training)</option>
+            <option value="blunt">Blunt steel (training)</option>
           </select>
         </label>
         <label for="quality">Smith
@@ -126,11 +124,10 @@ footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line)
             <option value="dark">Death (dark)</option>
           </select>
         </label>
-        <label for="seed">Seed
+        <label for="seed" class="wide">Seed
           <span class="seedrow"><input id="seed" type="number" min="1" max="99999" value="40"><button type="button" id="reroll">New</button></span>
         </label>
       </form>
-
       <div class="record" aria-live="polite">
         <div class="mark">
           <canvas class="icon" id="icon" width="32" height="32" aria-label="Inventory icon"></canvas>
@@ -142,25 +139,31 @@ footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line)
     </div>
   </section>
 
-  <section class="rack">
-    <h2>The rack</h2>
-    <p>Twenty-eight blades from the forge, four from each make, each drawn as its 32-pixel inventory icon (shown three times larger). Choose one to take it to the bench.</p>
-    <div class="rackgrid" id="rack"></div>
+  <section class="armoury">
+    <h2>The armoury</h2>
+    <p>Every pattern, drawn as its 32-pixel inventory icon (shown three times larger), in its people's make, in iron, by a smith. Choose one to take it to the bench.</p>
+    <div id="armoury"></div>
   </section>
 
   <footer>
-    Rules from the Codex: iron kills players and silver kills monsters, each harming the other at a quarter of its strength; a silvered blade harms both at 70%. A master's blade is sharper, lighter and wears slower, and every weapon bears its maker's mark. A blade holding a crystal shard is magical, and the stripped cannot wield it. Colours come from the realm's palette; the darker and lighter shading steps of each metal and dye are worked out from those colours.
+    Rules from the Codex: iron kills players and silver kills monsters, each harming the other at a quarter of its strength; a silvered blade harms both at 70%; bronze harms as iron at 85% and never rusts; obsidian and teeth harm both at half strength; wooden and blunt blades only bruise. A master's blade is sharper, lighter and wears slower, and every weapon bears its maker's mark. A blade holding a crystal shard is magical, and the stripped cannot wield it. Colours come from the realm's palette; the darker and lighter shading steps are worked out from those colours.
   </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script id="swords-data" type="application/json">{"families":[{"id":"ancient","title":"Ancient and Bronze Age swords"},{"id":"early","title":"Early medieval and Viking-age swords"},{"id":"knightly","title":"Knightly and late medieval swords"},{"id":"renaissance","title":"Renaissance and early modern swords"},{"id":"sabres","title":"Sabres of Europe and the steppe"},{"id":"mideast","title":"Swords of the Middle East and North Africa"},{"id":"africa","title":"Swords of Africa south of the Sahara"},{"id":"southasia","title":"Swords of South Asia"},{"id":"china","title":"Swords of China"},{"id":"japan","title":"Swords of Japan"},{"id":"korea","title":"Swords of Korea"},{"id":"sea","title":"Swords of Southeast Asia and the Pacific"},{"id":"americas","title":"Swords of the Americas"},{"id":"training","title":"Training and sport swords"}],"traits":{"cut":{"name":"Cut","text":"Long slicing strokes; wounds on lightly armoured foes bleed for 5 seconds after."},"thrust":{"name":"Thrust","text":"The point finds gaps: thrusts ignore a third of mail and plate."},"hew":{"name":"Hew","text":"Weight forward in the blade: blows do a quarter more harm to shields, doors and wooden walls."},"draw":{"name":"Draw","text":"The first stroke straight from the scabbard comes half again as fast."},"mounted":{"name":"Mounted","text":"Made for the saddle: strikes from a moving mount do half again as much harm."},"hook":{"name":"Hook","text":"The curve catches a shield's rim or an enemy blade and pulls it aside, opening a guard for 1 second."},"bind":{"name":"Bind","text":"Hooks or a long cross-guard catch a blade in a bind: a successful parry can disarm."},"guarded":{"name":"Guarded hand","text":"The hilt cages the hand: the wielder cannot be disarmed, and hand wounds are halved."},"wave":{"name":"Wave","text":"A wavy edge: its wounds bleed twice as long and close slower under healing."},"flex":{"name":"Flex","text":"A whip of steel: a sweep strikes everyone around the wielder, but an unskilled wielder cuts themselves on a miss."},"pair":{"name":"Pair","text":"Fought two at once: the second blade parries while the first strikes."},"hidden":{"name":"Hidden","text":"Carried unseen: passes a town's weapon ban unless the bearer is searched."},"pikebreaker":{"name":"Pike-breaker","text":"Long enough to hew through spear shafts: double harm against spears and halberds."},"tool":{"name":"Tool","text":"Doubles as a tool: clears vines and brush, and cuts wood, at a woodcutter's speed."},"fist":{"name":"Fist","text":"Worn on the arm: it cannot be dropped or disarmed, and thrusts land with the whole arm's weight."},"glass":{"name":"Glass edge","text":"Edged with obsidian or teeth: harms players and monsters alike at half strength, and loses its edge after each fight until re-knapped."},"ceremony":{"name":"Ceremony","text":"A sword of office, not of battle: only a town's or kingdom's ruler, or its judge, may bear one; it marks their authority in the Chronicle."},"training":{"name":"Training","text":"Leaves no lasting wound: blows tire and bruise but never kill. Sparring with it trains a fighting skill at half the speed of real fighting, and safely."},"shield":{"name":"Shield partner","text":"Balanced for fighting behind a shield: striking from behind a raised shield is no slower."},"reach":{"name":"Reach","text":"Longer than its kind: strikes from a step further away."}},"swords":[{"id":"khopesh","name":"Khopesh","aka":"","fam":"ancient","origin":"Egypt and Canaan, about 2500 to 1300 BC","size":"About 50 to 60 cm, a third of it a straight shaft","desc":"A bronze blade that runs straight from the hilt, then bends into a sickle with the edge on the outside of the curve. Hilt and blade are often one casting.","variations":["Early long-shafted Canaanite khopesh","Later short-shafted Egyptian khopesh","Ceremonial gilded khopesh of the pharaohs"],"traits":["hook","hew"],"make":"duskbound","land":"Carried by the Duskbound; found in the dark biome's tombs","learn":"tomb","note":"","gen":{"L":[0.36,0.42],"w":0.022,"grip":[0.12,0.14],"prof":"sickle","tip":"round","taper":0.92,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":1.6,"cs":0.42,"p":1.2,"rc":0.0,"prongs":[],"wrap":"leather","mat":"bronze","make":"duskbound"}},{"id":"harpe","name":"Harpe","aka":"","fam":"ancient","origin":"Ancient Greece and Thrace","size":"About 45 to 60 cm","desc":"A straight blade with a hooked spur standing back from its edge near the tip, like a sickle grafted onto a sword.","variations":["Straight-bladed harpe with a single back-hook","Sickle-bladed harpe"],"traits":["hook","cut"],"make":"duskbound","land":"The Duskbound's reaping blade","learn":"tomb","note":"","gen":{"L":[0.45,0.55],"w":0.02,"grip":[0.11,0.13],"prof":"parallel","tip":"point","taper":0.85,"edge":"double","guard":"langet","gw":0.04,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[[0.72,-1,0.22,150,0.7]],"wrap":"leather","make":"duskbound"}},{"id":"naue2","name":"Leaf sword (Naue II)","aka":"","fam":"ancient","origin":"Bronze Age Europe, about 1300 to 800 BC","size":"About 55 to 75 cm","desc":"A leaf-shaped bronze blade swelling past its middle, its flat tang flanged so that bone or wood plates could be riveted on as a grip, ending in a fishtail pommel.","variations":["Flange-hilted sword (Griffzungenschwert)","Antenna-hilted sword","Solid-hilted sword cast in one piece"],"traits":["cut","shield"],"make":"rootkin","land":"Forged by the Rootkin in the old way, in bronze","learn":"people","note":"","gen":{"L":[0.55,0.72],"w":0.022,"grip":[0.09,0.11],"prof":"leaf","tip":"point","taper":0.85,"edge":"double","guard":"block","gw":0.035,"pommel":"fish","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","mat":"bronze","make":"rootkin"}},{"id":"xiphos","name":"Xiphos","aka":"","fam":"ancient","origin":"Ancient Greece, about 800 to 300 BC","size":"About 45 to 60 cm","desc":"A double-edged leaf-shaped blade with a short cross-guard; the sidearm of the hoplite behind his spear and shield.","variations":["Short Spartan xiphos","Longer hoplite xiphos","Iron and bronze versions"],"traits":["thrust","cut","shield"],"make":"skyborn","land":"The Skyborn's sidearm","learn":"people","note":"","gen":{"L":[0.45,0.6],"w":0.021,"grip":[0.1,0.12],"prof":"leaf","tip":"point","taper":0.85,"edge":"double","guard":"cross","gw":0.05,"pommel":"disc","fuller":0.3,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"kopis","name":"Kopis and makhaira","aka":"","fam":"ancient","origin":"Ancient Greece and its neighbours","size":"About 50 to 65 cm","desc":"A single-edged blade that curves forward and widens towards its tip, putting its weight into a downward chop; the grip often ends in a hook to keep the hand.","variations":["Kopis, the heavy forward-curved chopper","Makhaira, the lighter, straighter cutter","Thracian and Egyptian forms"],"traits":["hew","cut"],"make":"rootkin","land":"The Rootkin's chopper","learn":"people","note":"","gen":{"L":[0.5,0.65],"w":0.022,"grip":[0.1,0.12],"prof":"cleaver","tip":"point","taper":0.85,"edge":"single","guard":"none","gw":0.09,"pommel":"bird","fuller":0.0,"th":-0.45,"cs":0.25,"p":1.6,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"falcata","name":"Falcata","aka":"","fam":"ancient","origin":"Iberia, 5th to 1st centuries BC","size":"About 45 to 55 cm","desc":"A forward-curved single-edged blade, widening at the tip and growing double-edged near the point, with a hilt hooked over the knuckles and carved as a bird's or horse's head.","variations":["Horse-head hilt","Bird-head hilt","Inlaid falcatas with silver patterns"],"traits":["hew","cut"],"make":"rootkin","land":"The Rootkin's war-chopper","learn":"tomb","note":"","gen":{"L":[0.45,0.55],"w":0.024,"grip":[0.09,0.1],"prof":"cleaver","tip":"point","taper":0.82,"edge":"single","guard":"knuckle","gw":0.03,"pommel":"bird","fuller":0.0,"th":-0.5,"cs":0.2,"p":1.5,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"gladius","name":"Gladius","aka":"","fam":"ancient","origin":"Rome, 3rd century BC to 3rd century AD","size":"About 45 to 68 cm","desc":"A short double-edged legionary sword with a long point, a rounded wooden guard and a ball pommel, made for stabbing from behind a large shield.","variations":["Gladius Hispaniensis: longer, with a waisted, leaf-like blade","Mainz pattern: tapering, with a long point","Fulham pattern: straighter, with a shorter point","Pompeii pattern: parallel edges, short point"],"traits":["thrust","shield"],"make":"unkindled","land":"Every army's short sword","learn":"all","note":"","gen":{"L":[0.45,0.66],"w":0.025,"grip":[0.09,0.1],"prof":"wasp","tip":"point","taper":0.8,"edge":"double","guard":"block","gw":0.045,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"spatha","name":"Spatha","aka":"","fam":"ancient","origin":"Rome and the Germanic peoples, 1st to 7th centuries","size":"About 75 to 100 cm","desc":"A long straight double-edged sword, first for Roman cavalry, then the sword of the Germanic peoples, ancestor of the Viking sword.","variations":["Roman cavalry spatha","Late Roman infantry spatha","Germanic ring-sword with a ring on the pommel"],"traits":["cut","mounted","reach"],"make":"rimeborn","land":"The Rimeborn's horseman's sword","learn":"people","note":"","gen":{"L":[0.75,0.95],"w":0.024,"grip":[0.1,0.12],"prof":"parallel","tip":"point","taper":0.9,"edge":"double","guard":"block","gw":0.05,"pommel":"ball","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"sica","name":"Sica","aka":"","fam":"ancient","origin":"Thrace, Dacia and Illyria","size":"About 40 to 45 cm","desc":"A short curved blade with its edge on the inside of the curve, made to reach round a shield; Rome feared it as the assassin's blade.","variations":["Dagger-length sica","Longer gladiators' sica"],"traits":["hook","hidden"],"make":"duskbound","land":"The Duskbound's assassin's blade","learn":"people","note":"","gen":{"L":[0.36,0.45],"w":0.016,"grip":[0.09,0.1],"prof":"taper","tip":"point","taper":0.85,"edge":"single","guard":"cross","gw":0.03,"pommel":"ball","fuller":0.0,"th":-0.7,"cs":0.3,"p":1.5,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"falx","name":"Falx","aka":"","fam":"ancient","origin":"Dacia, 1st and 2nd centuries","size":"About 80 cm of blade on a long grip","desc":"A two-handed sickle-sword with its edge on the inside of the curve, able to reach over a shield and split helmets; Roman soldiers added armour to their arms because of it.","variations":["One-handed sica-like falx","Two-handed war falx"],"traits":["hook","hew","pikebreaker"],"make":"duskbound","land":"The Duskbound's war-scythe","learn":"tomb","note":"","gen":{"L":[0.75,0.85],"w":0.022,"grip":[0.35,0.45],"prof":"parallel","tip":"point","taper":0.9,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":-1.0,"cs":0.3,"p":1.4,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"rhomphaia","name":"Rhomphaia","aka":"","fam":"ancient","origin":"Thrace, 4th to 1st centuries BC","size":"Blade 60 to 80 cm on a grip almost as long","desc":"A long, straight or gently curved single-edged blade on a long two-handed handle, a polearm and a sword at once.","variations":["Straight rhomphaia","Slightly curved rhomphaia"],"traits":["hew","reach","pikebreaker"],"make":"duskbound","land":"Carried by Duskbound wardens","learn":"tomb","note":"","gen":{"L":[0.6,0.8],"w":0.02,"grip":[0.45,0.55],"prof":"parallel","tip":"point","taper":0.88,"edge":"single","guard":"none","gw":0.09,"pommel":"spike","fuller":0.0,"th":-0.15,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"akinakes","name":"Akinakes","aka":"","fam":"ancient","origin":"Scythia and Persia, 1st millennium BC","size":"About 35 to 45 cm","desc":"A short double-edged sword with a heart-shaped or winged guard and a bar or antenna pommel, worn at the right thigh.","variations":["Scythian gold-hilted akinakes","Persian guardsman's akinakes"],"traits":["thrust","mounted"],"make":"unkindled","land":"Desert riders' short sword","learn":"people","note":"","gen":{"L":[0.35,0.45],"w":0.02,"grip":[0.1,0.11],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"winged","gw":0.045,"pommel":"lobed","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"latene","name":"La Tène sword","aka":"","fam":"ancient","origin":"The Celts, 5th to 1st centuries BC","size":"About 60 to 90 cm","desc":"A long straight slashing sword with a rounded tip, its hilt sometimes cast as a little human figure with arms and legs.","variations":["Early pointed La Tène sword","Late long, round-tipped slashing sword","Anthropoid-hilted sword"],"traits":["cut","reach"],"make":"rootkin","land":"The Rootkin's long war sword","learn":"people","note":"","gen":{"L":[0.6,0.85],"w":0.022,"grip":[0.1,0.12],"prof":"parallel","tip":"round","taper":0.93,"edge":"double","guard":"block","gw":0.04,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"bronzejian","name":"Bronze jian","aka":"","fam":"ancient","origin":"China, Spring and Autumn and Warring States periods","size":"About 45 to 60 cm","desc":"A short double-edged bronze sword with a raised spine, often cast with a diamond pattern on the blade; the Sword of Goujian still holds its edge after 2,500 years.","variations":["Sword of Goujian pattern with a diamond lattice","Two-tone bronze jian with a hard edge and soft spine"],"traits":["thrust","cut"],"make":"skyborn","land":"The Skyborn's oldest pattern","learn":"tomb","note":"","gen":{"L":[0.45,0.58],"w":0.021,"grip":[0.08,0.09],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"langet","gw":0.03,"pommel":"disc","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","mat":"bronze","make":"skyborn"}},{"id":"chiljido","name":"Seven-branched sword","aka":"","fam":"ancient","origin":"Baekje (Korea), 4th century, kept in Japan","size":"About 75 cm","desc":"A straight blade with three branches rising from each side in turn, six points and the tip making seven; a gift between kings, never meant for battle.","variations":["The single known original, inscribed in gold"],"traits":["ceremony"],"make":"skyborn","land":"Forged only as a gift between rulers","learn":"tomb","note":"","gen":{"L":[0.7,0.75],"w":0.016,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.9,"edge":"double","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[[0.3,1,0.12,30,0.6],[0.45,-1,0.12,30,0.6],[0.6,1,0.11,30,0.6],[0.72,-1,0.1,30,0.6],[0.83,1,0.08,30,0.6],[0.91,-1,0.07,30,0.6]],"wrap":"leather","make":"skyborn"}},{"id":"migration","name":"Migration-era sword","aka":"","fam":"early","origin":"Germanic Europe, 5th to 8th centuries","size":"About 75 to 80 cm","desc":"A broad, straight, pattern-welded blade with a wide fuller, a short guard and a capped pommel; the sword of the Sutton Hoo king.","variations":["Ring-sword with a ring on the pommel, a sign of a lord's gift","Pattern-welded blade","Garnet-inlaid hilt"],"traits":["cut","shield"],"make":"rimeborn","land":"The Rimeborn's chieftain's sword","learn":"people","note":"","gen":{"L":[0.74,0.8],"w":0.025,"grip":[0.09,0.1],"prof":"parallel","tip":"round","taper":0.92,"edge":"double","guard":"cross","gw":0.045,"pommel":"lobed","fuller":0.75,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"viking","name":"Viking sword","aka":"","fam":"early","origin":"Scandinavia and beyond, 8th to 11th centuries","size":"About 75 to 90 cm","desc":"A straight double-edged blade with a deep fuller, a short thick guard and a heavy lobed or tea-cosy pommel, balanced for cutting from behind a round shield.","variations":["Petersen's hilt types, from the early type H to the late type X","Ulfberht blades, of near-pure crucible steel","Five-lobed pommels","Tea-cosy and brazil-nut pommels","Pattern-welded blades"],"traits":["cut","shield"],"make":"rimeborn","land":"The Rimeborn's own sword","learn":"people","note":"","gen":{"L":[0.75,0.9],"w":0.026,"grip":[0.09,0.105],"prof":"parallel","tip":"point","taper":0.88,"edge":"double","guard":"cross","gw":0.05,"pommel":"lobed","fuller":0.8,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"seax","name":"Seax","aka":"","fam":"early","origin":"The Saxons, Franks and Norse, 5th to 11th centuries","size":"From a 15 cm knife to a 75 cm langseax","desc":"A single-edged blade with a thick back, often 'broken-backed' with the spine angling down sharply to the point; knife, tool and sword in one.","variations":["Short seax (a knife)","Broken-back seax","Langseax, sword-length","Inlaid seaxes with runes on the blade"],"traits":["cut","tool"],"make":"rimeborn","land":"Every Rimeborn carries one","learn":"all","note":"","gen":{"L":[0.4,0.7],"w":0.022,"grip":[0.1,0.13],"prof":"parallel","tip":"clip","taper":0.72,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"arming","name":"Arming sword","aka":"","fam":"knightly","origin":"Europe, 11th to 15th centuries","size":"About 70 to 80 cm","desc":"The knight's one-handed sword: a straight double-edged blade, a cross-guard and a disc or wheel pommel, worn with a shield.","variations":["Oakeshott types X to XIV, from broad cutters to tapering thrusters","Brazil-nut pommel","Wheel pommel","Scent-stopper pommel"],"traits":["cut","thrust","shield"],"make":"unkindled","land":"The common sword of every land","learn":"all","note":"","gen":{"L":[0.7,0.8],"w":0.024,"grip":[0.1,0.12],"prof":"taper","tip":"point","taper":0.82,"edge":"double","guard":"cross","gw":0.1,"pommel":"wheel","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"longsword","name":"Longsword","aka":"","fam":"knightly","origin":"Europe, 13th to 16th centuries","size":"About 85 to 110 cm, with a grip for two hands","desc":"A straight double-edged sword with a long grip, used in both hands, or one; the heart of the German and Italian fencing schools, who gripped the blade itself to thrust through armour.","variations":["Hand-and-a-half or bastard sword","Oakeshott types XV to XX","Stiff, tapering armour-fighting longswords","Broad cutting longswords"],"traits":["cut","thrust","bind"],"make":"unkindled","land":"Known to every smith","learn":"all","note":"","gen":{"L":[0.88,1.05],"w":0.024,"grip":[0.2,0.26],"prof":"taper","tip":"point","taper":0.8,"edge":"double","guard":"cross","gw":0.12,"pommel":"scent","fuller":0.5,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"gretewar","name":"Great war sword","aka":"","fam":"knightly","origin":"Europe, 13th and 14th centuries","size":"About 100 to 115 cm","desc":"The 'grete war sword': a long heavy sword for both hands, ancestor of the true two-handers.","variations":["Early hand-and-a-half war swords","Heavy two-handed war swords"],"traits":["cut","reach"],"make":"unkindled","land":"Known to every smith","learn":"all","note":"","gen":{"L":[1.0,1.12],"w":0.026,"grip":[0.22,0.27],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"cross","gw":0.14,"pommel":"wheel","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"estoc","name":"Estoc","aka":"","fam":"knightly","origin":"Europe, 14th to 17th centuries","size":"About 90 to 130 cm","desc":"An edgeless sword, a long stiff spike of square or diamond section, made only to thrust through the gaps of plate armour.","variations":["One-handed estoc for horsemen","Two-handed estoc","The English tuck"],"traits":["thrust","mounted","reach"],"make":"skyborn","land":"The Skyborn's armour-piercer","learn":"people","note":"","gen":{"L":[0.9,1.15],"w":0.012,"grip":[0.18,0.24],"prof":"needle","tip":"point","taper":0.5,"edge":"double","guard":"cross","gw":0.1,"pommel":"scent","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"falchion","name":"Falchion","aka":"","fam":"knightly","origin":"Europe, 11th to 16th centuries","size":"About 70 to 80 cm","desc":"A single-edged sword that widens towards its tip like a cleaver, on an ordinary cross-hilt; a cheap, brutal cutter.","variations":["Cleaver falchion (the Conyers falchion)","Cusped falchion with a notched back (the Thorpe falchion)","Messer-hilted falchion"],"traits":["hew","cut"],"make":"unkindled","land":"The common soldier's cleaver","learn":"all","note":"","gen":{"L":[0.68,0.78],"w":0.026,"grip":[0.1,0.11],"prof":"cleaver","tip":"clip","taper":0.85,"edge":"single","guard":"cross","gw":0.09,"pommel":"wheel","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"messer","name":"Messer","aka":"","fam":"knightly","origin":"The German lands, 14th to 16th centuries","size":"From 50 cm to over 110 cm","desc":"A single-edged sword built like a knife, its grip slabs riveted to a flat tang, with a little nail standing out from the guard to protect the hand.","variations":["Bauernwehr, the peasant's short messer","Langes Messer, one-handed","Grosses Messer","Kriegsmesser, the two-handed war messer"],"traits":["cut","hew"],"make":"unkindled","land":"The townsman's sword everywhere","learn":"all","note":"","gen":{"L":[0.6,0.85],"w":0.022,"grip":[0.12,0.15],"prof":"parallel","tip":"clip","taper":0.82,"edge":"single","guard":"messer","gw":0.08,"pommel":"cap","fuller":0.0,"th":0.12,"cs":0.5,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"zweihander","name":"Zweihänder","aka":"","fam":"knightly","origin":"The Holy Roman Empire, 16th century","size":"Up to 180 cm in all","desc":"A huge two-handed sword with an unsharpened ricasso below the guard, parrying hooks at its top, and a long grip; carried by the Landsknechts who were paid double to fight in the front rank against pikes.","variations":["Bidenhänder","Flame-bladed zweihänder","Processional and parade swords, too heavy to fight with"],"traits":["pikebreaker","bind","reach"],"make":"firebrands","land":"The Firebrands' front-rank sword","learn":"people","note":"","gen":{"L":[1.15,1.3],"w":0.028,"grip":[0.3,0.38],"prof":"parallel","tip":"point","taper":0.9,"edge":"double","guard":"cross","gw":0.17,"pommel":"scent","fuller":0.3,"th":0.0,"cs":0.0,"p":2.0,"rc":0.16,"prongs":[[0.16,1,0.05,90,0.5],[0.16,-1,0.05,90,0.5]],"wrap":"leather","make":"firebrands"}},{"id":"flamberge","name":"Flamberge","aka":"","fam":"knightly","origin":"Europe, 16th and 17th centuries","size":"Up to 170 cm in all","desc":"A two-handed sword whose blade waves like a flame along its length, said to make its wounds harder to heal and to jar an enemy's blade.","variations":["Flame-bladed two-hander (Flammenschwert)","Flame-bladed rapier"],"traits":["wave","pikebreaker","bind"],"make":"firebrands","land":"The Firebrands' fire-blade","learn":"tomb","note":"","gen":{"L":[1.1,1.25],"w":0.028,"grip":[0.3,0.36],"prof":"flame","tip":"point","taper":0.9,"edge":"double","guard":"cross","gw":0.16,"pommel":"scent","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.15,"prongs":[[0.15,1,0.05,90,0.5],[0.15,-1,0.05,90,0.5]],"wrap":"leather","make":"firebrands"}},{"id":"claymore","name":"Claidheamh mòr (Highland claymore)","aka":"","fam":"knightly","origin":"Scotland, 15th to 17th centuries","size":"About 140 cm in all","desc":"A Highland two-hander whose quillons slope forward towards the blade and end in quatrefoils.","variations":["Highland claymore with quatrefoil quillons","Clamshell-hilted claymore","Lowland two-hander"],"traits":["cut","reach","pikebreaker"],"make":"rimeborn","land":"The Rimeborn's highland sword","learn":"people","note":"","gen":{"L":[1.0,1.1],"w":0.026,"grip":[0.27,0.33],"prof":"parallel","tip":"point","taper":0.88,"edge":"double","guard":"quatrefoil","gw":0.15,"pommel":"wheel","fuller":0.4,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"executioner","name":"Executioner's sword","aka":"","fam":"knightly","origin":"Europe, 16th to 18th centuries","size":"About 80 to 90 cm","desc":"A broad, heavy, two-handed blade with no point, its end cut square or rounded, often engraved with mottoes of justice and mercy.","variations":["Square-ended German executioner's sword","Round-ended sword of justice","Engraved and pierced blades"],"traits":["ceremony","hew"],"make":"duskbound","land":"Borne only by a town's judge","learn":"people","note":"","gen":{"L":[0.8,0.9],"w":0.03,"grip":[0.22,0.26],"prof":"parallel","tip":"square","taper":0.99,"edge":"double","guard":"cross","gw":0.1,"pommel":"disc","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"cinquedea","name":"Cinquedea","aka":"","fam":"knightly","origin":"Northern Italy, 15th and 16th centuries","size":"About 35 to 55 cm","desc":"A short civilian sword, 'five fingers' wide at the hilt and tapering fast to a point, its blade stepped with several fullers and often etched.","variations":["Dagger-length cinquedea","Sword-length cinquedea","Etched and gilt blades"],"traits":["thrust","cut"],"make":"skyborn","land":"A Skyborn city-dweller's sword","learn":"people","note":"","gen":{"L":[0.35,0.52],"w":0.045,"grip":[0.1,0.11],"prof":"widebase","tip":"point","taper":0.3,"edge":"double","guard":"drooped","gw":0.06,"pommel":"cap","fuller":0.45,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"schiavona","name":"Schiavona","aka":"","fam":"knightly","origin":"Venice and Dalmatia, 16th to 18th centuries","size":"About 85 cm","desc":"A broadsword with a close basket hilt and a cat's-head pommel, carried by the Doge's Dalmatian guard.","variations":["Early cage-hilted schiavona","Late full-basket schiavona"],"traits":["guarded","cut"],"make":"tidefolk","land":"The Tidefolk's harbour-guard sword","learn":"people","note":"","gen":{"L":[0.82,0.9],"w":0.023,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.88,"edge":"double","guard":"basket","gw":0.06,"pommel":"cat","fuller":0.4,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"katzbalger","name":"Katzbalger","aka":"","fam":"knightly","origin":"The German Landsknechts, 16th century","size":"About 70 cm","desc":"A short, broad arming sword with a figure-of-eight guard, made for brawling in the press of battle.","variations":["Early S-guard katzbalger","Figure-of-eight katzbalger"],"traits":["cut","hew"],"make":"firebrands","land":"The Firebrands' brawling sword","learn":"people","note":"","gen":{"L":[0.62,0.7],"w":0.028,"grip":[0.1,0.11],"prof":"parallel","tip":"round","taper":0.9,"edge":"double","guard":"figure8","gw":0.06,"pommel":"fish","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"firebrands"}},{"id":"dussack","name":"Dussack","aka":"","fam":"knightly","origin":"Bohemia and the German lands, 16th century","size":"About 60 to 80 cm","desc":"A curved single-edged sword, often made in one piece with a hole cut in the blade's end for the hand; used by soldiers and in the fencing schools.","variations":["Steel war dussack","One-piece dussack with a cut-out grip","Leather or wooden training dussack"],"traits":["cut","hew"],"make":"unkindled","land":"Known to every smith","learn":"all","note":"","gen":{"L":[0.6,0.75],"w":0.022,"grip":[0.1,0.11],"prof":"cleaver","tip":"clip","taper":0.85,"edge":"single","guard":"knuckle","gw":0.05,"pommel":"cap","fuller":0.0,"th":0.3,"cs":0.2,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"state","name":"Sword of state","aka":"","fam":"knightly","origin":"Royal courts across Europe","size":"Often over 120 cm","desc":"A great sword carried point-up before a monarch as a sign of royal power, rich with gilding and jewels.","variations":["Coronation swords","Swords of mercy with blunted tips (Curtana)","Bearing swords carried in procession"],"traits":["ceremony"],"make":"unkindled","land":"Forged only for a kingdom","learn":"tomb","note":"","gen":{"L":[1.0,1.15],"w":0.028,"grip":[0.25,0.3],"prof":"parallel","tip":"point","taper":0.9,"edge":"double","guard":"cross","gw":0.16,"pommel":"scent","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"sidesword","name":"Side-sword","aka":"","fam":"renaissance","origin":"Italy and Spain, 16th century","size":"About 80 to 90 cm","desc":"The bridge between the knightly sword and the rapier: a cut-and-thrust blade with a hilt grown side rings and a knuckle bow.","variations":["Spada da lato with side rings","Espada ropera, the 'dress sword' worn with civilian clothes"],"traits":["cut","thrust","guarded"],"make":"skyborn","land":"The Skyborn duellist's first sword","learn":"people","note":"","gen":{"L":[0.8,0.9],"w":0.019,"grip":[0.1,0.12],"prof":"taper","tip":"point","taper":0.78,"edge":"double","guard":"swept","gw":0.1,"pommel":"scent","fuller":0.3,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"rapier","name":"Rapier","aka":"","fam":"renaissance","origin":"Europe, 16th and 17th centuries","size":"About 100 to 115 cm","desc":"A long, narrow thrusting sword with an elaborate hilt of bars and rings, or a cup, fought in duels with a parrying dagger in the other hand.","variations":["Swept-hilt rapier","Cup-hilt rapier","Pappenheimer rapier with pierced shells","Flame-bladed rapier"],"traits":["thrust","guarded","reach"],"make":"skyborn","land":"The Skyborn duellist's blade","learn":"people","note":"","gen":{"L":[1.0,1.12],"w":0.013,"grip":[0.1,0.11],"prof":"needle","tip":"point","taper":0.45,"edge":"double","guard":"swept","gw":0.12,"pommel":"scent","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"cuprapier","name":"Cup-hilt rapier","aka":"","fam":"renaissance","origin":"Spain and Italy, 17th century","size":"About 105 to 115 cm","desc":"A long rapier whose hand is covered by a deep steel cup, with long straight quillons and a knuckle bow.","variations":["Spanish taza","Italian cup hilt"],"traits":["thrust","guarded","reach"],"make":"skyborn","land":"The Skyborn master's blade","learn":"tomb","note":"","gen":{"L":[1.05,1.12],"w":0.012,"grip":[0.1,0.11],"prof":"needle","tip":"point","taper":0.45,"edge":"double","guard":"cup","gw":0.14,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"smallsword","name":"Small sword","aka":"","fam":"renaissance","origin":"Europe, late 17th and 18th centuries","size":"About 75 to 85 cm","desc":"A light court sword with a three-sided blade made only to thrust, a small shell guard and a knuckle bow; the gentleman's sword.","variations":["Colichemarde, wide near the hilt and needle-thin beyond","Court sword","Mourning swords in black steel"],"traits":["thrust","hidden"],"make":"skyborn","land":"The Skyborn courtier's sword","learn":"people","note":"","gen":{"L":[0.75,0.82],"w":0.011,"grip":[0.09,0.1],"prof":"needle","tip":"point","taper":0.4,"edge":"double","guard":"shell","gw":0.05,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"walloon","name":"Walloon sword","aka":"","fam":"renaissance","origin":"The Low Countries and Scandinavia, 17th century","size":"About 85 cm","desc":"A cavalry and infantry sword with a pierced double shell, a thumb ring and a knuckle bow.","variations":["Swedish and Dutch patterns","The heavy cavalry 'pallasch'"],"traits":["cut","thrust","guarded"],"make":"unkindled","land":"Known to every smith","learn":"all","note":"","gen":{"L":[0.82,0.9],"w":0.02,"grip":[0.1,0.11],"prof":"taper","tip":"point","taper":0.82,"edge":"double","guard":"shell","gw":0.07,"pommel":"ball","fuller":0.4,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"mortuary","name":"Mortuary sword","aka":"","fam":"renaissance","origin":"England, 17th century","size":"About 85 cm","desc":"A broad cut-and-thrust sword with a dish-like basket, named after the faces chiselled on its hilt, said to mourn the executed King Charles I.","variations":["Mortuary hilt with chiselled faces","Plain dish-hilt broadsword"],"traits":["guarded","cut"],"make":"duskbound","land":"The Duskbound's mourning sword","learn":"people","note":"","gen":{"L":[0.82,0.9],"w":0.022,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.88,"edge":"double","guard":"basket","gw":0.065,"pommel":"ball","fuller":0.4,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"broadsword","name":"Basket-hilted broadsword","aka":"","fam":"renaissance","origin":"Scotland and England, 17th and 18th centuries","size":"About 80 to 85 cm","desc":"A straight double-edged blade inside a full steel basket that encloses the whole hand; in Scotland, now often called the claymore.","variations":["Scottish basket-hilted broadsword","English basket hilt","Backsword version with one edge"],"traits":["guarded","cut"],"make":"rimeborn","land":"The Rimeborn's clansman's sword","learn":"people","note":"","gen":{"L":[0.8,0.85],"w":0.022,"grip":[0.09,0.1],"prof":"parallel","tip":"point","taper":0.88,"edge":"double","guard":"basket","gw":0.065,"pommel":"ball","fuller":0.35,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"backsword","name":"Backsword","aka":"","fam":"renaissance","origin":"Europe, 16th to 18th centuries","size":"About 80 to 90 cm","desc":"A straight sword with one edge and a thick back, often basket-hilted; a soldier's sword.","variations":["Basket-hilted backsword","Cavalry backsword","Mortuary backsword"],"traits":["cut","guarded"],"make":"unkindled","land":"Known to every smith","learn":"all","note":"","gen":{"L":[0.8,0.9],"w":0.021,"grip":[0.1,0.11],"prof":"parallel","tip":"clip","taper":0.85,"edge":"single","guard":"knuckle","gw":0.08,"pommel":"ball","fuller":0.5,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"spadroon","name":"Spadroon","aka":"","fam":"renaissance","origin":"Europe, 18th century","size":"About 75 to 85 cm","desc":"A light straight sword for both cut and thrust, between the small sword and the sabre.","variations":["Officers' spadroons","Naval spadroons"],"traits":["thrust","cut"],"make":"skyborn","land":"The Skyborn officer's sword","learn":"people","note":"","gen":{"L":[0.75,0.82],"w":0.014,"grip":[0.1,0.11],"prof":"taper","tip":"spear","taper":0.75,"edge":"single","guard":"knuckle","gw":0.06,"pommel":"ball","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"hanger","name":"Hanger","aka":"","fam":"renaissance","origin":"Europe, 17th and 18th centuries","size":"About 50 to 65 cm","desc":"A short, slightly curved single-edged sword worn by hunters, sailors and foot soldiers.","variations":["Hunting hanger with a stag-horn grip","Infantry hanger","Naval hanger"],"traits":["cut","tool"],"make":"tidefolk","land":"Every sailor's sidearm","learn":"all","note":"","gen":{"L":[0.5,0.65],"w":0.017,"grip":[0.09,0.1],"prof":"parallel","tip":"clip","taper":0.8,"edge":"single","guard":"shell","gw":0.04,"pommel":"cap","fuller":0.0,"th":0.15,"cs":0.4,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"cutlass","name":"Cutlass","aka":"","fam":"renaissance","origin":"Seafaring nations, 17th to 19th centuries","size":"About 60 to 75 cm","desc":"A short, heavy, slightly curved sailor's sword with a broad blade for cutting through rigging and boarders, its hand covered by a sheet-steel bowl.","variations":["The British 1804 naval cutlass with a bowl guard","The figure-of-eight guard cutlass","The 1860 American naval cutlass","Pirates' cutlasses, often shortened sabres"],"traits":["cut","guarded","tool"],"make":"tidefolk","land":"The Tidefolk's own sword","learn":"people","note":"","gen":{"L":[0.6,0.72],"w":0.022,"grip":[0.1,0.12],"prof":"cleaver","tip":"clip","taper":0.85,"edge":"single","guard":"bowl","gw":0.06,"pommel":"cap","fuller":0.0,"th":0.22,"cs":0.2,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"sabre","name":"Cavalry sabre","aka":"","fam":"sabres","origin":"Europe, 17th to 20th centuries","size":"About 80 to 90 cm","desc":"A curved, single-edged cavalry sword with a knuckle bow, made to cut from the saddle at a gallop.","variations":["The British 1796 light cavalry sabre, deeply curved","The 1796 heavy cavalry sword, straight with a hatchet tip","The infantry briquet","The French 1822 light cavalry sabre"],"traits":["mounted","cut","draw"],"make":"unkindled","land":"Every rider's sword","learn":"all","note":"","gen":{"L":[0.8,0.88],"w":0.017,"grip":[0.1,0.12],"prof":"parallel","tip":"clip","taper":0.85,"edge":"single","guard":"knuckle","gw":0.07,"pommel":"cap","fuller":0.7,"th":0.35,"cs":0.1,"p":1.3,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"hussar","name":"Hussar sabre","aka":"","fam":"sabres","origin":"Hungary and Poland, 16th to 18th centuries","size":"About 80 to 90 cm","desc":"A deeply curved sabre with a widened point, the sword of the Hungarian hussars and the winged Polish hussars.","variations":["Hungarian hussar sabre","Polish szabla with a closed hilt","Karabela with an eagle's-head pommel","Armenian-style Polish sabre"],"traits":["mounted","cut","draw"],"make":"skyborn","land":"The winged Skyborn riders' sword","learn":"people","note":"","gen":{"L":[0.8,0.88],"w":0.017,"grip":[0.1,0.11],"prof":"yelman","tip":"point","taper":0.85,"edge":"single","guard":"cross","gw":0.05,"pommel":"bird","fuller":0.0,"th":0.45,"cs":0.15,"p":1.3,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"mameluke","name":"Mameluke sword","aka":"","fam":"sabres","origin":"Egypt's Mamluks, then the officers of Britain and America","size":"About 80 cm","desc":"A curved sabre with a simple cross-guard and a grip of ivory or bone, adopted by the Marines after the Barbary war.","variations":["Original Mamluk shamshir-style blades","The United States Marine Corps officer's sword"],"traits":["mounted","cut","ceremony"],"make":"unkindled","land":"An officer's sword of honour","learn":"people","note":"","gen":{"L":[0.78,0.85],"w":0.016,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.85,"edge":"single","guard":"cross","gw":0.05,"pommel":"pistol","fuller":0.0,"th":0.45,"cs":0.15,"p":1.4,"rc":0.0,"prongs":[],"wrap":"bone","make":"unkindled"}},{"id":"shashka","name":"Shashka","aka":"","fam":"sabres","origin":"The Caucasus and the Cossacks, 18th to 20th centuries","size":"About 80 to 90 cm","desc":"A slightly curved single-edged sword with no guard at all and a split, beak-like pommel, carried edge-up and drawn in a single stroke.","variations":["Circassian shashka","Cossack shashka","Gurda-bladed shashka","Dragoon shashka with a knuckle guard"],"traits":["draw","mounted","cut"],"make":"rimeborn","land":"The Rimeborn riders' sword","learn":"people","note":"","gen":{"L":[0.8,0.88],"w":0.016,"grip":[0.12,0.14],"prof":"parallel","tip":"clip","taper":0.88,"edge":"single","guard":"none","gw":0.09,"pommel":"bird","fuller":0.6,"th":0.2,"cs":0.2,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rimeborn"}},{"id":"kilij","name":"Kilij","aka":"","fam":"sabres","origin":"The Turks and the Ottoman Empire, 15th to 19th centuries","size":"About 75 to 85 cm","desc":"A strongly curved sabre whose last third widens into the yelman, a flared, back-edged tip that gives terrible cutting power.","variations":["Pala, shorter and wider","Turko-Mongol sabre, its ancestor","Persian-bladed kilij"],"traits":["cut","mounted","hew"],"make":"unkindled","land":"The desert riders' sabre","learn":"people","note":"","gen":{"L":[0.75,0.84],"w":0.018,"grip":[0.1,0.11],"prof":"yelman","tip":"point","taper":0.88,"edge":"single","guard":"cross","gw":0.06,"pommel":"pistol","fuller":0.0,"th":0.6,"cs":0.2,"p":1.4,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"yatagan","name":"Yatagan","aka":"","fam":"sabres","origin":"The Ottoman Empire, 16th to 19th centuries","size":"About 60 to 80 cm","desc":"A forward-curved single-edged sword with no guard and a hilt that flares into two 'ears' that rest against the hand.","variations":["Balkan yatagans with silver hilts","Anatolian yatagans with bone 'ears'"],"traits":["cut","hew"],"make":"unkindled","land":"The desert foot soldier's sword","learn":"people","note":"","gen":{"L":[0.6,0.75],"w":0.018,"grip":[0.11,0.13],"prof":"parallel","tip":"point","taper":0.85,"edge":"single","guard":"none","gw":0.09,"pommel":"ears","fuller":0.0,"th":-0.45,"cs":0.35,"p":1.6,"rc":0.0,"prongs":[],"wrap":"bone","make":"unkindled"}},{"id":"shamshir","name":"Shamshir","aka":"","fam":"mideast","origin":"Persia, from the 16th century","size":"About 75 to 90 cm","desc":"A slender, deeply curved sabre with no yelman, its curve so strong that it is useless to thrust, made for a drawing cut from horseback; the 'scimitar' of the West.","variations":["Persian 'lion's tail' shamshir","Mughal shamshir","Watered-steel (wootz) blades"],"traits":["cut","mounted","draw"],"make":"unkindled","land":"The desert's own sword","learn":"people","note":"","gen":{"L":[0.75,0.9],"w":0.015,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.85,"edge":"single","guard":"cross","gw":0.05,"pommel":"pistol","fuller":0.0,"th":0.95,"cs":0.15,"p":1.3,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"saif","name":"Saif","aka":"","fam":"mideast","origin":"Arabia","size":"About 75 to 90 cm","desc":"The Arabian sword, straight or gently curved, with a simple cross-guard; the word itself means sword.","variations":["Straight early Arab saif","Curved later saif","Omani and Hadhrami forms"],"traits":["cut","mounted"],"make":"unkindled","land":"The desert's straight sword","learn":"all","note":"","gen":{"L":[0.75,0.88],"w":0.019,"grip":[0.1,0.12],"prof":"parallel","tip":"point","taper":0.85,"edge":"double","guard":"cross","gw":0.06,"pommel":"pistol","fuller":0.0,"th":0.25,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"nimcha","name":"Nimcha","aka":"","fam":"mideast","origin":"Morocco and North Africa, 18th and 19th centuries","size":"About 75 to 90 cm","desc":"A curved, single-edged sword with forward-bent quillons, a knuckle bow and an angled pommel, carried by Barbary corsairs.","variations":["Moroccan nimcha","Omani nimcha","Corsairs' nimchas with European blades"],"traits":["cut","guarded"],"make":"tidefolk","land":"The Tidefolk corsairs' sword","learn":"people","note":"","gen":{"L":[0.75,0.85],"w":0.018,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.85,"edge":"single","guard":"knuckle","gw":0.06,"pommel":"pistol","fuller":0.0,"th":0.3,"cs":0.25,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"flyssa","name":"Flyssa","aka":"","fam":"mideast","origin":"The Kabyle of Algeria","size":"About 50 to 100 cm","desc":"A long, very slender single-edged sword tapering to a needle point, its hilt ending in a carved animal's head.","variations":["Short flyssa","Long flyssa","Engraved brass-inlaid blades"],"traits":["thrust","reach"],"make":"unkindled","land":"Desert hill-folk's sword","learn":"people","note":"","gen":{"L":[0.6,0.95],"w":0.016,"grip":[0.11,0.13],"prof":"needle","tip":"point","taper":0.4,"edge":"single","guard":"none","gw":0.09,"pommel":"bird","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"takouba","name":"Takouba","aka":"","fam":"mideast","origin":"The Tuareg of the Sahara","size":"About 75 to 90 cm","desc":"A long, straight, double-edged sword with a cross-hilt and a round pommel, worn by Tuareg men as a mark of standing.","variations":["Takouba with European trade blades","Locally forged takouba"],"traits":["cut","mounted"],"make":"unkindled","land":"The desert caravans' sword","learn":"people","note":"","gen":{"L":[0.75,0.88],"w":0.02,"grip":[0.1,0.11],"prof":"parallel","tip":"round","taper":0.9,"edge":"double","guard":"cross","gw":0.05,"pommel":"disc","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"kaskara","name":"Kaskara","aka":"","fam":"mideast","origin":"Sudan, Chad and Eritrea","size":"About 90 cm","desc":"A long, straight, double-edged sword with a cross-hilt, carried in a scabbard widened at the tip.","variations":["Mahdist kaskara","Engraved Sudanese kaskara"],"traits":["cut","reach"],"make":"unkindled","land":"The southern desert's sword","learn":"people","note":"","gen":{"L":[0.85,0.95],"w":0.02,"grip":[0.1,0.11],"prof":"parallel","tip":"spear","taper":0.85,"edge":"double","guard":"cross","gw":0.07,"pommel":"disc","fuller":0.7,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"shotel","name":"Shotel","aka":"","fam":"mideast","origin":"Ethiopia","size":"About 100 cm along its curve","desc":"A double-edged blade curved into almost a half circle, used to reach round a shield and strike at the back of the bearer, or to pull a rider down.","variations":["Ethiopian shotel","Ceremonial shotel"],"traits":["hook"],"make":"duskbound","land":"The Duskbound's shield-reaper","learn":"tomb","note":"","gen":{"L":[0.8,0.95],"w":0.017,"grip":[0.1,0.11],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":2.6,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"pulwar","name":"Pulwar","aka":"","fam":"mideast","origin":"Afghanistan","size":"About 75 to 85 cm","desc":"A curved sword with quillons bent towards the blade and a disc pommel, often with a broad, flaring tip.","variations":["Pulwar with a yelman-like tip","Pulwar with a plain tip"],"traits":["cut","mounted"],"make":"unkindled","land":"The desert's mountain sword","learn":"people","note":"","gen":{"L":[0.75,0.85],"w":0.017,"grip":[0.09,0.1],"prof":"yelman","tip":"point","taper":0.88,"edge":"single","guard":"recurved","gw":0.05,"pommel":"disc","fuller":0.0,"th":0.5,"cs":0.2,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"forked","name":"Forked-tip sword","aka":"","fam":"mideast","origin":"Ottoman, Persian and Indian smiths, 17th to 19th centuries","size":"About 80 to 90 cm","desc":"A sword whose tip splits into two points, after the revered forked sword of Islamic tradition, as shown on Ottoman banners; forged copies are rare and treasured.","variations":["Ottoman forked blade","Indian forked blade"],"traits":["cut","bind"],"make":"unkindled","land":"Treasured and rare","learn":"tomb","note":"","gen":{"L":[0.8,0.88],"w":0.022,"grip":[0.1,0.11],"prof":"parallel","tip":"fork","taper":0.84,"edge":"double","guard":"cross","gw":0.06,"pommel":"pistol","fuller":0.5,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"ida","name":"Ida","aka":"","fam":"africa","origin":"The Yoruba of West Africa","size":"About 50 to 70 cm","desc":"A heavy, leaf-shaped double-edged sword, the weapon of the Yoruba warrior.","variations":["War ida","Ceremonial ida of the Ogun cult"],"traits":["hew","cut"],"make":"rootkin","land":"The Rootkin's leaf blade","learn":"people","note":"","gen":{"L":[0.5,0.68],"w":0.028,"grip":[0.1,0.12],"prof":"leaf","tip":"point","taper":0.85,"edge":"double","guard":"none","gw":0.09,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"ngulu","name":"Ngulu (executioner's sword)","aka":"","fam":"africa","origin":"The Ngombe and Poto of the Congo","size":"About 60 cm","desc":"A broad blade curving and widening into a sickle-like head, often pierced; once used in executions, later carried as a mark of rank.","variations":["Ngombe ngulu","Poto and Doko forms"],"traits":["ceremony","hew"],"make":"duskbound","land":"The Duskbound judge's blade","learn":"tomb","note":"","gen":{"L":[0.55,0.62],"w":0.03,"grip":[0.12,0.14],"prof":"cleaver","tip":"round","taper":0.88,"edge":"double","guard":"none","gw":0.09,"pommel":"ball","fuller":0.0,"th":0.9,"cs":0.45,"p":1.2,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"seme","name":"Seme","aka":"","fam":"africa","origin":"The Maasai of East Africa","size":"About 45 to 60 cm","desc":"A leaf-shaped double-edged short sword, narrow at the hilt and broad near the tip, carried in a red leather sheath.","variations":["Maasai seme","Kikuyu and Kalenjin forms"],"traits":["cut","tool"],"make":"rootkin","land":"The Rootkin herders' sword","learn":"people","note":"","gen":{"L":[0.45,0.6],"w":0.016,"grip":[0.1,0.11],"prof":"leaf","tip":"point","taper":0.8,"edge":"double","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"talwar","name":"Talwar","aka":"","fam":"southasia","origin":"India, 16th to 19th centuries","size":"About 75 to 85 cm","desc":"A curved sword with a disc pommel and a short cross-guard, often with a knuckle bow; the sword of the Rajputs, Mughals and Sikhs.","variations":["Rajput talwar","Sikh tulwar","Talwar with a knuckle guard","Tegha, the broad heavy talwar","Wootz-bladed talwar"],"traits":["cut","mounted"],"make":"unkindled","land":"The desert's hilt-disc sword","learn":"people","note":"","gen":{"L":[0.75,0.85],"w":0.019,"grip":[0.08,0.09],"prof":"parallel","tip":"point","taper":0.85,"edge":"single","guard":"knuckle","gw":0.05,"pommel":"mushroom","fuller":0.0,"th":0.45,"cs":0.2,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"khanda","name":"Khanda","aka":"","fam":"southasia","origin":"India, from ancient times","size":"About 80 to 100 cm","desc":"A straight, broad, double-edged sword widening to a blunt tip, with a basket hilt and a spike rising from the pommel to guard the arm.","variations":["Rajput khanda","Maratha khanda","Khanda with a stiffened, reinforced blade"],"traits":["hew","guarded"],"make":"firebrands","land":"The Firebrands' broad sword","learn":"people","note":"","gen":{"L":[0.8,0.95],"w":0.025,"grip":[0.09,0.1],"prof":"spatulate","tip":"round","taper":0.92,"edge":"double","guard":"basket","gw":0.06,"pommel":"spike","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"firebrands"}},{"id":"firangi","name":"Firangi","aka":"","fam":"southasia","origin":"The Marathas of India, 17th and 18th centuries","size":"About 90 to 100 cm","desc":"A long straight sword with a European blade set in an Indian basket hilt; its name means 'foreigner'.","variations":["Firangi with a German blade","Firangi with a locally forged blade"],"traits":["thrust","guarded","reach"],"make":"unkindled","land":"Known to every smith","learn":"people","note":"","gen":{"L":[0.9,1.0],"w":0.019,"grip":[0.09,0.1],"prof":"taper","tip":"point","taper":0.82,"edge":"double","guard":"basket","gw":0.06,"pommel":"spike","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"pata","name":"Pata (gauntlet sword)","aka":"","fam":"southasia","origin":"The Marathas of India","size":"Blade about 100 cm, gauntlet about 30 cm","desc":"A long straight blade fixed to a steel gauntlet that covers the hand and forearm; the hand grips a bar inside.","variations":["War pata","Pata with a tiger or elephant's-head gauntlet"],"traits":["fist","reach","thrust"],"make":"rebuilt","land":"The rebuilt's arm-blade","learn":"tomb","note":"","gen":{"L":[0.9,1.0],"w":0.02,"grip":[0.1,0.11],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"gauntlet","gw":0.05,"pommel":"none","fuller":0.6,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rebuilt"}},{"id":"urumi","name":"Urumi","aka":"","fam":"southasia","origin":"Kerala, India","size":"Blades up to 1.5 m or more","desc":"A whip of flexible steel bands on one handle, swung in sweeping circles; one of the hardest weapons on Earth to learn.","variations":["Single-blade urumi","Many-bladed urumi with four or more bands"],"traits":["flex"],"make":"tidefolk","land":"The Tidefolk's whip-sword","learn":"tomb","note":"","gen":{"L":[1.3,1.6],"w":0.01,"grip":[0.12,0.13],"prof":"parallel","tip":"point","taper":0.95,"edge":"double","guard":"cross","gw":0.04,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","flex":true,"make":"tidefolk"}},{"id":"aruval","name":"Aruval","aka":"","fam":"southasia","origin":"Tamil Nadu and Kerala","size":"About 50 to 70 cm","desc":"A heavy machete-sword with a forward-angled head, a farmer's tool and a weapon of temple guardians.","variations":["Farm aruval","Temple guardian's long aruval"],"traits":["tool","hew"],"make":"rootkin","land":"The Rootkin's field blade","learn":"all","note":"","gen":{"L":[0.5,0.65],"w":0.022,"grip":[0.12,0.15],"prof":"cleaver","tip":"square","taper":0.97,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":-0.6,"cs":0.6,"p":1.2,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"kora","name":"Kora","aka":"","fam":"southasia","origin":"Nepal","size":"About 60 cm","desc":"A forward-curved single-edged sword that widens into a broad, rounded head, used in battle and in sacrifice.","variations":["War kora","Ceremonial kora with an engraved eye on the blade"],"traits":["hew"],"make":"rootkin","land":"The Rootkin's mountain sword","learn":"people","note":"","gen":{"L":[0.55,0.65],"w":0.02,"grip":[0.1,0.11],"prof":"cleaver","tip":"round","taper":0.88,"edge":"single","guard":"disc","gw":0.03,"pommel":"disc","fuller":0.0,"th":-0.6,"cs":0.3,"p":1.3,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"khukuri","name":"Khukuri","aka":"","fam":"southasia","origin":"Nepal","size":"About 25 to 45 cm","desc":"A heavy, inward-curved knife-sword, as much a tool as a weapon, with a notch (the cho) at its base.","variations":["Service khukuri","Bhojpure khukuri","Long ceremonial khukuri"],"traits":["tool","hew"],"make":"rootkin","land":"Every Rootkin carries one","learn":"all","note":"","gen":{"L":[0.26,0.4],"w":0.024,"grip":[0.11,0.12],"prof":"cleaver","tip":"point","taper":0.85,"edge":"single","guard":"block","gw":0.02,"pommel":"cap","fuller":0.0,"th":-0.55,"cs":0.25,"p":1.4,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"kastane","name":"Kastane","aka":"","fam":"southasia","origin":"Sri Lanka, 17th and 18th centuries","size":"About 60 to 70 cm","desc":"A short, single-edged, slightly curved sword whose hilt is carved as a lion-like beast's head, with quillons ending in dragon heads; a mark of rank given by kings.","variations":["Silver-hilted court kastane","Plainer soldiers' kastane"],"traits":["cut","ceremony"],"make":"tidefolk","land":"The Tidefolk islanders' sword of rank","learn":"tomb","note":"","gen":{"L":[0.55,0.68],"w":0.016,"grip":[0.1,0.11],"prof":"parallel","tip":"point","taper":0.88,"edge":"single","guard":"knuckle","gw":0.05,"pommel":"bird","fuller":0.0,"th":0.25,"cs":0.2,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"ayudhakatti","name":"Ayudha katti","aka":"","fam":"southasia","origin":"Kerala, India","size":"About 40 to 60 cm","desc":"A heavy single-edged blade, broad and forward-curved, held in one hand; a tool for clearing land and a weapon of the Coorg people.","variations":["Kerala ayudha katti","Coorg ayudha katti, worn at the back of the belt"],"traits":["hew","tool"],"make":"rootkin","land":"The Rootkin's clearing blade","learn":"people","note":"","gen":{"L":[0.4,0.55],"w":0.025,"grip":[0.1,0.12],"prof":"cleaver","tip":"square","taper":0.97,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":-0.3,"cs":0.4,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"sosunpattah","name":"Sosun pattah","aka":"","fam":"southasia","origin":"India","size":"About 65 to 75 cm","desc":"A forward-curved, leaf-shaped single-edged sword, like a yatagan, its name meaning 'lily leaf'.","variations":["Sosun pattah with a talwar hilt","Sosun pattah with a basket hilt"],"traits":["hew","cut"],"make":"unkindled","land":"The desert's lily-leaf sword","learn":"tomb","note":"","gen":{"L":[0.65,0.75],"w":0.02,"grip":[0.08,0.09],"prof":"leaf","tip":"point","taper":0.85,"edge":"single","guard":"cross","gw":0.04,"pommel":"mushroom","fuller":0.0,"th":-0.4,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"unkindled"}},{"id":"jian","name":"Jian","aka":"","fam":"china","origin":"China, from the 7th century BC","size":"About 45 to 80 cm","desc":"A straight double-edged sword with a slim, tapering blade and a small guard, called 'the gentleman of weapons'; fought with precision and footwork.","variations":["Han jian of iron","Tang jian","Ming and Qing jian","The light 'tai chi' jian","Two-handed changjian"],"traits":["thrust","cut"],"make":"skyborn","land":"The Skyborn's own sword","learn":"people","note":"","gen":{"L":[0.6,0.8],"w":0.017,"grip":[0.11,0.14],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"langet","gw":0.04,"pommel":"disc","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"skyborn"}},{"id":"dao","name":"Dao","aka":"","fam":"china","origin":"China","size":"About 70 to 90 cm","desc":"The single-edged sabre of China, 'the general of weapons', with a disc guard and a slight curve.","variations":["Liuyedao, the willow-leaf sabre","Bagua dao, an oversized training sabre","Yanmaodao, the goose-quill sabre, straight until the tip","Niuweidao, the oxtail sabre, widening at the tip","Peidao, the waist sabre"],"traits":["cut","mounted"],"make":"unkindled","land":"Known to every smith","learn":"all","note":"","gen":{"L":[0.7,0.85],"w":0.018,"grip":[0.11,0.14],"prof":"parallel","tip":"clip","taper":0.85,"edge":"single","guard":"disc","gw":0.035,"pommel":"cap","fuller":0.0,"th":0.25,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"unkindled"}},{"id":"zhanmadao","name":"Zhanmadao","aka":"","fam":"china","origin":"China, Song dynasty","size":"Over 2 m in all","desc":"The 'horse-chopping sabre': a long two-handed single-edged blade on a long grip, made to cut down cavalry.","variations":["Song zhanmadao","Later horse-cutting blades"],"traits":["pikebreaker","hew","reach"],"make":"firebrands","land":"The Firebrands' horse-cutter","learn":"tomb","note":"","gen":{"L":[1.05,1.2],"w":0.022,"grip":[0.45,0.6],"prof":"parallel","tip":"clip","taper":0.88,"edge":"single","guard":"disc","gw":0.04,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"firebrands"}},{"id":"miaodao","name":"Miao dao","aka":"","fam":"china","origin":"China, Ming and Qing dynasties","size":"About 120 cm in all","desc":"A long, narrow, two-handed sabre with a long grip and a gentle curve.","variations":["Changdao","Wodao","Republican-era miao dao"],"traits":["cut","reach"],"make":"unkindled","land":"Known to every smith","learn":"people","note":"","gen":{"L":[0.85,0.95],"w":0.015,"grip":[0.3,0.36],"prof":"parallel","tip":"point","taper":0.88,"edge":"single","guard":"disc","gw":0.035,"pommel":"cap","fuller":0.0,"th":0.2,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"unkindled"}},{"id":"dadao","name":"Dadao","aka":"","fam":"china","origin":"China, late 19th and 20th centuries","size":"About 60 to 100 cm","desc":"A broad, heavy, cleaver-like single-edged blade on a long grip, wielded in two hands.","variations":["Short dadao","Long two-handed dadao"],"traits":["hew","tool"],"make":"firebrands","land":"The Firebrands' great cleaver","learn":"people","note":"","gen":{"L":[0.6,0.85],"w":0.03,"grip":[0.22,0.28],"prof":"cleaver","tip":"clip","taper":0.9,"edge":"single","guard":"disc","gw":0.035,"pommel":"ring","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"firebrands"}},{"id":"hookswords","name":"Hook swords","aka":"","fam":"china","origin":"Northern China","size":"About 90 cm","desc":"Paired swords with a hook at the tip, a crescent blade guarding the hand and a spike for a pommel; the hooks lock together to make one long weapon.","variations":["Tiger-head hook swords","Double hooks (shuang gou)"],"traits":["hook","pair","bind"],"make":"duskbound","land":"The Duskbound's hooked pair","learn":"tomb","note":"","gen":{"L":[0.7,0.8],"w":0.012,"grip":[0.12,0.13],"prof":"parallel","tip":"round","taper":0.99,"edge":"double","guard":"crescent","gw":0.07,"pommel":"spike","fuller":0.0,"th":3.0,"cs":0.82,"p":1.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"duskbound"}},{"id":"butterfly","name":"Butterfly swords","aka":"","fam":"china","origin":"Southern China","size":"About 30 to 40 cm","desc":"A pair of short, broad single-edged blades with a D-guard and a small hook, carried in one scabbard and fought together.","variations":["Wing Chun butterfly swords","Southern boatmen's butterfly swords"],"traits":["pair","cut","hidden"],"make":"tidefolk","land":"The Tidefolk's paired blades","learn":"people","note":"","gen":{"L":[0.3,0.4],"w":0.024,"grip":[0.1,0.11],"prof":"cleaver","tip":"clip","taper":0.85,"edge":"single","guard":"knuckle","gw":0.035,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"tsurugi","name":"Tsurugi","aka":"","fam":"japan","origin":"Japan, before the 10th century","size":"About 60 to 90 cm","desc":"An ancient straight, double-edged sword, older than the curved blades of the samurai.","variations":["Bronze tsurugi","Iron tsurugi","Sacred swords kept in shrines"],"traits":["thrust","cut"],"make":"skyborn","land":"A Skyborn shrine sword","learn":"tomb","note":"","gen":{"L":[0.6,0.85],"w":0.018,"grip":[0.12,0.15],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"disc","gw":0.03,"pommel":"ring","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"chokuto","name":"Chokutō","aka":"","fam":"japan","origin":"Japan, before the 10th century","size":"About 60 to 90 cm","desc":"A straight, single-edged sword, the ancestor of the curved tachi.","variations":["Kiriha-zukuri chokutō","Hira-zukuri chokutō"],"traits":["cut","thrust"],"make":"skyborn","land":"The Skyborn's old straight blade","learn":"people","note":"","gen":{"L":[0.6,0.85],"w":0.016,"grip":[0.14,0.16],"prof":"parallel","tip":"clip","taper":0.88,"edge":"single","guard":"disc","gw":0.03,"pommel":"ring","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"tachi","name":"Tachi","aka":"","fam":"japan","origin":"Japan, 10th to 16th centuries","size":"About 70 to 80 cm of blade","desc":"A long, deeply curved sword worn hanging edge-down from the belt, made for cutting from horseback.","variations":["Kodachi, the short tachi","Ōdachi, the great tachi"],"traits":["mounted","cut"],"make":"skyborn","land":"The Skyborn riders' curved sword","learn":"people","note":"","gen":{"L":[0.7,0.8],"w":0.015,"grip":[0.22,0.26],"prof":"parallel","tip":"point","taper":0.92,"edge":"single","guard":"disc","gw":0.04,"pommel":"cap","fuller":0.0,"th":0.3,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"ito","make":"skyborn"}},{"id":"katana","name":"Katana","aka":"","fam":"japan","origin":"Japan, from the 15th century","size":"About 60 to 73 cm of blade","desc":"A curved, single-edged sword worn edge-up through the sash, drawn and cut in one motion; its edge hardened, its spine soft, the line between them showing as a wave (the hamon).","variations":["Uchigatana","Shinogi-zukuri blades","Blades with a straight, wavy or clove-pattern hamon"],"traits":["draw","cut"],"make":"skyborn","land":"The Skyborn's own curved sword","learn":"people","note":"","gen":{"L":[0.62,0.73],"w":0.015,"grip":[0.24,0.28],"prof":"parallel","tip":"point","taper":0.93,"edge":"single","guard":"disc","gw":0.04,"pommel":"cap","fuller":0.0,"th":0.2,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"ito","make":"skyborn"}},{"id":"wakizashi","name":"Wakizashi","aka":"","fam":"japan","origin":"Japan, from the 15th century","size":"About 30 to 60 cm of blade","desc":"The short companion of the katana; the pair is the daishō, worn by the samurai alone. It went everywhere, even indoors.","variations":["Ō-wakizashi, long","Ko-wakizashi, short"],"traits":["draw","pair","hidden"],"make":"duskbound","land":"Worn always, even indoors","learn":"people","note":"","gen":{"L":[0.35,0.55],"w":0.014,"grip":[0.14,0.16],"prof":"parallel","tip":"point","taper":0.92,"edge":"single","guard":"disc","gw":0.032,"pommel":"cap","fuller":0.0,"th":0.15,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"ito","make":"duskbound"}},{"id":"odachi","name":"Ōdachi (nodachi)","aka":"","fam":"japan","origin":"Japan, 14th and 15th centuries","size":"Blades of 90 cm to well over 1 m","desc":"A huge field sword carried on the back, used against cavalry and as a banner of a warrior's might.","variations":["Nodachi, the 'field sword'","Shrine offerings too large to wield"],"traits":["pikebreaker","reach","cut"],"make":"firebrands","land":"The Firebrands' great curved sword","learn":"people","note":"","gen":{"L":[0.95,1.15],"w":0.017,"grip":[0.32,0.4],"prof":"parallel","tip":"point","taper":0.93,"edge":"single","guard":"disc","gw":0.045,"pommel":"cap","fuller":0.0,"th":0.3,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"ito","make":"firebrands"}},{"id":"nagamaki","name":"Nagamaki","aka":"","fam":"japan","origin":"Japan, 12th to 14th centuries","size":"Blade about 60 to 90 cm, handle as long","desc":"A long sword-blade on a handle as long as the blade, between a sword and a halberd.","variations":["Nagamaki-naoshi, cut down to sword length"],"traits":["reach","hew","pikebreaker"],"make":"firebrands","land":"The Firebrands' long-handled blade","learn":"tomb","note":"","gen":{"L":[0.6,0.85],"w":0.017,"grip":[0.6,0.8],"prof":"parallel","tip":"point","taper":0.92,"edge":"single","guard":"disc","gw":0.04,"pommel":"cap","fuller":0.0,"th":0.25,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"ito","make":"firebrands"}},{"id":"ninjato","name":"Ninjatō","aka":"","fam":"japan","origin":"Japanese legend and 20th-century film","size":"About 50 to 60 cm of blade","desc":"A short, straight sword with a square guard, as popular stories show the ninja's sword; no historical example survives.","variations":["The popular square-guarded form"],"traits":["hidden","draw"],"make":"duskbound","land":"A Duskbound shadow's blade","learn":"people","note":"Shown as legend, not history.","gen":{"L":[0.5,0.6],"w":0.015,"grip":[0.2,0.24],"prof":"parallel","tip":"clip","taper":0.9,"edge":"single","guard":"square","gw":0.04,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"ito","make":"duskbound"}},{"id":"shikomizue","name":"Sword cane (shikomizue)","aka":"","fam":"japan","origin":"Japan, and in Europe as the sword stick","size":"About 50 to 80 cm","desc":"A blade hidden inside a walking stick or staff, its hilt looking like the stick's handle.","variations":["Japanese shikomizue","European sword stick","Swords hidden in canes, umbrellas and flutes"],"traits":["hidden","thrust","draw"],"make":"duskbound","land":"The Duskbound's hidden blade","learn":"tomb","note":"","gen":{"L":[0.5,0.8],"w":0.012,"grip":[0.16,0.2],"prof":"parallel","tip":"point","taper":0.88,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"wood","make":"duskbound"}},{"id":"hwandudaedo","name":"Ring-pommel sword (hwandudaedo)","aka":"","fam":"korea","origin":"Korea, Three Kingdoms period","size":"About 70 to 90 cm","desc":"A straight single-edged sword whose pommel is a ring, often holding the figure of a dragon or phoenix.","variations":["Plain ring pommel","Dragon or phoenix ring pommel","Triple-ring pommel"],"traits":["cut","ceremony"],"make":"skyborn","land":"A Skyborn lord's sword","learn":"people","note":"","gen":{"L":[0.7,0.85],"w":0.017,"grip":[0.12,0.14],"prof":"parallel","tip":"clip","taper":0.9,"edge":"single","guard":"none","gw":0.09,"pommel":"ring","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"hwando","name":"Hwando","aka":"","fam":"korea","origin":"Korea, Joseon dynasty","size":"About 65 to 80 cm","desc":"A curved single-edged sword with a disc guard, the Joseon army's sword.","variations":["Military hwando","Officer's hwando","Ssangsudo, the two-handed long hwando"],"traits":["cut","draw"],"make":"unkindled","land":"Known to every smith","learn":"people","note":"","gen":{"L":[0.65,0.8],"w":0.015,"grip":[0.14,0.18],"prof":"parallel","tip":"point","taper":0.9,"edge":"single","guard":"disc","gw":0.035,"pommel":"cap","fuller":0.0,"th":0.18,"cs":0.1,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"unkindled"}},{"id":"saingeom","name":"Four-tiger sword (saingeom)","aka":"","fam":"korea","origin":"Korea, Joseon dynasty","size":"About 70 cm","desc":"A straight double-edged sword forged only at the hour, day, month and year of the tiger, inscribed with stars, to drive away evil.","variations":["Four-tiger sword (saingeom)","Three-tiger sword (samingeom)"],"traits":["ceremony"],"make":"skyborn","land":"Forged only on the realm's own days of power","learn":"tomb","note":"In the realm, forged only when the hour, day and month all fall on its metal's day.","gen":{"L":[0.65,0.75],"w":0.017,"grip":[0.12,0.14],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"disc","gw":0.03,"pommel":"ring","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"skyborn"}},{"id":"dha","name":"Dha","aka":"","fam":"sea","origin":"Burma, Thailand and their neighbours","size":"About 50 to 90 cm","desc":"A slightly curved single-edged sword with a long grip and no guard, its blade often widening slightly to a squared or clipped tip.","variations":["Burmese dha","Thai daab","Laotian and Shan forms"],"traits":["cut","tool"],"make":"rootkin","land":"The Rootkin's jungle sword","learn":"people","note":"","gen":{"L":[0.55,0.85],"w":0.017,"grip":[0.22,0.3],"prof":"parallel","tip":"clip","taper":0.88,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.18,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","make":"rootkin"}},{"id":"krabi","name":"Krabi","aka":"","fam":"sea","origin":"Thailand","size":"About 60 to 75 cm","desc":"A slightly curved single-edged sword used in Thai sword fighting (krabi-krabong).","variations":["Fighting krabi","Ceremonial krabi"],"traits":["cut","pair"],"make":"rootkin","land":"The Rootkin's fighting sword","learn":"people","note":"","gen":{"L":[0.6,0.72],"w":0.016,"grip":[0.13,0.16],"prof":"parallel","tip":"point","taper":0.88,"edge":"single","guard":"cross","gw":0.03,"pommel":"cap","fuller":0.0,"th":0.2,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"kris","name":"Kris (keris)","aka":"","fam":"sea","origin":"Java and the Malay world","size":"From a 30 cm dagger to the 70 cm sword-kris of the Moro","desc":"An asymmetric blade, straight or waved in an odd number of curves (luk), its steel patterned (pamor); in Java also an heirloom and a spiritual object.","variations":["Straight kris","Waved kris of 3 to 13 luk","Kalis (sundang), the long Moro sword-kris"],"traits":["wave","thrust"],"make":"tidefolk","land":"The Tidefolk's heirloom blade","learn":"people","note":"","gen":{"L":[0.45,0.7],"w":0.022,"grip":[0.1,0.11],"prof":"taper","tip":"point","taper":0.85,"edge":"double","guard":"block","gw":0.035,"pommel":"bird","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","snake":[0.6,7],"make":"tidefolk"}},{"id":"kampilan","name":"Kampilan","aka":"","fam":"sea","origin":"The southern Philippines","size":"About 90 to 100 cm","desc":"A long single-edged sword widening towards a tip cut with a spike on its back, its hilt ending in a forked, open-mouthed pommel.","variations":["Maguindanao kampilan","Iranun kampilan"],"traits":["hew","reach"],"make":"tidefolk","land":"The Tidefolk raiders' sword","learn":"tomb","note":"","gen":{"L":[0.88,1.0],"w":0.02,"grip":[0.18,0.22],"prof":"cleaver","tip":"square","taper":0.98,"edge":"single","guard":"cross","gw":0.04,"pommel":"fish","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[[0.985,1,0.05,40,0.5]],"wrap":"leather","make":"tidefolk"}},{"id":"barong","name":"Barong","aka":"","fam":"sea","origin":"The southern Philippines","size":"About 30 to 55 cm","desc":"A thick, leaf-shaped single-edged blade that cleaves deep, with a cockatoo-head pommel.","variations":["Tausug barong","Silver-mounted barong","Pinuti, a longer, straighter Visayan cousin"],"traits":["hew","cut"],"make":"tidefolk","land":"The Tidefolk boarders' blade","learn":"people","note":"","gen":{"L":[0.35,0.55],"w":0.028,"grip":[0.12,0.14],"prof":"leaf","tip":"point","taper":0.85,"edge":"single","guard":"none","gw":0.09,"pommel":"bird","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"panabas","name":"Panabas","aka":"","fam":"sea","origin":"The southern Philippines","size":"About 60 to 100 cm","desc":"A forward-curved chopping sword with a long handle, widening to a broad head.","variations":["Battle panabas","Executioner's panabas"],"traits":["hew","tool"],"make":"tidefolk","land":"The Tidefolk's heavy chopper","learn":"people","note":"","gen":{"L":[0.6,0.8],"w":0.026,"grip":[0.3,0.4],"prof":"cleaver","tip":"square","taper":0.97,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":-0.5,"cs":0.5,"p":1.4,"rc":0.0,"prongs":[],"wrap":"leather","make":"tidefolk"}},{"id":"bolo","name":"Bolo","aka":"","fam":"sea","origin":"The Philippines","size":"About 30 to 50 cm","desc":"A large farm knife that bulges towards the tip, the Filipino farmer's tool and, in revolt, his weapon.","variations":["Farm bolo","Battle bolo (binangon)"],"traits":["tool","hew"],"make":"rootkin","land":"Every Rootkin farmer's tool","learn":"all","note":"","gen":{"L":[0.3,0.5],"w":0.024,"grip":[0.12,0.14],"prof":"leaf","tip":"round","taper":0.88,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"mandau","name":"Mandau","aka":"","fam":"sea","origin":"The Dayak of Borneo","size":"About 50 to 60 cm","desc":"A single-edged blade, concave on one face and convex on the other, its hilt of carved horn decorated with hair.","variations":["War mandau with a carved antler hilt","Working mandau"],"traits":["cut","tool"],"make":"rootkin","land":"The Rootkin headhunters' blade","learn":"people","note":"","gen":{"L":[0.5,0.6],"w":0.02,"grip":[0.12,0.13],"prof":"cleaver","tip":"clip","taper":0.85,"edge":"single","guard":"none","gw":0.09,"pommel":"bird","fuller":0.0,"th":0.15,"cs":0.3,"p":2.0,"rc":0.0,"prongs":[],"wrap":"bone","make":"rootkin"}},{"id":"parang","name":"Parang and golok","aka":"","fam":"sea","origin":"Malaysia and Indonesia","size":"About 25 to 50 cm","desc":"Heavy jungle blades for clearing the way; the parang curves gently, the golok is shorter and thicker.","variations":["Parang","Golok","Klewang, a longer fighting version with a widened tip"],"traits":["tool","hew"],"make":"rootkin","land":"Every Rootkin's jungle tool","learn":"all","note":"","gen":{"L":[0.3,0.5],"w":0.022,"grip":[0.11,0.13],"prof":"cleaver","tip":"clip","taper":0.85,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.2,"cs":0.4,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"leiomano","name":"Leiomano","aka":"","fam":"sea","origin":"Hawai'i","size":"About 30 to 60 cm","desc":"A flat wooden club-blade edged with rows of shark teeth, used to slash and tear.","variations":["Short hand leiomano","Longer leiomano with a cord loop"],"traits":["glass"],"make":"tidefolk","land":"The Tidefolk's tooth-blade","learn":"people","note":"","gen":{"L":[0.3,0.55],"w":0.03,"grip":[0.12,0.14],"prof":"paddle","tip":"round","taper":0.85,"edge":"double","guard":"none","gw":0.09,"pommel":"ring","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","teeth":"teeth","mat":"wood","make":"tidefolk"}},{"id":"macuahuitl","name":"Macuahuitl","aka":"","fam":"americas","origin":"The Mexica (Aztecs) and their neighbours","size":"About 70 to 120 cm","desc":"A flat wooden sword-club with blades of razor-sharp obsidian set into both edges; Spanish witnesses wrote that it could cut off a horse's head.","variations":["One-handed macuahuitl","Two-handed macuahuitl","Mācuāhuitzōctli, a shorter club"],"traits":["glass","hew"],"make":"firebrands","land":"The Firebrands' obsidian blade","learn":"people","note":"Obsidian comes from the demonic lands, around the Cinder Throat.","gen":{"L":[0.7,0.95],"w":0.04,"grip":[0.18,0.25],"prof":"paddle","tip":"round","taper":0.9,"edge":"double","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"cord","teeth":"obsidian","mat":"wood","make":"firebrands"}},{"id":"machete","name":"Machete","aka":"","fam":"americas","origin":"Latin America and the Caribbean","size":"About 45 to 60 cm","desc":"A broad, thin blade for cutting cane and clearing jungle; a tool first, a weapon when needed.","variations":["Cane machete","Bolo machete","Collins machete"],"traits":["tool","cut"],"make":"rootkin","land":"Every jungle-dweller's tool","learn":"all","note":"","gen":{"L":[0.45,0.6],"w":0.022,"grip":[0.12,0.13],"prof":"cleaver","tip":"round","taper":0.88,"edge":"single","guard":"none","gw":0.09,"pommel":"cap","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","make":"rootkin"}},{"id":"waster","name":"Waster and federschwert","aka":"","fam":"training","origin":"Europe","size":"As the sword it copies","desc":"A wooden waster, or a blunt steel federschwert with a flared ricasso and a rounded tip, for practising the longsword.","variations":["Wooden waster","Federschwert","Training sabre and messer"],"traits":["training"],"make":"unkindled","land":"Every fencing hall","learn":"all","note":"","gen":{"L":[0.9,1.0],"w":0.016,"grip":[0.22,0.26],"prof":"parallel","tip":"round","taper":0.95,"edge":"double","guard":"cross","gw":0.11,"pommel":"scent","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.12,"prongs":[],"wrap":"leather","mat":"blunt","make":"unkindled"}},{"id":"bokken","name":"Bokken and shinai","aka":"","fam":"training","origin":"Japan","size":"As the katana","desc":"A wooden katana (bokken), or a sword of four bamboo slats bound together (shinai), for safe practice.","variations":["Bokken","Shinai","Suburitō, a heavy practice bokken"],"traits":["training"],"make":"skyborn","land":"Every Skyborn practice hall","learn":"all","note":"","gen":{"L":[0.62,0.72],"w":0.016,"grip":[0.24,0.28],"prof":"parallel","tip":"round","taper":0.93,"edge":"single","guard":"disc","gw":0.035,"pommel":"cap","fuller":0.0,"th":0.15,"cs":0.05,"p":1.0,"rc":0.0,"prongs":[],"wrap":"leather","mat":"wood","make":"skyborn"}},{"id":"fencing","name":"Foil, épée and sporting sabre","aka":"","fam":"training","origin":"Modern Europe","size":"About 88 cm of blade","desc":"The light blunted swords of sport fencing, each with its own target and rules.","variations":["Foil","Épée","Sporting sabre"],"traits":["training"],"make":"skyborn","land":"The Skyborn fencing halls","learn":"all","note":"","gen":{"L":[0.85,0.9],"w":0.007,"grip":[0.1,0.11],"prof":"needle","tip":"round","taper":0.6,"edge":"double","guard":"cup","gw":0.06,"pommel":"ball","fuller":0.0,"th":0.0,"cs":0.0,"p":2.0,"rc":0.0,"prongs":[],"wrap":"leather","mat":"blunt","make":"skyborn"}}]}</script>
 <script>
 "use strict";
+const DATA = JSON.parse(document.getElementById("swords-data").textContent);
+const SWORDS = DATA.swords, BYID = Object.fromEntries(SWORDS.map(s => [s.id, s]));
+const TRAITS = DATA.traits;
+
 // ---------------------------------------------------------------- chance that never changes
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function hashStr(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const lerp = (a, b, t) => a + (b - a) * t;
-const range = (rng, a, b) => lerp(a, b, rng());
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const range = (rng, ab) => lerp(ab[0], ab[1], rng());
 const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
 
 // ---------------------------------------------------------------- the palette (four steps: shadow, base, light, glint)
@@ -169,10 +172,15 @@ const RAMP = {
   silver:   ["#6E6E78", "#A4A4AE", "#C0C0C8", "#F2F2F6"],
   gold:     ["#8A6A1C", "#D4AF37", "#E8C95A", "#F6E27F"],
   bronze:   ["#6B4527", "#A97142", "#C99062", "#E3B88A"],
+  copper:   ["#6E4420", "#B87333", "#D08F55", "#E8B58A"],
   blackiron:["#141012", "#2C2A2D", "#4F5359", "#8A8E94"],
+  wood:     ["#4A3220", "#7A5230", "#9A7048", "#B88E64"],
+  bone:     ["#9C9384", "#D9CBB5", "#ECE2D0", "#F7F1E6"],
+  obsidian: ["#0B0B0F", "#1A1820", "#3A3546", "#8E8A99"],
+  teeth:    ["#B8B2A6", "#E8E4DA", "#F4F1E8", "#FFFFFF"],
 };
 const RUST = "#8B4513";
-const SHARD = {   // crystal and its glow, from the palette
+const SHARD = {
   demonic:  { name: "fire",            c: "#D7263D", g: "#FF6B6B" },
   water:    { name: "water",           c: "#4FD1C5", g: "#A7F3EC" },
   frost:    { name: "frost",           c: "#4A90E2", g: "#BDE0FE" },
@@ -181,36 +189,24 @@ const SHARD = {   // crystal and its glow, from the palette
   heavenly: { name: "light",           c: "#F4E9C1", g: "#FFF8DC" },
   dark:     { name: "death and decay", c: "#0D0B10", g: "#2A2433" },
 };
-const TONGUE = {   // the same tongues the realm's places are named in
+const TONGUE = {
   forest: [["Ash","Elder","Oak","Bram","Hazel","Thorn","Wil","Briar","Fern","Wren","Hart","Bryn"], ["brand","bane","edge","thorn","fang","ward","song","root"]],
   frost: [["Rime","Hvit","Skar","Kald","Snae","Vint","Jor","Brim","Ulf","Grim","Sigr","Kol"], ["bitr","tann","egg","brand","naut","hjalm","isen","vald"]],
   demonic: [["Cin","Brand","Scor","Char","Ember","Slag","Ire","Pyre","Ash","Gehen"], ["maw","fang","scar","rift","brand","tongue","claw","fire"]],
   water: [["Mar","Thal","Cor","Sal","Pel","Nere","Brine","Tide","Gull","Kelp"], ["tooth","fin","spine","wake","song","sting","hook","reef"]],
   heavenly: [["Aur","Sol","Cael","Lum","Alb","Seren","Ciel","Elys","Vel","Clar"], ["ion","ara","ine","iel","ium","ora","ith","ael"]],
   dark: [["Mourn","Grave","Wan","Sorrow","Dusk","Hollow","Murk","Ebon","Crow","Lorn"], ["fang","shade","edge","toll","knell","thorn","quill","mark"]],
+  machine: [["Volt","Coil","Gear","Rivet","Arc","Cog","Spark","Wire"], ["bite","edge","arm","lance","claw","fang","jaw","rod"]],
 };
-
-// The makes of the realm's peoples: blade shape, guard, pommel, grip dye and fittings.
 const MAKES = {
-  unkindled: { label: "Unkindled", people: "the Unkindled", tongue: "forest", blade: "straight", fuller: 0.85, guard: ["straight", "recurved"], pommel: ["disc", "wheel"],
-               grip: ["#4A2F1E", "#7B5134", "#9C6C48", "#C08A60"], accent: "iron", fit: "iron" },
-  rootkin:   { label: "Rootkin", people: "the Rootkin", tongue: "forest", blade: "leaf", fuller: 0.15, guard: ["straight", "recurved"], pommel: ["ring", "sphere"],
-               grip: ["#2F4A22", "#4E7D3A", "#6E9A55", "#8FB574"], accent: "bronze", fit: "bronze" },
-  firebrands:{ label: "Firebrand", people: "the Firebrands", tongue: "demonic", blade: "flame", fuller: 0.0, guard: ["spiked"], pommel: ["spike", "sphere"],
-               grip: ["#0E0A0B", "#1B1416", "#3A2A2C", "#5A4446"], accentDye: ["#8A2C14", "#E4572E", "#F27A52", "#F7A07E"], fit: "blackiron" },
-  tidefolk:  { label: "Tidefolk", people: "the Tidefolk", tongue: "water", blade: "cutlass", fuller: 0.0, guard: ["disc"], pommel: ["sphere", "disc"],
-               grip: ["#0F4A47", "#1D7874", "#3A9C97", "#62BAB5"], accentDye: ["#B8B2A6", "#F4F1EA", "#FFFFFF", "#FFFFFF"], fit: "bronze" },
-  rimeborn:  { label: "Rimeborn", people: "the Rimeborn", tongue: "frost", blade: "broad", fuller: 0.95, guard: ["straight"], pommel: ["lobed", "sphere"],
-               grip: ["#4A3828", "#7A5C43", "#9C7D62", "#BBA084"], accentDye: ["#5E86A3", "#9CC9E8", "#C6E1F3", "#F7F9FB"], fit: "iron" },
-  skyborn:   { label: "Skyborn", people: "the Skyborn", tongue: "heavenly", blade: "slender", fuller: 0.6, guard: ["winged"], pommel: ["sphere", "spike"],
-               grip: ["#B8B2A6", "#F5F3EE", "#FFFFFF", "#FFFFFF"], accentDye: ["#6FA0BC", "#A8D8F0", "#CBE8F6", "#FFFFFF"], fit: "silver" },
-  duskbound: { label: "Duskbound", people: "the Duskbound", tongue: "dark", blade: "hooked", fuller: 0.1, guard: ["crescent"], pommel: ["ring", "spike"],
-               grip: ["#08070A", "#141217", "#2B2830", "#3D3946"], accentDye: ["#8A6620", "#D9A441", "#E8C06A", "#F6E27F"], fit: "blackiron" },
-};
-const KIND = {
-  dagger: { label: "dagger", blade: [0.24, 0.32], hw: [0.016, 0.02], grip: [0.085, 0.1], th: 0.0028, guard: [0.07, 0.1], reach: "Short", speed: "Very fast", strength: "Light", place: "Thieves, finishing blows, hidden carry" },
-  sword:  { label: "sword", blade: [0.70, 0.86], hw: [0.02, 0.026], grip: [0.12, 0.16], th: 0.0032, guard: [0.16, 0.22], reach: "Medium", speed: "Fast", strength: "Medium", place: "The all-rounder; parries well" },
-  great:  { label: "great sword", blade: [1.02, 1.2], hw: [0.025, 0.031], grip: [0.24, 0.30], th: 0.0036, guard: [0.26, 0.34], reach: "Long", speed: "Slow", strength: "Very heavy", place: "Sweeping blows; needs both hands" },
+  unkindled: { label: "Unkindled", tongue: "forest", grip: ["#4A2F1E", "#7B5134", "#9C6C48", "#C08A60"], accent: RAMP.iron, fit: "iron" },
+  rootkin:   { label: "Rootkin", tongue: "forest", grip: ["#2F4A22", "#4E7D3A", "#6E9A55", "#8FB574"], accent: RAMP.bronze, fit: "bronze" },
+  firebrands:{ label: "Firebrands", tongue: "demonic", grip: ["#0E0A0B", "#1B1416", "#3A2A2C", "#5A4446"], accent: ["#8A2C14", "#E4572E", "#F27A52", "#F7A07E"], fit: "blackiron" },
+  tidefolk:  { label: "Tidefolk", tongue: "water", grip: ["#0F4A47", "#1D7874", "#3A9C97", "#62BAB5"], accent: ["#B8B2A6", "#F4F1EA", "#FFFFFF", "#FFFFFF"], fit: "bronze" },
+  rimeborn:  { label: "Rimeborn", tongue: "frost", grip: ["#4A3828", "#7A5C43", "#9C7D62", "#BBA084"], accent: ["#5E86A3", "#9CC9E8", "#C6E1F3", "#F7F9FB"], fit: "iron" },
+  skyborn:   { label: "Skyborn", tongue: "heavenly", grip: ["#B8B2A6", "#F5F3EE", "#FFFFFF", "#FFFFFF"], accent: ["#6FA0BC", "#A8D8F0", "#CBE8F6", "#FFFFFF"], fit: "silver" },
+  duskbound: { label: "Duskbound", tongue: "dark", grip: ["#08070A", "#141217", "#2B2830", "#3D3946"], accent: ["#8A6620", "#D9A441", "#E8C06A", "#F6E27F"], fit: "blackiron" },
+  rebuilt:   { label: "the Rebuilt", tongue: "machine", grip: ["#2B2E33", "#4B4F55", "#6C6F73", "#8A8E94"], accent: RAMP.copper, fit: "copper" },
 };
 const QUALITY = {
   crude:  { label: "Apprentice's work", nick: 1.0, thick: 1.12, light: 1.0 },
@@ -218,61 +214,89 @@ const QUALITY = {
   fine:   { label: "A smith's work", nick: 0.0, thick: 1.0, light: 0.97 },
   master: { label: "Masterwork", nick: 0.0, thick: 0.92, light: 0.9 },
 };
-const DENSITY = { iron: 7870, silver: 10490, gold: 19300, bronze: 8800, blackiron: 7870 };
-const VIS_THICK = 2.6;   // blades are drawn a little thicker than life, so they never vanish edge-on
+const DENSITY = { iron: 7870, silver: 10490, silvered: 7950, bronze: 8800, wood: 750, blunt: 7870, gold: 19300, copper: 8960, blackiron: 7870 };
+const VIS_THICK = 2.6;
 
-// ---------------------------------------------------------------- designing a blade from its recipe
+// ---------------------------------------------------------------- designing a blade from its pattern
 function design(r) {
-  const make = MAKES[r.make], kind = KIND[r.kind], q = QUALITY[r.quality];
-  const rng = mulberry32(hashStr([r.kind, r.make, r.seed].join("|")));
-  const nrng = mulberry32(hashStr([r.kind, r.make, r.seed, r.quality].join("|")));
-  const L = range(rng, ...kind.blade);
-  const hw0 = range(rng, ...kind.hw) * (r.kind === "dagger" ? 1.1 : 1);
-  const taper = range(rng, 0.78, 0.86);
-  const shape = make.blade;
-  const wav = range(rng, 5, 7), curv = range(rng, 0.06, 0.1), hook = range(rng, 0.04, 0.07);
-  const hasFuller = r.kind !== "dagger" && rng() < make.fuller;
-  const fullerLen = range(rng, 0.45, 0.7), fullerWide = shape === "broad" ? 2 : 1;
-  // the two edges, as distances from the blade's centre line, at t from guard (0) to tip (1)
-  function edges(t) {
-    let hw = hw0, cx = 0, xl, xr;
-    const tipTaper = (start, pow = 0.85) => t < start ? 1 : Math.pow(Math.max(0, (1 - t) / (1 - start)), pow);
-    if (shape === "straight") { hw = hw0 * (1 - 0.18 * t) * tipTaper(taper); }
-    else if (shape === "leaf") { hw = hw0 * (0.82 + 0.34 * Math.sin(Math.PI * Math.min(t / 0.85, 1) * 0.9)) * tipTaper(0.8, 0.75); }
-    else if (shape === "flame") { hw = hw0 * (1 - 0.15 * t) * (1 + 0.17 * Math.sin(t * wav * Math.PI * 2) * (t < 0.85 ? 1 : 0)) * tipTaper(0.85); }
-    else if (shape === "broad") { hw = hw0 * 1.22 * (1 - 0.06 * t); if (t > 0.9) hw *= Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.9) / 0.1, 2))); }
-    else if (shape === "slender") { hw = hw0 * 0.62 * (1 - 0.3 * t) * tipTaper(0.7, 1); }
-    else if (shape === "hooked") { hw = hw0 * 0.78 * (1 - 0.2 * t) * tipTaper(0.88); cx = -hook * L * Math.pow(Math.max(0, (t - 0.55) / 0.45), 2); }
-    if (shape === "cutlass") {
-      cx = curv * L * t * t;
-      const w = hw0 * (0.92 + 0.28 * Math.min(t / 0.85, 1));
-      if (t <= 0.85) { xl = cx - w; xr = cx + w; }
-      else { const f = (t - 0.85) / 0.15; xr = cx + w * (1 - 0.35 * f); xl = lerp(cx - w, xr, Math.pow(f, 0.6)); }
-    } else { xl = cx - hw; xr = cx + hw; }
-    if (shape === "hooked" && t > 0.06 && t < 0.15) xr -= hw0 * 0.35 * Math.sin((t - 0.06) / 0.09 * Math.PI);   // the Duskbound notch
-    return [xl, xr];
+  const P = BYID[r.pattern], g = P.gen, make = MAKES[r.make], q = QUALITY[r.quality];
+  const rng = mulberry32(hashStr(r.pattern + "|" + r.seed));
+  const nrng = mulberry32(hashStr(r.pattern + "|" + r.seed + "|" + r.quality));
+  const L = range(rng, g.L), w0 = g.w * lerp(0.92, 1.08, rng()), gripLen = range(rng, g.grip);
+  const th0 = clamp(w0 * 0.14, 0.0022, 0.0045) * q.thick;
+  const isTraining = r.metal === "wood" || r.metal === "blunt";
+  const N = g.prof === "flame" || g.snake || g.flex ? 64 : (Math.abs(g.th) > 1 ? 40 : 26);
+  const taperAt = g.tip === "fork" ? g.taper : g.taper;
+  const ridge = g.edge === "single" ? 0.7 : 0.5;
+  const phase = rng() * 6.28;
+  function hwAt(s) {
+    let k = 1;
+    switch (g.prof) {
+      case "taper": k = 1 - 0.35 * s; break;
+      case "parallel": k = 1 - 0.08 * s; break;
+      case "leaf": k = 0.8 + 0.36 * Math.sin(Math.PI * Math.min(s / 0.85, 1) * 0.9); break;
+      case "wasp": k = 1 - 0.13 * Math.sin(Math.PI * Math.min(s / 0.7, 1)); break;
+      case "widebase": k = 1 - 0.78 * s; break;
+      case "cleaver": k = 0.8 + 0.6 * Math.min(s / 0.85, 1); break;
+      case "needle": k = 1 - 0.55 * s; break;
+      case "sickle": k = s < g.cs ? 0.55 : 1 + 0.2 * Math.sin(Math.PI * (s - g.cs) / (1 - g.cs)); break;
+      case "yelman": k = s < 0.66 ? 1 - 0.1 * s : 1.3; break;
+      case "flame": k = (1 - 0.15 * s) * (1 + 0.17 * Math.sin(s * 6 * Math.PI * 2) * (s < taperAt ? 1 : 0)); break;
+      case "spatulate": k = 1 + 0.45 * s; break;
+      case "paddle": k = 1; break;
+    }
+    if (g.rc && s < g.rc) k *= 0.72;
+    return w0 * k;
   }
-  const samples = shape === "flame" ? 40 : 18;
-  // nicks along the edges of a rough blade
-  const nicks = [];
-  for (let i = 0; i <= samples; i++) nicks.push(nrng() < 0.2 * q.nick ? range(nrng, 0.08, 0.25) * hw0 : 0);
-  const gripLen = range(rng, ...kind.grip);
-  const guardW = range(rng, ...kind.guard) * (shape === "broad" ? 1.08 : 1);
-  const guard = pick(rng, make.guard), pommel = pick(rng, make.pommel);
-  const fit = r.quality === "master" ? (make.fit === "silver" || r.make === "duskbound" ? "silver" : "gold") : (r.quality === "crude" ? "iron" : make.fit);
-  // the maker's mark: a 5 by 5 glyph, mirrored left to right
+  // the centre line: heading turns along the blade; a kris snakes; an urumi coils
+  const path = [];
+  let x = 0, y = 0, prevT = 0;
+  for (let i = 0; i <= N; i++) {
+    const s = i / N;
+    let t = g.th ? g.th * Math.pow(clamp((s - g.cs) / Math.max(1e-3, 1 - g.cs), 0, 1), g.p || 1) : 0;
+    if (g.flex) t = 1.1 * Math.sin(s * Math.PI * 3 + phase) * s;
+    if (i > 0) { const ds = L / N, tm = (t + prevT) / 2; x += Math.sin(tm) * ds; y += Math.cos(tm) * ds; }
+    prevT = t;
+    path.push({ s, x, y, t });
+  }
+  const samples = path.map((p, i) => {
+    const s = p.s, nx = Math.cos(p.t), ny = -Math.sin(p.t);
+    let px = p.x, py = p.y;
+    if (g.snake) { const off = g.snake[0] * w0 * Math.sin(Math.PI * g.snake[1] * s) * (s < 0.9 ? 1 : (1 - s) / 0.1) * (s > 0.08 ? 1 : s / 0.08); px += nx * off; py += ny * off; }
+    let hw = hwAt(s), wl = hw, wr = hw;
+    if (s > taperAt) {
+      const f = (s - taperAt) / (1 - taperAt);
+      if (g.tip === "point") { const k = Math.pow(1 - f, 0.85); wl *= k; wr *= k; }
+      else if (g.tip === "spear") { wl *= 1 - f; wr *= 1 - f; }
+      else if (g.tip === "round") { const k = Math.sqrt(Math.max(0, 1 - f * f)); wl *= k; wr *= k; }
+      else if (g.tip === "clip") { wl = lerp(hw, -hw * 0.55, Math.pow(f, 0.7)); wr = lerp(hw, hw * 0.55, f); }
+    }
+    const nick = nrng() < 0.2 * q.nick && s > 0.1 && s < taperAt ? range(nrng, [0.1, 0.25]) * w0 : 0;
+    wl = Math.max(wl - nick, g.tip === "clip" ? -9 : 0);
+    const thick = th0 * VIS_THICK * (1 - 0.5 * s) * (g.prof === "needle" ? 1.8 : 1);
+    return { s, x: px, y: py, nx, ny, wl, wr, th: thick, zs: g.edge === "single" ? thick * 0.7 : 0, ridge };
+  });
+  // the fork: two prongs from the square end
+  const prongs = (g.prongs || []).slice();
+  let mainEnd = samples;
+  if (g.tip === "fork") {
+    const k = Math.floor(N * taperAt);
+    mainEnd = samples.slice(0, k + 1);
+    prongs.push([taperAt, 0.55, (1 - taperAt) * 1.05, 6, 0.42], [taperAt, -0.55, (1 - taperAt) * 1.05, 6, 0.42]);
+  }
+  const given = r.quality === "master" ? (() => { const tg = TONGUE[make.tongue], gg = mulberry32(hashStr("name|" + r.seed + r.pattern)); return pick(gg, tg[0]) + pick(gg, tg[1]); })() : null;
   const mrng = mulberry32(hashStr("mark|" + r.make + "|" + r.seed + "|" + r.quality));
   const mark = [];
-  for (let y = 0; y < 5; y++) { const row = []; for (let x = 0; x < 3; x++) row.push(mrng() < 0.5 ? 1 : 0); mark.push([row[0], row[1], row[2], row[1], row[0]]); }
+  for (let yy = 0; yy < 5; yy++) { const row = []; for (let xx = 0; xx < 3; xx++) row.push(mrng() < 0.5 ? 1 : 0); mark.push([row[0], row[1], row[2], row[1], row[0]]); }
   mark[0][2] = 1; mark[4][2] = 1;
-  const runeSeed = hashStr("rune|" + r.seed + r.make);
-  const given = r.quality === "master" ? (() => { const tg = TONGUE[make.tongue], g = mulberry32(hashStr("name|" + r.seed + r.make + r.kind)); return pick(g, tg[0]) + pick(g, tg[1]); })() : null;
-  return { r, make, kind, q, L, hw0, shape, edges, samples, nicks, hasFuller, fullerLen, fullerWide, gripLen, guardW, guard, pommel, fit, mark, runeSeed, given,
-           th: kind.th * q.thick, gh: r.kind === "dagger" ? 0.014 : 0.02, gd: r.kind === "dagger" ? 0.018 : 0.026 };
+  const fit = r.quality === "master" ? (make.fit === "silver" || r.make === "duskbound" ? "silver" : "gold") : (r.quality === "crude" ? "iron" : make.fit);
+  return { r, P, g, make, q, L, w0, gripLen, samples: mainEnd, allSamples: samples, prongs, ridge, th0, isTraining, given, mark, fit,
+           gw: g.gw * lerp(0.92, 1.08, rng()), gh: L < 0.45 ? 0.014 : 0.02, gd: L < 0.45 ? 0.018 : 0.026,
+           hasFuller: g.fuller > 0 && !isTraining, runeSeed: hashStr("rune|" + r.seed + r.pattern), squareEnd: g.tip === "square" || g.tip === "fork" };
 }
 
 // ---------------------------------------------------------------- pixel textures, painted by rules
-// Red: shading step (0 darker, 128 as lit, 255 lighter). Green: 128 = inlay or accent, 255 = rust. Blue: 255 = glowing rune.
+// Red: shading step. Green: 128 = inlay or accent, 255 = rust. Blue: 255 = glowing rune.
 function makeTex(w, h, paint) {
   const data = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -285,48 +309,52 @@ function makeTex(w, h, paint) {
 }
 const RUNES = [[1,0,1, 0,1,0, 1,0,1],[1,1,1, 0,1,0, 0,1,0],[0,1,0, 1,1,1, 0,1,0],[1,0,0, 1,1,0, 1,0,1],[1,1,0, 0,1,0, 0,1,1],[0,1,1, 0,1,0, 1,1,0],[1,0,1, 1,1,1, 0,0,1],[1,1,1, 1,0,1, 0,1,0]];
 function bladeTex(d) {
-  const W = 12, H = 72, rng = mulberry32(d.runeSeed), nrng = mulberry32(d.runeSeed ^ 0x51ed);
-  const fullerTop = Math.floor(H * d.fullerLen), c0 = 6 - d.fullerWide, c1 = 5 + d.fullerWide;
-  const rust = d.r.metal !== "silver" && d.r.quality === "crude";
-  const tarnish = d.r.metal === "silver" && d.r.quality === "crude";
-  const runes = d.r.quality === "master" || d.r.shard !== "none";
+  const W = 12, H = 96, rng = mulberry32(d.runeSeed), nrng = mulberry32(d.runeSeed ^ 0x51ed);
+  const single = d.g.edge === "single";
+  const fc = single ? 8 : 5.5, fullerTop = Math.floor(H * d.g.fuller);
+  const metal = d.r.metal;
+  const rust = (metal === "iron" || metal === "silvered") && d.r.quality === "crude";
+  const tarnish = (metal === "silver" || metal === "bronze") && d.r.quality === "crude";
+  const runes = !d.isTraining && (d.r.quality === "master" || d.r.shard !== "none");
+  const hamon = single && d.P.fam === "japan" && !d.isTraining;
+  const welded = (d.P.fam === "early" || d.P.id === "kris") && !d.isTraining;
   const runeCells = new Set();
-  if (runes) {
-    for (let k = 0, y0 = 12; y0 + 3 < Math.min(H - 10, d.hasFuller ? fullerTop : H * 0.6); y0 += 5, k++) {
-      const g = RUNES[Math.floor(rng() * RUNES.length)];
-      for (let j = 0; j < 9; j++) if (g[j]) runeCells.add((y0 + Math.floor(j / 3)) + "," + (5 + (j % 3) - 1));
-    }
+  if (runes) for (let y0 = 14; y0 + 3 < Math.min(H - 12, d.hasFuller ? fullerTop : H * 0.6); y0 += 5) {
+    const gl = RUNES[Math.floor(rng() * RUNES.length)];
+    for (let j = 0; j < 9; j++) if (gl[j]) runeCells.add((y0 + Math.floor(j / 3)) + "," + (Math.round(fc) + (j % 3) - 1));
   }
-  const blob = [];
-  for (let i = 0; i < 9; i++) blob.push([nrng() * W, nrng() * H, 1 + nrng() * 2.2]);
+  const blob = []; for (let i = 0; i < 10; i++) blob.push([nrng() * W, nrng() * H, 1 + nrng() * 2.2]);
   return makeTex(W, H, (x, y) => {
     let tone = 0, inlay = false, isRust = false, glow = false;
-    if (x === 0 || x === W - 1) tone = 1;                                   // the honed edges catch the light
-    const inFuller = d.hasFuller && y >= 8 && y < fullerTop && x >= c0 && x <= c1;
-    if (inFuller) { if (d.r.metal === "silvered") inlay = true; else tone = -1; }
-    if (!d.hasFuller && d.r.metal === "silvered" && y >= 8 && y < H * 0.62 && (x === 5 || x === 6)) inlay = true;
-    // the maker's mark, struck just above the guard
-    const mx = x - 3, my = 6 - (y - 1);
-    if (y >= 2 && y < 7 && mx >= 0 && mx < 5 && d.mark[4 - (y - 2)][mx]) tone = -1;
+    const ric = d.g.rc && y < H * d.g.rc;
+    if (!d.isTraining && !ric) { if (x === 0) tone = 1; if (x === W - 1 && !single) tone = 1; }
+    if (single && x >= W - 2) tone = -1;
+    const inFuller = d.hasFuller && y >= 8 && y < fullerTop && Math.abs(x + 0.5 - fc) <= 1.2;
+    if (inFuller) { if (metal === "silvered") inlay = true; else tone = -1; }
+    if (!d.hasFuller && metal === "silvered" && y >= 8 && y < H * 0.62 && Math.abs(x + 0.5 - fc) <= 0.8) inlay = true;
+    if (hamon && x >= 1 && x <= 2 + Math.round(1.2 + Math.sin(y * 0.55) * 1.1)) tone = 1;
+    if (welded && x > 2 && x < 9 && !inFuller && ((x + Math.round(Math.sin(y * 0.4) * 2)) % 3 === 0)) tone = -1;
+    const mx = x - 3;
+    if (!d.isTraining && y >= 2 && y < 7 && mx >= 0 && mx < 5 && d.mark[4 - (y - 2)][mx]) tone = -1;
     if (runeCells.has(y + "," + x)) { if (d.r.shard !== "none") glow = true; else tone = inFuller ? 1 : -1; }
     if (rust) for (const [bx, by, br] of blob) if ((x - bx) ** 2 + ((y - by) * 0.6) ** 2 < br * br && ((x + y) % 2 === 0 || br > 2.6)) isRust = true;
     if (tarnish && nrng() < 0.18) tone = -1;
-    if (d.r.quality === "crude" && !isRust && nrng() < 0.06) tone = tone === 1 ? 0 : -1;
+    if (d.r.quality === "crude" && !isRust && nrng() < 0.05) tone = tone === 1 ? 0 : -1;
+    if (metal === "wood" && (x + Math.floor(y / 6)) % 4 === 0) tone = -1;
     return { tone, inlay, rust: isRust, glow };
   });
 }
 function gripTex(d) {
-  const W = 6, H = Math.max(10, Math.round(d.gripLen / 0.006));
+  const W = 6, H = Math.max(10, Math.round(d.gripLen / 0.006)), wrap = d.g.wrap;
   return makeTex(W, H, (x, y) => {
-    const band = (x + y) % 3 === 0 ? -1 : 0;
-    const accent = (y % 8 === 0 || y === H - 1) && !!(d.make.accentDye || d.make.accent);
-    return { tone: band, inlay: accent };
+    if (wrap === "ito") { const a = (x + y) % 4, b = (x - y + 400) % 4; return { tone: a === 0 || b === 0 ? -1 : 0, inlay: a === 2 && b === 2 }; }
+    if (wrap === "cord") return { tone: (x + y) % 2 === 0 ? -1 : 0, inlay: y % 6 === 0 };
+    if (wrap === "wire") return { tone: y % 2 === 0 ? 1 : 0 };
+    if (wrap === "wood" || wrap === "bone") return { tone: (x + Math.floor(y / 5)) % 5 === 0 ? -1 : 0 };
+    return { tone: (x + y) % 3 === 0 ? -1 : 0, inlay: y % 8 === 0 || y === H - 1 };
   });
 }
-function fitTex(d) {
-  const g = mulberry32(d.runeSeed ^ 0x9e37);
-  return makeTex(4, 4, () => ({ tone: d.r.quality === "crude" && g() < 0.3 ? -1 : 0 }));
-}
+function fitTex(d) { const gg = mulberry32(d.runeSeed ^ 0x9e37); return makeTex(4, 4, () => ({ tone: d.r.quality === "crude" && gg() < 0.3 ? -1 : 0 })); }
 
 // ---------------------------------------------------------------- the shader: light in four hard steps
 const VERT = `varying vec3 vView; varying vec2 vUv;
@@ -352,7 +380,7 @@ void main(){
   gl_FragColor = vec4(col, uPart / 255.0);
 }`;
 const clock = { t: 0 };
-const mats = [];
+let mats = [];
 function material(rampA, rampB, tex, part, glow) {
   const C = h => new THREE.Color(h);
   const u = { map: { value: tex }, uTime: { value: 0 }, uPart: { value: part }, uRust: { value: C(RUST) } };
@@ -364,102 +392,183 @@ function material(rampA, rampB, tex, part, glow) {
   return m;
 }
 
-// ---------------------------------------------------------------- building the parts
-function bladeGeo(d) {
-  const pos = [], uv = [], rows = [];
-  const N = d.samples;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    let [xl, xr] = d.edges(t);
-    xl += d.nicks[i] * 0.6; xr -= d.nicks[i];
-    const y = t * d.L, xm = (xl + xr) / 2;
-    const th = d.th * VIS_THICK * (1 - 0.55 * t) * (d.shape === "slender" ? 1.25 : 1);
-    rows.push({ l: [xl, y, 0], f: [xm, y, th], r: [xr, y, 0], b: [xm, y, -th], t });
-  }
-  const tri = (p, q, r, up, uq, ur) => { pos.push(...p, ...q, ...r); uv.push(...up, ...uq, ...ur); };
+// ---------------------------------------------------------------- building the blade along its centre line
+function ribbon(samples, squareEnd) {
+  const pos = [], uv = [];
+  const pts = samples.map(p => {
+    const Lx = p.x - p.nx * p.wl, Ly = p.y - p.ny * p.wl, Rx = p.x + p.nx * p.wr, Ry = p.y + p.ny * p.wr;
+    const Mx = lerp(Lx, Rx, p.ridge), My = lerp(Ly, Ry, p.ridge);
+    return { L: [Lx, Ly, 0], Mf: [Mx, My, p.th], Mb: [Mx, My, -p.th], Rf: [Rx, Ry, p.zs], Rb: [Rx, Ry, -p.zs], v: p.s };
+  });
+  const tri = (a, b, c, ua, ub, uc) => { pos.push(...a, ...b, ...c); uv.push(...ua, ...ub, ...uc); };
   const quad = (a, b, c, e, ua, ub, uc, ue) => { tri(a, b, c, ua, ub, uc); tri(a, c, e, ua, uc, ue); };
-  for (let i = 0; i < N; i++) {
-    const A = rows[i], Bm = rows[i + 1], v0 = A.t, v1 = Bm.t;
-    quad(A.l, Bm.l, Bm.f, A.f, [0, v0], [0, v1], [0.5, v1], [0.5, v0]);
-    quad(A.f, Bm.f, Bm.r, A.r, [0.5, v0], [0.5, v1], [1, v1], [1, v0]);
-    quad(A.l, A.b, Bm.b, Bm.l, [0, v0], [0.5, v0], [0.5, v1], [0, v1]);
-    quad(A.b, A.r, Bm.r, Bm.b, [0.5, v0], [1, v0], [1, v1], [0.5, v1]);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const A = pts[i], B = pts[i + 1], v0 = A.v, v1 = B.v;
+    quad(A.L, B.L, B.Mf, A.Mf, [0, v0], [0, v1], [0.5, v1], [0.5, v0]);
+    quad(A.Mf, B.Mf, B.Rf, A.Rf, [0.5, v0], [0.5, v1], [1, v1], [1, v0]);
+    quad(A.Rf, B.Rf, B.Rb, A.Rb, [1, v0], [1, v1], [1, v1], [1, v0]);
+    quad(A.L, A.Mb, B.Mb, B.L, [0, v0], [0.5, v0], [0.5, v1], [0, v1]);
+    quad(A.Mb, A.Rb, B.Rb, B.Mb, [0.5, v0], [1, v0], [1, v1], [0.5, v1]);
   }
+  if (squareEnd) { const E = pts[pts.length - 1], v = E.v; tri(E.L, E.Mf, E.Rf, [0, v], [0.5, v], [1, v]); tri(E.L, E.Rb, E.Mb, [0, v], [1, v], [0.5, v]); tri(E.L, E.Rf, E.Rb, [0, v], [1, v], [1, v]); }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   return g;
 }
-function bar(group, mat, x0, y0, x1, y1, h, dep) {
-  const len = Math.hypot(x1 - x0, y1 - y0);
+// a straight little blade (a prong, a branch, a hook, a tooth) from a point, in a direction
+function prongSamples(x0, y0, ang, len, hw, th, single) {
+  const out = [], n = 6, dx = Math.sin(ang), dy = Math.cos(ang);
+  for (let i = 0; i <= n; i++) { const s = i / n, k = Math.pow(1 - s, 0.9); out.push({ s: 0.3 + 0.5 * s, x: x0 + dx * len * s, y: y0 + dy * len * s, nx: Math.cos(ang), ny: -Math.sin(ang), wl: hw * k, wr: hw * k, th: th * (1 - 0.6 * s), zs: 0, ridge: 0.5 }); }
+  return out;
+}
+function bar(group, mat, a, b, h, dep) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1], (b[2] || 0) - (a[2] || 0));
   const m = new THREE.Mesh(new THREE.BoxGeometry(len, h, dep).toNonIndexed(), mat);
-  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); m.rotation.z = Math.atan2(y1 - y0, x1 - x0);
+  m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ((a[2] || 0) + (b[2] || 0)) / 2);
+  const dir = new THREE.Vector3(b[0] - a[0], b[1] - a[1], (b[2] || 0) - (a[2] || 0)).normalize();
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
   group.add(m); return m;
 }
+function chain(group, mat, pts, h, dep) { for (let i = 0; i < pts.length - 1; i++) bar(group, mat, pts[i], pts[i + 1], h, dep); }
+function knuckleBow(d, group, mat, side) {
+  const w = d.gw, gl = d.gripLen, pts = [];
+  for (let i = 0; i <= 6; i++) { const s = i / 6; pts.push([side * lerp(w * 0.9, 0.022, s) * (1 + 0.25 * Math.sin(Math.PI * s)), -gl * s * 1.02, 0]); }
+  chain(group, mat, pts, 0.006, 0.008);
+}
 function buildGuard(d, group, mat) {
-  const w = d.guardW / 2, h = d.gh, dep = d.gd;
-  const curve = (k, p, n = 6, thin = 1) => {
-    let prev = null;
-    for (let i = 0; i <= n; i++) {
-      const s = -1 + 2 * i / n, x = s * w, y = k * Math.pow(Math.abs(s), p);
-      if (prev) bar(group, mat, prev[0], prev[1], x, y, h * thin * (1 - 0.35 * Math.abs(s)), dep * (1 - 0.25 * Math.abs(s)));
-      prev = [x, y];
-    }
-  };
-  if (d.guard === "straight") { bar(group, mat, -w, 0, w, 0, h, dep); [-1, 1].forEach(s => { const k = new THREE.Mesh(new THREE.IcosahedronGeometry(h * 0.75, 0), mat); k.position.set(s * w, 0, 0); group.add(k); }); }
-  else if (d.guard === "recurved") curve(w * 0.22, 2);
-  else if (d.guard === "winged") curve(w * 0.55, 1.6, 8, 0.85);
-  else if (d.guard === "crescent") curve(w * 0.75, 2.2, 8, 0.7);
-  else if (d.guard === "spiked") {
-    bar(group, mat, -w * 0.8, 0, w * 0.8, 0, h * 1.1, dep);
-    [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.ConeGeometry(h * 0.62, w * 0.45, 4).toNonIndexed(), mat); c.rotation.z = -s * Math.PI / 2; c.position.set(s * w * 0.98, 0, 0); group.add(c); });
-    const up = new THREE.Mesh(new THREE.ConeGeometry(h * 0.45, h * 1.6, 4).toNonIndexed(), mat); up.position.set(0, h * 1.2, dep * 0.4); group.add(up);
+  const w = d.gw, h = d.gh, dep = d.gd, gl = d.gripLen, edgeSide = -1;
+  const curve = (k, p, n = 6, thin = 1) => { const pts = []; for (let i = 0; i <= n; i++) { const s = -1 + 2 * i / n; pts.push([s * w, k * Math.pow(Math.abs(s), p), 0]); } for (let i = 0; i < n; i++) bar(group, mat, pts[i], pts[i + 1], h * thin * (1 - 0.3 * Math.abs(-1 + 2 * (i + 0.5) / n)), dep * 0.85); };
+  const knob = (x, y, r) => { const k = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat); k.position.set(x, y, 0); group.add(k); };
+  const disc = (r, hh) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, hh, 8).toNonIndexed(), mat); group.add(c); return c; };
+  switch (d.g.guard) {
+    case "cross": bar(group, mat, [-w, 0], [w, 0], h, dep); knob(-w, 0, h * 0.7); knob(w, 0, h * 0.7); break;
+    case "langet": curve(-w * 0.25, 1.6, 4, 1.1); break;
+    case "recurved": curve(w * 0.22, 2); break;
+    case "drooped": curve(-w * 0.3, 2); break;
+    case "winged": curve(w * 0.55, 1.6, 8, 0.85); break;
+    case "crescent": curve(w * 0.75, 2.2, 8, 0.7); break;
+    case "quatrefoil": curve(w * 0.35, 1.2, 8, 0.9); [-1, 1].forEach(s => { const t = new THREE.Mesh(new THREE.TorusGeometry(h * 0.8, h * 0.28, 4, 8).toNonIndexed(), mat); t.position.set(s * w, w * 0.35, 0); group.add(t); }); break;
+    case "spiked": bar(group, mat, [-w * 0.8, 0], [w * 0.8, 0], h * 1.1, dep); [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.ConeGeometry(h * 0.62, w * 0.45, 4).toNonIndexed(), mat); c.rotation.z = -s * Math.PI / 2; c.position.set(s * w * 0.98, 0, 0); group.add(c); }); break;
+    case "disc": disc(w, h * 0.6); break;
+    case "square": { const m = new THREE.Mesh(new THREE.BoxGeometry(w * 2, h * 0.6, w * 2).toNonIndexed(), mat); group.add(m); break; }
+    case "block": { const c = disc(w, h * 1.5); c.scale.z = 0.55; break; }
+    case "messer": bar(group, mat, [-w, 0], [w, 0], h, dep); { const c = new THREE.Mesh(new THREE.ConeGeometry(h * 0.35, dep * 1.3, 4).toNonIndexed(), mat); c.rotation.x = Math.PI / 2; c.position.set(w * 0.12, -h * 0.2, dep * 0.9); group.add(c); } break;
+    case "figure8": bar(group, mat, [-w, 0], [w, 0], h * 0.8, dep); [-1, 1].forEach(s => { const t = new THREE.Mesh(new THREE.TorusGeometry(w * 0.42, h * 0.25, 4, 10).toNonIndexed(), mat); t.position.set(s * w * 0.55, 0, 0); t.rotation.x = Math.PI / 2; group.add(t); }); break;
+    case "knuckle": bar(group, mat, [-w, 0], [w * 0.7, 0], h, dep); knuckleBow(d, group, mat, edgeSide); break;
+    case "swept": bar(group, mat, [-w, 0], [w, 0], h * 0.7, dep * 0.6); knob(-w, 0, h * 0.55); knob(w, 0, h * 0.55);
+      knuckleBow(d, group, mat, edgeSide);
+      [-1, 1].forEach(s => { const t = new THREE.Mesh(new THREE.TorusGeometry(w * 0.3, 0.0035, 4, 10).toNonIndexed(), mat); t.position.set(0, w * 0.18, s * w * 0.3); t.rotation.y = Math.PI / 2; group.add(t); });
+      chain(group, mat, [[w * 0.6, 0, 0.012], [w * 0.75, -gl * 0.45, 0.02], [0.02, -gl, 0.004]], 0.005, 0.006); break;
+    case "cup": { const c = new THREE.Mesh(new THREE.SphereGeometry(w * 0.55, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2).toNonIndexed(), mat); c.position.y = -w * 0.05; c.scale.y = 0.75; group.add(c);
+      bar(group, mat, [-w, 0], [w, 0], 0.006, 0.008); knuckleBow(d, group, mat, edgeSide); break; }
+    case "shell": [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.SphereGeometry(w * 0.55, 8, 3).toNonIndexed(), mat); c.scale.set(1, 0.22, 0.8); c.position.set(s * w * 0.45, 0, 0); group.add(c); }); knuckleBow(d, group, mat, edgeSide); break;
+    case "bowl": { const c = new THREE.Mesh(new THREE.SphereGeometry(w * 0.9, 8, 6, 0, Math.PI, 0, Math.PI).toNonIndexed(), mat); c.scale.set(1, (gl * 0.62) / (w * 0.9), 0.85); c.rotation.y = Math.PI / 2; c.position.set(0, -gl * 0.5, 0); group.add(c);
+      bar(group, mat, [-w * 0.4, 0], [w * 0.7, 0], h, dep); break; }
+    case "basket": { const rg = w * 0.55, R = w, bars = 7;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rg, 0.004, 4, 12).toNonIndexed(), mat); ring.rotation.x = Math.PI / 2; group.add(ring);
+      for (let b = 0; b < bars; b++) { const phi = lerp(-1.9, 1.9, b / (bars - 1)), pts = [];
+        for (let i = 0; i <= 5; i++) { const s = i / 5, rr = lerp(rg, 0.016, s) + (R - rg) * Math.sin(Math.PI * s) * 0.9; pts.push([-Math.cos(phi) * rr, -gl * s * 1.02, Math.sin(phi) * rr]); }
+        chain(group, mat, pts, 0.005, 0.005); }
+      bar(group, mat, [0, 0], [w * 0.8, w * 0.15], 0.006, 0.008); break; }
+    case "gauntlet": { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.062, 0.32, 8).toNonIndexed(), mat); c.position.y = -0.16; group.add(c);
+      const f = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.046, 0.03, 8).toNonIndexed(), mat); f.position.y = -0.015; group.add(f); break; }
+    case "none": default: { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.012, 6).toNonIndexed(), mat); group.add(c); }
   }
-  else if (d.guard === "disc") { const c = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.55, w * 0.62, h * 0.7, 8).toNonIndexed(), mat); group.add(c); }
 }
 function buildPommel(d, group, mat, gemMat) {
-  const r = d.r.kind === "dagger" ? 0.016 : d.r.kind === "great" ? 0.03 : 0.024;
-  const y = -d.gripLen - r * 0.7;
-  let gemZ = r * 0.55, gemY = y;
-  if (d.pommel === "sphere") { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat); m.position.y = y; group.add(m); gemZ = r * 0.85; }
-  else if (d.pommel === "disc" || d.pommel === "wheel") { const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.1, r * 1.1, r * 0.8, 8).toNonIndexed(), mat); m.rotation.x = Math.PI / 2; m.position.y = y; group.add(m); gemZ = r * 0.45; }
-  else if (d.pommel === "ring") { const m = new THREE.Mesh(new THREE.TorusGeometry(r * 1.05, r * 0.32, 4, 10).toNonIndexed(), mat); m.position.y = y - r * 0.4; group.add(m); gemZ = 0; gemY = y - r * 0.4; }
-  else if (d.pommel === "spike") { const m = new THREE.Mesh(new THREE.ConeGeometry(r * 0.9, r * 2.6, 5).toNonIndexed(), mat); m.rotation.z = Math.PI; m.position.y = y - r * 0.6; group.add(m); gemZ = r * 0.5; gemY = y + r * 0.1; }
-  else if (d.pommel === "lobed") { [-1, 0, 1].forEach(s => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (s ? 0.7 : 0.9), 0), mat); m.position.set(s * r * 0.9, y - (s ? 0 : r * 0.25), 0); group.add(m); }); gemZ = r * 0.8; }
-  if (gemMat) { const g = new THREE.Mesh(new THREE.OctahedronGeometry(r * 0.48, 0), gemMat); g.position.set(0, gemY, gemZ); g.rotation.y = Math.PI / 4; group.add(g); }
-  return y - r * 1.6;
+  const r = d.L < 0.45 ? 0.015 : d.gripLen > 0.2 ? 0.026 : 0.022;
+  const y = -d.gripLen - r * 0.6;
+  let gem = [0, y, r * 0.6];
+  const add = (geo, px, py, pz, rx = 0, ry = 0, rz = 0, sc) => { const m = new THREE.Mesh(geo, mat); m.position.set(px, py, pz); m.rotation.set(rx, ry, rz); if (sc) m.scale.set(...sc); group.add(m); return m; };
+  const edgeSide = -1;
+  switch (d.g.pommel) {
+    case "ball": add(new THREE.IcosahedronGeometry(r, 0), 0, y, 0); gem = [0, y, r * 0.85]; break;
+    case "wheel": case "disc": add(new THREE.CylinderGeometry(r * 1.15, r * 1.15, r * 0.75, 8).toNonIndexed(), 0, y, 0, Math.PI / 2); gem = [0, y, r * 0.42]; break;
+    case "ring": add(new THREE.TorusGeometry(r * 1.05, r * 0.3, 4, 10).toNonIndexed(), 0, y - r * 0.4, 0); gem = [0, y - r * 0.4, 0]; break;
+    case "spike": add(new THREE.ConeGeometry(r * 0.8, r * 2.6, 5).toNonIndexed(), 0, y - r * 0.6, 0, 0, 0, Math.PI); break;
+    case "lobed": [-1, 0, 1].forEach(s => add(new THREE.IcosahedronGeometry(r * (s ? 0.7 : 0.9), 0), s * r * 0.9, y - (s ? 0 : r * 0.25), 0)); gem = [0, y - r * 0.25, r * 0.8]; break;
+    case "pistol": add(new THREE.BoxGeometry(r * 1.0, r * 2.2, r * 1.1).toNonIndexed(), edgeSide * r * 0.55, y - r * 0.4, 0, 0, 0, edgeSide * -0.75); gem = [edgeSide * r * 0.6, y - r * 0.4, r * 0.6]; break;
+    case "bird": add(new THREE.BoxGeometry(r * 1.0, r * 2.0, r * 1.0).toNonIndexed(), edgeSide * r * 0.5, y - r * 0.3, 0, 0, 0, edgeSide * -0.9);
+      add(new THREE.ConeGeometry(r * 0.45, r * 1.3, 4).toNonIndexed(), edgeSide * r * 1.5, y - r * 0.2, 0, 0, 0, edgeSide * 1.6); gem = [edgeSide * r * 0.5, y - r * 0.3, r * 0.55]; break;
+    case "ears": [-1, 1].forEach(s => add(new THREE.ConeGeometry(r * 0.55, r * 2.2, 4).toNonIndexed(), s * r * 0.75, y - r * 0.6, 0, 0, 0, Math.PI + s * 0.7)); gem = [0, y + r * 0.2, r * 0.5]; break;
+    case "cap": add(new THREE.CylinderGeometry(r * 0.75, r * 0.75, r * 0.6, 6).toNonIndexed(), 0, y + r * 0.2, 0); gem = [0, y + r * 0.2, r * 0.65]; break;
+    case "scent": add(new THREE.IcosahedronGeometry(r * 0.9, 0), 0, y, 0); add(new THREE.ConeGeometry(r * 0.5, r * 1.4, 6).toNonIndexed(), 0, y - r * 1.1, 0, 0, 0, Math.PI); gem = [0, y, r * 0.8]; break;
+    case "fish": [-1, 1].forEach(s => add(new THREE.BoxGeometry(r * 1.6, r * 0.5, r * 0.6).toNonIndexed(), s * r * 0.55, y - r * 0.3, 0, 0, 0, s * 0.5)); gem = [0, y, r * 0.4]; break;
+    case "mushroom": add(new THREE.CylinderGeometry(r * 1.5, r * 1.4, r * 0.35, 8).toNonIndexed(), 0, y + r * 0.1, 0); add(new THREE.IcosahedronGeometry(r * 0.45, 0), 0, y - r * 0.25, 0); gem = [0, y - r * 0.25, r * 0.4]; break;
+    case "cat": add(new THREE.BoxGeometry(r * 1.6, r * 1.4, r * 1.2).toNonIndexed(), 0, y, 0); gem = [0, y, r * 0.65]; break;
+    case "none": default: gem = [0, -0.06, 0.05];
+  }
+  if (gemMat) { const g = new THREE.Mesh(new THREE.OctahedronGeometry(r * 0.48, 0), gemMat); g.position.set(...gem); g.rotation.y = Math.PI / 4; group.add(g); }
 }
+function bladeRamp(metal) { return { iron: RAMP.iron, blunt: RAMP.iron, silver: RAMP.silver, silvered: RAMP.iron, bronze: RAMP.bronze, wood: RAMP.wood }[metal] || RAMP.iron; }
 function forge(d) {
   const group = new THREE.Group();
-  const bladeRamp = d.r.metal === "silver" ? RAMP.silver : RAMP.iron;
-  const glow = d.r.shard !== "none" ? SHARD[d.r.shard] : null;
-  const bm = material(bladeRamp, RAMP.silver, bladeTex(d), 1, glow);
-  const blade = new THREE.Mesh(bladeGeo(d), bm); blade.position.y = d.gh / 2; blade.userData.part = "blade"; group.add(blade);
+  const glow = d.r.shard !== "none" && !d.isTraining ? SHARD[d.r.shard] : null;
+  const bm = material(bladeRamp(d.r.metal), RAMP.silver, bladeTex(d), 1, glow);
+  const bladeGroup = new THREE.Group(); bladeGroup.position.y = d.gh / 2; bladeGroup.userData.part = "blade"; group.add(bladeGroup);
+  bladeGroup.add(new THREE.Mesh(ribbon(d.samples, d.squareEnd), bm));
+  // prongs, branches, hooks and parrying lugs
+  for (const [s, side, len, ang, wf] of d.prongs) {
+    const smp = d.allSamples, k = clamp(Math.round(s * (smp.length - 1)), 0, smp.length - 1), p = smp[k];
+    const off = Math.abs(side) < 1 ? side * (p.wl + p.wr) / 2 : (side > 0 ? p.wr * 0.8 : -p.wl * 0.8);
+    const x0 = p.x + p.nx * off, y0 = p.y + p.ny * off;
+    const base = Math.atan2(-p.ny, p.nx);          // the blade's own heading at this point, from its normal
+    const a = base + (side >= 0 ? 1 : -1) * ang * Math.PI / 180;
+    bladeGroup.add(new THREE.Mesh(ribbon(prongSamples(x0, y0, a, len * d.L, wf * d.w0, p.th * 0.8), false), bm));
+  }
+  // teeth of obsidian or shark tooth set into a wooden blade
+  if (d.g.teeth) {
+    const tm = material(RAMP[d.g.teeth], null, makeTex(1, 1, () => ({})), 5, null);
+    const smp = d.allSamples;
+    for (let i = 2; i < smp.length - 2; i += 1) for (const side of [-1, 1]) {
+      const p = smp[i]; if (p.s > 0.93) continue;
+      const off = side > 0 ? p.wr : -p.wl, x0 = p.x + p.nx * off, y0 = p.y + p.ny * off;
+      const base = Math.atan2(-p.ny, p.nx), a = base + side * (Math.PI / 2 - 0.3);
+      bladeGroup.add(new THREE.Mesh(ribbon(prongSamples(x0, y0, a, 0.022, 0.009, p.th * 0.5), false), tm));
+    }
+  }
   const fm = material(RAMP[d.fit], null, fitTex(d), 2, null);
   const guard = new THREE.Group(); buildGuard(d, guard, fm); group.add(guard);
-  const accent = d.make.accentDye || RAMP[d.make.accent || d.fit];
-  const gm = material(d.make.grip, accent, gripTex(d), 3, null);
+  const gripRamp = d.g.wrap === "bone" ? RAMP.bone : d.g.wrap === "wood" ? RAMP.wood : d.make.grip;
+  const gm = material(gripRamp, d.make.accent, gripTex(d), 3, null);
   const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0128, 0.0142, d.gripLen, 6, 1).toNonIndexed(), gm);
   grip.position.y = -d.gripLen / 2; group.add(grip);
   let gemMat = null;
   if (glow) gemMat = material([glow.c, glow.c, glow.g, glow.g], null, makeTex(1, 1, () => ({})), 4, null);
-  const bottom = buildPommel(d, group, fm, gemMat);
-  d.bottom = bottom; d.top = d.gh / 2 + d.L;
+  buildPommel(d, group, fm, gemMat);
   return group;
 }
 
-// ---------------------------------------------------------------- weight, from the volume of each part
+// ---------------------------------------------------------------- weight and kind
 function weigh(d) {
-  let vol = 0;
-  for (let i = 0; i < d.samples; i++) { const t = i / d.samples, [xl, xr] = d.edges(t); vol += (xr - xl) * d.th * (1 - 0.55 * t) * (d.L / d.samples); }
-  const bladeKg = vol * DENSITY[d.r.metal === "silver" ? "silver" : "iron"] * (d.r.metal === "silvered" ? 1.03 : 1);
-  const fitKg = (d.guardW * d.gh * d.gd * 0.8 + 0.000014) * DENSITY[d.fit];
-  const gripKg = d.gripLen * 0.55;
-  return (bladeKg + fitKg + gripKg) * d.q.light;
+  let vol = 0; const ds = d.L / (d.allSamples.length - 1);
+  for (const p of d.allSamples) vol += Math.max(0, p.wl + p.wr) * (p.th / VIS_THICK) * ds;
+  const metal = d.r.metal;
+  let kg = vol * (DENSITY[metal] || 7870) + d.gripLen * 0.5 + (d.gw * d.gh * d.gd * 0.8 + 0.00001) * (DENSITY[d.fit] || 7870);
+  if (d.g.teeth) kg += d.L * 0.05;
+  if (d.g.guard === "basket" || d.g.guard === "bowl" || d.g.guard === "gauntlet") kg += 0.35;
+  return kg * d.q.light;
 }
+function kindOf(d) {
+  if (d.L < 0.45) return ["Dagger", "harm 6, 2 strikes a second"];
+  if (d.gripLen > 0.2) return ["Great sword", "harm 20, 0.7 strikes a second"];
+  if (d.g.edge === "single" && Math.abs(d.g.th) > 0.15) return ["Sabre", "harm 9, 1.6 strikes a second"];
+  return ["Sword", "harm 10, 1.4 strikes a second"];
+}
+const HARM = {
+  iron: "Kills other players. Against monsters, a quarter of its strength.",
+  silver: "Kills monsters. Against other players, a quarter of its strength.",
+  silvered: "Harms players and monsters alike at 70%. Dear, and only a skilled smith can make one.",
+  bronze: "As iron, at 85% of its strength: kills players, a quarter against monsters. Never rusts.",
+  wood: "A training blade: only bruises. Sparring trains fighting skill at half the speed of real fighting.",
+  blunt: "A training blade: only bruises. Sparring trains fighting skill at half the speed of real fighting.",
+  glass: "Obsidian or teeth: harms players and monsters alike at half strength, and dulls after each fight.",
+};
+const LEARN = { all: "Known to every smith", people: "Taught by smiths of its people", tomb: "Learned only from a pattern found in the tombs" };
 
 // ---------------------------------------------------------------- drawing: low resolution, outlined, enlarged without smoothing
-const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: false });
+const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
 renderer.setPixelRatio(1);
 renderer.outputEncoding = THREE.LinearEncoding;
 const OUTLINE = [14, 13, 16];
@@ -468,14 +577,11 @@ function renderLow(scene, cam, w, h, rt) {
   const buf = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, buf); renderer.setRenderTarget(null);
   const img = new ImageData(w, h), o = img.data;
   for (let y = 0; y < h; y++) { const sy = h - 1 - y; for (let x = 0; x < w; x++) { const s = (sy * w + x) * 4, t = (y * w + x) * 4; o[t] = buf[s]; o[t + 1] = buf[s + 1]; o[t + 2] = buf[s + 2]; o[t + 3] = buf[s + 3]; } }
-  // part numbers ride in the alpha: outline round the whole shape, and where one part meets another
   const part = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) part[i] = o[i * 4 + 3];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x, p = part[i];
     const nb = [x > 0 ? part[i - 1] : 0, x < w - 1 ? part[i + 1] : 0, y > 0 ? part[i - w] : 0, y < h - 1 ? part[i + w] : 0];
-    let edge = false;
-    if (p === 0) edge = nb.some(v => v > 0);
-    else edge = nb.some(v => v > 0 && v > p && v !== 4 && p !== 4) && (p === 1);
+    let edge = p === 0 ? nb.some(v => v > 0) : (p === 1 && nb.some(v => v > 1 && v < 4));
     if (edge) { o[i * 4] = OUTLINE[0]; o[i * 4 + 1] = OUTLINE[1]; o[i * 4 + 2] = OUTLINE[2]; }
     o[i * 4 + 3] = (p > 0 || edge) ? 255 : 0;
   }
@@ -483,53 +589,45 @@ function renderLow(scene, cam, w, h, rt) {
 }
 
 // ---------------------------------------------------------------- the bench view
-const view = document.getElementById("view");
-const vctx = view.getContext("2d");
+const view = document.getElementById("view"), vctx = view.getContext("2d");
 const low = document.createElement("canvas"), lctx = low.getContext("2d");
-let lowW = 0, lowH = 0, rt = null, cam = null, scene = new THREE.Scene(), current = null, yaw = 0.3, sway = 0, dragging = false, lastX = 0, spin = true;
+const tmp = document.createElement("canvas");
+let lowW = 0, lowH = 0, rt = null, cam = null, scene = new THREE.Scene(), current = null, yaw = 0.3, sway = 0, dragging = false, lastX = 0;
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function sizeView() {
-  const cssW = view.clientWidth, cssH = view.clientHeight;
-  lowW = Math.max(40, Math.floor(cssW / 2)); lowH = Math.max(60, Math.floor(cssH / 2));
-  view.width = lowW * 2; view.height = lowH * 2; low.width = lowW; low.height = lowH;
+  lowW = Math.max(40, Math.floor(view.clientWidth / 2)); lowH = Math.max(60, Math.floor(view.clientHeight / 2));
+  view.width = lowW * 2; view.height = lowH * 2; low.width = lowW; low.height = lowH; tmp.width = lowW; tmp.height = lowH;
   if (rt) rt.dispose();
-  rt = new THREE.WebGLRenderTarget(lowW, lowH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, depthBuffer: true });
+  rt = new THREE.WebGLRenderTarget(lowW, lowH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat });
   fitCamera();
 }
 function fitCamera() {
-  if (!current) return;
-  const d = current.d, total = d.top - d.bottom, mid = (d.top + d.bottom) / 2;
-  const halfH = total * 0.56, halfW = halfH * lowW / lowH;
+  if (!current || !lowW) return;
+  const g = current.group; const saved = g.rotation.clone(); g.rotation.set(0, 0, 0); g.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(g); g.rotation.copy(saved);
+  const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  const halfH = Math.max(sz.y * 0.56, sz.x * 0.56 * lowH / lowW, 0.15), halfW = halfH * lowW / lowH;
   cam = new THREE.OrthographicCamera(-halfW, halfW, halfH, -halfH, -10, 10);
-  cam.position.set(0, mid, 2); cam.lookAt(0, mid, 0);
-  current.pxPerM = lowH / (2 * halfH);
+  cam.position.set(c.x, c.y, 2); cam.lookAt(c.x, c.y, 0);
+  current.pxPerM = lowH / (2 * halfH); current.box = box; current.center = c;
 }
 function drawRuler() {
-  const d = current.d, ppm = current.pxPerM;
-  const yTop = Math.round(lowH / 2 - (d.top - (d.top + d.bottom) / 2) * ppm);
-  const yBot = Math.round(lowH / 2 + ((d.top + d.bottom) / 2 - d.bottom) * ppm);
-  const x = 8;
+  const ppm = current.pxPerM, b = current.box, c = current.center;
+  const yTop = Math.round(lowH / 2 - (b.max.y - c.y) * ppm), yBot = Math.round(lowH / 2 + (c.y - b.min.y) * ppm), x = 8;
   lctx.fillStyle = "#3D3946"; lctx.fillRect(x, yTop, 1, yBot - yTop);
-  for (let cm = 0; ; cm += 10) {
-    const y = Math.round(yBot - cm / 100 * ppm); if (y < yTop - 1) break;
-    const big = cm % 50 === 0; lctx.fillStyle = big ? "#8C8578" : "#3D3946"; lctx.fillRect(x - (big ? 3 : 1), y, big ? 7 : 3, 1);
-  }
+  for (let cm = 0; ; cm += 10) { const yy = Math.round(yBot - cm / 100 * ppm); if (yy < yTop - 1) break; const big = cm % 50 === 0; lctx.fillStyle = big ? "#8C8578" : "#3D3946"; lctx.fillRect(x - (big ? 3 : 1), yy, big ? 7 : 3, 1); }
 }
 function frame(ts) {
   clock.t = ts / 1000;
-  mats.forEach(m => m.uniforms.uTime.value = clock.t);
+  for (const m of mats) m.uniforms.uTime.value = clock.t;
   if (current && cam) {
-    if (spin && !dragging && !reduce) sway += 0.01;
-    const shown = yaw + Math.sin(sway) * 0.85;                              // sway to and fro, mostly facing the viewer
-    current.group.rotation.set(0.1, Math.round(shown / 0.035) * 0.035, 0);  // turn in small fixed steps, so edges never shimmer
+    if (!dragging && !reduce) sway += 0.01;
+    const shown = yaw + Math.sin(sway) * 0.85;
+    current.group.rotation.set(0.08, Math.round(shown / 0.035) * 0.035, 0);
     const img = renderLow(scene, cam, lowW, lowH, rt);
-    lctx.clearRect(0, 0, lowW, lowH);
-    const tmp = renderLow.tmp || (renderLow.tmp = document.createElement("canvas"));
-    tmp.width = lowW; tmp.height = lowH; tmp.getContext("2d").putImageData(img, 0, 0);
-    drawRuler();
-    lctx.drawImage(tmp, 0, 0);
-    vctx.imageSmoothingEnabled = false;
-    vctx.fillStyle = "#17151A"; vctx.fillRect(0, 0, view.width, view.height);
+    tmp.getContext("2d").putImageData(img, 0, 0);
+    lctx.clearRect(0, 0, lowW, lowH); drawRuler(); lctx.drawImage(tmp, 0, 0);
+    vctx.imageSmoothingEnabled = false; vctx.fillStyle = "#17151A"; vctx.fillRect(0, 0, view.width, view.height);
     vctx.drawImage(low, 0, 0, view.width, view.height);
   }
   requestAnimationFrame(frame);
@@ -538,97 +636,94 @@ view.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; 
 view.addEventListener("pointermove", e => { if (dragging) { yaw += (e.clientX - lastX) * 0.012; lastX = e.clientX; } });
 view.addEventListener("pointerup", () => { dragging = false; });
 view.addEventListener("pointercancel", () => { dragging = false; });
-window.addEventListener("resize", () => { sizeView(); });
+window.addEventListener("resize", sizeView);
 
 // ---------------------------------------------------------------- icons: the same blade, drawn 32 pixels square
 const iconRT = new THREE.WebGLRenderTarget(32, 32, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat });
 function drawIcon(recipe, canvas) {
+  const keep = mats; mats = [];
   const d = design(recipe), g = forge(d);
-  const s = new THREE.Scene(); const holder = new THREE.Group(); holder.add(g); s.add(holder);
-  // icons widen the blade (and, less, the rest), as inventory icons do, so a long blade still reads at 32 pixels
-  const k = recipe.kind === "great" ? 2.4 : recipe.kind === "sword" ? 1.9 : 1.3, k2 = 1 + (k - 1) * 0.45;
+  const s = new THREE.Scene(), holder = new THREE.Group(); holder.add(g); s.add(holder);
+  const span = d.L + d.gripLen, curved = Math.abs(d.g.th) > 1 || d.g.flex;
+  const k = curved ? 1.15 : clamp(span / 0.42, 1.2, 2.8), k2 = 1 + (k - 1) * 0.45;
   g.children.forEach(c => { const f = c.userData.part === "blade" ? k : k2; c.scale.set(f, 1, f); });
-  g.rotation.set(0.0, 0.55, 0); holder.rotation.z = -Math.PI / 4;
-  holder.updateMatrixWorld(true);
+  g.rotation.set(0, 0.55, 0); holder.rotation.z = -Math.PI / 4; holder.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
   const half = Math.max(sz.x, sz.y) / 2 * 1.06;
   const ic = new THREE.OrthographicCamera(-half, half, half, -half, -10, 10); ic.position.set(c.x, c.y, 2); ic.lookAt(c.x, c.y, 0);
-  mats.forEach(m => m.uniforms.uTime.value = 0.4);
-  const img = renderLow(s, ic, 32, 32, iconRT);
-  canvas.getContext("2d").putImageData(img, 0, 0);
-  // free what the icon used
-  s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { const k = mats.indexOf(o.material); if (k >= 0) mats.splice(k, 1); o.material.dispose(); } });
+  for (const m of mats) m.uniforms.uTime.value = 0.4;
+  canvas.getContext("2d").putImageData(renderLow(s, ic, 32, 32, iconRT), 0, 0);
+  s.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  for (const m of mats) { if (m.uniforms.map.value) m.uniforms.map.value.dispose(); m.dispose(); }
+  mats = keep;
   return d;
 }
 
-// ---------------------------------------------------------------- the recipe, the record and the rack
+// ---------------------------------------------------------------- the recipe, the record and the armoury
 const $ = id => document.getElementById(id);
-const makeSel = $("make");
-Object.entries(MAKES).forEach(([k, m]) => { const o = document.createElement("option"); o.value = k; o.textContent = m.label; if (k === "rimeborn") o.selected = true; makeSel.appendChild(o); });
-function recipe() { return { kind: $("kind").value, make: $("make").value, metal: $("metal").value, quality: $("quality").value, shard: $("shard").value, seed: Math.max(1, Math.min(99999, parseInt($("seed").value, 10) || 1)) }; }
-function setRecipe(r) { ["kind", "make", "metal", "quality", "shard", "seed"].forEach(k => $(k).value = r[k]); }
-const METAL_TEXT = {
-  iron: ["Iron", "Kills other players. Against monsters, a quarter of its strength."],
-  silver: ["Silver", "Kills monsters. Against other players, a quarter of its strength."],
-  silvered: ["Silvered iron", "Harms players and monsters alike at 70%. Dear, and only a skilled smith can make one."],
-};
-const FIT_TEXT = { iron: "iron", bronze: "bronze", gold: "gold", silver: "silver", blackiron: "blackened iron" };
-const GUARD_TEXT = { straight: "a straight cross-guard", recurved: "a recurved guard", winged: "a winged guard", crescent: "a crescent guard", spiked: "a spiked guard", disc: "a round shell guard" };
-const POMMEL_TEXT = { sphere: "a round pommel", disc: "a disc pommel", wheel: "a wheel pommel", ring: "a ring pommel", spike: "a spiked pommel", lobed: "a three-lobed pommel" };
-const SHAPE_TEXT = { straight: "straight", leaf: "leaf-shaped", flame: "flame-edged", broad: "broad", slender: "slender", hooked: "hooked", cutlass: "curved" };
+const FAM = DATA.families;
+FAM.forEach(f => { const og = document.createElement("optgroup"); og.label = f.title; SWORDS.filter(s => s.fam === f.id).forEach(s => { const o = document.createElement("option"); o.value = s.id; o.textContent = s.name; og.appendChild(o); }); $("pattern").appendChild(og); });
+Object.entries(MAKES).forEach(([k, m]) => { const o = document.createElement("option"); o.value = k; o.textContent = m.label; $("make").appendChild(o); });
+function defaultMetal(P) { return P.gen.mat === "bronze" ? "bronze" : P.gen.mat === "wood" ? "wood" : P.gen.mat === "blunt" ? "blunt" : "iron"; }
+function lockMetal(P) {
+  const fixed = P.gen.mat === "wood" || P.gen.mat === "blunt";
+  $("metal").disabled = fixed; $("shard").disabled = fixed;
+  for (const o of $("metal").options) o.disabled = !fixed && (o.value === "wood" || o.value === "blunt");
+}
+function recipe() { return { pattern: $("pattern").value, make: $("make").value, metal: $("metal").value, quality: $("quality").value, shard: $("shard").disabled ? "none" : $("shard").value, seed: clamp(parseInt($("seed").value, 10) || 1, 1, 99999) }; }
+function setRecipe(r) { ["pattern", "make", "metal", "quality", "shard", "seed"].forEach(k => $(k).value = r[k]); lockMetal(BYID[r.pattern]); }
 function show(r) {
   scene.remove(...scene.children);
-  mats.length = 0;
+  for (const m of mats) m.dispose(); mats = [];
   const d = design(r), group = forge(d);
   scene.add(group); current = { d, group }; fitCamera();
-  const kg = weigh(d), total = (d.top - d.bottom) * 100;
-  const kindWord = d.kind.label, metal = METAL_TEXT[r.metal];
-  $("name").textContent = d.given ? d.given : `${metal[0]} ${kindWord}`;
-  $("sub").textContent = d.given ? `A masterwork ${metal[0].toLowerCase()} ${kindWord} of ${d.make.label} make` : `${d.q.label}, of ${d.make.label} make`;
+  const P = d.P, kg = weigh(d), size = current.box.getSize(new THREE.Vector3());
+  const [kind, kindNums] = kindOf(d);
+  const material_ = P.gen.teeth ? "glass" : r.metal;
+  const metalName = { iron: "Iron", silver: "Silver", silvered: "Silvered iron", bronze: "Bronze", wood: "Wooden", blunt: "Blunt steel" }[r.metal];
+  $("name").textContent = d.given || P.name;
+  $("sub").textContent = (d.given ? "A masterwork " + P.name.toLowerCase() : d.q.label) + " · " + metalName + " · " + d.make.label + " make";
   const facts = [
-    ["Blade", `${SHAPE_TEXT[d.shape]}, ${Math.round(d.L * 100)} cm${d.hasFuller ? ", with a fuller" : ""}`],
-    ["Fittings", `${GUARD_TEXT[d.guard]} and ${POMMEL_TEXT[d.pommel]}, in ${FIT_TEXT[d.fit]}`],
-    ["Length", `${Math.round(total)} cm in all`],
-    ["Weight", `${kg.toFixed(2)} kg`],
-    ["Reach, speed", `${d.kind.reach}, ${d.kind.speed.toLowerCase()}; ${d.kind.strength.toLowerCase()}`],
-    ["Use", d.kind.place],
-    ["Harms", `<span class="harm">${metal[1]}</span>`],
-    ["Smith", r.quality === "master" ? "Masterwork: sharper, lighter and slower to wear than an apprentice's blade. Runes are cut down the blade." : r.quality === "crude" ? "Apprentice's work: nicked edges" + (r.metal === "silver" ? " and tarnish." : ", rust patches.") : d.q.label + "."],
-    ["Shard", r.shard === "none" ? "None. Anyone may wield it, the stripped included." : `A ${SHARD[r.shard].name} shard in the pommel; its runes glow. A magical weapon: the stripped cannot wield it.`],
+    ["From (Earth)", P.origin],
+    ["Pattern", P.size + ". " + P.desc],
+    ["Variations", P.variations.join(" · ")],
+    ["Fights as", kind + " (" + kindNums + ")"],
+    ["Traits", P.traits.map(t => "<b>" + TRAITS[t].name + "</b>: " + TRAITS[t].text).join("<br>")],
+    ["Harms", '<span class="harm">' + HARM[material_] + "</span>"],
+    ["This blade", Math.round(d.L * 100) + " cm of blade, " + Math.round(Math.max(size.y, size.x) * 100) + " cm in all, " + kg.toFixed(2) + " kg"],
+    ["In the realm", P.land + ". " + LEARN[P.learn] + "."],
+    ["Shard", d.isTraining ? "Training blades take no shard." : r.shard === "none" ? "None. Anyone may wield it, the stripped included." : "A " + SHARD[r.shard].name + " shard in the pommel; its runes glow. A magical weapon: the stripped cannot wield it."],
   ];
   $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-  // the maker's mark, large
-  const mk = $("maker").getContext("2d"); mk.clearRect(0, 0, 7, 7);
-  mk.fillStyle = "#DBA83D"; d.mark.forEach((row, y) => row.forEach((v, x) => { if (v) mk.fillRect(x + 1, y + 1, 1, 1); }));
+  const mk = $("maker").getContext("2d"); mk.clearRect(0, 0, 7, 7); mk.fillStyle = "#DBA83D";
+  d.mark.forEach((row, y) => row.forEach((v, x) => { if (v) mk.fillRect(x + 1, y + 1, 1, 1); }));
   drawIcon(r, $("icon"));
-  document.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", t.dataset.key === JSON.stringify(r) ? "true" : "false"));
+  document.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", t.dataset.id === r.pattern ? "true" : "false"));
 }
-["kind", "make", "metal", "quality", "shard", "seed"].forEach(id => $(id).addEventListener("change", () => show(recipe())));
+["make", "metal", "quality", "shard", "seed"].forEach(id => $(id).addEventListener("change", () => show(recipe())));
+$("pattern").addEventListener("change", () => { const P = BYID[$("pattern").value]; $("make").value = P.make; $("metal").value = defaultMetal(P); lockMetal(P); show(recipe()); });
 $("reroll").addEventListener("click", () => { $("seed").value = 1 + Math.floor(Math.random() * 99999); show(recipe()); });
-
-function buildRack() {
-  const rack = $("rack"), g = mulberry32(40);
-  const kinds = ["sword", "sword", "dagger", "great"], metals = ["iron", "iron", "silver", "silvered"], qs = ["crude", "common", "fine", "fine", "master"];
-  const shards = Object.keys(SHARD);
-  Object.keys(MAKES).forEach(make => {
-    for (let i = 0; i < 4; i++) {
-      const r = { kind: kinds[i], make, metal: pick(g, metals), quality: pick(g, qs), shard: g() < 0.3 ? pick(g, shards) : "none", seed: 1 + Math.floor(g() * 9999) };
-      const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.dataset.key = JSON.stringify(r);
-      const c = document.createElement("canvas"); c.width = 32; c.height = 32;
-      const d = drawIcon(r, c);
-      const label = document.createElement("span");
-      label.textContent = d.given ? d.given : `${METAL_TEXT[r.metal][0]} ${d.kind.label}`;
-      const sub = document.createElement("span"); sub.textContent = MAKES[make].label; sub.style.color = "var(--quiet)";
-      b.append(c, label, sub);
-      b.setAttribute("aria-label", `${label.textContent}, ${MAKES[make].label} make`);
+function buildArmoury() {
+  const root = $("armoury");
+  FAM.forEach(f => {
+    const items = SWORDS.filter(s => s.fam === f.id); if (!items.length) return;
+    const h = document.createElement("h3"); h.textContent = f.title; root.appendChild(h);
+    const grid = document.createElement("div"); grid.className = "rackgrid"; root.appendChild(grid);
+    items.forEach(P => {
+      const r = { pattern: P.id, make: P.make, metal: defaultMetal(P), quality: "fine", shard: "none", seed: 40 };
+      const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.dataset.id = P.id;
+      const c = document.createElement("canvas"); c.width = 32; c.height = 32; drawIcon(r, c);
+      const label = document.createElement("span"); label.textContent = P.name;
+      b.append(c, label); b.setAttribute("aria-label", P.name);
       b.addEventListener("click", () => { setRecipe(r); show(r); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
-      rack.appendChild(b);
-    }
+      grid.appendChild(b);
+    });
   });
 }
-
-buildRack();
-show({ kind: "sword", make: "rimeborn", metal: "iron", quality: "fine", shard: "none", seed: 40 });
+const first = { pattern: "viking", make: "rimeborn", metal: "iron", quality: "fine", shard: "none", seed: 40 };
+setRecipe(first);
+buildArmoury();
 sizeView();
+show(first);
 requestAnimationFrame(frame);
 </script>

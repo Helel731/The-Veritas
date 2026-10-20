@@ -1,0 +1,5368 @@
+{
+ "families": [
+  {
+   "id": "ancient",
+   "title": "Ancient and Bronze Age swords"
+  },
+  {
+   "id": "early",
+   "title": "Early medieval and Viking-age swords"
+  },
+  {
+   "id": "knightly",
+   "title": "Knightly and late medieval swords"
+  },
+  {
+   "id": "renaissance",
+   "title": "Renaissance and early modern swords"
+  },
+  {
+   "id": "sabres",
+   "title": "Sabres of Europe and the steppe"
+  },
+  {
+   "id": "mideast",
+   "title": "Swords of the Middle East and North Africa"
+  },
+  {
+   "id": "africa",
+   "title": "Swords of Africa south of the Sahara"
+  },
+  {
+   "id": "southasia",
+   "title": "Swords of South Asia"
+  },
+  {
+   "id": "china",
+   "title": "Swords of China"
+  },
+  {
+   "id": "japan",
+   "title": "Swords of Japan"
+  },
+  {
+   "id": "korea",
+   "title": "Swords of Korea"
+  },
+  {
+   "id": "sea",
+   "title": "Swords of Southeast Asia and the Pacific"
+  },
+  {
+   "id": "americas",
+   "title": "Swords of the Americas"
+  },
+  {
+   "id": "training",
+   "title": "Training and sport swords"
+  }
+ ],
+ "traits": {
+  "cut": {
+   "name": "Cut",
+   "text": "Long slicing strokes; wounds on lightly armoured foes bleed for 5 seconds after."
+  },
+  "thrust": {
+   "name": "Thrust",
+   "text": "The point finds gaps: thrusts ignore a third of mail and plate."
+  },
+  "hew": {
+   "name": "Hew",
+   "text": "Weight forward in the blade: blows do a quarter more harm to shields, doors and wooden walls."
+  },
+  "draw": {
+   "name": "Draw",
+   "text": "The first stroke straight from the scabbard comes half again as fast."
+  },
+  "mounted": {
+   "name": "Mounted",
+   "text": "Made for the saddle: strikes from a moving mount do half again as much harm."
+  },
+  "hook": {
+   "name": "Hook",
+   "text": "The curve catches a shield's rim or an enemy blade and pulls it aside, opening a guard for 1 second."
+  },
+  "bind": {
+   "name": "Bind",
+   "text": "Hooks or a long cross-guard catch a blade in a bind: a successful parry can disarm."
+  },
+  "guarded": {
+   "name": "Guarded hand",
+   "text": "The hilt cages the hand: the wielder cannot be disarmed, and hand wounds are halved."
+  },
+  "wave": {
+   "name": "Wave",
+   "text": "A wavy edge: its wounds bleed twice as long and close slower under healing."
+  },
+  "flex": {
+   "name": "Flex",
+   "text": "A whip of steel: a sweep strikes everyone around the wielder, but an unskilled wielder cuts themselves on a miss."
+  },
+  "pair": {
+   "name": "Pair",
+   "text": "Fought two at once: the second blade parries while the first strikes."
+  },
+  "hidden": {
+   "name": "Hidden",
+   "text": "Carried unseen: passes a town's weapon ban unless the bearer is searched."
+  },
+  "pikebreaker": {
+   "name": "Pike-breaker",
+   "text": "Long enough to hew through spear shafts: double harm against spears and halberds."
+  },
+  "tool": {
+   "name": "Tool",
+   "text": "Doubles as a tool: clears vines and brush, and cuts wood, at a woodcutter's speed."
+  },
+  "fist": {
+   "name": "Fist",
+   "text": "Worn on the arm: it cannot be dropped or disarmed, and thrusts land with the whole arm's weight."
+  },
+  "glass": {
+   "name": "Glass edge",
+   "text": "Edged with obsidian or teeth: harms players and monsters alike at half strength, and loses its edge after each fight until re-knapped."
+  },
+  "ceremony": {
+   "name": "Ceremony",
+   "text": "A sword of office, not of battle: only a town's or kingdom's ruler, or its judge, may bear one; it marks their authority in the Chronicle."
+  },
+  "training": {
+   "name": "Training",
+   "text": "Leaves no lasting wound: blows tire and bruise but never kill. Sparring with it trains a fighting skill at half the speed of real fighting, and safely."
+  },
+  "shield": {
+   "name": "Shield partner",
+   "text": "Balanced for fighting behind a shield: striking from behind a raised shield is no slower."
+  },
+  "reach": {
+   "name": "Reach",
+   "text": "Longer than its kind: strikes from a step further away."
+  }
+ },
+ "swords": [
+  {
+   "id": "khopesh",
+   "name": "Khopesh",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Egypt and Canaan, about 2500 to 1300 BC",
+   "size": "About 50 to 60 cm, a third of it a straight shaft",
+   "desc": "A bronze blade that runs straight from the hilt, then bends into a sickle with the edge on the outside of the curve. Hilt and blade are often one casting.",
+   "variations": [
+    "Early long-shafted Canaanite khopesh",
+    "Later short-shafted Egyptian khopesh",
+    "Ceremonial gilded khopesh of the pharaohs"
+   ],
+   "traits": [
+    "hook",
+    "hew"
+   ],
+   "make": "duskbound",
+   "land": "Carried by the Duskbound; found in the dark biome's tombs",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.36,
+     0.42
+    ],
+    "w": 0.022,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "sickle",
+    "tip": "round",
+    "taper": 0.92,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 1.6,
+    "cs": 0.42,
+    "p": 1.2,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "mat": "bronze",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "harpe",
+   "name": "Harpe",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Ancient Greece and Thrace",
+   "size": "About 45 to 60 cm",
+   "desc": "A straight blade with a hooked spur standing back from its edge near the tip, like a sickle grafted onto a sword.",
+   "variations": [
+    "Straight-bladed harpe with a single back-hook",
+    "Sickle-bladed harpe"
+   ],
+   "traits": [
+    "hook",
+    "cut"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's reaping blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.55
+    ],
+    "w": 0.02,
+    "grip": [
+     0.11,
+     0.13
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "langet",
+    "gw": 0.04,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [
+     [
+      0.72,
+      -1,
+      0.22,
+      150,
+      0.7
+     ]
+    ],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "naue2",
+   "name": "Leaf sword (Naue II)",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Bronze Age Europe, about 1300 to 800 BC",
+   "size": "About 55 to 75 cm",
+   "desc": "A leaf-shaped bronze blade swelling past its middle, its flat tang flanged so that bone or wood plates could be riveted on as a grip, ending in a fishtail pommel.",
+   "variations": [
+    "Flange-hilted sword (Griffzungenschwert)",
+    "Antenna-hilted sword",
+    "Solid-hilted sword cast in one piece"
+   ],
+   "traits": [
+    "cut",
+    "shield"
+   ],
+   "make": "rootkin",
+   "land": "Forged by the Rootkin in the old way, in bronze",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.55,
+     0.72
+    ],
+    "w": 0.022,
+    "grip": [
+     0.09,
+     0.11
+    ],
+    "prof": "leaf",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "block",
+    "gw": 0.035,
+    "pommel": "fish",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "mat": "bronze",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "xiphos",
+   "name": "Xiphos",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Ancient Greece, about 800 to 300 BC",
+   "size": "About 45 to 60 cm",
+   "desc": "A double-edged leaf-shaped blade with a short cross-guard; the sidearm of the hoplite behind his spear and shield.",
+   "variations": [
+    "Short Spartan xiphos",
+    "Longer hoplite xiphos",
+    "Iron and bronze versions"
+   ],
+   "traits": [
+    "thrust",
+    "cut",
+    "shield"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn's sidearm",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.6
+    ],
+    "w": 0.021,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "leaf",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.05,
+    "pommel": "disc",
+    "fuller": 0.3,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "kopis",
+   "name": "Kopis and makhaira",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Ancient Greece and its neighbours",
+   "size": "About 50 to 65 cm",
+   "desc": "A single-edged blade that curves forward and widens towards its tip, putting its weight into a downward chop; the grip often ends in a hook to keep the hand.",
+   "variations": [
+    "Kopis, the heavy forward-curved chopper",
+    "Makhaira, the lighter, straighter cutter",
+    "Thracian and Egyptian forms"
+   ],
+   "traits": [
+    "hew",
+    "cut"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's chopper",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.5,
+     0.65
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "cleaver",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": -0.45,
+    "cs": 0.25,
+    "p": 1.6,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "falcata",
+   "name": "Falcata",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Iberia, 5th to 1st centuries BC",
+   "size": "About 45 to 55 cm",
+   "desc": "A forward-curved single-edged blade, widening at the tip and growing double-edged near the point, with a hilt hooked over the knuckles and carved as a bird's or horse's head.",
+   "variations": [
+    "Horse-head hilt",
+    "Bird-head hilt",
+    "Inlaid falcatas with silver patterns"
+   ],
+   "traits": [
+    "hew",
+    "cut"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's war-chopper",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.55
+    ],
+    "w": 0.024,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "cleaver",
+    "tip": "point",
+    "taper": 0.82,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.03,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": -0.5,
+    "cs": 0.2,
+    "p": 1.5,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "gladius",
+   "name": "Gladius",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Rome, 3rd century BC to 3rd century AD",
+   "size": "About 45 to 68 cm",
+   "desc": "A short double-edged legionary sword with a long point, a rounded wooden guard and a ball pommel, made for stabbing from behind a large shield.",
+   "variations": [
+    "Gladius Hispaniensis: longer, with a waisted, leaf-like blade",
+    "Mainz pattern: tapering, with a long point",
+    "Fulham pattern: straighter, with a shorter point",
+    "Pompeii pattern: parallel edges, short point"
+   ],
+   "traits": [
+    "thrust",
+    "shield"
+   ],
+   "make": "unkindled",
+   "land": "Every army's short sword",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.66
+    ],
+    "w": 0.025,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "wasp",
+    "tip": "point",
+    "taper": 0.8,
+    "edge": "double",
+    "guard": "block",
+    "gw": 0.045,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "spatha",
+   "name": "Spatha",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Rome and the Germanic peoples, 1st to 7th centuries",
+   "size": "About 75 to 100 cm",
+   "desc": "A long straight double-edged sword, first for Roman cavalry, then the sword of the Germanic peoples, ancestor of the Viking sword.",
+   "variations": [
+    "Roman cavalry spatha",
+    "Late Roman infantry spatha",
+    "Germanic ring-sword with a ring on the pommel"
+   ],
+   "traits": [
+    "cut",
+    "mounted",
+    "reach"
+   ],
+   "make": "rimeborn",
+   "land": "The Rimeborn's horseman's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.95
+    ],
+    "w": 0.024,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "block",
+    "gw": 0.05,
+    "pommel": "ball",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "sica",
+   "name": "Sica",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Thrace, Dacia and Illyria",
+   "size": "About 40 to 45 cm",
+   "desc": "A short curved blade with its edge on the inside of the curve, made to reach round a shield; Rome feared it as the assassin's blade.",
+   "variations": [
+    "Dagger-length sica",
+    "Longer gladiators' sica"
+   ],
+   "traits": [
+    "hook",
+    "hidden"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's assassin's blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.36,
+     0.45
+    ],
+    "w": 0.016,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.03,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": -0.7,
+    "cs": 0.3,
+    "p": 1.5,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "falx",
+   "name": "Falx",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Dacia, 1st and 2nd centuries",
+   "size": "About 80 cm of blade on a long grip",
+   "desc": "A two-handed sickle-sword with its edge on the inside of the curve, able to reach over a shield and split helmets; Roman soldiers added armour to their arms because of it.",
+   "variations": [
+    "One-handed sica-like falx",
+    "Two-handed war falx"
+   ],
+   "traits": [
+    "hook",
+    "hew",
+    "pikebreaker"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's war-scythe",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.85
+    ],
+    "w": 0.022,
+    "grip": [
+     0.35,
+     0.45
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": -1.0,
+    "cs": 0.3,
+    "p": 1.4,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "rhomphaia",
+   "name": "Rhomphaia",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Thrace, 4th to 1st centuries BC",
+   "size": "Blade 60 to 80 cm on a grip almost as long",
+   "desc": "A long, straight or gently curved single-edged blade on a long two-handed handle, a polearm and a sword at once.",
+   "variations": [
+    "Straight rhomphaia",
+    "Slightly curved rhomphaia"
+   ],
+   "traits": [
+    "hew",
+    "reach",
+    "pikebreaker"
+   ],
+   "make": "duskbound",
+   "land": "Carried by Duskbound wardens",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.8
+    ],
+    "w": 0.02,
+    "grip": [
+     0.45,
+     0.55
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "spike",
+    "fuller": 0.0,
+    "th": -0.15,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "akinakes",
+   "name": "Akinakes",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Scythia and Persia, 1st millennium BC",
+   "size": "About 35 to 45 cm",
+   "desc": "A short double-edged sword with a heart-shaped or winged guard and a bar or antenna pommel, worn at the right thigh.",
+   "variations": [
+    "Scythian gold-hilted akinakes",
+    "Persian guardsman's akinakes"
+   ],
+   "traits": [
+    "thrust",
+    "mounted"
+   ],
+   "make": "unkindled",
+   "land": "Desert riders' short sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.35,
+     0.45
+    ],
+    "w": 0.02,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "winged",
+    "gw": 0.045,
+    "pommel": "lobed",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "latene",
+   "name": "La Tène sword",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "The Celts, 5th to 1st centuries BC",
+   "size": "About 60 to 90 cm",
+   "desc": "A long straight slashing sword with a rounded tip, its hilt sometimes cast as a little human figure with arms and legs.",
+   "variations": [
+    "Early pointed La Tène sword",
+    "Late long, round-tipped slashing sword",
+    "Anthropoid-hilted sword"
+   ],
+   "traits": [
+    "cut",
+    "reach"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's long war sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.85
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.93,
+    "edge": "double",
+    "guard": "block",
+    "gw": 0.04,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "bronzejian",
+   "name": "Bronze jian",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "China, Spring and Autumn and Warring States periods",
+   "size": "About 45 to 60 cm",
+   "desc": "A short double-edged bronze sword with a raised spine, often cast with a diamond pattern on the blade; the Sword of Goujian still holds its edge after 2,500 years.",
+   "variations": [
+    "Sword of Goujian pattern with a diamond lattice",
+    "Two-tone bronze jian with a hard edge and soft spine"
+   ],
+   "traits": [
+    "thrust",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn's oldest pattern",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.58
+    ],
+    "w": 0.021,
+    "grip": [
+     0.08,
+     0.09
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "langet",
+    "gw": 0.03,
+    "pommel": "disc",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "mat": "bronze",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "chiljido",
+   "name": "Seven-branched sword",
+   "aka": "",
+   "fam": "ancient",
+   "origin": "Baekje (Korea), 4th century, kept in Japan",
+   "size": "About 75 cm",
+   "desc": "A straight blade with three branches rising from each side in turn, six points and the tip making seven; a gift between kings, never meant for battle.",
+   "variations": [
+    "The single known original, inscribed in gold"
+   ],
+   "traits": [
+    "ceremony"
+   ],
+   "make": "skyborn",
+   "land": "Forged only as a gift between rulers",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.7,
+     0.75
+    ],
+    "w": 0.016,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [
+     [
+      0.3,
+      1,
+      0.12,
+      30,
+      0.6
+     ],
+     [
+      0.45,
+      -1,
+      0.12,
+      30,
+      0.6
+     ],
+     [
+      0.6,
+      1,
+      0.11,
+      30,
+      0.6
+     ],
+     [
+      0.72,
+      -1,
+      0.1,
+      30,
+      0.6
+     ],
+     [
+      0.83,
+      1,
+      0.08,
+      30,
+      0.6
+     ],
+     [
+      0.91,
+      -1,
+      0.07,
+      30,
+      0.6
+     ]
+    ],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "migration",
+   "name": "Migration-era sword",
+   "aka": "",
+   "fam": "early",
+   "origin": "Germanic Europe, 5th to 8th centuries",
+   "size": "About 75 to 80 cm",
+   "desc": "A broad, straight, pattern-welded blade with a wide fuller, a short guard and a capped pommel; the sword of the Sutton Hoo king.",
+   "variations": [
+    "Ring-sword with a ring on the pommel, a sign of a lord's gift",
+    "Pattern-welded blade",
+    "Garnet-inlaid hilt"
+   ],
+   "traits": [
+    "cut",
+    "shield"
+   ],
+   "make": "rimeborn",
+   "land": "The Rimeborn's chieftain's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.74,
+     0.8
+    ],
+    "w": 0.025,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.92,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.045,
+    "pommel": "lobed",
+    "fuller": 0.75,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "viking",
+   "name": "Viking sword",
+   "aka": "",
+   "fam": "early",
+   "origin": "Scandinavia and beyond, 8th to 11th centuries",
+   "size": "About 75 to 90 cm",
+   "desc": "A straight double-edged blade with a deep fuller, a short thick guard and a heavy lobed or tea-cosy pommel, balanced for cutting from behind a round shield.",
+   "variations": [
+    "Petersen's hilt types, from the early type H to the late type X",
+    "Ulfberht blades, of near-pure crucible steel",
+    "Five-lobed pommels",
+    "Tea-cosy and brazil-nut pommels",
+    "Pattern-welded blades"
+   ],
+   "traits": [
+    "cut",
+    "shield"
+   ],
+   "make": "rimeborn",
+   "land": "The Rimeborn's own sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.9
+    ],
+    "w": 0.026,
+    "grip": [
+     0.09,
+     0.105
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.05,
+    "pommel": "lobed",
+    "fuller": 0.8,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "seax",
+   "name": "Seax",
+   "aka": "",
+   "fam": "early",
+   "origin": "The Saxons, Franks and Norse, 5th to 11th centuries",
+   "size": "From a 15 cm knife to a 75 cm langseax",
+   "desc": "A single-edged blade with a thick back, often 'broken-backed' with the spine angling down sharply to the point; knife, tool and sword in one.",
+   "variations": [
+    "Short seax (a knife)",
+    "Broken-back seax",
+    "Langseax, sword-length",
+    "Inlaid seaxes with runes on the blade"
+   ],
+   "traits": [
+    "cut",
+    "tool"
+   ],
+   "make": "rimeborn",
+   "land": "Every Rimeborn carries one",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.4,
+     0.7
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.13
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.72,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "arming",
+   "name": "Arming sword",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 11th to 15th centuries",
+   "size": "About 70 to 80 cm",
+   "desc": "The knight's one-handed sword: a straight double-edged blade, a cross-guard and a disc or wheel pommel, worn with a shield.",
+   "variations": [
+    "Oakeshott types X to XIV, from broad cutters to tapering thrusters",
+    "Brazil-nut pommel",
+    "Wheel pommel",
+    "Scent-stopper pommel"
+   ],
+   "traits": [
+    "cut",
+    "thrust",
+    "shield"
+   ],
+   "make": "unkindled",
+   "land": "The common sword of every land",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.7,
+     0.8
+    ],
+    "w": 0.024,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.82,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.1,
+    "pommel": "wheel",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "longsword",
+   "name": "Longsword",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 13th to 16th centuries",
+   "size": "About 85 to 110 cm, with a grip for two hands",
+   "desc": "A straight double-edged sword with a long grip, used in both hands, or one; the heart of the German and Italian fencing schools, who gripped the blade itself to thrust through armour.",
+   "variations": [
+    "Hand-and-a-half or bastard sword",
+    "Oakeshott types XV to XX",
+    "Stiff, tapering armour-fighting longswords",
+    "Broad cutting longswords"
+   ],
+   "traits": [
+    "cut",
+    "thrust",
+    "bind"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.88,
+     1.05
+    ],
+    "w": 0.024,
+    "grip": [
+     0.2,
+     0.26
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.8,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.12,
+    "pommel": "scent",
+    "fuller": 0.5,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "gretewar",
+   "name": "Great war sword",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 13th and 14th centuries",
+   "size": "About 100 to 115 cm",
+   "desc": "The 'grete war sword': a long heavy sword for both hands, ancestor of the true two-handers.",
+   "variations": [
+    "Early hand-and-a-half war swords",
+    "Heavy two-handed war swords"
+   ],
+   "traits": [
+    "cut",
+    "reach"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     1.0,
+     1.12
+    ],
+    "w": 0.026,
+    "grip": [
+     0.22,
+     0.27
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.14,
+    "pommel": "wheel",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "estoc",
+   "name": "Estoc",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 14th to 17th centuries",
+   "size": "About 90 to 130 cm",
+   "desc": "An edgeless sword, a long stiff spike of square or diamond section, made only to thrust through the gaps of plate armour.",
+   "variations": [
+    "One-handed estoc for horsemen",
+    "Two-handed estoc",
+    "The English tuck"
+   ],
+   "traits": [
+    "thrust",
+    "mounted",
+    "reach"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn's armour-piercer",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.9,
+     1.15
+    ],
+    "w": 0.012,
+    "grip": [
+     0.18,
+     0.24
+    ],
+    "prof": "needle",
+    "tip": "point",
+    "taper": 0.5,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.1,
+    "pommel": "scent",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "falchion",
+   "name": "Falchion",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 11th to 16th centuries",
+   "size": "About 70 to 80 cm",
+   "desc": "A single-edged sword that widens towards its tip like a cleaver, on an ordinary cross-hilt; a cheap, brutal cutter.",
+   "variations": [
+    "Cleaver falchion (the Conyers falchion)",
+    "Cusped falchion with a notched back (the Thorpe falchion)",
+    "Messer-hilted falchion"
+   ],
+   "traits": [
+    "hew",
+    "cut"
+   ],
+   "make": "unkindled",
+   "land": "The common soldier's cleaver",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.68,
+     0.78
+    ],
+    "w": 0.026,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.09,
+    "pommel": "wheel",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "messer",
+   "name": "Messer",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "The German lands, 14th to 16th centuries",
+   "size": "From 50 cm to over 110 cm",
+   "desc": "A single-edged sword built like a knife, its grip slabs riveted to a flat tang, with a little nail standing out from the guard to protect the hand.",
+   "variations": [
+    "Bauernwehr, the peasant's short messer",
+    "Langes Messer, one-handed",
+    "Grosses Messer",
+    "Kriegsmesser, the two-handed war messer"
+   ],
+   "traits": [
+    "cut",
+    "hew"
+   ],
+   "make": "unkindled",
+   "land": "The townsman's sword everywhere",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.85
+    ],
+    "w": 0.022,
+    "grip": [
+     0.12,
+     0.15
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.82,
+    "edge": "single",
+    "guard": "messer",
+    "gw": 0.08,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.12,
+    "cs": 0.5,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "zweihander",
+   "name": "Zweihänder",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "The Holy Roman Empire, 16th century",
+   "size": "Up to 180 cm in all",
+   "desc": "A huge two-handed sword with an unsharpened ricasso below the guard, parrying hooks at its top, and a long grip; carried by the Landsknechts who were paid double to fight in the front rank against pikes.",
+   "variations": [
+    "Bidenhänder",
+    "Flame-bladed zweihänder",
+    "Processional and parade swords, too heavy to fight with"
+   ],
+   "traits": [
+    "pikebreaker",
+    "bind",
+    "reach"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' front-rank sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     1.15,
+     1.3
+    ],
+    "w": 0.028,
+    "grip": [
+     0.3,
+     0.38
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.17,
+    "pommel": "scent",
+    "fuller": 0.3,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.16,
+    "prongs": [
+     [
+      0.16,
+      1,
+      0.05,
+      90,
+      0.5
+     ],
+     [
+      0.16,
+      -1,
+      0.05,
+      90,
+      0.5
+     ]
+    ],
+    "wrap": "leather",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "flamberge",
+   "name": "Flamberge",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 16th and 17th centuries",
+   "size": "Up to 170 cm in all",
+   "desc": "A two-handed sword whose blade waves like a flame along its length, said to make its wounds harder to heal and to jar an enemy's blade.",
+   "variations": [
+    "Flame-bladed two-hander (Flammenschwert)",
+    "Flame-bladed rapier"
+   ],
+   "traits": [
+    "wave",
+    "pikebreaker",
+    "bind"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' fire-blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     1.1,
+     1.25
+    ],
+    "w": 0.028,
+    "grip": [
+     0.3,
+     0.36
+    ],
+    "prof": "flame",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.16,
+    "pommel": "scent",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.15,
+    "prongs": [
+     [
+      0.15,
+      1,
+      0.05,
+      90,
+      0.5
+     ],
+     [
+      0.15,
+      -1,
+      0.05,
+      90,
+      0.5
+     ]
+    ],
+    "wrap": "leather",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "claymore",
+   "name": "Claidheamh mòr (Highland claymore)",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Scotland, 15th to 17th centuries",
+   "size": "About 140 cm in all",
+   "desc": "A Highland two-hander whose quillons slope forward towards the blade and end in quatrefoils.",
+   "variations": [
+    "Highland claymore with quatrefoil quillons",
+    "Clamshell-hilted claymore",
+    "Lowland two-hander"
+   ],
+   "traits": [
+    "cut",
+    "reach",
+    "pikebreaker"
+   ],
+   "make": "rimeborn",
+   "land": "The Rimeborn's highland sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     1.0,
+     1.1
+    ],
+    "w": 0.026,
+    "grip": [
+     0.27,
+     0.33
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "double",
+    "guard": "quatrefoil",
+    "gw": 0.15,
+    "pommel": "wheel",
+    "fuller": 0.4,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "executioner",
+   "name": "Executioner's sword",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Europe, 16th to 18th centuries",
+   "size": "About 80 to 90 cm",
+   "desc": "A broad, heavy, two-handed blade with no point, its end cut square or rounded, often engraved with mottoes of justice and mercy.",
+   "variations": [
+    "Square-ended German executioner's sword",
+    "Round-ended sword of justice",
+    "Engraved and pierced blades"
+   ],
+   "traits": [
+    "ceremony",
+    "hew"
+   ],
+   "make": "duskbound",
+   "land": "Borne only by a town's judge",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.9
+    ],
+    "w": 0.03,
+    "grip": [
+     0.22,
+     0.26
+    ],
+    "prof": "parallel",
+    "tip": "square",
+    "taper": 0.99,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.1,
+    "pommel": "disc",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "cinquedea",
+   "name": "Cinquedea",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Northern Italy, 15th and 16th centuries",
+   "size": "About 35 to 55 cm",
+   "desc": "A short civilian sword, 'five fingers' wide at the hilt and tapering fast to a point, its blade stepped with several fullers and often etched.",
+   "variations": [
+    "Dagger-length cinquedea",
+    "Sword-length cinquedea",
+    "Etched and gilt blades"
+   ],
+   "traits": [
+    "thrust",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "A Skyborn city-dweller's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.35,
+     0.52
+    ],
+    "w": 0.045,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "widebase",
+    "tip": "point",
+    "taper": 0.3,
+    "edge": "double",
+    "guard": "drooped",
+    "gw": 0.06,
+    "pommel": "cap",
+    "fuller": 0.45,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "schiavona",
+   "name": "Schiavona",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Venice and Dalmatia, 16th to 18th centuries",
+   "size": "About 85 cm",
+   "desc": "A broadsword with a close basket hilt and a cat's-head pommel, carried by the Doge's Dalmatian guard.",
+   "variations": [
+    "Early cage-hilted schiavona",
+    "Late full-basket schiavona"
+   ],
+   "traits": [
+    "guarded",
+    "cut"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's harbour-guard sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.82,
+     0.9
+    ],
+    "w": 0.023,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "double",
+    "guard": "basket",
+    "gw": 0.06,
+    "pommel": "cat",
+    "fuller": 0.4,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "katzbalger",
+   "name": "Katzbalger",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "The German Landsknechts, 16th century",
+   "size": "About 70 cm",
+   "desc": "A short, broad arming sword with a figure-of-eight guard, made for brawling in the press of battle.",
+   "variations": [
+    "Early S-guard katzbalger",
+    "Figure-of-eight katzbalger"
+   ],
+   "traits": [
+    "cut",
+    "hew"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' brawling sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.62,
+     0.7
+    ],
+    "w": 0.028,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "figure8",
+    "gw": 0.06,
+    "pommel": "fish",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "dussack",
+   "name": "Dussack",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Bohemia and the German lands, 16th century",
+   "size": "About 60 to 80 cm",
+   "desc": "A curved single-edged sword, often made in one piece with a hole cut in the blade's end for the hand; used by soldiers and in the fencing schools.",
+   "variations": [
+    "Steel war dussack",
+    "One-piece dussack with a cut-out grip",
+    "Leather or wooden training dussack"
+   ],
+   "traits": [
+    "cut",
+    "hew"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.75
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.05,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.3,
+    "cs": 0.2,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "state",
+   "name": "Sword of state",
+   "aka": "",
+   "fam": "knightly",
+   "origin": "Royal courts across Europe",
+   "size": "Often over 120 cm",
+   "desc": "A great sword carried point-up before a monarch as a sign of royal power, rich with gilding and jewels.",
+   "variations": [
+    "Coronation swords",
+    "Swords of mercy with blunted tips (Curtana)",
+    "Bearing swords carried in procession"
+   ],
+   "traits": [
+    "ceremony"
+   ],
+   "make": "unkindled",
+   "land": "Forged only for a kingdom",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     1.0,
+     1.15
+    ],
+    "w": 0.028,
+    "grip": [
+     0.25,
+     0.3
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.16,
+    "pommel": "scent",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "sidesword",
+   "name": "Side-sword",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Italy and Spain, 16th century",
+   "size": "About 80 to 90 cm",
+   "desc": "The bridge between the knightly sword and the rapier: a cut-and-thrust blade with a hilt grown side rings and a knuckle bow.",
+   "variations": [
+    "Spada da lato with side rings",
+    "Espada ropera, the 'dress sword' worn with civilian clothes"
+   ],
+   "traits": [
+    "cut",
+    "thrust",
+    "guarded"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn duellist's first sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.9
+    ],
+    "w": 0.019,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.78,
+    "edge": "double",
+    "guard": "swept",
+    "gw": 0.1,
+    "pommel": "scent",
+    "fuller": 0.3,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "rapier",
+   "name": "Rapier",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Europe, 16th and 17th centuries",
+   "size": "About 100 to 115 cm",
+   "desc": "A long, narrow thrusting sword with an elaborate hilt of bars and rings, or a cup, fought in duels with a parrying dagger in the other hand.",
+   "variations": [
+    "Swept-hilt rapier",
+    "Cup-hilt rapier",
+    "Pappenheimer rapier with pierced shells",
+    "Flame-bladed rapier"
+   ],
+   "traits": [
+    "thrust",
+    "guarded",
+    "reach"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn duellist's blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     1.0,
+     1.12
+    ],
+    "w": 0.013,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "needle",
+    "tip": "point",
+    "taper": 0.45,
+    "edge": "double",
+    "guard": "swept",
+    "gw": 0.12,
+    "pommel": "scent",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "cuprapier",
+   "name": "Cup-hilt rapier",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Spain and Italy, 17th century",
+   "size": "About 105 to 115 cm",
+   "desc": "A long rapier whose hand is covered by a deep steel cup, with long straight quillons and a knuckle bow.",
+   "variations": [
+    "Spanish taza",
+    "Italian cup hilt"
+   ],
+   "traits": [
+    "thrust",
+    "guarded",
+    "reach"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn master's blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     1.05,
+     1.12
+    ],
+    "w": 0.012,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "needle",
+    "tip": "point",
+    "taper": 0.45,
+    "edge": "double",
+    "guard": "cup",
+    "gw": 0.14,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "smallsword",
+   "name": "Small sword",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Europe, late 17th and 18th centuries",
+   "size": "About 75 to 85 cm",
+   "desc": "A light court sword with a three-sided blade made only to thrust, a small shell guard and a knuckle bow; the gentleman's sword.",
+   "variations": [
+    "Colichemarde, wide near the hilt and needle-thin beyond",
+    "Court sword",
+    "Mourning swords in black steel"
+   ],
+   "traits": [
+    "thrust",
+    "hidden"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn courtier's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.82
+    ],
+    "w": 0.011,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "needle",
+    "tip": "point",
+    "taper": 0.4,
+    "edge": "double",
+    "guard": "shell",
+    "gw": 0.05,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "walloon",
+   "name": "Walloon sword",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "The Low Countries and Scandinavia, 17th century",
+   "size": "About 85 cm",
+   "desc": "A cavalry and infantry sword with a pierced double shell, a thumb ring and a knuckle bow.",
+   "variations": [
+    "Swedish and Dutch patterns",
+    "The heavy cavalry 'pallasch'"
+   ],
+   "traits": [
+    "cut",
+    "thrust",
+    "guarded"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.82,
+     0.9
+    ],
+    "w": 0.02,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.82,
+    "edge": "double",
+    "guard": "shell",
+    "gw": 0.07,
+    "pommel": "ball",
+    "fuller": 0.4,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "mortuary",
+   "name": "Mortuary sword",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "England, 17th century",
+   "size": "About 85 cm",
+   "desc": "A broad cut-and-thrust sword with a dish-like basket, named after the faces chiselled on its hilt, said to mourn the executed King Charles I.",
+   "variations": [
+    "Mortuary hilt with chiselled faces",
+    "Plain dish-hilt broadsword"
+   ],
+   "traits": [
+    "guarded",
+    "cut"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's mourning sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.82,
+     0.9
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "double",
+    "guard": "basket",
+    "gw": 0.065,
+    "pommel": "ball",
+    "fuller": 0.4,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "broadsword",
+   "name": "Basket-hilted broadsword",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Scotland and England, 17th and 18th centuries",
+   "size": "About 80 to 85 cm",
+   "desc": "A straight double-edged blade inside a full steel basket that encloses the whole hand; in Scotland, now often called the claymore.",
+   "variations": [
+    "Scottish basket-hilted broadsword",
+    "English basket hilt",
+    "Backsword version with one edge"
+   ],
+   "traits": [
+    "guarded",
+    "cut"
+   ],
+   "make": "rimeborn",
+   "land": "The Rimeborn's clansman's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.85
+    ],
+    "w": 0.022,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "double",
+    "guard": "basket",
+    "gw": 0.065,
+    "pommel": "ball",
+    "fuller": 0.35,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "backsword",
+   "name": "Backsword",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Europe, 16th to 18th centuries",
+   "size": "About 80 to 90 cm",
+   "desc": "A straight sword with one edge and a thick back, often basket-hilted; a soldier's sword.",
+   "variations": [
+    "Basket-hilted backsword",
+    "Cavalry backsword",
+    "Mortuary backsword"
+   ],
+   "traits": [
+    "cut",
+    "guarded"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.9
+    ],
+    "w": 0.021,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.08,
+    "pommel": "ball",
+    "fuller": 0.5,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "spadroon",
+   "name": "Spadroon",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Europe, 18th century",
+   "size": "About 75 to 85 cm",
+   "desc": "A light straight sword for both cut and thrust, between the small sword and the sabre.",
+   "variations": [
+    "Officers' spadroons",
+    "Naval spadroons"
+   ],
+   "traits": [
+    "thrust",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn officer's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.82
+    ],
+    "w": 0.014,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "taper",
+    "tip": "spear",
+    "taper": 0.75,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.06,
+    "pommel": "ball",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "hanger",
+   "name": "Hanger",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Europe, 17th and 18th centuries",
+   "size": "About 50 to 65 cm",
+   "desc": "A short, slightly curved single-edged sword worn by hunters, sailors and foot soldiers.",
+   "variations": [
+    "Hunting hanger with a stag-horn grip",
+    "Infantry hanger",
+    "Naval hanger"
+   ],
+   "traits": [
+    "cut",
+    "tool"
+   ],
+   "make": "tidefolk",
+   "land": "Every sailor's sidearm",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.5,
+     0.65
+    ],
+    "w": 0.017,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.8,
+    "edge": "single",
+    "guard": "shell",
+    "gw": 0.04,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.15,
+    "cs": 0.4,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "cutlass",
+   "name": "Cutlass",
+   "aka": "",
+   "fam": "renaissance",
+   "origin": "Seafaring nations, 17th to 19th centuries",
+   "size": "About 60 to 75 cm",
+   "desc": "A short, heavy, slightly curved sailor's sword with a broad blade for cutting through rigging and boarders, its hand covered by a sheet-steel bowl.",
+   "variations": [
+    "The British 1804 naval cutlass with a bowl guard",
+    "The figure-of-eight guard cutlass",
+    "The 1860 American naval cutlass",
+    "Pirates' cutlasses, often shortened sabres"
+   ],
+   "traits": [
+    "cut",
+    "guarded",
+    "tool"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's own sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.72
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "bowl",
+    "gw": 0.06,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.22,
+    "cs": 0.2,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "sabre",
+   "name": "Cavalry sabre",
+   "aka": "",
+   "fam": "sabres",
+   "origin": "Europe, 17th to 20th centuries",
+   "size": "About 80 to 90 cm",
+   "desc": "A curved, single-edged cavalry sword with a knuckle bow, made to cut from the saddle at a gallop.",
+   "variations": [
+    "The British 1796 light cavalry sabre, deeply curved",
+    "The 1796 heavy cavalry sword, straight with a hatchet tip",
+    "The infantry briquet",
+    "The French 1822 light cavalry sabre"
+   ],
+   "traits": [
+    "mounted",
+    "cut",
+    "draw"
+   ],
+   "make": "unkindled",
+   "land": "Every rider's sword",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.88
+    ],
+    "w": 0.017,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.07,
+    "pommel": "cap",
+    "fuller": 0.7,
+    "th": 0.35,
+    "cs": 0.1,
+    "p": 1.3,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "hussar",
+   "name": "Hussar sabre",
+   "aka": "",
+   "fam": "sabres",
+   "origin": "Hungary and Poland, 16th to 18th centuries",
+   "size": "About 80 to 90 cm",
+   "desc": "A deeply curved sabre with a widened point, the sword of the Hungarian hussars and the winged Polish hussars.",
+   "variations": [
+    "Hungarian hussar sabre",
+    "Polish szabla with a closed hilt",
+    "Karabela with an eagle's-head pommel",
+    "Armenian-style Polish sabre"
+   ],
+   "traits": [
+    "mounted",
+    "cut",
+    "draw"
+   ],
+   "make": "skyborn",
+   "land": "The winged Skyborn riders' sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.88
+    ],
+    "w": 0.017,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "yelman",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.05,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": 0.45,
+    "cs": 0.15,
+    "p": 1.3,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "mameluke",
+   "name": "Mameluke sword",
+   "aka": "",
+   "fam": "sabres",
+   "origin": "Egypt's Mamluks, then the officers of Britain and America",
+   "size": "About 80 cm",
+   "desc": "A curved sabre with a simple cross-guard and a grip of ivory or bone, adopted by the Marines after the Barbary war.",
+   "variations": [
+    "Original Mamluk shamshir-style blades",
+    "The United States Marine Corps officer's sword"
+   ],
+   "traits": [
+    "mounted",
+    "cut",
+    "ceremony"
+   ],
+   "make": "unkindled",
+   "land": "An officer's sword of honour",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.78,
+     0.85
+    ],
+    "w": 0.016,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.05,
+    "pommel": "pistol",
+    "fuller": 0.0,
+    "th": 0.45,
+    "cs": 0.15,
+    "p": 1.4,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "bone",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "shashka",
+   "name": "Shashka",
+   "aka": "",
+   "fam": "sabres",
+   "origin": "The Caucasus and the Cossacks, 18th to 20th centuries",
+   "size": "About 80 to 90 cm",
+   "desc": "A slightly curved single-edged sword with no guard at all and a split, beak-like pommel, carried edge-up and drawn in a single stroke.",
+   "variations": [
+    "Circassian shashka",
+    "Cossack shashka",
+    "Gurda-bladed shashka",
+    "Dragoon shashka with a knuckle guard"
+   ],
+   "traits": [
+    "draw",
+    "mounted",
+    "cut"
+   ],
+   "make": "rimeborn",
+   "land": "The Rimeborn riders' sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.88
+    ],
+    "w": 0.016,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "bird",
+    "fuller": 0.6,
+    "th": 0.2,
+    "cs": 0.2,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rimeborn"
+   }
+  },
+  {
+   "id": "kilij",
+   "name": "Kilij",
+   "aka": "",
+   "fam": "sabres",
+   "origin": "The Turks and the Ottoman Empire, 15th to 19th centuries",
+   "size": "About 75 to 85 cm",
+   "desc": "A strongly curved sabre whose last third widens into the yelman, a flared, back-edged tip that gives terrible cutting power.",
+   "variations": [
+    "Pala, shorter and wider",
+    "Turko-Mongol sabre, its ancestor",
+    "Persian-bladed kilij"
+   ],
+   "traits": [
+    "cut",
+    "mounted",
+    "hew"
+   ],
+   "make": "unkindled",
+   "land": "The desert riders' sabre",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.84
+    ],
+    "w": 0.018,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "yelman",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.06,
+    "pommel": "pistol",
+    "fuller": 0.0,
+    "th": 0.6,
+    "cs": 0.2,
+    "p": 1.4,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "yatagan",
+   "name": "Yatagan",
+   "aka": "",
+   "fam": "sabres",
+   "origin": "The Ottoman Empire, 16th to 19th centuries",
+   "size": "About 60 to 80 cm",
+   "desc": "A forward-curved single-edged sword with no guard and a hilt that flares into two 'ears' that rest against the hand.",
+   "variations": [
+    "Balkan yatagans with silver hilts",
+    "Anatolian yatagans with bone 'ears'"
+   ],
+   "traits": [
+    "cut",
+    "hew"
+   ],
+   "make": "unkindled",
+   "land": "The desert foot soldier's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.75
+    ],
+    "w": 0.018,
+    "grip": [
+     0.11,
+     0.13
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "ears",
+    "fuller": 0.0,
+    "th": -0.45,
+    "cs": 0.35,
+    "p": 1.6,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "bone",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "shamshir",
+   "name": "Shamshir",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Persia, from the 16th century",
+   "size": "About 75 to 90 cm",
+   "desc": "A slender, deeply curved sabre with no yelman, its curve so strong that it is useless to thrust, made for a drawing cut from horseback; the 'scimitar' of the West.",
+   "variations": [
+    "Persian 'lion's tail' shamshir",
+    "Mughal shamshir",
+    "Watered-steel (wootz) blades"
+   ],
+   "traits": [
+    "cut",
+    "mounted",
+    "draw"
+   ],
+   "make": "unkindled",
+   "land": "The desert's own sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.9
+    ],
+    "w": 0.015,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.05,
+    "pommel": "pistol",
+    "fuller": 0.0,
+    "th": 0.95,
+    "cs": 0.15,
+    "p": 1.3,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "saif",
+   "name": "Saif",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Arabia",
+   "size": "About 75 to 90 cm",
+   "desc": "The Arabian sword, straight or gently curved, with a simple cross-guard; the word itself means sword.",
+   "variations": [
+    "Straight early Arab saif",
+    "Curved later saif",
+    "Omani and Hadhrami forms"
+   ],
+   "traits": [
+    "cut",
+    "mounted"
+   ],
+   "make": "unkindled",
+   "land": "The desert's straight sword",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.88
+    ],
+    "w": 0.019,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.06,
+    "pommel": "pistol",
+    "fuller": 0.0,
+    "th": 0.25,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "nimcha",
+   "name": "Nimcha",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Morocco and North Africa, 18th and 19th centuries",
+   "size": "About 75 to 90 cm",
+   "desc": "A curved, single-edged sword with forward-bent quillons, a knuckle bow and an angled pommel, carried by Barbary corsairs.",
+   "variations": [
+    "Moroccan nimcha",
+    "Omani nimcha",
+    "Corsairs' nimchas with European blades"
+   ],
+   "traits": [
+    "cut",
+    "guarded"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk corsairs' sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.85
+    ],
+    "w": 0.018,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.06,
+    "pommel": "pistol",
+    "fuller": 0.0,
+    "th": 0.3,
+    "cs": 0.25,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "flyssa",
+   "name": "Flyssa",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "The Kabyle of Algeria",
+   "size": "About 50 to 100 cm",
+   "desc": "A long, very slender single-edged sword tapering to a needle point, its hilt ending in a carved animal's head.",
+   "variations": [
+    "Short flyssa",
+    "Long flyssa",
+    "Engraved brass-inlaid blades"
+   ],
+   "traits": [
+    "thrust",
+    "reach"
+   ],
+   "make": "unkindled",
+   "land": "Desert hill-folk's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.95
+    ],
+    "w": 0.016,
+    "grip": [
+     0.11,
+     0.13
+    ],
+    "prof": "needle",
+    "tip": "point",
+    "taper": 0.4,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "takouba",
+   "name": "Takouba",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "The Tuareg of the Sahara",
+   "size": "About 75 to 90 cm",
+   "desc": "A long, straight, double-edged sword with a cross-hilt and a round pommel, worn by Tuareg men as a mark of standing.",
+   "variations": [
+    "Takouba with European trade blades",
+    "Locally forged takouba"
+   ],
+   "traits": [
+    "cut",
+    "mounted"
+   ],
+   "make": "unkindled",
+   "land": "The desert caravans' sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.88
+    ],
+    "w": 0.02,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.05,
+    "pommel": "disc",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "kaskara",
+   "name": "Kaskara",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Sudan, Chad and Eritrea",
+   "size": "About 90 cm",
+   "desc": "A long, straight, double-edged sword with a cross-hilt, carried in a scabbard widened at the tip.",
+   "variations": [
+    "Mahdist kaskara",
+    "Engraved Sudanese kaskara"
+   ],
+   "traits": [
+    "cut",
+    "reach"
+   ],
+   "make": "unkindled",
+   "land": "The southern desert's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.85,
+     0.95
+    ],
+    "w": 0.02,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "spear",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.07,
+    "pommel": "disc",
+    "fuller": 0.7,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "shotel",
+   "name": "Shotel",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Ethiopia",
+   "size": "About 100 cm along its curve",
+   "desc": "A double-edged blade curved into almost a half circle, used to reach round a shield and strike at the back of the bearer, or to pull a rider down.",
+   "variations": [
+    "Ethiopian shotel",
+    "Ceremonial shotel"
+   ],
+   "traits": [
+    "hook"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's shield-reaper",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.95
+    ],
+    "w": 0.017,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 2.6,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "pulwar",
+   "name": "Pulwar",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Afghanistan",
+   "size": "About 75 to 85 cm",
+   "desc": "A curved sword with quillons bent towards the blade and a disc pommel, often with a broad, flaring tip.",
+   "variations": [
+    "Pulwar with a yelman-like tip",
+    "Pulwar with a plain tip"
+   ],
+   "traits": [
+    "cut",
+    "mounted"
+   ],
+   "make": "unkindled",
+   "land": "The desert's mountain sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.85
+    ],
+    "w": 0.017,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "yelman",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "recurved",
+    "gw": 0.05,
+    "pommel": "disc",
+    "fuller": 0.0,
+    "th": 0.5,
+    "cs": 0.2,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "forked",
+   "name": "Forked-tip sword",
+   "aka": "",
+   "fam": "mideast",
+   "origin": "Ottoman, Persian and Indian smiths, 17th to 19th centuries",
+   "size": "About 80 to 90 cm",
+   "desc": "A sword whose tip splits into two points, after the revered forked sword of Islamic tradition, as shown on Ottoman banners; forged copies are rare and treasured.",
+   "variations": [
+    "Ottoman forked blade",
+    "Indian forked blade"
+   ],
+   "traits": [
+    "cut",
+    "bind"
+   ],
+   "make": "unkindled",
+   "land": "Treasured and rare",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.88
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "fork",
+    "taper": 0.84,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.06,
+    "pommel": "pistol",
+    "fuller": 0.5,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "ida",
+   "name": "Ida",
+   "aka": "",
+   "fam": "africa",
+   "origin": "The Yoruba of West Africa",
+   "size": "About 50 to 70 cm",
+   "desc": "A heavy, leaf-shaped double-edged sword, the weapon of the Yoruba warrior.",
+   "variations": [
+    "War ida",
+    "Ceremonial ida of the Ogun cult"
+   ],
+   "traits": [
+    "hew",
+    "cut"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's leaf blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.5,
+     0.68
+    ],
+    "w": 0.028,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "leaf",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "ngulu",
+   "name": "Ngulu (executioner's sword)",
+   "aka": "",
+   "fam": "africa",
+   "origin": "The Ngombe and Poto of the Congo",
+   "size": "About 60 cm",
+   "desc": "A broad blade curving and widening into a sickle-like head, often pierced; once used in executions, later carried as a mark of rank.",
+   "variations": [
+    "Ngombe ngulu",
+    "Poto and Doko forms"
+   ],
+   "traits": [
+    "ceremony",
+    "hew"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound judge's blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.55,
+     0.62
+    ],
+    "w": 0.03,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "cleaver",
+    "tip": "round",
+    "taper": 0.88,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.9,
+    "cs": 0.45,
+    "p": 1.2,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "seme",
+   "name": "Seme",
+   "aka": "",
+   "fam": "africa",
+   "origin": "The Maasai of East Africa",
+   "size": "About 45 to 60 cm",
+   "desc": "A leaf-shaped double-edged short sword, narrow at the hilt and broad near the tip, carried in a red leather sheath.",
+   "variations": [
+    "Maasai seme",
+    "Kikuyu and Kalenjin forms"
+   ],
+   "traits": [
+    "cut",
+    "tool"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin herders' sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.6
+    ],
+    "w": 0.016,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "leaf",
+    "tip": "point",
+    "taper": 0.8,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "talwar",
+   "name": "Talwar",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "India, 16th to 19th centuries",
+   "size": "About 75 to 85 cm",
+   "desc": "A curved sword with a disc pommel and a short cross-guard, often with a knuckle bow; the sword of the Rajputs, Mughals and Sikhs.",
+   "variations": [
+    "Rajput talwar",
+    "Sikh tulwar",
+    "Talwar with a knuckle guard",
+    "Tegha, the broad heavy talwar",
+    "Wootz-bladed talwar"
+   ],
+   "traits": [
+    "cut",
+    "mounted"
+   ],
+   "make": "unkindled",
+   "land": "The desert's hilt-disc sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.75,
+     0.85
+    ],
+    "w": 0.019,
+    "grip": [
+     0.08,
+     0.09
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.05,
+    "pommel": "mushroom",
+    "fuller": 0.0,
+    "th": 0.45,
+    "cs": 0.2,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "khanda",
+   "name": "Khanda",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "India, from ancient times",
+   "size": "About 80 to 100 cm",
+   "desc": "A straight, broad, double-edged sword widening to a blunt tip, with a basket hilt and a spike rising from the pommel to guard the arm.",
+   "variations": [
+    "Rajput khanda",
+    "Maratha khanda",
+    "Khanda with a stiffened, reinforced blade"
+   ],
+   "traits": [
+    "hew",
+    "guarded"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' broad sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.8,
+     0.95
+    ],
+    "w": 0.025,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "spatulate",
+    "tip": "round",
+    "taper": 0.92,
+    "edge": "double",
+    "guard": "basket",
+    "gw": 0.06,
+    "pommel": "spike",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "firangi",
+   "name": "Firangi",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "The Marathas of India, 17th and 18th centuries",
+   "size": "About 90 to 100 cm",
+   "desc": "A long straight sword with a European blade set in an Indian basket hilt; its name means 'foreigner'.",
+   "variations": [
+    "Firangi with a German blade",
+    "Firangi with a locally forged blade"
+   ],
+   "traits": [
+    "thrust",
+    "guarded",
+    "reach"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.9,
+     1.0
+    ],
+    "w": 0.019,
+    "grip": [
+     0.09,
+     0.1
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.82,
+    "edge": "double",
+    "guard": "basket",
+    "gw": 0.06,
+    "pommel": "spike",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "pata",
+   "name": "Pata (gauntlet sword)",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "The Marathas of India",
+   "size": "Blade about 100 cm, gauntlet about 30 cm",
+   "desc": "A long straight blade fixed to a steel gauntlet that covers the hand and forearm; the hand grips a bar inside.",
+   "variations": [
+    "War pata",
+    "Pata with a tiger or elephant's-head gauntlet"
+   ],
+   "traits": [
+    "fist",
+    "reach",
+    "thrust"
+   ],
+   "make": "rebuilt",
+   "land": "The rebuilt's arm-blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.9,
+     1.0
+    ],
+    "w": 0.02,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "gauntlet",
+    "gw": 0.05,
+    "pommel": "none",
+    "fuller": 0.6,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rebuilt"
+   }
+  },
+  {
+   "id": "urumi",
+   "name": "Urumi",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "Kerala, India",
+   "size": "Blades up to 1.5 m or more",
+   "desc": "A whip of flexible steel bands on one handle, swung in sweeping circles; one of the hardest weapons on Earth to learn.",
+   "variations": [
+    "Single-blade urumi",
+    "Many-bladed urumi with four or more bands"
+   ],
+   "traits": [
+    "flex"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's whip-sword",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     1.3,
+     1.6
+    ],
+    "w": 0.01,
+    "grip": [
+     0.12,
+     0.13
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.95,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.04,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "flex": true,
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "aruval",
+   "name": "Aruval",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "Tamil Nadu and Kerala",
+   "size": "About 50 to 70 cm",
+   "desc": "A heavy machete-sword with a forward-angled head, a farmer's tool and a weapon of temple guardians.",
+   "variations": [
+    "Farm aruval",
+    "Temple guardian's long aruval"
+   ],
+   "traits": [
+    "tool",
+    "hew"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's field blade",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.5,
+     0.65
+    ],
+    "w": 0.022,
+    "grip": [
+     0.12,
+     0.15
+    ],
+    "prof": "cleaver",
+    "tip": "square",
+    "taper": 0.97,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": -0.6,
+    "cs": 0.6,
+    "p": 1.2,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "kora",
+   "name": "Kora",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "Nepal",
+   "size": "About 60 cm",
+   "desc": "A forward-curved single-edged sword that widens into a broad, rounded head, used in battle and in sacrifice.",
+   "variations": [
+    "War kora",
+    "Ceremonial kora with an engraved eye on the blade"
+   ],
+   "traits": [
+    "hew"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's mountain sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.55,
+     0.65
+    ],
+    "w": 0.02,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "cleaver",
+    "tip": "round",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.03,
+    "pommel": "disc",
+    "fuller": 0.0,
+    "th": -0.6,
+    "cs": 0.3,
+    "p": 1.3,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "khukuri",
+   "name": "Khukuri",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "Nepal",
+   "size": "About 25 to 45 cm",
+   "desc": "A heavy, inward-curved knife-sword, as much a tool as a weapon, with a notch (the cho) at its base.",
+   "variations": [
+    "Service khukuri",
+    "Bhojpure khukuri",
+    "Long ceremonial khukuri"
+   ],
+   "traits": [
+    "tool",
+    "hew"
+   ],
+   "make": "rootkin",
+   "land": "Every Rootkin carries one",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.26,
+     0.4
+    ],
+    "w": 0.024,
+    "grip": [
+     0.11,
+     0.12
+    ],
+    "prof": "cleaver",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "block",
+    "gw": 0.02,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": -0.55,
+    "cs": 0.25,
+    "p": 1.4,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "kastane",
+   "name": "Kastane",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "Sri Lanka, 17th and 18th centuries",
+   "size": "About 60 to 70 cm",
+   "desc": "A short, single-edged, slightly curved sword whose hilt is carved as a lion-like beast's head, with quillons ending in dragon heads; a mark of rank given by kings.",
+   "variations": [
+    "Silver-hilted court kastane",
+    "Plainer soldiers' kastane"
+   ],
+   "traits": [
+    "cut",
+    "ceremony"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk islanders' sword of rank",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.55,
+     0.68
+    ],
+    "w": 0.016,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.05,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": 0.25,
+    "cs": 0.2,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "ayudhakatti",
+   "name": "Ayudha katti",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "Kerala, India",
+   "size": "About 40 to 60 cm",
+   "desc": "A heavy single-edged blade, broad and forward-curved, held in one hand; a tool for clearing land and a weapon of the Coorg people.",
+   "variations": [
+    "Kerala ayudha katti",
+    "Coorg ayudha katti, worn at the back of the belt"
+   ],
+   "traits": [
+    "hew",
+    "tool"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's clearing blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.4,
+     0.55
+    ],
+    "w": 0.025,
+    "grip": [
+     0.1,
+     0.12
+    ],
+    "prof": "cleaver",
+    "tip": "square",
+    "taper": 0.97,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": -0.3,
+    "cs": 0.4,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "sosunpattah",
+   "name": "Sosun pattah",
+   "aka": "",
+   "fam": "southasia",
+   "origin": "India",
+   "size": "About 65 to 75 cm",
+   "desc": "A forward-curved, leaf-shaped single-edged sword, like a yatagan, its name meaning 'lily leaf'.",
+   "variations": [
+    "Sosun pattah with a talwar hilt",
+    "Sosun pattah with a basket hilt"
+   ],
+   "traits": [
+    "hew",
+    "cut"
+   ],
+   "make": "unkindled",
+   "land": "The desert's lily-leaf sword",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.65,
+     0.75
+    ],
+    "w": 0.02,
+    "grip": [
+     0.08,
+     0.09
+    ],
+    "prof": "leaf",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.04,
+    "pommel": "mushroom",
+    "fuller": 0.0,
+    "th": -0.4,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "jian",
+   "name": "Jian",
+   "aka": "",
+   "fam": "china",
+   "origin": "China, from the 7th century BC",
+   "size": "About 45 to 80 cm",
+   "desc": "A straight double-edged sword with a slim, tapering blade and a small guard, called 'the gentleman of weapons'; fought with precision and footwork.",
+   "variations": [
+    "Han jian of iron",
+    "Tang jian",
+    "Ming and Qing jian",
+    "The light 'tai chi' jian",
+    "Two-handed changjian"
+   ],
+   "traits": [
+    "thrust",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn's own sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.8
+    ],
+    "w": 0.017,
+    "grip": [
+     0.11,
+     0.14
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "langet",
+    "gw": 0.04,
+    "pommel": "disc",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "dao",
+   "name": "Dao",
+   "aka": "",
+   "fam": "china",
+   "origin": "China",
+   "size": "About 70 to 90 cm",
+   "desc": "The single-edged sabre of China, 'the general of weapons', with a disc guard and a slight curve.",
+   "variations": [
+    "Liuyedao, the willow-leaf sabre",
+    "Bagua dao, an oversized training sabre",
+    "Yanmaodao, the goose-quill sabre, straight until the tip",
+    "Niuweidao, the oxtail sabre, widening at the tip",
+    "Peidao, the waist sabre"
+   ],
+   "traits": [
+    "cut",
+    "mounted"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.7,
+     0.85
+    ],
+    "w": 0.018,
+    "grip": [
+     0.11,
+     0.14
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.035,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.25,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "zhanmadao",
+   "name": "Zhanmadao",
+   "aka": "",
+   "fam": "china",
+   "origin": "China, Song dynasty",
+   "size": "Over 2 m in all",
+   "desc": "The 'horse-chopping sabre': a long two-handed single-edged blade on a long grip, made to cut down cavalry.",
+   "variations": [
+    "Song zhanmadao",
+    "Later horse-cutting blades"
+   ],
+   "traits": [
+    "pikebreaker",
+    "hew",
+    "reach"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' horse-cutter",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     1.05,
+     1.2
+    ],
+    "w": 0.022,
+    "grip": [
+     0.45,
+     0.6
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.04,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "miaodao",
+   "name": "Miao dao",
+   "aka": "",
+   "fam": "china",
+   "origin": "China, Ming and Qing dynasties",
+   "size": "About 120 cm in all",
+   "desc": "A long, narrow, two-handed sabre with a long grip and a gentle curve.",
+   "variations": [
+    "Changdao",
+    "Wodao",
+    "Republican-era miao dao"
+   ],
+   "traits": [
+    "cut",
+    "reach"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.85,
+     0.95
+    ],
+    "w": 0.015,
+    "grip": [
+     0.3,
+     0.36
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.035,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.2,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "dadao",
+   "name": "Dadao",
+   "aka": "",
+   "fam": "china",
+   "origin": "China, late 19th and 20th centuries",
+   "size": "About 60 to 100 cm",
+   "desc": "A broad, heavy, cleaver-like single-edged blade on a long grip, wielded in two hands.",
+   "variations": [
+    "Short dadao",
+    "Long two-handed dadao"
+   ],
+   "traits": [
+    "hew",
+    "tool"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' great cleaver",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.85
+    ],
+    "w": 0.03,
+    "grip": [
+     0.22,
+     0.28
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.9,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.035,
+    "pommel": "ring",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "hookswords",
+   "name": "Hook swords",
+   "aka": "",
+   "fam": "china",
+   "origin": "Northern China",
+   "size": "About 90 cm",
+   "desc": "Paired swords with a hook at the tip, a crescent blade guarding the hand and a spike for a pommel; the hooks lock together to make one long weapon.",
+   "variations": [
+    "Tiger-head hook swords",
+    "Double hooks (shuang gou)"
+   ],
+   "traits": [
+    "hook",
+    "pair",
+    "bind"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's hooked pair",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.7,
+     0.8
+    ],
+    "w": 0.012,
+    "grip": [
+     0.12,
+     0.13
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.99,
+    "edge": "double",
+    "guard": "crescent",
+    "gw": 0.07,
+    "pommel": "spike",
+    "fuller": 0.0,
+    "th": 3.0,
+    "cs": 0.82,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly swords",
+   "aka": "",
+   "fam": "china",
+   "origin": "Southern China",
+   "size": "About 30 to 40 cm",
+   "desc": "A pair of short, broad single-edged blades with a D-guard and a small hook, carried in one scabbard and fought together.",
+   "variations": [
+    "Wing Chun butterfly swords",
+    "Southern boatmen's butterfly swords"
+   ],
+   "traits": [
+    "pair",
+    "cut",
+    "hidden"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's paired blades",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.3,
+     0.4
+    ],
+    "w": 0.024,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "knuckle",
+    "gw": 0.035,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "tsurugi",
+   "name": "Tsurugi",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, before the 10th century",
+   "size": "About 60 to 90 cm",
+   "desc": "An ancient straight, double-edged sword, older than the curved blades of the samurai.",
+   "variations": [
+    "Bronze tsurugi",
+    "Iron tsurugi",
+    "Sacred swords kept in shrines"
+   ],
+   "traits": [
+    "thrust",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "A Skyborn shrine sword",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.85
+    ],
+    "w": 0.018,
+    "grip": [
+     0.12,
+     0.15
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "disc",
+    "gw": 0.03,
+    "pommel": "ring",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "chokuto",
+   "name": "Chokutō",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, before the 10th century",
+   "size": "About 60 to 90 cm",
+   "desc": "A straight, single-edged sword, the ancestor of the curved tachi.",
+   "variations": [
+    "Kiriha-zukuri chokutō",
+    "Hira-zukuri chokutō"
+   ],
+   "traits": [
+    "cut",
+    "thrust"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn's old straight blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.85
+    ],
+    "w": 0.016,
+    "grip": [
+     0.14,
+     0.16
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.03,
+    "pommel": "ring",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "tachi",
+   "name": "Tachi",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, 10th to 16th centuries",
+   "size": "About 70 to 80 cm of blade",
+   "desc": "A long, deeply curved sword worn hanging edge-down from the belt, made for cutting from horseback.",
+   "variations": [
+    "Kodachi, the short tachi",
+    "Ōdachi, the great tachi"
+   ],
+   "traits": [
+    "mounted",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn riders' curved sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.7,
+     0.8
+    ],
+    "w": 0.015,
+    "grip": [
+     0.22,
+     0.26
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.92,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.04,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.3,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "ito",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "katana",
+   "name": "Katana",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, from the 15th century",
+   "size": "About 60 to 73 cm of blade",
+   "desc": "A curved, single-edged sword worn edge-up through the sash, drawn and cut in one motion; its edge hardened, its spine soft, the line between them showing as a wave (the hamon).",
+   "variations": [
+    "Uchigatana",
+    "Shinogi-zukuri blades",
+    "Blades with a straight, wavy or clove-pattern hamon"
+   ],
+   "traits": [
+    "draw",
+    "cut"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn's own curved sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.62,
+     0.73
+    ],
+    "w": 0.015,
+    "grip": [
+     0.24,
+     0.28
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.93,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.04,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.2,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "ito",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "wakizashi",
+   "name": "Wakizashi",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, from the 15th century",
+   "size": "About 30 to 60 cm of blade",
+   "desc": "The short companion of the katana; the pair is the daishō, worn by the samurai alone. It went everywhere, even indoors.",
+   "variations": [
+    "Ō-wakizashi, long",
+    "Ko-wakizashi, short"
+   ],
+   "traits": [
+    "draw",
+    "pair",
+    "hidden"
+   ],
+   "make": "duskbound",
+   "land": "Worn always, even indoors",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.35,
+     0.55
+    ],
+    "w": 0.014,
+    "grip": [
+     0.14,
+     0.16
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.92,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.032,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.15,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "ito",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "odachi",
+   "name": "Ōdachi (nodachi)",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, 14th and 15th centuries",
+   "size": "Blades of 90 cm to well over 1 m",
+   "desc": "A huge field sword carried on the back, used against cavalry and as a banner of a warrior's might.",
+   "variations": [
+    "Nodachi, the 'field sword'",
+    "Shrine offerings too large to wield"
+   ],
+   "traits": [
+    "pikebreaker",
+    "reach",
+    "cut"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' great curved sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.95,
+     1.15
+    ],
+    "w": 0.017,
+    "grip": [
+     0.32,
+     0.4
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.93,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.045,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.3,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "ito",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "nagamaki",
+   "name": "Nagamaki",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, 12th to 14th centuries",
+   "size": "Blade about 60 to 90 cm, handle as long",
+   "desc": "A long sword-blade on a handle as long as the blade, between a sword and a halberd.",
+   "variations": [
+    "Nagamaki-naoshi, cut down to sword length"
+   ],
+   "traits": [
+    "reach",
+    "hew",
+    "pikebreaker"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' long-handled blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.85
+    ],
+    "w": 0.017,
+    "grip": [
+     0.6,
+     0.8
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.92,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.04,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.25,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "ito",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "ninjato",
+   "name": "Ninjatō",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japanese legend and 20th-century film",
+   "size": "About 50 to 60 cm of blade",
+   "desc": "A short, straight sword with a square guard, as popular stories show the ninja's sword; no historical example survives.",
+   "variations": [
+    "The popular square-guarded form"
+   ],
+   "traits": [
+    "hidden",
+    "draw"
+   ],
+   "make": "duskbound",
+   "land": "A Duskbound shadow's blade",
+   "learn": "people",
+   "note": "Shown as legend, not history.",
+   "gen": {
+    "L": [
+     0.5,
+     0.6
+    ],
+    "w": 0.015,
+    "grip": [
+     0.2,
+     0.24
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.9,
+    "edge": "single",
+    "guard": "square",
+    "gw": 0.04,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "ito",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "shikomizue",
+   "name": "Sword cane (shikomizue)",
+   "aka": "",
+   "fam": "japan",
+   "origin": "Japan, and in Europe as the sword stick",
+   "size": "About 50 to 80 cm",
+   "desc": "A blade hidden inside a walking stick or staff, its hilt looking like the stick's handle.",
+   "variations": [
+    "Japanese shikomizue",
+    "European sword stick",
+    "Swords hidden in canes, umbrellas and flutes"
+   ],
+   "traits": [
+    "hidden",
+    "thrust",
+    "draw"
+   ],
+   "make": "duskbound",
+   "land": "The Duskbound's hidden blade",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.5,
+     0.8
+    ],
+    "w": 0.012,
+    "grip": [
+     0.16,
+     0.2
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "wood",
+    "make": "duskbound"
+   }
+  },
+  {
+   "id": "hwandudaedo",
+   "name": "Ring-pommel sword (hwandudaedo)",
+   "aka": "",
+   "fam": "korea",
+   "origin": "Korea, Three Kingdoms period",
+   "size": "About 70 to 90 cm",
+   "desc": "A straight single-edged sword whose pommel is a ring, often holding the figure of a dragon or phoenix.",
+   "variations": [
+    "Plain ring pommel",
+    "Dragon or phoenix ring pommel",
+    "Triple-ring pommel"
+   ],
+   "traits": [
+    "cut",
+    "ceremony"
+   ],
+   "make": "skyborn",
+   "land": "A Skyborn lord's sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.7,
+     0.85
+    ],
+    "w": 0.017,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.9,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "ring",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "hwando",
+   "name": "Hwando",
+   "aka": "",
+   "fam": "korea",
+   "origin": "Korea, Joseon dynasty",
+   "size": "About 65 to 80 cm",
+   "desc": "A curved single-edged sword with a disc guard, the Joseon army's sword.",
+   "variations": [
+    "Military hwando",
+    "Officer's hwando",
+    "Ssangsudo, the two-handed long hwando"
+   ],
+   "traits": [
+    "cut",
+    "draw"
+   ],
+   "make": "unkindled",
+   "land": "Known to every smith",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.65,
+     0.8
+    ],
+    "w": 0.015,
+    "grip": [
+     0.14,
+     0.18
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.9,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.035,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.18,
+    "cs": 0.1,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "saingeom",
+   "name": "Four-tiger sword (saingeom)",
+   "aka": "",
+   "fam": "korea",
+   "origin": "Korea, Joseon dynasty",
+   "size": "About 70 cm",
+   "desc": "A straight double-edged sword forged only at the hour, day, month and year of the tiger, inscribed with stars, to drive away evil.",
+   "variations": [
+    "Four-tiger sword (saingeom)",
+    "Three-tiger sword (samingeom)"
+   ],
+   "traits": [
+    "ceremony"
+   ],
+   "make": "skyborn",
+   "land": "Forged only on the realm's own days of power",
+   "learn": "tomb",
+   "note": "In the realm, forged only when the hour, day and month all fall on its metal's day.",
+   "gen": {
+    "L": [
+     0.65,
+     0.75
+    ],
+    "w": 0.017,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "disc",
+    "gw": 0.03,
+    "pommel": "ring",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "dha",
+   "name": "Dha",
+   "aka": "",
+   "fam": "sea",
+   "origin": "Burma, Thailand and their neighbours",
+   "size": "About 50 to 90 cm",
+   "desc": "A slightly curved single-edged sword with a long grip and no guard, its blade often widening slightly to a squared or clipped tip.",
+   "variations": [
+    "Burmese dha",
+    "Thai daab",
+    "Laotian and Shan forms"
+   ],
+   "traits": [
+    "cut",
+    "tool"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's jungle sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.55,
+     0.85
+    ],
+    "w": 0.017,
+    "grip": [
+     0.22,
+     0.3
+    ],
+    "prof": "parallel",
+    "tip": "clip",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.18,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "krabi",
+   "name": "Krabi",
+   "aka": "",
+   "fam": "sea",
+   "origin": "Thailand",
+   "size": "About 60 to 75 cm",
+   "desc": "A slightly curved single-edged sword used in Thai sword fighting (krabi-krabong).",
+   "variations": [
+    "Fighting krabi",
+    "Ceremonial krabi"
+   ],
+   "traits": [
+    "cut",
+    "pair"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin's fighting sword",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.72
+    ],
+    "w": 0.016,
+    "grip": [
+     0.13,
+     0.16
+    ],
+    "prof": "parallel",
+    "tip": "point",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.03,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.2,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "kris",
+   "name": "Kris (keris)",
+   "aka": "",
+   "fam": "sea",
+   "origin": "Java and the Malay world",
+   "size": "From a 30 cm dagger to the 70 cm sword-kris of the Moro",
+   "desc": "An asymmetric blade, straight or waved in an odd number of curves (luk), its steel patterned (pamor); in Java also an heirloom and a spiritual object.",
+   "variations": [
+    "Straight kris",
+    "Waved kris of 3 to 13 luk",
+    "Kalis (sundang), the long Moro sword-kris"
+   ],
+   "traits": [
+    "wave",
+    "thrust"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's heirloom blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.7
+    ],
+    "w": 0.022,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "taper",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "block",
+    "gw": 0.035,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "snake": [
+     0.6,
+     7
+    ],
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "kampilan",
+   "name": "Kampilan",
+   "aka": "",
+   "fam": "sea",
+   "origin": "The southern Philippines",
+   "size": "About 90 to 100 cm",
+   "desc": "A long single-edged sword widening towards a tip cut with a spike on its back, its hilt ending in a forked, open-mouthed pommel.",
+   "variations": [
+    "Maguindanao kampilan",
+    "Iranun kampilan"
+   ],
+   "traits": [
+    "hew",
+    "reach"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk raiders' sword",
+   "learn": "tomb",
+   "note": "",
+   "gen": {
+    "L": [
+     0.88,
+     1.0
+    ],
+    "w": 0.02,
+    "grip": [
+     0.18,
+     0.22
+    ],
+    "prof": "cleaver",
+    "tip": "square",
+    "taper": 0.98,
+    "edge": "single",
+    "guard": "cross",
+    "gw": 0.04,
+    "pommel": "fish",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [
+     [
+      0.985,
+      1,
+      0.05,
+      40,
+      0.5
+     ]
+    ],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "barong",
+   "name": "Barong",
+   "aka": "",
+   "fam": "sea",
+   "origin": "The southern Philippines",
+   "size": "About 30 to 55 cm",
+   "desc": "A thick, leaf-shaped single-edged blade that cleaves deep, with a cockatoo-head pommel.",
+   "variations": [
+    "Tausug barong",
+    "Silver-mounted barong",
+    "Pinuti, a longer, straighter Visayan cousin"
+   ],
+   "traits": [
+    "hew",
+    "cut"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk boarders' blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.35,
+     0.55
+    ],
+    "w": 0.028,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "leaf",
+    "tip": "point",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "panabas",
+   "name": "Panabas",
+   "aka": "",
+   "fam": "sea",
+   "origin": "The southern Philippines",
+   "size": "About 60 to 100 cm",
+   "desc": "A forward-curved chopping sword with a long handle, widening to a broad head.",
+   "variations": [
+    "Battle panabas",
+    "Executioner's panabas"
+   ],
+   "traits": [
+    "hew",
+    "tool"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's heavy chopper",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.6,
+     0.8
+    ],
+    "w": 0.026,
+    "grip": [
+     0.3,
+     0.4
+    ],
+    "prof": "cleaver",
+    "tip": "square",
+    "taper": 0.97,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": -0.5,
+    "cs": 0.5,
+    "p": 1.4,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "bolo",
+   "name": "Bolo",
+   "aka": "",
+   "fam": "sea",
+   "origin": "The Philippines",
+   "size": "About 30 to 50 cm",
+   "desc": "A large farm knife that bulges towards the tip, the Filipino farmer's tool and, in revolt, his weapon.",
+   "variations": [
+    "Farm bolo",
+    "Battle bolo (binangon)"
+   ],
+   "traits": [
+    "tool",
+    "hew"
+   ],
+   "make": "rootkin",
+   "land": "Every Rootkin farmer's tool",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.3,
+     0.5
+    ],
+    "w": 0.024,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "leaf",
+    "tip": "round",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "mandau",
+   "name": "Mandau",
+   "aka": "",
+   "fam": "sea",
+   "origin": "The Dayak of Borneo",
+   "size": "About 50 to 60 cm",
+   "desc": "A single-edged blade, concave on one face and convex on the other, its hilt of carved horn decorated with hair.",
+   "variations": [
+    "War mandau with a carved antler hilt",
+    "Working mandau"
+   ],
+   "traits": [
+    "cut",
+    "tool"
+   ],
+   "make": "rootkin",
+   "land": "The Rootkin headhunters' blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.5,
+     0.6
+    ],
+    "w": 0.02,
+    "grip": [
+     0.12,
+     0.13
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "bird",
+    "fuller": 0.0,
+    "th": 0.15,
+    "cs": 0.3,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "bone",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "parang",
+   "name": "Parang and golok",
+   "aka": "",
+   "fam": "sea",
+   "origin": "Malaysia and Indonesia",
+   "size": "About 25 to 50 cm",
+   "desc": "Heavy jungle blades for clearing the way; the parang curves gently, the golok is shorter and thicker.",
+   "variations": [
+    "Parang",
+    "Golok",
+    "Klewang, a longer fighting version with a widened tip"
+   ],
+   "traits": [
+    "tool",
+    "hew"
+   ],
+   "make": "rootkin",
+   "land": "Every Rootkin's jungle tool",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.3,
+     0.5
+    ],
+    "w": 0.022,
+    "grip": [
+     0.11,
+     0.13
+    ],
+    "prof": "cleaver",
+    "tip": "clip",
+    "taper": 0.85,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.2,
+    "cs": 0.4,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "leiomano",
+   "name": "Leiomano",
+   "aka": "",
+   "fam": "sea",
+   "origin": "Hawai'i",
+   "size": "About 30 to 60 cm",
+   "desc": "A flat wooden club-blade edged with rows of shark teeth, used to slash and tear.",
+   "variations": [
+    "Short hand leiomano",
+    "Longer leiomano with a cord loop"
+   ],
+   "traits": [
+    "glass"
+   ],
+   "make": "tidefolk",
+   "land": "The Tidefolk's tooth-blade",
+   "learn": "people",
+   "note": "",
+   "gen": {
+    "L": [
+     0.3,
+     0.55
+    ],
+    "w": 0.03,
+    "grip": [
+     0.12,
+     0.14
+    ],
+    "prof": "paddle",
+    "tip": "round",
+    "taper": 0.85,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "ring",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "teeth": "teeth",
+    "mat": "wood",
+    "make": "tidefolk"
+   }
+  },
+  {
+   "id": "macuahuitl",
+   "name": "Macuahuitl",
+   "aka": "",
+   "fam": "americas",
+   "origin": "The Mexica (Aztecs) and their neighbours",
+   "size": "About 70 to 120 cm",
+   "desc": "A flat wooden sword-club with blades of razor-sharp obsidian set into both edges; Spanish witnesses wrote that it could cut off a horse's head.",
+   "variations": [
+    "One-handed macuahuitl",
+    "Two-handed macuahuitl",
+    "Mācuāhuitzōctli, a shorter club"
+   ],
+   "traits": [
+    "glass",
+    "hew"
+   ],
+   "make": "firebrands",
+   "land": "The Firebrands' obsidian blade",
+   "learn": "people",
+   "note": "Obsidian comes from the demonic lands, around the Cinder Throat.",
+   "gen": {
+    "L": [
+     0.7,
+     0.95
+    ],
+    "w": 0.04,
+    "grip": [
+     0.18,
+     0.25
+    ],
+    "prof": "paddle",
+    "tip": "round",
+    "taper": 0.9,
+    "edge": "double",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "cord",
+    "teeth": "obsidian",
+    "mat": "wood",
+    "make": "firebrands"
+   }
+  },
+  {
+   "id": "machete",
+   "name": "Machete",
+   "aka": "",
+   "fam": "americas",
+   "origin": "Latin America and the Caribbean",
+   "size": "About 45 to 60 cm",
+   "desc": "A broad, thin blade for cutting cane and clearing jungle; a tool first, a weapon when needed.",
+   "variations": [
+    "Cane machete",
+    "Bolo machete",
+    "Collins machete"
+   ],
+   "traits": [
+    "tool",
+    "cut"
+   ],
+   "make": "rootkin",
+   "land": "Every jungle-dweller's tool",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.45,
+     0.6
+    ],
+    "w": 0.022,
+    "grip": [
+     0.12,
+     0.13
+    ],
+    "prof": "cleaver",
+    "tip": "round",
+    "taper": 0.88,
+    "edge": "single",
+    "guard": "none",
+    "gw": 0.09,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "make": "rootkin"
+   }
+  },
+  {
+   "id": "waster",
+   "name": "Waster and federschwert",
+   "aka": "",
+   "fam": "training",
+   "origin": "Europe",
+   "size": "As the sword it copies",
+   "desc": "A wooden waster, or a blunt steel federschwert with a flared ricasso and a rounded tip, for practising the longsword.",
+   "variations": [
+    "Wooden waster",
+    "Federschwert",
+    "Training sabre and messer"
+   ],
+   "traits": [
+    "training"
+   ],
+   "make": "unkindled",
+   "land": "Every fencing hall",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.9,
+     1.0
+    ],
+    "w": 0.016,
+    "grip": [
+     0.22,
+     0.26
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.95,
+    "edge": "double",
+    "guard": "cross",
+    "gw": 0.11,
+    "pommel": "scent",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.12,
+    "prongs": [],
+    "wrap": "leather",
+    "mat": "blunt",
+    "make": "unkindled"
+   }
+  },
+  {
+   "id": "bokken",
+   "name": "Bokken and shinai",
+   "aka": "",
+   "fam": "training",
+   "origin": "Japan",
+   "size": "As the katana",
+   "desc": "A wooden katana (bokken), or a sword of four bamboo slats bound together (shinai), for safe practice.",
+   "variations": [
+    "Bokken",
+    "Shinai",
+    "Suburitō, a heavy practice bokken"
+   ],
+   "traits": [
+    "training"
+   ],
+   "make": "skyborn",
+   "land": "Every Skyborn practice hall",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.62,
+     0.72
+    ],
+    "w": 0.016,
+    "grip": [
+     0.24,
+     0.28
+    ],
+    "prof": "parallel",
+    "tip": "round",
+    "taper": 0.93,
+    "edge": "single",
+    "guard": "disc",
+    "gw": 0.035,
+    "pommel": "cap",
+    "fuller": 0.0,
+    "th": 0.15,
+    "cs": 0.05,
+    "p": 1.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "mat": "wood",
+    "make": "skyborn"
+   }
+  },
+  {
+   "id": "fencing",
+   "name": "Foil, épée and sporting sabre",
+   "aka": "",
+   "fam": "training",
+   "origin": "Modern Europe",
+   "size": "About 88 cm of blade",
+   "desc": "The light blunted swords of sport fencing, each with its own target and rules.",
+   "variations": [
+    "Foil",
+    "Épée",
+    "Sporting sabre"
+   ],
+   "traits": [
+    "training"
+   ],
+   "make": "skyborn",
+   "land": "The Skyborn fencing halls",
+   "learn": "all",
+   "note": "",
+   "gen": {
+    "L": [
+     0.85,
+     0.9
+    ],
+    "w": 0.007,
+    "grip": [
+     0.1,
+     0.11
+    ],
+    "prof": "needle",
+    "tip": "round",
+    "taper": 0.6,
+    "edge": "double",
+    "guard": "cup",
+    "gw": 0.06,
+    "pommel": "ball",
+    "fuller": 0.0,
+    "th": 0.0,
+    "cs": 0.0,
+    "p": 2.0,
+    "rc": 0.0,
+    "prongs": [],
+    "wrap": "leather",
+    "mat": "blunt",
+    "make": "skyborn"
+   }
+  }
+ ]
+}
