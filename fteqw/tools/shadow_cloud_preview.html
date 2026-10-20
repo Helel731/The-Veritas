@@ -293,7 +293,7 @@ function toPixel(world) {
   // he hovers in front of his throne, rising and falling slowly
   centre.set(2.0, 0.85 + 0.12 * Math.sin(time * 0.6), 0.08 * Math.sin(time * 0.23));
   U.centre.value.copy(centre); U.time.value = time;
-  const eyeY = 0.36, eyeX = 0.66, gap = 0.13;
+  const eyeY = 0.05, eyeX = 0.0, gap = 0.13;   // the eyes sit at his core, with the wand
   U.pulse.value = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(time * 1.6)), 6);   // a slow heartbeat
   U.eyeL.value.copy(centre).addScaledVector(fwd, eyeX).add(new THREE.Vector3(0, eyeY, 0)).addScaledVector(side, gap);
   U.eyeR.value.copy(centre).addScaledVector(fwd, eyeX).add(new THREE.Vector3(0, eyeY, 0)).addScaledVector(side, -gap);
