@@ -1,0 +1,74 @@
+{
+  "seed": 40,
+  "size_km": 16.384,
+  "land_share": 0.509,
+  "biome_shares_of_land": {
+    "forest": 0.226,
+    "frost": 0.145,
+    "dark": 0.109,
+    "desert": 0.139,
+    "demonic": 0.129,
+    "jungle": 0.106,
+    "heavenly": 0.122
+  },
+  "crystals_km": {
+    "forest": [
+      9.28,
+      7.52
+    ],
+    "frost": [
+      10.82,
+      4.19
+    ],
+    "dark": [
+      8.06,
+      2.11
+    ],
+    "demonic": [
+      6.43,
+      12.38
+    ],
+    "jungle": [
+      3.42,
+      10.91
+    ],
+    "heavenly": [
+      2.27,
+      5.57
+    ],
+    "water": [
+      14.78,
+      5.57
+    ]
+  },
+  "landmarks_km": {
+    "The Threshold": [
+      8.19,
+      8.19
+    ],
+    "Rimehold Peak": [
+      6.21,
+      5.06
+    ],
+    "The Cinder Throat": [
+      8.1,
+      12.74
+    ],
+    "The Spires of Morning": [
+      3.84,
+      5.79
+    ],
+    "The Maw": [
+      14.37,
+      13.41
+    ],
+    "The Sunken City": [
+      11.78,
+      10.08
+    ],
+    "The Last Lamp": [
+      10.62,
+      1.47
+    ]
+  }
+}
