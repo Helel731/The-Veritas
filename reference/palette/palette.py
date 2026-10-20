@@ -122,6 +122,20 @@ P = {
  ("Duskbound", [("Shadow","#08070A"),("Base","#141217"),("Light","#2B2830"),("Glint","#3D3946")]),
  ("The Rebuilt", [("Shadow","#2B2E33"),("Base","#4B4F55"),("Light","#6C6F73"),("Glint","#8A8E94")]),
 ],
+"Heat, matter and the new mechanics": [
+ ("Metal glowing with heat", [("Dull red, 500 °C","#7A1E12"),("Cherry, 750 °C","#B3261E"),("Orange, 1,000 °C","#E8641E"),("Yellow, 1,100 °C","#F5B43C"),("White heat, 1,300 °C","#FFF1C9")]),
+ ("Lava and ice", [("Lava crust","#2A1C17"),("Ice crack","#E8F6FF")]),
+ ("The Pull", [("Lodestone","#3B3638"),("Lodestone glint","#6A6466")]),
+ ("Memory-glass", [("Glass","#B8D4CC"),("Waking shimmer","#E2F5EE"),("Recording edge","#7FC8B0")]),
+ ("Resonance", [("Note ring","#F2EBD8")]),
+],
+"Firearms of the realm's own making": [
+ ("Ember-lock and Frostbore", [("Ember-lock glow","#FF6B3D"),("Rime shot","#D9F0FB")]),
+ ("Rootcannon", [("Ironwood bark","#3F3A33"),("Ironwood leaf","#4C6B3A")]),
+ ("Bellshell horn", [("Bellshell","#E9DCC2"),("Bellshell bands","#A0552E")]),
+ ("Sun lance", [("Beam","#FFF4C2"),("Silvered mirror","#D8DDE2")]),
+ ("Cinderhose", [("Burning blackmarrow","#FFB347")]),
+],
 "Monsters and Lords": [
  ("The Lords of the Abyss", [("Cinder King","#2A1A14"),("Cinder King's fire","#FF7A1A"),("Fallen Seraph","#E8E4DA"),("Seraph light","#FFF6CC"),("Deep Mother","#0F2E3A"),("Deep Mother's glow","#4FD1C5"),("Rime Wyrm","#BFE3F2"),("The Bloom","#2E6B2F"),("Bloom flowers","#C2183C"),("Sandmaw","#B9783C"),("Hollow Stag bark","#5A3E2B"),("Hollow Stag bone","#D9CBB5"),("Grave Herald","#0F0D12"),("Grave Herald's light","#6FCFB8")]),
  ("Lesser monsters", [("Shades","#1C1E24"),("Rime wraiths","#D6EBF5"),("Cinder imps","#E2552C"),("The drowned","#3E5C5A"),("Tomb wardens","#8A8170"),("Warden rune light","#E9C46A")]),

@@ -170,6 +170,26 @@ Every metal is drawn in four hard steps of light (shadow, base, light, glint), a
 | Duskbound | #08070A; #141217; #2B2830; #3D3946 |
 | The Rebuilt | #2B2E33; #4B4F55; #6C6F73; #8A8E94 |
 
+## Heat, matter and the new mechanics
+
+| What | Colours |
+| --- | --- |
+| Metal glowing with heat | Dull red, 500 °C #7A1E12; Cherry, 750 °C #B3261E; Orange, 1,000 °C #E8641E; Yellow, 1,100 °C #F5B43C; White heat, 1,300 °C #FFF1C9 |
+| Lava and ice | Lava crust #2A1C17; Ice crack #E8F6FF |
+| The Pull | Lodestone #3B3638; Lodestone glint #6A6466 |
+| Memory-glass | Glass #B8D4CC; Waking shimmer #E2F5EE; Recording edge #7FC8B0 |
+| Resonance | Note ring #F2EBD8 |
+
+## Firearms of the realm's own making
+
+| What | Colours |
+| --- | --- |
+| Ember-lock and Frostbore | Ember-lock glow #FF6B3D; Rime shot #D9F0FB |
+| Rootcannon | Ironwood bark #3F3A33; Ironwood leaf #4C6B3A |
+| Bellshell horn | Bellshell #E9DCC2; Bellshell bands #A0552E |
+| Sun lance | Beam #FFF4C2; Silvered mirror #D8DDE2 |
+| Cinderhose | Burning blackmarrow #FFB347 |
+
 ## Monsters and Lords
 
 | What | Colours |

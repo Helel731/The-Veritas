@@ -961,6 +961,86 @@ The sky is a dome painted in pixel art: the land's sky colour, dithered bands ne
 
 Outlaw shadow, grave-robber grey and the grey brand are set under The Kindled (above). Titles (the Wayfarer, rulers' titles) show as a small gold mark (Title gold #C9A227) beside a player's name when looked at closely; a crown-mantle or a ceremony piece shows rank in the world. Bounties show on market boards as painted notices with the player's likeness (painted by whoever posts it).
 
+## Physics you can see
+
+Every rule in The Physics of the Realm shows on screen, drawn by the rules of the look (four light steps, dither, 12 frames a second for effects).
+
+| What happens | How it looks |
+| --- | --- |
+| Falling and landing | Dust puffs in the ground's colour on landing (a ring of 6 to 10 pixels); a hard landing jolts the camera by 2 pixels; a broken leg shows as a limp |
+| Stagger and knock-down | The body is thrown back along the blow and rocks; knocked down, it lies for 1.5 s, then rises |
+| Sliding on ice | The feet keep their pose while the body slides; a thin line of scratched white pixels behind |
+| Stress in a building | At 70%: dust sifting in thin streams from joints; at 90%: cracks drawn as dark jagged lines across the piece, which visibly sags by 1 to 3 pixels |
+| Collapse | Pieces break along their cracks into chunks that fall with real weight, tumbling, and raise a cloud of dust in the material's colour that settles over 5 s |
+| Water flowing | Moving water shows a band of lighter pixels running with the flow; falls are stepped foam; a filling hollow rises in clear steps of depth |
+| Pressure and depth | The view tints green-blue, darkening a step every 10 m; bubbles rise from divers |
+| Ice | Clear blue (#BFE3F2) with white bubbles; thin ice is darker and shows the water through it; cracks spread as bright lines (#E8F6FF) with a sound before it breaks |
+| Floating and sinking | Floating things bob with the waves; sinking things send up bubbles and fade into the depth tint |
+| Lava and its crust | Bright lava (#FF9F1C) under drifting black crust plates (Lava crust #2A1C17) that crack to show the glow; quenched by water, it hisses into obsidian (#1A1820) under a white steam burst |
+| Heat haze | Air over fires, lava, forges and hot sand waves in a dithered shimmer |
+| Metal glowing | A heated piece passes through the incandescence steps: dull red #7A1E12, cherry #B3261E, orange #E8641E, yellow #F5B43C, white heat #FFF1C9 |
+| Fire | Tongues in three tones of its colour; spreading flame creeps along wood as a moving front; charred wood turns black with ember cracks; smoke rises and gathers under ceilings as a dithered grey layer |
+| Wind | Grass, cloth, hair, smoke, banners and rain all lean one way; gusts ripple across grass as a moving lighter band |
+| Projectiles | Arrows and bolts drawn in flight with their arc; bullets unseen but for tracer or magic; a strike throws chips of the struck material; a ricochet throws a spark and a whine |
+| Lightning | A three-pixel jagged bolt (#F4F8FF, edge #CDE7FF) to the highest point; the whole scene flashes one step brighter for two frames; a lightning rod glows briefly at its tip |
+| Sound you can see | Bells, horns and resonance show nothing in the world except the shattering they cause; a deaf-setting option draws a ring of Note ring #F2EBD8 pixels at the source |
+| Gases | Smoke and steam as moving dither; firedamp and blackdamp invisible (a canary falls silent, a Wire sensor's lamp blinks); float-gas burns in one bright pale sheet (#FFF4C2) |
+| Ash Sea | Its grey surface rolls slowly; a standing figure sinks visibly a step at a time |
+
+## The new mechanics
+
+### The Veins of flow
+
+- **Unseen by the eye.** Nothing on the land shows a Vein, except through the ways of finding them.
+- **The Sight rune** draws a Vein as a thread of the caster's element colour, 1 pixel wide, running through the ground and terrain at its depth (drawn through solid ground as a dashed line), for a minute. A node shows as a slowly turning knot where two threads cross.
+- **A vein-rod:** two thin gold wires (#D4AF37) bent in an L, held in both hands; they swing towards each other over a Vein and spin over a node.
+- **A vein-tap:** a gold stake 1.5 m tall, 5 cm thick, with a machine rune and a Way rune cut in it glowing faintly in signal blue and moonlight; a gold conduit runs from its head along the ground to its machine. Drawing hard, its runes brighten; overdrawn, it cracks with a burst of every element's colour at once (seven colours in one ring, 5 m across).
+- **Dry ground:** the grass a step greyer, crops thinner, a faint dullness to the land's colours.
+- **Old waystones** stand only on Veins: squat grey pillars carved with way runes.
+
+### Resonance
+
+- **A tuning fork:** bronze (#A97142), 15 cm, two tines; struck, the tines blur (two pixels wide) for 2 s.
+- **A shard-fork:** a gold fork with a sliver in its handle glowing in its element; it hums (its tines blur) more strongly as a shard nears.
+- **Shattering:** glass and ice crack in a star from the centre, then burst into falling pixel shards that glint; a frostwidow's web turns white and drops like snow.
+- **A tune lock:** a seal rune ringed by small carved notes (dots on lines, 5 × 3 pixels each), which light one by one as the right notes are played.
+- **A swaying bridge:** it sways side to side by a few pixels in time with the marching, more with each step, creaking.
+- **Bells:** bronze bells in towers, swinging on their headstocks; the clapper visible.
+
+### The Pull
+
+- **Lodestone:** a black-grey stone (Lodestone #3B3638, glint #6A6466) with iron filings bristling along its ends like short fur.
+- **A compass:** a bronze case 6 cm across, a glass face, a dark iron needle with a gold tip that points to the tower; near the Threshold it wanders in slow circles; in a storm of the Pull it swings.
+- **Coils:** copper wire wound in tight bands, black rubber-covered, around iron cores; powered, a small signal-blue lamp on the switch lights.
+- **The iron that betrays:** iron objects within 3 m of a great coil tremble, then slide or fly to it and stick with a clang; a player in iron is dragged with their feet scraping.
+- **A magnet lock:** a black iron plate on the door against a coil in the frame, a lamp showing whether it is powered.
+
+### Memory-glass
+
+- **The glass:** pale green-grey (Memory-glass #B8D4CC), faintly clouded, smooth on its cut faces, in a frame of wood or bronze. Blank, it shows only a faint reflection.
+- **Waking:** a shimmer (#E2F5EE) runs across its face from the touched corner.
+- **Recording:** a thin edge-light (#7FC8B0) runs slowly around its frame, like a fuse, showing how much is left; full, the edge stays lit.
+- **Playing back:** the recording appears in the glass in pixel art one step coarser than the world, slightly green-tinted; each copy is coarser again.
+- **The Darkness, unwilling:** a slowly turning black blot with two gold points.
+
+## Firearms of the realm's own making
+
+Each is built at true size, 32 texels to the metre, in its people's fittings (as for blades), at its grade.
+
+| Firearm | Size | How it looks | When it fires |
+| --- | --- | --- | --- |
+| **Ember-lock musket** | 1.5 m long | A Firebrand musket: black-iron barrel (#2C2A2D), dark stock with ember-red inlay (#E4572E), and in the lock a black-iron jaw holding a red fire sliver (#D7263D) that glows faintly always | The sliver flares (Ember-lock glow #FF6B3D), the pan flashes, a big white smoke cloud |
+| **Frostbore rifle** | 1.2 m | A bolt rifle, its barrel sheathed in a bronze jacket frosted white at its edges, a blue frost sliver (#4A90E2) in a socket at the jacket's middle, fur-wrapped grip, knotwork on the stock; a small hinged mould in the butt | Frost mist curls off the jacket; rime shot leaves a short glittering trail (Rime shot #D9F0FB) |
+| **Rootcannon** | Barrel 2 m; carriage 2.5 m | A trunk of ironwood (bark #3F3A33, leaves #4C6B3A) as thick as a body, its bark ridged and twisted around the bore, a few living leafy twigs sprouting along it, the bronze liner's lip at the muzzle; on a wooden carriage | A deep boom and a smoke cloud; seed shells burst into a tangle of brown-green roots that writhe up from the ground |
+| **Tide-harpoon** | 1.8 m on a swivel | A long bronze tube greened at the seams (#4FA38A), a round bronze housing at its back with a water core glowing aquamarine (#4FD1C5) through a porthole, a reel of white crawler-silk line, a barbed harpoon at its mouth | A jet of white water bursts behind the harpoon; the line pays out in a curve |
+| **Gale rifle** | 1.3 m | A slender rifle of pale wood and silver, a long bronze tank under the barrel with a pale-gold light-and-air sliver (#F4E9C1) in its intake; feathers carved on the stock | A soft puff of air rings out from the muzzle as pale pixels; no smoke |
+| **Knell pistol** | 0.35 m | Narrow, black (#141217) with silver fittings, a raven-beak butt, a black death-and-decay sliver in its frame showing a violet sheen (#2A2433) | No flash: a small grey-violet puff that drains colour where it hangs |
+| **Coil gun** | 1.3 m, with a battery box 0.4 m | A bronze barrel ringed by twelve fat black coils, copper showing between them, a cable to a riveted iron battery box on the back with a small gauge and a signal-blue lamp (#3FD0E0) | The coils light in a running line from breech to muzzle (signal blue), a sharp crack, no smoke |
+| **Starsteel needle-gun** | 1.4 m, very thin | A long thin barrel, a slim stock, the needles blue-silver (#8FA6C8) glinting (#E6F0FF) in a clear tube along the side | A faint whip-crack; the needle seen only as a one-pixel glint |
+| **Sun lance** | 1.6 m; mirror fan opens to 1 m | A copper tube with three lens rings, and a folding fan of silvered mirrors (#D8DDE2) on a bronze frame that opens like a peacock's tail behind it | The mirrors flash, and a beam (Sun lance beam #FFF4C2) runs straight to its target, wavering at its edges; what it touches smokes and glows |
+| **Bellshell horn** | 1.2 m | A great spiral horn of bellshell (cream #E9DCC2 with rust-red bands #A0552E) mounted on a bronze-fitted leather bellows-stock | The bellows heave; a cone of air shimmers; glass and ice in it shatter; the deaf-setting rings show the note |
+| **Cinderhose** | Lance 1 m; tank 0.6 m tall | A blackened copper tank on a back-frame, a hard black rubber hose, a lance with a small blue pilot flame at its nozzle | A rope of burning blackmarrow (core #FFB347, flame #F28C28, soot #1C1A19) arcing out and splashing into clinging fire |
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.

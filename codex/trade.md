@@ -172,6 +172,30 @@ Standard prices in silver marks. "Cheap in" is where the ×0.5 applies; "Dear in
 | Program cards | set | 5 to 5,000 | Wire cities | Everywhere |
 | Philosopher's stone | one | Beyond price |  |  |
 
+### The new mechanics' goods and the realm's own firearms (plain grade)
+
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Tuning fork (bronze) | each | 2 | Clockmakers' towns | Nowhere much |
+| Shard-fork | each | 70 | Enchanters' towns near a crystal | Everywhere |
+| Vein-rod | each | 8 | Where Veins are mapped | Everywhere |
+| Vein-tap | each | 120 | Enchanters' towns | Everywhere |
+| Vein map of a land | each | 100 to 1,000 | Cartographers' towns | The far side of the realm |
+| Memory-glass: palm, window, great | each | 20 / 80 / 600 | The desert (the Glass Flats) | Everywhere |
+| Magnet lock | each | 40 | Wire cities | Elsewhere |
+| Lifting magnet | each | 300 | Wire cities | Elsewhere |
+| Ember-lock musket | each | 100 | Firebrand towns | The frost |
+| Frostbore rifle | each | 170 | Rimeborn towns | The demonic lands |
+| Rootcannon | each | 600 | Rootkin gun-groves | The desert |
+| Tide-harpoon | each | 130 | Tidefolk ports | Inland |
+| Gale rifle | each | 160 | Skyborn towns | The caves' towns |
+| Knell pistol | each | 110 | Duskbound towns | Heavenly |
+| Coil gun | each | 400 | Wire cities | Everywhere else |
+| Starsteel needle-gun | each | 150, and 10 a needle | Where a skyfall has come | Everywhere |
+| Sun lance | each | 120 | Sun cities | The dark lands |
+| Bellshell horn | each | 40 | Tidefolk ports | Inland |
+| Cinderhose | each | 150 | Engine and Firebrand towns | Rootkin lands |
+
 ## Trade routes, caravans and the merchant's craft
 
 **The great routes.** The land itself lays out the realm's trade (seed 40): the forest sits at the centre, so most routes run through it; rivers run from the forest to every coast; the desert holds the east coast and the Black Wells; the frost the north.
