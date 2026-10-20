@@ -106,10 +106,11 @@ footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line)
         </label>
         <label for="quality">Smith
           <select id="quality">
-            <option value="crude">Apprentice (crude)</option>
-            <option value="common">Journeyman (common)</option>
-            <option value="fine" selected>Smith (fine)</option>
-            <option value="master">Master (masterwork)</option>
+            <option value="crude">Crude (any hand)</option>
+            <option value="plain">Plain (journeyman, skill 25)</option>
+            <option value="fine" selected>Fine (adept, skill 50)</option>
+            <option value="master">Masterwork (master, skill 75)</option>
+            <option value="perfect">Perfect (skill 90, flawless work)</option>
           </select>
         </label>
         <label for="shard">Shard
@@ -146,7 +147,7 @@ footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line)
   </section>
 
   <footer>
-    Rules from the Codex: iron kills players and silver kills monsters, each harming the other at a quarter of its strength; a silvered blade harms both at 70%; bronze harms as iron at 85% and never rusts; obsidian and teeth harm both at half strength; wooden and blunt blades only bruise. A master's blade is sharper, lighter and wears slower, and every weapon bears its maker's mark. A blade holding a crystal shard is magical, and the stripped cannot wield it. Colours come from the realm's palette; the darker and lighter shading steps are worked out from those colours.
+    Rules from the Codex: iron kills players and silver kills monsters, each harming the other at a quarter of its strength; a silvered blade harms both at 70%; bronze harms as iron at 85% and never rusts; obsidian and teeth harm both at half strength; wooden and blunt blades only bruise. Blades come in the Codex's five grades (crude, plain, fine, masterwork, perfect), each about a fifth stronger and longer-lasting than the last, and every weapon bears its maker's mark. A blade holding a crystal shard is magical, and the stripped cannot wield it. Colours come from the realm's palette; the darker and lighter shading steps are worked out from those colours.
   </footer>
 </div>
 
@@ -208,12 +209,15 @@ const MAKES = {
   duskbound: { label: "Duskbound", tongue: "dark", grip: ["#08070A", "#141217", "#2B2830", "#3D3946"], accent: ["#8A6620", "#D9A441", "#E8C06A", "#F6E27F"], fit: "blackiron" },
   rebuilt:   { label: "the Rebuilt", tongue: "machine", grip: ["#2B2E33", "#4B4F55", "#6C6F73", "#8A8E94"], accent: RAMP.copper, fit: "copper" },
 };
+// The Codex's five grades (Items of the Realm): each step about a fifth stronger and longer-lasting
 const QUALITY = {
-  crude:  { label: "Apprentice's work", nick: 1.0, thick: 1.12, light: 1.0 },
-  common: { label: "Journeyman's work", nick: 0.35, thick: 1.05, light: 1.0 },
-  fine:   { label: "A smith's work", nick: 0.0, thick: 1.0, light: 0.97 },
-  master: { label: "Masterwork", nick: 0.0, thick: 0.92, light: 0.9 },
+  crude:   { label: "Crude work", grade: "Crude", nick: 1.0, thick: 1.12, light: 1.0, power: 0.8, wear: 0.7 },
+  plain:   { label: "Plain work", grade: "Plain", nick: 0.35, thick: 1.05, light: 1.0, power: 1.0, wear: 1.0 },
+  fine:    { label: "Fine work", grade: "Fine", nick: 0.0, thick: 1.0, light: 0.95, power: 1.2, wear: 1.2 },
+  master:  { label: "Masterwork", grade: "Masterwork", nick: 0.0, thick: 0.92, light: 0.9, power: 1.4, wear: 1.4 },
+  perfect: { label: "Perfect work", grade: "Perfect", nick: 0.0, thick: 0.88, light: 0.85, power: 1.6, wear: 1.6 },
 };
+const isMaster = q => q === "master" || q === "perfect";
 const DENSITY = { iron: 7870, silver: 10490, silvered: 7950, bronze: 8800, wood: 750, blunt: 7870, gold: 19300, copper: 8960, blackiron: 7870 };
 const VIS_THICK = 2.6;
 
@@ -284,12 +288,12 @@ function design(r) {
     mainEnd = samples.slice(0, k + 1);
     prongs.push([taperAt, 0.55, (1 - taperAt) * 1.05, 6, 0.42], [taperAt, -0.55, (1 - taperAt) * 1.05, 6, 0.42]);
   }
-  const given = r.quality === "master" ? (() => { const tg = TONGUE[make.tongue], gg = mulberry32(hashStr("name|" + r.seed + r.pattern)); return pick(gg, tg[0]) + pick(gg, tg[1]); })() : null;
+  const given = isMaster(r.quality) ? (() => { const tg = TONGUE[make.tongue], gg = mulberry32(hashStr("name|" + r.seed + r.pattern)); return pick(gg, tg[0]) + pick(gg, tg[1]); })() : null;
   const mrng = mulberry32(hashStr("mark|" + r.make + "|" + r.seed + "|" + r.quality));
   const mark = [];
   for (let yy = 0; yy < 5; yy++) { const row = []; for (let xx = 0; xx < 3; xx++) row.push(mrng() < 0.5 ? 1 : 0); mark.push([row[0], row[1], row[2], row[1], row[0]]); }
   mark[0][2] = 1; mark[4][2] = 1;
-  const fit = r.quality === "master" ? (make.fit === "silver" || r.make === "duskbound" ? "silver" : "gold") : (r.quality === "crude" ? "iron" : make.fit);
+  const fit = isMaster(r.quality) ? (make.fit === "silver" || r.make === "duskbound" ? "silver" : "gold") : (r.quality === "crude" ? "iron" : make.fit);
   return { r, P, g, make, q, L, w0, gripLen, samples: mainEnd, allSamples: samples, prongs, ridge, th0, isTraining, given, mark, fit,
            gw: g.gw * lerp(0.92, 1.08, rng()), gh: L < 0.45 ? 0.014 : 0.02, gd: L < 0.45 ? 0.018 : 0.026,
            hasFuller: g.fuller > 0 && !isTraining, runeSeed: hashStr("rune|" + r.seed + r.pattern), squareEnd: g.tip === "square" || g.tip === "fork" };
@@ -315,7 +319,7 @@ function bladeTex(d) {
   const metal = d.r.metal;
   const rust = (metal === "iron" || metal === "silvered") && d.r.quality === "crude";
   const tarnish = (metal === "silver" || metal === "bronze") && d.r.quality === "crude";
-  const runes = !d.isTraining && (d.r.quality === "master" || d.r.shard !== "none");
+  const runes = !d.isTraining && (isMaster(d.r.quality) || d.r.shard !== "none");
   const hamon = single && d.P.fam === "japan" && !d.isTraining;
   const welded = (d.P.fam === "early" || d.P.id === "kris") && !d.isTraining;
   const runeCells = new Set();
@@ -551,10 +555,11 @@ function weigh(d) {
   return kg * d.q.light;
 }
 function kindOf(d) {
-  if (d.L < 0.45) return ["Dagger", "harm 6, 2 strikes a second"];
-  if (d.gripLen > 0.2) return ["Great sword", "harm 20, 0.7 strikes a second"];
-  if (d.g.edge === "single" && Math.abs(d.g.th) > 0.15) return ["Sabre", "harm 9, 1.6 strikes a second"];
-  return ["Sword", "harm 10, 1.4 strikes a second"];
+  const k = d.L < 0.45 ? ["Dagger", 6, 2, 300] : d.gripLen > 0.2 ? ["Great sword", 20, 0.7, 600]
+    : (d.g.edge === "single" && Math.abs(d.g.th) > 0.15) ? ["Sabre", 9, 1.6, 450] : ["Sword", 10, 1.4, 500];
+  if (d.isTraining) return [k[0], "bruises only, " + k[2] + " strikes a second"];
+  const harm = Math.round(k[1] * d.q.power * 10) / 10, wear = Math.round(k[3] * d.q.wear);
+  return [k[0], "harm " + harm + ", " + k[2] + " strikes a second, " + wear + " wear points"];
 }
 const HARM = {
   iron: "Kills other players. Against monsters, a quarter of its strength.",
@@ -682,12 +687,13 @@ function show(r) {
   const material_ = P.gen.teeth ? "glass" : r.metal;
   const metalName = { iron: "Iron", silver: "Silver", silvered: "Silvered iron", bronze: "Bronze", wood: "Wooden", blunt: "Blunt steel" }[r.metal];
   $("name").textContent = d.given || P.name;
-  $("sub").textContent = (d.given ? "A masterwork " + P.name.toLowerCase() : d.q.label) + " · " + metalName + " · " + d.make.label + " make";
+  $("sub").textContent = (d.given ? (r.quality === "perfect" ? "A perfect " : "A masterwork ") + P.name.toLowerCase() : d.q.label) + " · " + metalName + " · " + d.make.label + " make";
   const facts = [
     ["From (Earth)", P.origin],
     ["Pattern", P.size + ". " + P.desc],
     ["Variations", P.variations.join(" · ")],
     ["Fights as", kind + " (" + kindNums + ")"],
+    ["Grade", d.q.grade + ": " + Math.round(d.q.power * 100) + "% harm and " + Math.round(d.q.wear * 100) + "% wear points against a plain blade" + (d.q.light < 1 ? ", " + Math.round((1 - d.q.light) * 100) + "% lighter" : "") + "."],
     ["Traits", P.traits.map(t => "<b>" + TRAITS[t].name + "</b>: " + TRAITS[t].text).join("<br>")],
     ["Harms", '<span class="harm">' + HARM[material_] + "</span>"],
     ["This blade", Math.round(d.L * 100) + " cm of blade, " + Math.round(Math.max(size.y, size.x) * 100) + " cm in all, " + kg.toFixed(2) + " kg"],
