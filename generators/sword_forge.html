@@ -1,0 +1,634 @@
+<title>The Sword Forge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+## The Veritas - the sword forge: a generator that makes daggers, swords and great swords by rules.
+
+Every blade is assembled from parts (blade, guard, grip, pommel, and a crystal shard if set),
+shaped by the make of one of the realm's peoples, coloured only from the realm's palette, and
+drawn in the 3D pixel-art look (each art pixel is 2 screen pixels, light in hard steps, a dark
+outline). The same recipe and seed always give the same blade. Each blade is also drawn small
+as its own 32-pixel inventory icon, so no icon ever needs drawing by hand.
+
+The rules follow the Codex: iron kills players, silver kills monsters, a silvered blade (iron
+with a silver inlay) harms both at 70%; a master's blade is sharper and lighter, and every
+weapon bears its maker's mark; a blade holding a crystal shard is magical, and the stripped
+cannot wield it.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a forge bench. The turning blade on the left, its recipe and record on the right, the rack of finished blades below. */
+:root {
+  --bg: #0E0D10;        /* behind words */
+  --bench: #17151A;     /* black soil: the bench */
+  --line: #2B2830;      /* stone edge */
+  --fg: #E8E2D4;        /* words */
+  --quiet: #8C8578;     /* quiet words */
+  --gold: #DBA83D;      /* The Darkness's gold */
+  --ember: #E4572E;     /* forge ember */
+  --display: "Pixelify Sans", "Courier New", monospace;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 28px; }
+header h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: 0.02em; margin: 0; line-height: 1.05; color: var(--fg); text-wrap: balance; }
+header h1 span { color: var(--gold); }
+header p { margin: 8px 0 0; color: var(--quiet); max-width: 64ch; }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--bench); border: 2px solid var(--line); position: relative; }
+#view { display: block; width: 100%; height: 520px; image-rendering: pixelated; cursor: grab; touch-action: none; }
+#view:active { cursor: grabbing; }
+.stage .hint { position: absolute; left: 12px; bottom: 8px; font-size: 12px; color: var(--quiet); pointer-events: none; }
+.side { display: grid; gap: 20px; min-width: 0; }
+.recipe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.recipe label { display: grid; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--quiet); }
+select, button, input { font: inherit; color: var(--fg); background: var(--bench); border: 2px solid var(--line); border-radius: 0; padding: 7px 9px; }
+select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.seedrow { display: flex; gap: 8px; }
+.seedrow input { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+button { cursor: pointer; font-family: var(--display); letter-spacing: 0.04em; }
+button:hover { border-color: var(--gold); }
+.record { border-top: 2px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
+.record h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0; line-height: 1.15; text-wrap: balance; }
+.record .sub { color: var(--quiet); margin: 0; }
+.mark { display: flex; gap: 12px; align-items: center; }
+.mark canvas { width: 40px; height: 40px; image-rendering: pixelated; background: var(--bench); border: 2px solid var(--line); }
+.mark .icon { width: 96px; height: 96px; }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+dt { color: var(--quiet); font-size: 13px; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.harm { color: var(--gold); }
+.rack h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+.rack p { margin: 0 0 14px; color: var(--quiet); max-width: 70ch; }
+.rackgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.tile { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 6px; background: var(--bench); border: 2px solid var(--line); font-family: var(--body); font-size: 12px; color: var(--quiet); line-height: 1.25; text-align: center; }
+.tile canvas { width: 96px; height: 96px; image-rendering: pixelated; }
+.tile[aria-pressed="true"] { border-color: var(--gold); color: var(--fg); }
+footer { color: var(--quiet); font-size: 13px; border-top: 2px solid var(--line); padding-top: 14px; max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { #view { cursor: default; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>The Sword <span>Forge</span></h1>
+    <p>Every blade here is made by rules, not drawn: parts chosen by the make of a people, metal and colour from the realm's palette, shaded in hard steps and outlined like the rest of the realm. Change the recipe or the seed to forge another. Drag the blade to turn it.</p>
+  </header>
+
+  <section class="bench">
+    <div class="stage">
+      <canvas id="view" aria-label="The forged blade, turning"></canvas>
+      <div class="hint">drag to turn &middot; ruler in 10 cm steps</div>
+    </div>
+
+    <div class="side">
+      <form class="recipe" id="recipe" onsubmit="return false">
+        <label for="kind">Kind
+          <select id="kind">
+            <option value="dagger">Dagger</option>
+            <option value="sword" selected>Sword</option>
+            <option value="great">Great sword</option>
+          </select>
+        </label>
+        <label for="make">Make
+          <select id="make"></select>
+        </label>
+        <label for="metal">Blade metal
+          <select id="metal">
+            <option value="iron" selected>Iron</option>
+            <option value="silver">Silver</option>
+            <option value="silvered">Silvered (iron, silver inlay)</option>
+          </select>
+        </label>
+        <label for="quality">Smith
+          <select id="quality">
+            <option value="crude">Apprentice (crude)</option>
+            <option value="common">Journeyman (common)</option>
+            <option value="fine" selected>Smith (fine)</option>
+            <option value="master">Master (masterwork)</option>
+          </select>
+        </label>
+        <label for="shard">Shard
+          <select id="shard">
+            <option value="none" selected>None</option>
+            <option value="demonic">Fire (demonic)</option>
+            <option value="water">Water</option>
+            <option value="frost">Frost</option>
+            <option value="forest">Earth (forest)</option>
+            <option value="jungle">Nature (jungle)</option>
+            <option value="heavenly">Light (heavenly)</option>
+            <option value="dark">Death (dark)</option>
+          </select>
+        </label>
+        <label for="seed">Seed
+          <span class="seedrow"><input id="seed" type="number" min="1" max="99999" value="40"><button type="button" id="reroll">New</button></span>
+        </label>
+      </form>
+
+      <div class="record" aria-live="polite">
+        <div class="mark">
+          <canvas class="icon" id="icon" width="32" height="32" aria-label="Inventory icon"></canvas>
+          <canvas id="maker" width="7" height="7" aria-label="Maker's mark"></canvas>
+          <div><h2 id="name">&nbsp;</h2><p class="sub" id="sub">&nbsp;</p></div>
+        </div>
+        <dl id="facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="rack">
+    <h2>The rack</h2>
+    <p>Twenty-eight blades from the forge, four from each make, each drawn as its 32-pixel inventory icon (shown three times larger). Choose one to take it to the bench.</p>
+    <div class="rackgrid" id="rack"></div>
+  </section>
+
+  <footer>
+    Rules from the Codex: iron kills players and silver kills monsters, each harming the other at a quarter of its strength; a silvered blade harms both at 70%. A master's blade is sharper, lighter and wears slower, and every weapon bears its maker's mark. A blade holding a crystal shard is magical, and the stripped cannot wield it. Colours come from the realm's palette; the darker and lighter shading steps of each metal and dye are worked out from those colours.
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- chance that never changes
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hashStr(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const lerp = (a, b, t) => a + (b - a) * t;
+const range = (rng, a, b) => lerp(a, b, rng());
+const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
+
+// ---------------------------------------------------------------- the palette (four steps: shadow, base, light, glint)
+const RAMP = {
+  iron:     ["#2E3034", "#5B5E63", "#8A8E94", "#C9CDD2"],
+  silver:   ["#6E6E78", "#A4A4AE", "#C0C0C8", "#F2F2F6"],
+  gold:     ["#8A6A1C", "#D4AF37", "#E8C95A", "#F6E27F"],
+  bronze:   ["#6B4527", "#A97142", "#C99062", "#E3B88A"],
+  blackiron:["#141012", "#2C2A2D", "#4F5359", "#8A8E94"],
+};
+const RUST = "#8B4513";
+const SHARD = {   // crystal and its glow, from the palette
+  demonic:  { name: "fire",            c: "#D7263D", g: "#FF6B6B" },
+  water:    { name: "water",           c: "#4FD1C5", g: "#A7F3EC" },
+  frost:    { name: "frost",           c: "#4A90E2", g: "#BDE0FE" },
+  forest:   { name: "earth",           c: "#3FA34D", g: "#A8E6A1" },
+  jungle:   { name: "nature",          c: "#2E8B57", g: "#7FD8A6" },
+  heavenly: { name: "light",           c: "#F4E9C1", g: "#FFF8DC" },
+  dark:     { name: "death and decay", c: "#0D0B10", g: "#2A2433" },
+};
+const TONGUE = {   // the same tongues the realm's places are named in
+  forest: [["Ash","Elder","Oak","Bram","Hazel","Thorn","Wil","Briar","Fern","Wren","Hart","Bryn"], ["brand","bane","edge","thorn","fang","ward","song","root"]],
+  frost: [["Rime","Hvit","Skar","Kald","Snae","Vint","Jor","Brim","Ulf","Grim","Sigr","Kol"], ["bitr","tann","egg","brand","naut","hjalm","isen","vald"]],
+  demonic: [["Cin","Brand","Scor","Char","Ember","Slag","Ire","Pyre","Ash","Gehen"], ["maw","fang","scar","rift","brand","tongue","claw","fire"]],
+  water: [["Mar","Thal","Cor","Sal","Pel","Nere","Brine","Tide","Gull","Kelp"], ["tooth","fin","spine","wake","song","sting","hook","reef"]],
+  heavenly: [["Aur","Sol","Cael","Lum","Alb","Seren","Ciel","Elys","Vel","Clar"], ["ion","ara","ine","iel","ium","ora","ith","ael"]],
+  dark: [["Mourn","Grave","Wan","Sorrow","Dusk","Hollow","Murk","Ebon","Crow","Lorn"], ["fang","shade","edge","toll","knell","thorn","quill","mark"]],
+};
+
+// The makes of the realm's peoples: blade shape, guard, pommel, grip dye and fittings.
+const MAKES = {
+  unkindled: { label: "Unkindled", people: "the Unkindled", tongue: "forest", blade: "straight", fuller: 0.85, guard: ["straight", "recurved"], pommel: ["disc", "wheel"],
+               grip: ["#4A2F1E", "#7B5134", "#9C6C48", "#C08A60"], accent: "iron", fit: "iron" },
+  rootkin:   { label: "Rootkin", people: "the Rootkin", tongue: "forest", blade: "leaf", fuller: 0.15, guard: ["straight", "recurved"], pommel: ["ring", "sphere"],
+               grip: ["#2F4A22", "#4E7D3A", "#6E9A55", "#8FB574"], accent: "bronze", fit: "bronze" },
+  firebrands:{ label: "Firebrand", people: "the Firebrands", tongue: "demonic", blade: "flame", fuller: 0.0, guard: ["spiked"], pommel: ["spike", "sphere"],
+               grip: ["#0E0A0B", "#1B1416", "#3A2A2C", "#5A4446"], accentDye: ["#8A2C14", "#E4572E", "#F27A52", "#F7A07E"], fit: "blackiron" },
+  tidefolk:  { label: "Tidefolk", people: "the Tidefolk", tongue: "water", blade: "cutlass", fuller: 0.0, guard: ["disc"], pommel: ["sphere", "disc"],
+               grip: ["#0F4A47", "#1D7874", "#3A9C97", "#62BAB5"], accentDye: ["#B8B2A6", "#F4F1EA", "#FFFFFF", "#FFFFFF"], fit: "bronze" },
+  rimeborn:  { label: "Rimeborn", people: "the Rimeborn", tongue: "frost", blade: "broad", fuller: 0.95, guard: ["straight"], pommel: ["lobed", "sphere"],
+               grip: ["#4A3828", "#7A5C43", "#9C7D62", "#BBA084"], accentDye: ["#5E86A3", "#9CC9E8", "#C6E1F3", "#F7F9FB"], fit: "iron" },
+  skyborn:   { label: "Skyborn", people: "the Skyborn", tongue: "heavenly", blade: "slender", fuller: 0.6, guard: ["winged"], pommel: ["sphere", "spike"],
+               grip: ["#B8B2A6", "#F5F3EE", "#FFFFFF", "#FFFFFF"], accentDye: ["#6FA0BC", "#A8D8F0", "#CBE8F6", "#FFFFFF"], fit: "silver" },
+  duskbound: { label: "Duskbound", people: "the Duskbound", tongue: "dark", blade: "hooked", fuller: 0.1, guard: ["crescent"], pommel: ["ring", "spike"],
+               grip: ["#08070A", "#141217", "#2B2830", "#3D3946"], accentDye: ["#8A6620", "#D9A441", "#E8C06A", "#F6E27F"], fit: "blackiron" },
+};
+const KIND = {
+  dagger: { label: "dagger", blade: [0.24, 0.32], hw: [0.016, 0.02], grip: [0.085, 0.1], th: 0.0028, guard: [0.07, 0.1], reach: "Short", speed: "Very fast", strength: "Light", place: "Thieves, finishing blows, hidden carry" },
+  sword:  { label: "sword", blade: [0.70, 0.86], hw: [0.02, 0.026], grip: [0.12, 0.16], th: 0.0032, guard: [0.16, 0.22], reach: "Medium", speed: "Fast", strength: "Medium", place: "The all-rounder; parries well" },
+  great:  { label: "great sword", blade: [1.02, 1.2], hw: [0.025, 0.031], grip: [0.24, 0.30], th: 0.0036, guard: [0.26, 0.34], reach: "Long", speed: "Slow", strength: "Very heavy", place: "Sweeping blows; needs both hands" },
+};
+const QUALITY = {
+  crude:  { label: "Apprentice's work", nick: 1.0, thick: 1.12, light: 1.0 },
+  common: { label: "Journeyman's work", nick: 0.35, thick: 1.05, light: 1.0 },
+  fine:   { label: "A smith's work", nick: 0.0, thick: 1.0, light: 0.97 },
+  master: { label: "Masterwork", nick: 0.0, thick: 0.92, light: 0.9 },
+};
+const DENSITY = { iron: 7870, silver: 10490, gold: 19300, bronze: 8800, blackiron: 7870 };
+const VIS_THICK = 2.6;   // blades are drawn a little thicker than life, so they never vanish edge-on
+
+// ---------------------------------------------------------------- designing a blade from its recipe
+function design(r) {
+  const make = MAKES[r.make], kind = KIND[r.kind], q = QUALITY[r.quality];
+  const rng = mulberry32(hashStr([r.kind, r.make, r.seed].join("|")));
+  const nrng = mulberry32(hashStr([r.kind, r.make, r.seed, r.quality].join("|")));
+  const L = range(rng, ...kind.blade);
+  const hw0 = range(rng, ...kind.hw) * (r.kind === "dagger" ? 1.1 : 1);
+  const taper = range(rng, 0.78, 0.86);
+  const shape = make.blade;
+  const wav = range(rng, 5, 7), curv = range(rng, 0.06, 0.1), hook = range(rng, 0.04, 0.07);
+  const hasFuller = r.kind !== "dagger" && rng() < make.fuller;
+  const fullerLen = range(rng, 0.45, 0.7), fullerWide = shape === "broad" ? 2 : 1;
+  // the two edges, as distances from the blade's centre line, at t from guard (0) to tip (1)
+  function edges(t) {
+    let hw = hw0, cx = 0, xl, xr;
+    const tipTaper = (start, pow = 0.85) => t < start ? 1 : Math.pow(Math.max(0, (1 - t) / (1 - start)), pow);
+    if (shape === "straight") { hw = hw0 * (1 - 0.18 * t) * tipTaper(taper); }
+    else if (shape === "leaf") { hw = hw0 * (0.82 + 0.34 * Math.sin(Math.PI * Math.min(t / 0.85, 1) * 0.9)) * tipTaper(0.8, 0.75); }
+    else if (shape === "flame") { hw = hw0 * (1 - 0.15 * t) * (1 + 0.17 * Math.sin(t * wav * Math.PI * 2) * (t < 0.85 ? 1 : 0)) * tipTaper(0.85); }
+    else if (shape === "broad") { hw = hw0 * 1.22 * (1 - 0.06 * t); if (t > 0.9) hw *= Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.9) / 0.1, 2))); }
+    else if (shape === "slender") { hw = hw0 * 0.62 * (1 - 0.3 * t) * tipTaper(0.7, 1); }
+    else if (shape === "hooked") { hw = hw0 * 0.78 * (1 - 0.2 * t) * tipTaper(0.88); cx = -hook * L * Math.pow(Math.max(0, (t - 0.55) / 0.45), 2); }
+    if (shape === "cutlass") {
+      cx = curv * L * t * t;
+      const w = hw0 * (0.92 + 0.28 * Math.min(t / 0.85, 1));
+      if (t <= 0.85) { xl = cx - w; xr = cx + w; }
+      else { const f = (t - 0.85) / 0.15; xr = cx + w * (1 - 0.35 * f); xl = lerp(cx - w, xr, Math.pow(f, 0.6)); }
+    } else { xl = cx - hw; xr = cx + hw; }
+    if (shape === "hooked" && t > 0.06 && t < 0.15) xr -= hw0 * 0.35 * Math.sin((t - 0.06) / 0.09 * Math.PI);   // the Duskbound notch
+    return [xl, xr];
+  }
+  const samples = shape === "flame" ? 40 : 18;
+  // nicks along the edges of a rough blade
+  const nicks = [];
+  for (let i = 0; i <= samples; i++) nicks.push(nrng() < 0.2 * q.nick ? range(nrng, 0.08, 0.25) * hw0 : 0);
+  const gripLen = range(rng, ...kind.grip);
+  const guardW = range(rng, ...kind.guard) * (shape === "broad" ? 1.08 : 1);
+  const guard = pick(rng, make.guard), pommel = pick(rng, make.pommel);
+  const fit = r.quality === "master" ? (make.fit === "silver" || r.make === "duskbound" ? "silver" : "gold") : (r.quality === "crude" ? "iron" : make.fit);
+  // the maker's mark: a 5 by 5 glyph, mirrored left to right
+  const mrng = mulberry32(hashStr("mark|" + r.make + "|" + r.seed + "|" + r.quality));
+  const mark = [];
+  for (let y = 0; y < 5; y++) { const row = []; for (let x = 0; x < 3; x++) row.push(mrng() < 0.5 ? 1 : 0); mark.push([row[0], row[1], row[2], row[1], row[0]]); }
+  mark[0][2] = 1; mark[4][2] = 1;
+  const runeSeed = hashStr("rune|" + r.seed + r.make);
+  const given = r.quality === "master" ? (() => { const tg = TONGUE[make.tongue], g = mulberry32(hashStr("name|" + r.seed + r.make + r.kind)); return pick(g, tg[0]) + pick(g, tg[1]); })() : null;
+  return { r, make, kind, q, L, hw0, shape, edges, samples, nicks, hasFuller, fullerLen, fullerWide, gripLen, guardW, guard, pommel, fit, mark, runeSeed, given,
+           th: kind.th * q.thick, gh: r.kind === "dagger" ? 0.014 : 0.02, gd: r.kind === "dagger" ? 0.018 : 0.026 };
+}
+
+// ---------------------------------------------------------------- pixel textures, painted by rules
+// Red: shading step (0 darker, 128 as lit, 255 lighter). Green: 128 = inlay or accent, 255 = rust. Blue: 255 = glowing rune.
+function makeTex(w, h, paint) {
+  const data = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = paint(x, y) || {}; const i = (y * w + x) * 4;
+    data[i] = 128 + (p.tone || 0) * 127; data[i + 1] = p.inlay ? 128 : (p.rust ? 255 : 0); data[i + 2] = p.glow ? 255 : 0; data[i + 3] = 255;
+  }
+  const t = new THREE.DataTexture(data, w, h, THREE.RGBAFormat);
+  t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
+  return t;
+}
+const RUNES = [[1,0,1, 0,1,0, 1,0,1],[1,1,1, 0,1,0, 0,1,0],[0,1,0, 1,1,1, 0,1,0],[1,0,0, 1,1,0, 1,0,1],[1,1,0, 0,1,0, 0,1,1],[0,1,1, 0,1,0, 1,1,0],[1,0,1, 1,1,1, 0,0,1],[1,1,1, 1,0,1, 0,1,0]];
+function bladeTex(d) {
+  const W = 12, H = 72, rng = mulberry32(d.runeSeed), nrng = mulberry32(d.runeSeed ^ 0x51ed);
+  const fullerTop = Math.floor(H * d.fullerLen), c0 = 6 - d.fullerWide, c1 = 5 + d.fullerWide;
+  const rust = d.r.metal !== "silver" && d.r.quality === "crude";
+  const tarnish = d.r.metal === "silver" && d.r.quality === "crude";
+  const runes = d.r.quality === "master" || d.r.shard !== "none";
+  const runeCells = new Set();
+  if (runes) {
+    for (let k = 0, y0 = 12; y0 + 3 < Math.min(H - 10, d.hasFuller ? fullerTop : H * 0.6); y0 += 5, k++) {
+      const g = RUNES[Math.floor(rng() * RUNES.length)];
+      for (let j = 0; j < 9; j++) if (g[j]) runeCells.add((y0 + Math.floor(j / 3)) + "," + (5 + (j % 3) - 1));
+    }
+  }
+  const blob = [];
+  for (let i = 0; i < 9; i++) blob.push([nrng() * W, nrng() * H, 1 + nrng() * 2.2]);
+  return makeTex(W, H, (x, y) => {
+    let tone = 0, inlay = false, isRust = false, glow = false;
+    if (x === 0 || x === W - 1) tone = 1;                                   // the honed edges catch the light
+    const inFuller = d.hasFuller && y >= 8 && y < fullerTop && x >= c0 && x <= c1;
+    if (inFuller) { if (d.r.metal === "silvered") inlay = true; else tone = -1; }
+    if (!d.hasFuller && d.r.metal === "silvered" && y >= 8 && y < H * 0.62 && (x === 5 || x === 6)) inlay = true;
+    // the maker's mark, struck just above the guard
+    const mx = x - 3, my = 6 - (y - 1);
+    if (y >= 2 && y < 7 && mx >= 0 && mx < 5 && d.mark[4 - (y - 2)][mx]) tone = -1;
+    if (runeCells.has(y + "," + x)) { if (d.r.shard !== "none") glow = true; else tone = inFuller ? 1 : -1; }
+    if (rust) for (const [bx, by, br] of blob) if ((x - bx) ** 2 + ((y - by) * 0.6) ** 2 < br * br && ((x + y) % 2 === 0 || br > 2.6)) isRust = true;
+    if (tarnish && nrng() < 0.18) tone = -1;
+    if (d.r.quality === "crude" && !isRust && nrng() < 0.06) tone = tone === 1 ? 0 : -1;
+    return { tone, inlay, rust: isRust, glow };
+  });
+}
+function gripTex(d) {
+  const W = 6, H = Math.max(10, Math.round(d.gripLen / 0.006));
+  return makeTex(W, H, (x, y) => {
+    const band = (x + y) % 3 === 0 ? -1 : 0;
+    const accent = (y % 8 === 0 || y === H - 1) && !!(d.make.accentDye || d.make.accent);
+    return { tone: band, inlay: accent };
+  });
+}
+function fitTex(d) {
+  const g = mulberry32(d.runeSeed ^ 0x9e37);
+  return makeTex(4, 4, () => ({ tone: d.r.quality === "crude" && g() < 0.3 ? -1 : 0 }));
+}
+
+// ---------------------------------------------------------------- the shader: light in four hard steps
+const VERT = `varying vec3 vView; varying vec2 vUv;
+void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vView = mv.xyz; gl_Position = projectionMatrix * mv; }`;
+const FRAG = `precision highp float;
+uniform vec3 a0, a1, a2, a3, b0, b1, b2, b3, uRust, uGlowA, uGlowB; uniform sampler2D map; uniform float uTime, uPart;
+varying vec3 vView; varying vec2 vUv;
+void main(){
+  vec3 n = normalize(cross(dFdx(vView), dFdy(vView)));
+  if (n.z < 0.0) n = -n;
+  vec3 L = normalize(vec3(-0.55, 0.62, 0.56));
+  float d = dot(n, L);
+  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+  float s = pow(max(dot(n, H), 0.0), 28.0);
+  float band = d < -0.05 ? 0.0 : (d < 0.42 ? 1.0 : 2.0);
+  if (s > 0.6) band = 3.0;
+  vec4 t = texture2D(map, vUv);
+  band = clamp(band + floor(t.r * 2.0 + 0.5) - 1.0, 0.0, 3.0);
+  bool useB = t.g > 0.3 && t.g < 0.7;
+  vec3 col = band < 0.5 ? (useB ? b0 : a0) : band < 1.5 ? (useB ? b1 : a1) : band < 2.5 ? (useB ? b2 : a2) : (useB ? b3 : a3);
+  if (t.g > 0.7) col = band < 1.5 ? a0 * 0.5 + uRust * 0.5 : uRust;
+  if (t.b > 0.5) col = sin(uTime * 2.4) > -0.2 ? uGlowB : uGlowA;
+  gl_FragColor = vec4(col, uPart / 255.0);
+}`;
+const clock = { t: 0 };
+const mats = [];
+function material(rampA, rampB, tex, part, glow) {
+  const C = h => new THREE.Color(h);
+  const u = { map: { value: tex }, uTime: { value: 0 }, uPart: { value: part }, uRust: { value: C(RUST) } };
+  ["a0", "a1", "a2", "a3"].forEach((k, i) => u[k] = { value: C(rampA[i]) });
+  ["b0", "b1", "b2", "b3"].forEach((k, i) => u[k] = { value: C((rampB || rampA)[i]) });
+  u.uGlowA = { value: C(glow ? glow.c : "#000000") }; u.uGlowB = { value: C(glow ? glow.g : "#000000") };
+  const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, extensions: { derivatives: true } });
+  mats.push(m);
+  return m;
+}
+
+// ---------------------------------------------------------------- building the parts
+function bladeGeo(d) {
+  const pos = [], uv = [], rows = [];
+  const N = d.samples;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    let [xl, xr] = d.edges(t);
+    xl += d.nicks[i] * 0.6; xr -= d.nicks[i];
+    const y = t * d.L, xm = (xl + xr) / 2;
+    const th = d.th * VIS_THICK * (1 - 0.55 * t) * (d.shape === "slender" ? 1.25 : 1);
+    rows.push({ l: [xl, y, 0], f: [xm, y, th], r: [xr, y, 0], b: [xm, y, -th], t });
+  }
+  const tri = (p, q, r, up, uq, ur) => { pos.push(...p, ...q, ...r); uv.push(...up, ...uq, ...ur); };
+  const quad = (a, b, c, e, ua, ub, uc, ue) => { tri(a, b, c, ua, ub, uc); tri(a, c, e, ua, uc, ue); };
+  for (let i = 0; i < N; i++) {
+    const A = rows[i], Bm = rows[i + 1], v0 = A.t, v1 = Bm.t;
+    quad(A.l, Bm.l, Bm.f, A.f, [0, v0], [0, v1], [0.5, v1], [0.5, v0]);
+    quad(A.f, Bm.f, Bm.r, A.r, [0.5, v0], [0.5, v1], [1, v1], [1, v0]);
+    quad(A.l, A.b, Bm.b, Bm.l, [0, v0], [0.5, v0], [0.5, v1], [0, v1]);
+    quad(A.b, A.r, Bm.r, Bm.b, [0.5, v0], [1, v0], [1, v1], [0.5, v1]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  return g;
+}
+function bar(group, mat, x0, y0, x1, y1, h, dep) {
+  const len = Math.hypot(x1 - x0, y1 - y0);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(len, h, dep).toNonIndexed(), mat);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); m.rotation.z = Math.atan2(y1 - y0, x1 - x0);
+  group.add(m); return m;
+}
+function buildGuard(d, group, mat) {
+  const w = d.guardW / 2, h = d.gh, dep = d.gd;
+  const curve = (k, p, n = 6, thin = 1) => {
+    let prev = null;
+    for (let i = 0; i <= n; i++) {
+      const s = -1 + 2 * i / n, x = s * w, y = k * Math.pow(Math.abs(s), p);
+      if (prev) bar(group, mat, prev[0], prev[1], x, y, h * thin * (1 - 0.35 * Math.abs(s)), dep * (1 - 0.25 * Math.abs(s)));
+      prev = [x, y];
+    }
+  };
+  if (d.guard === "straight") { bar(group, mat, -w, 0, w, 0, h, dep); [-1, 1].forEach(s => { const k = new THREE.Mesh(new THREE.IcosahedronGeometry(h * 0.75, 0), mat); k.position.set(s * w, 0, 0); group.add(k); }); }
+  else if (d.guard === "recurved") curve(w * 0.22, 2);
+  else if (d.guard === "winged") curve(w * 0.55, 1.6, 8, 0.85);
+  else if (d.guard === "crescent") curve(w * 0.75, 2.2, 8, 0.7);
+  else if (d.guard === "spiked") {
+    bar(group, mat, -w * 0.8, 0, w * 0.8, 0, h * 1.1, dep);
+    [-1, 1].forEach(s => { const c = new THREE.Mesh(new THREE.ConeGeometry(h * 0.62, w * 0.45, 4).toNonIndexed(), mat); c.rotation.z = -s * Math.PI / 2; c.position.set(s * w * 0.98, 0, 0); group.add(c); });
+    const up = new THREE.Mesh(new THREE.ConeGeometry(h * 0.45, h * 1.6, 4).toNonIndexed(), mat); up.position.set(0, h * 1.2, dep * 0.4); group.add(up);
+  }
+  else if (d.guard === "disc") { const c = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.55, w * 0.62, h * 0.7, 8).toNonIndexed(), mat); group.add(c); }
+}
+function buildPommel(d, group, mat, gemMat) {
+  const r = d.r.kind === "dagger" ? 0.016 : d.r.kind === "great" ? 0.03 : 0.024;
+  const y = -d.gripLen - r * 0.7;
+  let gemZ = r * 0.55, gemY = y;
+  if (d.pommel === "sphere") { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat); m.position.y = y; group.add(m); gemZ = r * 0.85; }
+  else if (d.pommel === "disc" || d.pommel === "wheel") { const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.1, r * 1.1, r * 0.8, 8).toNonIndexed(), mat); m.rotation.x = Math.PI / 2; m.position.y = y; group.add(m); gemZ = r * 0.45; }
+  else if (d.pommel === "ring") { const m = new THREE.Mesh(new THREE.TorusGeometry(r * 1.05, r * 0.32, 4, 10).toNonIndexed(), mat); m.position.y = y - r * 0.4; group.add(m); gemZ = 0; gemY = y - r * 0.4; }
+  else if (d.pommel === "spike") { const m = new THREE.Mesh(new THREE.ConeGeometry(r * 0.9, r * 2.6, 5).toNonIndexed(), mat); m.rotation.z = Math.PI; m.position.y = y - r * 0.6; group.add(m); gemZ = r * 0.5; gemY = y + r * 0.1; }
+  else if (d.pommel === "lobed") { [-1, 0, 1].forEach(s => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (s ? 0.7 : 0.9), 0), mat); m.position.set(s * r * 0.9, y - (s ? 0 : r * 0.25), 0); group.add(m); }); gemZ = r * 0.8; }
+  if (gemMat) { const g = new THREE.Mesh(new THREE.OctahedronGeometry(r * 0.48, 0), gemMat); g.position.set(0, gemY, gemZ); g.rotation.y = Math.PI / 4; group.add(g); }
+  return y - r * 1.6;
+}
+function forge(d) {
+  const group = new THREE.Group();
+  const bladeRamp = d.r.metal === "silver" ? RAMP.silver : RAMP.iron;
+  const glow = d.r.shard !== "none" ? SHARD[d.r.shard] : null;
+  const bm = material(bladeRamp, RAMP.silver, bladeTex(d), 1, glow);
+  const blade = new THREE.Mesh(bladeGeo(d), bm); blade.position.y = d.gh / 2; blade.userData.part = "blade"; group.add(blade);
+  const fm = material(RAMP[d.fit], null, fitTex(d), 2, null);
+  const guard = new THREE.Group(); buildGuard(d, guard, fm); group.add(guard);
+  const accent = d.make.accentDye || RAMP[d.make.accent || d.fit];
+  const gm = material(d.make.grip, accent, gripTex(d), 3, null);
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.0128, 0.0142, d.gripLen, 6, 1).toNonIndexed(), gm);
+  grip.position.y = -d.gripLen / 2; group.add(grip);
+  let gemMat = null;
+  if (glow) gemMat = material([glow.c, glow.c, glow.g, glow.g], null, makeTex(1, 1, () => ({})), 4, null);
+  const bottom = buildPommel(d, group, fm, gemMat);
+  d.bottom = bottom; d.top = d.gh / 2 + d.L;
+  return group;
+}
+
+// ---------------------------------------------------------------- weight, from the volume of each part
+function weigh(d) {
+  let vol = 0;
+  for (let i = 0; i < d.samples; i++) { const t = i / d.samples, [xl, xr] = d.edges(t); vol += (xr - xl) * d.th * (1 - 0.55 * t) * (d.L / d.samples); }
+  const bladeKg = vol * DENSITY[d.r.metal === "silver" ? "silver" : "iron"] * (d.r.metal === "silvered" ? 1.03 : 1);
+  const fitKg = (d.guardW * d.gh * d.gd * 0.8 + 0.000014) * DENSITY[d.fit];
+  const gripKg = d.gripLen * 0.55;
+  return (bladeKg + fitKg + gripKg) * d.q.light;
+}
+
+// ---------------------------------------------------------------- drawing: low resolution, outlined, enlarged without smoothing
+const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: false });
+renderer.setPixelRatio(1);
+renderer.outputEncoding = THREE.LinearEncoding;
+const OUTLINE = [14, 13, 16];
+function renderLow(scene, cam, w, h, rt) {
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+  const buf = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, buf); renderer.setRenderTarget(null);
+  const img = new ImageData(w, h), o = img.data;
+  for (let y = 0; y < h; y++) { const sy = h - 1 - y; for (let x = 0; x < w; x++) { const s = (sy * w + x) * 4, t = (y * w + x) * 4; o[t] = buf[s]; o[t + 1] = buf[s + 1]; o[t + 2] = buf[s + 2]; o[t + 3] = buf[s + 3]; } }
+  // part numbers ride in the alpha: outline round the whole shape, and where one part meets another
+  const part = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) part[i] = o[i * 4 + 3];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, p = part[i];
+    const nb = [x > 0 ? part[i - 1] : 0, x < w - 1 ? part[i + 1] : 0, y > 0 ? part[i - w] : 0, y < h - 1 ? part[i + w] : 0];
+    let edge = false;
+    if (p === 0) edge = nb.some(v => v > 0);
+    else edge = nb.some(v => v > 0 && v > p && v !== 4 && p !== 4) && (p === 1);
+    if (edge) { o[i * 4] = OUTLINE[0]; o[i * 4 + 1] = OUTLINE[1]; o[i * 4 + 2] = OUTLINE[2]; }
+    o[i * 4 + 3] = (p > 0 || edge) ? 255 : 0;
+  }
+  return img;
+}
+
+// ---------------------------------------------------------------- the bench view
+const view = document.getElementById("view");
+const vctx = view.getContext("2d");
+const low = document.createElement("canvas"), lctx = low.getContext("2d");
+let lowW = 0, lowH = 0, rt = null, cam = null, scene = new THREE.Scene(), current = null, yaw = 0.3, sway = 0, dragging = false, lastX = 0, spin = true;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sizeView() {
+  const cssW = view.clientWidth, cssH = view.clientHeight;
+  lowW = Math.max(40, Math.floor(cssW / 2)); lowH = Math.max(60, Math.floor(cssH / 2));
+  view.width = lowW * 2; view.height = lowH * 2; low.width = lowW; low.height = lowH;
+  if (rt) rt.dispose();
+  rt = new THREE.WebGLRenderTarget(lowW, lowH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, depthBuffer: true });
+  fitCamera();
+}
+function fitCamera() {
+  if (!current) return;
+  const d = current.d, total = d.top - d.bottom, mid = (d.top + d.bottom) / 2;
+  const halfH = total * 0.56, halfW = halfH * lowW / lowH;
+  cam = new THREE.OrthographicCamera(-halfW, halfW, halfH, -halfH, -10, 10);
+  cam.position.set(0, mid, 2); cam.lookAt(0, mid, 0);
+  current.pxPerM = lowH / (2 * halfH);
+}
+function drawRuler() {
+  const d = current.d, ppm = current.pxPerM;
+  const yTop = Math.round(lowH / 2 - (d.top - (d.top + d.bottom) / 2) * ppm);
+  const yBot = Math.round(lowH / 2 + ((d.top + d.bottom) / 2 - d.bottom) * ppm);
+  const x = 8;
+  lctx.fillStyle = "#3D3946"; lctx.fillRect(x, yTop, 1, yBot - yTop);
+  for (let cm = 0; ; cm += 10) {
+    const y = Math.round(yBot - cm / 100 * ppm); if (y < yTop - 1) break;
+    const big = cm % 50 === 0; lctx.fillStyle = big ? "#8C8578" : "#3D3946"; lctx.fillRect(x - (big ? 3 : 1), y, big ? 7 : 3, 1);
+  }
+}
+function frame(ts) {
+  clock.t = ts / 1000;
+  mats.forEach(m => m.uniforms.uTime.value = clock.t);
+  if (current && cam) {
+    if (spin && !dragging && !reduce) sway += 0.01;
+    const shown = yaw + Math.sin(sway) * 0.85;                              // sway to and fro, mostly facing the viewer
+    current.group.rotation.set(0.1, Math.round(shown / 0.035) * 0.035, 0);  // turn in small fixed steps, so edges never shimmer
+    const img = renderLow(scene, cam, lowW, lowH, rt);
+    lctx.clearRect(0, 0, lowW, lowH);
+    const tmp = renderLow.tmp || (renderLow.tmp = document.createElement("canvas"));
+    tmp.width = lowW; tmp.height = lowH; tmp.getContext("2d").putImageData(img, 0, 0);
+    drawRuler();
+    lctx.drawImage(tmp, 0, 0);
+    vctx.imageSmoothingEnabled = false;
+    vctx.fillStyle = "#17151A"; vctx.fillRect(0, 0, view.width, view.height);
+    vctx.drawImage(low, 0, 0, view.width, view.height);
+  }
+  requestAnimationFrame(frame);
+}
+view.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; view.setPointerCapture(e.pointerId); });
+view.addEventListener("pointermove", e => { if (dragging) { yaw += (e.clientX - lastX) * 0.012; lastX = e.clientX; } });
+view.addEventListener("pointerup", () => { dragging = false; });
+view.addEventListener("pointercancel", () => { dragging = false; });
+window.addEventListener("resize", () => { sizeView(); });
+
+// ---------------------------------------------------------------- icons: the same blade, drawn 32 pixels square
+const iconRT = new THREE.WebGLRenderTarget(32, 32, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat });
+function drawIcon(recipe, canvas) {
+  const d = design(recipe), g = forge(d);
+  const s = new THREE.Scene(); const holder = new THREE.Group(); holder.add(g); s.add(holder);
+  // icons widen the blade (and, less, the rest), as inventory icons do, so a long blade still reads at 32 pixels
+  const k = recipe.kind === "great" ? 2.4 : recipe.kind === "sword" ? 1.9 : 1.3, k2 = 1 + (k - 1) * 0.45;
+  g.children.forEach(c => { const f = c.userData.part === "blade" ? k : k2; c.scale.set(f, 1, f); });
+  g.rotation.set(0.0, 0.55, 0); holder.rotation.z = -Math.PI / 4;
+  holder.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(holder), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  const half = Math.max(sz.x, sz.y) / 2 * 1.06;
+  const ic = new THREE.OrthographicCamera(-half, half, half, -half, -10, 10); ic.position.set(c.x, c.y, 2); ic.lookAt(c.x, c.y, 0);
+  mats.forEach(m => m.uniforms.uTime.value = 0.4);
+  const img = renderLow(s, ic, 32, 32, iconRT);
+  canvas.getContext("2d").putImageData(img, 0, 0);
+  // free what the icon used
+  s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { const k = mats.indexOf(o.material); if (k >= 0) mats.splice(k, 1); o.material.dispose(); } });
+  return d;
+}
+
+// ---------------------------------------------------------------- the recipe, the record and the rack
+const $ = id => document.getElementById(id);
+const makeSel = $("make");
+Object.entries(MAKES).forEach(([k, m]) => { const o = document.createElement("option"); o.value = k; o.textContent = m.label; if (k === "rimeborn") o.selected = true; makeSel.appendChild(o); });
+function recipe() { return { kind: $("kind").value, make: $("make").value, metal: $("metal").value, quality: $("quality").value, shard: $("shard").value, seed: Math.max(1, Math.min(99999, parseInt($("seed").value, 10) || 1)) }; }
+function setRecipe(r) { ["kind", "make", "metal", "quality", "shard", "seed"].forEach(k => $(k).value = r[k]); }
+const METAL_TEXT = {
+  iron: ["Iron", "Kills other players. Against monsters, a quarter of its strength."],
+  silver: ["Silver", "Kills monsters. Against other players, a quarter of its strength."],
+  silvered: ["Silvered iron", "Harms players and monsters alike at 70%. Dear, and only a skilled smith can make one."],
+};
+const FIT_TEXT = { iron: "iron", bronze: "bronze", gold: "gold", silver: "silver", blackiron: "blackened iron" };
+const GUARD_TEXT = { straight: "a straight cross-guard", recurved: "a recurved guard", winged: "a winged guard", crescent: "a crescent guard", spiked: "a spiked guard", disc: "a round shell guard" };
+const POMMEL_TEXT = { sphere: "a round pommel", disc: "a disc pommel", wheel: "a wheel pommel", ring: "a ring pommel", spike: "a spiked pommel", lobed: "a three-lobed pommel" };
+const SHAPE_TEXT = { straight: "straight", leaf: "leaf-shaped", flame: "flame-edged", broad: "broad", slender: "slender", hooked: "hooked", cutlass: "curved" };
+function show(r) {
+  scene.remove(...scene.children);
+  mats.length = 0;
+  const d = design(r), group = forge(d);
+  scene.add(group); current = { d, group }; fitCamera();
+  const kg = weigh(d), total = (d.top - d.bottom) * 100;
+  const kindWord = d.kind.label, metal = METAL_TEXT[r.metal];
+  $("name").textContent = d.given ? d.given : `${metal[0]} ${kindWord}`;
+  $("sub").textContent = d.given ? `A masterwork ${metal[0].toLowerCase()} ${kindWord} of ${d.make.label} make` : `${d.q.label}, of ${d.make.label} make`;
+  const facts = [
+    ["Blade", `${SHAPE_TEXT[d.shape]}, ${Math.round(d.L * 100)} cm${d.hasFuller ? ", with a fuller" : ""}`],
+    ["Fittings", `${GUARD_TEXT[d.guard]} and ${POMMEL_TEXT[d.pommel]}, in ${FIT_TEXT[d.fit]}`],
+    ["Length", `${Math.round(total)} cm in all`],
+    ["Weight", `${kg.toFixed(2)} kg`],
+    ["Reach, speed", `${d.kind.reach}, ${d.kind.speed.toLowerCase()}; ${d.kind.strength.toLowerCase()}`],
+    ["Use", d.kind.place],
+    ["Harms", `<span class="harm">${metal[1]}</span>`],
+    ["Smith", r.quality === "master" ? "Masterwork: sharper, lighter and slower to wear than an apprentice's blade. Runes are cut down the blade." : r.quality === "crude" ? "Apprentice's work: nicked edges" + (r.metal === "silver" ? " and tarnish." : ", rust patches.") : d.q.label + "."],
+    ["Shard", r.shard === "none" ? "None. Anyone may wield it, the stripped included." : `A ${SHARD[r.shard].name} shard in the pommel; its runes glow. A magical weapon: the stripped cannot wield it.`],
+  ];
+  $("facts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  // the maker's mark, large
+  const mk = $("maker").getContext("2d"); mk.clearRect(0, 0, 7, 7);
+  mk.fillStyle = "#DBA83D"; d.mark.forEach((row, y) => row.forEach((v, x) => { if (v) mk.fillRect(x + 1, y + 1, 1, 1); }));
+  drawIcon(r, $("icon"));
+  document.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", t.dataset.key === JSON.stringify(r) ? "true" : "false"));
+}
+["kind", "make", "metal", "quality", "shard", "seed"].forEach(id => $(id).addEventListener("change", () => show(recipe())));
+$("reroll").addEventListener("click", () => { $("seed").value = 1 + Math.floor(Math.random() * 99999); show(recipe()); });
+
+function buildRack() {
+  const rack = $("rack"), g = mulberry32(40);
+  const kinds = ["sword", "sword", "dagger", "great"], metals = ["iron", "iron", "silver", "silvered"], qs = ["crude", "common", "fine", "fine", "master"];
+  const shards = Object.keys(SHARD);
+  Object.keys(MAKES).forEach(make => {
+    for (let i = 0; i < 4; i++) {
+      const r = { kind: kinds[i], make, metal: pick(g, metals), quality: pick(g, qs), shard: g() < 0.3 ? pick(g, shards) : "none", seed: 1 + Math.floor(g() * 9999) };
+      const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.dataset.key = JSON.stringify(r);
+      const c = document.createElement("canvas"); c.width = 32; c.height = 32;
+      const d = drawIcon(r, c);
+      const label = document.createElement("span");
+      label.textContent = d.given ? d.given : `${METAL_TEXT[r.metal][0]} ${d.kind.label}`;
+      const sub = document.createElement("span"); sub.textContent = MAKES[make].label; sub.style.color = "var(--quiet)";
+      b.append(c, label, sub);
+      b.setAttribute("aria-label", `${label.textContent}, ${MAKES[make].label} make`);
+      b.addEventListener("click", () => { setRecipe(r); show(r); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+      rack.appendChild(b);
+    }
+  });
+}
+
+buildRack();
+show({ kind: "sword", make: "rimeborn", metal: "iron", quality: "fine", shard: "none", seed: 40 });
+sizeView();
+requestAnimationFrame(frame);
+</script>
