@@ -1,0 +1,537 @@
+<!-- ## The Veritas - a preview page of The Darkness as a cloud of darkness inside a hooded cloak: the cloak (hood, mantle with a gold-worked band and round clasp, long open-fronted cloak with a torn hem and gold borders) is built in code from fteqw/reference/cloak/cloak_design_sheet.png and moves by rules; the darkness fills it, the eyes burn in the hood, and the Stone Wand hangs still at his left hip (needs darkness_model.json from the Workshop export). Preview only; nothing here is in the game. -->
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cloaked Darkness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* A space scene is dark whatever the viewer's theme, so both themes share these colours. */
+:root { --void: #030205; --ink: #d9d2c4; --muted: #7d7688; --gold: #f0c445; --rule: #1d1a24; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #030205; } }
+:root[data-theme="dark"] { --void: #030205; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--void); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, rgba(3, 2, 5, .92) 40%); }
+.title { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+button { font: inherit; color: var(--ink); background: #0e0c13; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: var(--gold); border-color: #4a3d16; }
+button:focus-visible, input:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
+input[type=range] { accent-color: var(--gold); width: 80px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint">drag to circle him · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">The Darkness</span>
+  <button id="cloak" aria-pressed="true">cloak</button>
+  <button id="drift" aria-pressed="true">drifting</button>
+  <button id="eyes" aria-pressed="true">eyes</button>
+  <label for="dens">mist <input id="dens" type="range" min="0.3" max="2" step="0.05" value="1"></label>
+  <label for="rim">edge light <input id="rim" type="range" min="0" max="2" step="0.05" value="1"></label>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const TAU = Math.PI * 2;
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+stage.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 300);
+camera.position.set(1.2, 0.6, 7.0);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 1.8; controls.maxDistance = 18;
+
+// ---- stars
+{
+  const n = 4000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const u = Math.random() * 2 - 1, a = Math.random() * TAU, r = 120, s = Math.sqrt(1 - u * u);
+    pos.set([r * s * Math.cos(a), r * u, r * s * Math.sin(a)], i * 3);
+    const b = Math.pow(Math.random(), 3) * 0.9 + 0.1, warm = Math.random();
+    col.set([b * (0.85 + 0.15 * warm), b * 0.9, b * (1.05 - 0.2 * warm)], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.55, vertexColors: true, sizeAttenuation: true })));
+}
+scene.add(new THREE.AmbientLight(0x2a2433, 0.7));
+const keyLight = new THREE.DirectionalLight(0xc9c2d6, 0.9); keyLight.position.set(3, 4, 5); scene.add(keyLight);
+const violetLight = new THREE.DirectionalLight(0x8a6cff, 0.9); violetLight.position.set(-3, 4, -5); scene.add(violetLight);
+const goldLight = new THREE.PointLight(0xffc04a, 0.5, 0.9, 2); scene.add(goldLight);
+const starGlow = new THREE.PointLight(0xb9a6ff, 0.5, 1.0, 2); scene.add(starGlow);
+
+// everything that moves with him: the cloak and the wand
+const rig = new THREE.Group(); rig.rotation.order = "YXZ"; scene.add(rig);
+
+// =====================================================================================
+// The cloak, built from the reference sheet: a deep pointed hood, a short mantle over the
+// shoulders with a gold-worked band and a round clasp, and a long open-fronted cloak that
+// flares out to a torn, jagged hem, with gold borders down both front edges.
+// Measurements are in metres; his centre is at 0, the hood's peak at about 1.4, the hem
+// at about -1.35 with the torn points hanging lower. He faces +Z.
+// =====================================================================================
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+
+// a sheet of cloth from a function (u across, v down) -> position; returns geometry with uv and "hang"
+function sheet(cols, rows, fn) {
+  const n = (cols + 1) * (rows + 1);
+  const pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), hang = new Float32Array(n);
+  let k = 0;
+  for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++, k++) {
+    const r = fn(i / cols, j / rows);
+    pos.set(r.p, k * 3); uv.set([r.u, 1 - r.v], k * 2); hang[k] = r.h;
+  }
+  const idx = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const a = j * (cols + 1) + i, b = a + 1, c = a + cols + 1, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setAttribute("hang", new THREE.BufferAttribute(hang, 1));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+// the torn hem: a ring of teeth of uneven length, the front corners hanging longest
+const hemRand = rng(7), TEETH = 30, toothLen = [], toothShift = [];
+for (let i = 0; i < TEETH; i++) { toothLen.push(0.1 + 0.16 * hemRand()); toothShift.push((hemRand() - 0.5) * 0.35); }
+function hemDrop(u) {   // u 0..1 across the cloak from one front edge round the back to the other
+  const x = u * TEETH, i = Math.floor(x) % TEETH, f = x - Math.floor(x) + toothShift[i];
+  const tri = 1 - Math.abs(2 * (f - Math.floor(f)) - 1);
+  const corners = 0.2 * (Math.exp(-u * u / 0.002) + Math.exp(-(1 - u) * (1 - u) / 0.002));
+  return 0.03 + Math.pow(tri, 1.7) * toothLen[i] + corners;
+}
+
+// the long cloak
+const CLOAK_TOP = 0.58, CLOAK_BOT = -1.3;
+const cloakOpen = (v) => 0.1 + 0.36 * Math.pow(v, 1.15);           // half-width of the open front, as an angle
+const cloakRx = (v) => 0.34 + 0.66 * Math.pow(v, 0.85);
+const cloakRz = (v) => 0.26 + 0.52 * Math.pow(v, 0.85);
+const cloakGeo = sheet(220, 70, (u, v) => {
+  const a = cloakOpen(v), th = a + u * (TAU - 2 * a);                // 0 = straight ahead
+  const folds = 1 + Math.pow(v, 0.8) * (0.06 * Math.sin(th * 7 + 1.3) + 0.035 * Math.sin(th * 13 + 0.5) + 0.02 * Math.sin(th * 23));
+  let y = CLOAK_TOP + (CLOAK_BOT - CLOAK_TOP) * v;
+  y -= hemDrop(u) * smooth(0.82, 1, v) / 0.18 * 0.18 * smooth(0.82, 1.0, v);
+  const back = 0.06 * v * (1 - Math.cos(th)) / 2;
+  return { p: [Math.sin(th) * cloakRx(v) * folds, y, Math.cos(th) * cloakRz(v) * folds - back], u, v, h: 0.05 + 0.95 * v };
+});
+// the mantle over the shoulders (longer and pointed at the back)
+const capeLen = (th) => 0.5 + 0.2 * Math.pow((1 - Math.cos(th)) / 2, 2);
+const capeGeo = sheet(160, 18, (u, v) => {
+  const th = 0.06 + u * (TAU - 0.12);
+  const scallop = 0.025 * Math.pow(Math.abs(Math.sin(th * 9)), 0.6) * smooth(0.85, 1, v);
+  const y = 0.8 - v * capeLen(th) - scallop;
+  const r = 0.19 + 0.42 * Math.pow(v, 0.72);
+  const fold = 1 + 0.03 * v * Math.sin(th * 8 + 0.7);
+  return { p: [Math.sin(th) * r * fold, y, Math.cos(th) * r * 0.82 * fold], u, v, h: 0.04 + 0.25 * v };
+});
+// the hood: deep, rising to a soft point that leans back, its front edges drawn forward over the face
+const hoodOpen = (t) => 0.3 + 0.78 * Math.pow(Math.sin(Math.PI * Math.min(Math.max((t - 0.04) / 0.86, 0), 1)), 0.8);
+const hoodGeo = sheet(120, 40, (u, t) => {
+  const a = hoodOpen(t), th = a + u * (TAU - 2 * a);
+  const r = (0.215 + 0.13 * Math.sin(Math.PI * t * 0.85)) * (1 - 0.96 * Math.pow(t, 4));
+  const edge = Math.exp(-Math.pow(th - a, 2) / 0.06) + Math.exp(-Math.pow(TAU - a - th, 2) / 0.06);
+  const y = 0.68 + t * 0.74 + 0.04 * edge * Math.sin(Math.PI * t);
+  const z = Math.cos(th) * r * 1.18 - 0.11 * t * t - 0.07 * Math.pow(t, 6) + 0.09 * edge * Math.sin(Math.PI * t) + 0.04;
+  return { p: [Math.sin(th) * r * (1 + 0.04 * Math.sin(th * 5)), y, z], u, v: t, h: 0.02 * t };
+});
+
+// ---- the cloth's paint: worn charcoal-brown wool, a faint woven pattern, bronze wear, gold-worked bands
+function clothCanvas(w, h, bands, seed) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"), r = rng(seed);
+  g.fillStyle = "#251d17"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) {                     // mottling
+    const x = r() * w, y = r() * h, s = 8 + r() * 60;
+    g.fillStyle = r() < 0.5 ? `rgba(10,8,7,${0.04 + r() * 0.08})` : `rgba(70,58,48,${0.03 + r() * 0.05})`;
+    g.beginPath(); g.ellipse(x, y, s, s * (0.4 + r()), 0, 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 900; i++) {                      // long hanging fold streaks
+    const x = r() * w, y = r() * h, l = 40 + r() * 220;
+    g.strokeStyle = r() < 0.5 ? "rgba(8,6,5,0.12)" : "rgba(90,76,62,0.06)"; g.lineWidth = 1 + r() * 3;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 8, y + l); g.stroke();
+  }
+  g.save(); g.globalAlpha = 0.07; g.strokeStyle = "#8a7356"; g.lineWidth = 1.5;   // faint damask
+  for (let y = 0; y < h; y += 64) for (let x = (y / 64) % 2 ? 32 : 0; x < w; x += 64) {
+    g.beginPath(); g.moveTo(x, y - 18); g.quadraticCurveTo(x + 14, y, x, y + 18); g.quadraticCurveTo(x - 14, y, x, y - 18); g.stroke();
+    g.beginPath(); g.arc(x, y, 4, 0, TAU); g.stroke();
+  }
+  g.restore();
+  for (let i = 0; i < 5000; i++) {                     // bronze wear, heavier towards the hem
+    const y = Math.pow(r(), 0.45) * h, x = r() * w;
+    g.fillStyle = `rgba(${150 + r() * 50},${105 + r() * 40},${55 + r() * 25},${0.05 + r() * 0.25 * (y / h)})`;
+    g.fillRect(x, y, 1 + r() * 2.5, 1 + r() * 2.5);
+  }
+  const grad = g.createLinearGradient(0, h * 0.75, 0, h);   // the hem darkened and frayed
+  grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(5,4,3,0.55)");
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  for (const b of bands) goldBand(g, b, r);
+  return c;
+}
+// a gold-worked band: x0..x1 and y0..y1 in canvas pixels, running along its longer side
+function goldBand(g, b, r) {
+  const { x0, x1, y0, y1 } = b, vertical = (y1 - y0) > (x1 - x0);
+  g.fillStyle = "#1c140c"; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.strokeStyle = "#a27b3c"; g.lineWidth = 2;
+  const inset = 4;
+  g.strokeRect(x0 + inset, y0 + inset, x1 - x0 - 2 * inset, y1 - y0 - 2 * inset);
+  const len = vertical ? y1 - y0 : x1 - x0, wid = vertical ? x1 - x0 : y1 - y0, step = wid * 1.1;
+  g.lineWidth = 1.6;
+  for (let s = step / 2; s < len; s += step) {         // a chain of diamonds with curling vines
+    const cx = vertical ? (x0 + x1) / 2 : x0 + s, cy = vertical ? y0 + s : (y0 + y1) / 2, k = wid * 0.32;
+    g.strokeStyle = "#b38a45";
+    g.beginPath(); g.moveTo(cx, cy - k); g.lineTo(cx + k * 0.7, cy); g.lineTo(cx, cy + k); g.lineTo(cx - k * 0.7, cy); g.closePath(); g.stroke();
+    g.strokeStyle = "rgba(170,128,62,0.7)";
+    g.beginPath();
+    if (vertical) { g.arc(cx + k * 0.6, cy + step / 2, k * 0.3, Math.PI, 0); g.arc(cx - k * 0.6, cy + step / 2, k * 0.3, 0, Math.PI); }
+    else { g.arc(cx + step / 2, cy - k * 0.6, k * 0.3, Math.PI / 2, -Math.PI / 2); g.arc(cx + step / 2, cy + k * 0.6, k * 0.3, -Math.PI / 2, Math.PI / 2); }
+    g.stroke();
+  }
+  for (let i = 0; i < (len * wid) / 40; i++) {         // the gold worn away in places
+    g.fillStyle = `rgba(28,20,12,${0.4 + r() * 0.5})`;
+    g.fillRect(x0 + r() * (x1 - x0), y0 + r() * (y1 - y0), 1 + r() * 4, 1 + r() * 3);
+  }
+}
+function rune(g, x, y, s) {
+  g.save(); g.strokeStyle = "#a9813f"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(x, y - s); g.lineTo(x - s * 0.6, y + s * 0.7); g.moveTo(x, y - s); g.lineTo(x + s * 0.6, y + s * 0.7);
+  g.moveTo(x - s * 0.35, y + s * 0.1); g.lineTo(x + s * 0.35, y + s * 0.1); g.stroke();
+  g.beginPath(); g.arc(x, y + s * 0.15, s * 1.25, 0, TAU); g.globalAlpha = 0.5; g.stroke(); g.restore();
+}
+function clothMaterial(canvas) {
+  const t = new THREE.CanvasTexture(canvas); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
+  const m = new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 0.004, roughness: 0.92, metalness: 0.0, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = CLOTH.uTime; sh.uniforms.uVel = CLOTH.uVel;
+    sh.vertexShader = "attribute float hang;\nuniform float uTime; uniform vec3 uVel;\n" + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      // the cloth's motion: a slow sway, a ripple that runs down it, and a pull behind him as he moves
+      float h = hang, h2 = h * h, sp = length(uVel);
+      float ang = atan(position.x, position.z);
+      vec3 d = vec3(0.0);
+      d.x += sin(uTime * 1.1 + position.y * 2.3 + ang * 1.5) * 0.03 * h2;
+      d.z += cos(uTime * 0.9 + position.y * 1.7 + ang * 2.0) * 0.025 * h2;
+      d -= uVel * 0.34 * pow(h, 1.6);
+      d.y += sp * 0.14 * h2 * h;
+      d += normal * sin(position.y * 7.0 - uTime * (2.5 + 3.0 * sp) + ang * 2.0) * 0.02 * h * (0.4 + sp);
+      transformed += d;`);
+    // the inside of the cloth lies in shadow
+    sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n if (!gl_FrontFacing) diffuseColor.rgb *= 0.25;");
+  };
+  return m;
+}
+const CLOTH = { uTime: { value: 0 }, uVel: { value: new THREE.Vector3() } };
+
+// the cloak's texture: front edges carry the gold borders (u = 0 and u = 1)
+const cloakCanvas = clothCanvas(2048, 1024, [{ x0: 0, x1: 46, y0: 0, y1: 1024 }, { x0: 2002, x1: 2048, y0: 0, y1: 1024 }], 11);
+const capeCanvasEl = clothCanvas(1024, 256, [{ x0: 0, x1: 1024, y0: 190, y1: 228 }], 23);
+{ const g = capeCanvasEl.getContext("2d"); rune(g, 256, 110, 18); rune(g, 768, 110, 18); }
+const hoodCanvas = clothCanvas(1024, 512, [], 31);
+
+const cloak = new THREE.Group(); rig.add(cloak);
+cloak.add(new THREE.Mesh(cloakGeo, clothMaterial(cloakCanvas)));
+cloak.add(new THREE.Mesh(capeGeo, clothMaterial(capeCanvasEl)));
+cloak.add(new THREE.Mesh(hoodGeo, clothMaterial(hoodCanvas)));
+// the round clasp at the throat
+{
+  const gold = new THREE.MeshStandardMaterial({ color: 0x9c7436, metalness: 0.85, roughness: 0.38 });
+  const clasp = new THREE.Group();
+  clasp.add(new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 10, 32), gold));
+  const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.034, 0.014, 20), gold); boss.rotation.x = Math.PI / 2; clasp.add(boss);
+  for (let i = 0; i < 4; i++) {
+    const s = new THREE.Mesh(new THREE.ConeGeometry(0.009, 0.04, 6), gold);
+    const a = i * Math.PI / 2 + Math.PI / 4; s.position.set(Math.cos(a) * 0.072, Math.sin(a) * 0.072, 0); s.rotation.z = a - Math.PI / 2; clasp.add(s);
+  }
+  // sits on the mantle's front, a little below the throat
+  const v = 0.42, r = 0.19 + 0.42 * Math.pow(v, 0.72);
+  clasp.position.set(0, 0.8 - v * capeLen(0.06) + 0.0, r * 0.82 + 0.012);
+  cloak.add(clasp);
+}
+
+// ---- the Stone Wand
+const wand = new THREE.Group(); rig.add(wand);
+const wandStarLocal = new THREE.Vector3(0, 0.5, 0);
+let wandStarUp = 1;
+fetch("darkness_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    gl.scene.updateMatrixWorld(true);
+    const parts = []; gl.scene.getObjectByName("StoneWand").traverse((o) => { if (o.isMesh) parts.push(o); });
+    const box = new THREE.Box3();
+    const meshes = parts.map((m) => {
+      const geo = m.geometry.clone().applyMatrix4(m.matrixWorld);
+      geo.computeBoundingBox(); box.union(geo.boundingBox);
+      return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x9d968c, roughness: 0.85, metalness: 0.05, map: m.material.map || null }));
+    });
+    const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+    const len = Math.max(size.x, size.y, size.z), k = 0.62 / len;   // about 60 cm, as on the sheet
+    const q = new THREE.Quaternion();
+    if (size.x === len) q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+    if (size.z === len) q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+    let top = 0, bot = 0;
+    for (const m of meshes) {
+      m.geometry.translate(-c.x, -c.y, -c.z); m.geometry.applyQuaternion(q); m.geometry.scale(k, k, k); wand.add(m);
+      const p = m.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) { const y = p.getY(i), rr = Math.hypot(p.getX(i), p.getZ(i)); if (y > 0) top = Math.max(top, rr); else bot = Math.max(bot, rr); }
+    }
+    wandStarUp = top >= bot ? 1 : -1;
+    wandStarLocal.set(0, 0.31 * wandStarUp, 0);
+  });
+}).catch(() => {});
+// two places for it: at his left hip, star down, and drawn, floating out in front, star forwards
+// it hangs still against the side of the cloak at his left hip, star down
+const HIP = new THREE.Vector3(0.72, -0.34, 0.06);
+
+// =====================================================================================
+// The darkness inside: marched through animated noise, shaped to fill the hood and the cloak
+// =====================================================================================
+const sceneTarget = new THREE.WebGLRenderTarget(4, 4);
+sceneTarget.depthTexture = new THREE.DepthTexture(4, 4);
+sceneTarget.depthTexture.type = THREE.UnsignedIntType;
+const cloudTarget = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType });
+
+const U = {
+  tDepth: { value: sceneTarget.depthTexture }, invVP: { value: new THREE.Matrix4() }, camPos: { value: new THREE.Vector3() },
+  time: { value: 0 }, centre: { value: new THREE.Vector3() }, vel: { value: new THREE.Vector3() },
+  fwd: { value: new THREE.Vector3(0, 0, 1) }, right: { value: new THREE.Vector3(1, 0, 0) }, upv: { value: new THREE.Vector3(0, 1, 0) },
+  eyeL: { value: new THREE.Vector3() }, eyeR: { value: new THREE.Vector3() }, eyesOn: { value: 1 }, blink: { value: 1 },
+  star: { value: new THREE.Vector3() }, density: { value: 1 }, rim: { value: 1 }, cloaked: { value: 1 },
+};
+const cloudPass = new THREE.ShaderMaterial({
+  uniforms: U, depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+  precision highp float;
+  varying vec2 vUv;
+  uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 camPos, centre, vel, fwd, right, upv, eyeL, eyeR, star;
+  uniform float time, eyesOn, blink, density, rim, cloaked;
+
+  float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) {
+    vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }
+  float fbm(vec3 p, int oct) {
+    float a = 0.5, s = 0.0;
+    for (int i = 0; i < 5; i++) { if (i >= oct) break; s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
+    return s;
+  }
+  float cloud(vec3 p, int oct) {
+    vec3 w = p - centre;
+    vec3 q = vec3(dot(w, right), dot(w, upv), dot(w, fwd));        // in his own frame
+    float speed = length(vel);
+    vec3 back = speed > 0.01 ? -vel / speed : vec3(0.0, -1.0, 0.0);
+    float shape;
+    if (cloaked > 0.5) {
+      // a head of darkness filling the hood, a body filling the cloak, mist spilling from the hem
+      float head = 1.0 - length((q - vec3(0.0, 0.98, 0.02)) / vec3(0.19, 0.25, 0.19));
+      float hb = clamp((0.6 - q.y) / 1.9, 0.0, 1.0);
+      float body = 1.0 - length(vec2(q.x / (0.26 + 0.5 * hb), q.z / (0.2 + 0.38 * hb)));
+      body = min(body, smoothstep(-1.55, -1.15, q.y) * 2.0 - 1.0 + 0.6);
+      body = min(body, 0.75 - q.y);
+      vec3 tq = w - (upv * -1.25);
+      float along = dot(tq, back), perp = length(tq - back * along);
+      float tlen = 0.6 + speed * 1.4;
+      float tail = along > 0.0 ? (0.4 * (1.0 - along / tlen) - perp * 0.8) : -1.0;
+      shape = max(max(head, body * 0.8), tail);
+    } else {
+      vec3 s = q; s.y /= 1.3; s.xz *= 1.0 + 0.25 * smoothstep(0.2, -1.0, q.y);
+      float bodyc = 1.0 - length(s) / 0.95;
+      float along = dot(w, back), perp = length(w - back * along);
+      float tlen = 0.9 + speed * 1.6;
+      float tail = along > 0.0 ? (0.45 * (1.0 - along / tlen) - perp * 0.9) : -1.0;
+      shape = max(bodyc, tail);
+    }
+    vec3 n0 = w * 1.25 + centre * 0.35;
+    vec3 warp = vec3(noise(n0 * 0.8 + vec3(0.0, time * 0.11, 0.0)), noise(n0 * 0.8 + vec3(5.2, -time * 0.09, 1.3)), noise(n0 * 0.8 + vec3(2.0, 1.0, time * 0.1)));
+    float n = fbm(n0 * 1.4 + (warp - 0.5) * 2.2 + vec3(0.0, -time * 0.22, 0.0), oct);
+    float d = shape + (n - 0.5) * 1.3 - 0.06;
+    return max(d, 0.0) * 8.0 * density;
+  }
+  float eyeShape(vec3 ro, vec3 rd, vec3 e, out float tc) {
+    tc = dot(e - ro, rd);
+    vec3 v = ro + rd * tc - e;
+    float x = dot(v, right), y = dot(v, upv) / max(blink, 0.05), z = dot(v, fwd);
+    return x * x / (0.04 * 0.04) + y * y / (0.015 * 0.015) + z * z / (0.03 * 0.03);
+  }
+
+  // under the hood no outside light reaches: the face stays black but for the eyes
+  float hoodShade(vec3 p) { return cloaked > 0.5 ? 1.0 - smoothstep(0.62, 0.8, dot(p - centre, upv)) : 1.0; }
+
+  void main() {
+    float depth = texture2D(tDepth, vUv).r;
+    vec4 w = invVP * vec4(vUv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0); w /= w.w;
+    vec4 f = invVP * vec4(vUv * 2.0 - 1.0, 1.0, 1.0); f /= f.w;
+    vec3 ro = camPos, rd = normalize(f.xyz - ro);
+    float sceneDist = depth >= 0.99999 ? 1e9 : length(w.xyz - ro);
+
+    vec3 oc = ro - centre; float R = 3.2;
+    float b = dot(oc, rd), c = dot(oc, oc) - R * R, h = b * b - c;
+    if (h < 0.0) { gl_FragColor = vec4(0.0); return; }
+    h = sqrt(h);
+    float t0 = max(-b - h, 0.0), t1 = min(-b + h, sceneDist);
+
+    vec3 gold = vec3(1.0, 0.72, 0.22);
+    float tcl, tcr; float al = eyeShape(ro, rd, eyeL, tcl), ar = eyeShape(ro, rd, eyeR, tcr);
+    float T = 1.0, TL = 1.0, TR = 1.0; vec3 acc = vec3(0.0);
+    if (t1 > t0) {
+      const int STEPS = 64;
+      float dt = (t1 - t0) / float(STEPS);
+      float t = t0 + dt * fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + time) * 43758.5);
+      vec3 L = normalize(vec3(-0.35, 0.55, -0.75));
+      float g = 0.55, mu = dot(rd, L);
+      float phase = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5) * 0.08 + 0.04;
+      vec3 violet = vec3(0.42, 0.3, 0.95);
+      for (int i = 0; i < STEPS; i++) {
+        if (t > t1 || T < 0.01) break;
+        vec3 p = ro + rd * t;
+        float d = cloud(p, 5);
+        if (t < tcl) TL = T;
+        if (t < tcr) TR = T;
+        if (d > 0.001) {
+          float od = 0.0;
+          for (int j = 1; j <= 3; j++) od += cloud(p + L * 0.22 * float(j), 3);
+          float lit = exp(-od * 0.22 * 4.5);
+          float de = min(distance(p, eyeL), distance(p, eyeR));
+          float ds = distance(p, star);
+          vec3 light = vec3(0.004, 0.003, 0.007)
+                     + violet * lit * phase * rim * 1.1 * exp(-d * 0.8) * hoodShade(p)
+                     + gold * eyesOn * 0.012 / (de * de * 12.0 + 0.04)
+                     + vec3(0.6, 0.55, 1.0) * 0.01 / (ds * ds * 10.0 + 0.05);
+          float a = 1.0 - exp(-d * dt);
+          acc += T * a * light;
+          T *= 1.0 - a;
+        }
+        t += dt;
+      }
+      if (tcl > t) TL = T; if (tcr > t) TR = T;
+    }
+    // the eyes, deep in the hood: a small ember each and a faint halo, softer than before
+    vec3 eyes = vec3(0.0);
+    if (tcl > 0.0 && tcl < sceneDist) eyes += gold * (exp(-al * 2.2) * 1.3 + exp(-al * 0.08) * 0.07) * pow(TL, 0.4);
+    if (tcr > 0.0 && tcr < sceneDist) eyes += gold * (exp(-ar * 2.2) * 1.3 + exp(-ar * 0.08) * 0.07) * pow(TR, 0.4);
+    acc += eyes * eyesOn;
+    gl_FragColor = vec4(acc, 1.0 - T);
+  }`,
+});
+const composite = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: sceneTarget.texture }, tCloud: { value: cloudTarget.texture } },
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tCloud; varying vec2 vUv;
+    void main() {
+      vec3 s = texture2D(tScene, vUv).rgb; vec4 c = texture2D(tCloud, vUv);
+      vec3 col = s * (1.0 - c.a) + c.rgb;
+      col = 1.0 - exp(-col * 1.4);
+      float v = smoothstep(1.3, 0.35, length(vUv - 0.5) * 1.6);
+      gl_FragColor = vec4(pow(col * mix(0.7, 1.0, v), vec3(1.0 / 2.2)), 1.0);
+    }`,
+});
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cloudPass);
+const post = new THREE.Scene(); post.add(quad);
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight, pr = renderer.getPixelRatio();
+  renderer.setSize(w, h, false);
+  sceneTarget.setSize(Math.floor(w * pr), Math.floor(h * pr));
+  cloudTarget.setSize(Math.max(1, Math.floor(w * pr * 0.5)), Math.max(1, Math.floor(h * pr * 0.5)));
+  camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+// ---- controls
+let drifting = true;
+const toggle = (id, fn) => $(id).addEventListener("click", () => { const on = $(id).getAttribute("aria-pressed") !== "true"; $(id).setAttribute("aria-pressed", on); fn(on); });
+toggle("cloak", (on) => { cloak.visible = on; U.cloaked.value = on ? 1 : 0; });
+toggle("drift", (on) => { drifting = on; $("drift").textContent = on ? "drifting" : "hovering"; });
+toggle("eyes", (on) => { U.eyesOn.value = on ? 1 : 0; });
+$("dens").addEventListener("input", (e) => { U.density.value = +e.target.value; });
+$("rim").addEventListener("input", (e) => { U.rim.value = +e.target.value; });
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- motion
+const centre = new THREE.Vector3(), prev = new THREE.Vector3(), vel = new THREE.Vector3(), smoothVel = new THREE.Vector3();
+const fwd = new THREE.Vector3(0, 0, 1), up = new THREE.Vector3(0, 1, 0);
+let pathT = 0, nextBlink = 3, blinkT = -1;
+const clock = new THREE.Clock();
+function path(t, out) {
+  return drifting ? out.set(2.2 * Math.sin(t * 0.16), 0.3 * Math.sin(t * 0.47), 1.3 * Math.sin(t * 0.32))
+                  : out.set(0, 0.1 * Math.sin(t * 0.6), 0);
+}
+path(0, centre); prev.copy(centre); controls.target.copy(centre).add(new THREE.Vector3(0, 0.1, 0));
+const tmp = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), e = new THREE.Euler();
+
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.1), time = clock.elapsedTime;
+  pathT += reduce ? 0 : dt;
+  prev.copy(centre); path(pathT, centre);
+  vel.copy(centre).sub(prev).divideScalar(Math.max(dt, 1e-3));
+  smoothVel.lerp(vel, 1 - Math.exp(-dt * 2));
+  const flat = new THREE.Vector3(smoothVel.x, 0, smoothVel.z);
+  if (flat.length() > 0.08) fwd.lerp(flat.normalize(), 1 - Math.exp(-dt * 1.5)).normalize();
+  else fwd.lerp(tmp.set(camera.position.x - centre.x, 0, camera.position.z - centre.z).normalize(), 1 - Math.exp(-dt * 0.6)).normalize();
+
+  // place him: turned to face where he goes, leaning a little into the motion
+  const yaw = Math.atan2(fwd.x, fwd.z), speed = smoothVel.length();
+  rig.position.copy(centre); rig.rotation.set(Math.min(speed * 0.18, 0.15), yaw, 0);
+  rig.updateMatrixWorld(true);
+  const localVel = smoothVel.clone().applyAxisAngle(up, -yaw);
+  CLOTH.uVel.value.copy(localVel); CLOTH.uTime.value = reduce ? 0 : time;
+
+  // the wand: fixed at the left hip on the side of the cloak, leaning out with the cloak's flare
+  wand.position.copy(HIP);
+  wand.rotation.set(0, 0, (wandStarUp > 0 ? Math.PI : 0) + 0.3);
+  wand.updateMatrixWorld(true);
+  U.star.value.copy(wandStarLocal).applyMatrix4(wand.matrixWorld);
+  starGlow.position.copy(U.star.value);
+
+  // the eyes, deep in the hood
+  const ex = 0.068, ey = U.cloaked.value > 0.5 ? 0.97 : 0.55, ez = U.cloaked.value > 0.5 ? 0.1 : 0.62;
+  U.eyeL.value.set(ex, ey, ez).applyMatrix4(rig.matrixWorld);
+  U.eyeR.value.set(-ex, ey, ez).applyMatrix4(rig.matrixWorld);
+  goldLight.position.set(0, ey, ez + 0.05).applyMatrix4(rig.matrixWorld);
+  if (time > nextBlink && blinkT < 0) blinkT = 0;
+  if (blinkT >= 0) { blinkT += dt; U.blink.value = Math.abs(Math.cos(Math.min(blinkT / 0.22, 1) * Math.PI)); if (blinkT > 0.22) { blinkT = -1; nextBlink = time + 3 + Math.random() * 5; U.blink.value = 1; } }
+
+  const rq = rig.quaternion;
+  U.fwd.value.set(0, 0, 1).applyQuaternion(rq); U.right.value.set(1, 0, 0).applyQuaternion(rq); U.upv.value.set(0, 1, 0).applyQuaternion(rq);
+  U.centre.value.copy(centre); U.vel.value.copy(smoothVel);
+  U.time.value = reduce ? 0 : time;
+
+  controls.target.lerp(tmp.copy(centre).add(new THREE.Vector3(0, 0.1, 0)), 1 - Math.exp(-dt * 1.5));
+  controls.update();
+  camera.updateMatrixWorld();
+  U.camPos.value.copy(camera.position);
+  U.invVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
+
+  renderer.setRenderTarget(sceneTarget); renderer.render(scene, camera);
+  quad.material = cloudPass; renderer.setRenderTarget(cloudTarget); renderer.render(post, postCam);
+  quad.material = composite; renderer.setRenderTarget(null); renderer.render(post, postCam);
+})();
+})();
+</script>
