@@ -32,9 +32,9 @@ Textures for the new engine should be painted as small, deliberate pixel art.
 
 **The Darkness remodelled: the Shadow Cloud (the user's design, October 2026).** His form now follows the user's sheet `fteqw/reference/shadow_cloud/shadow_cloud_design_sheet.png`. It replaces the round cloud.
 - **Shape:** a tall diamond of churning black smoke, 2 m tall and 1.8 m wide, widest at the middle and tapering above and below.
-- **Tendrils:** thin strands of smoke curl out from every edge.
+- **No tendrils** (tried, then removed at the user's request).
 - **Colours** (from the sheet): dark smoke #0A0A0A, grey smoke #3A3A3A, gold #FFD700.
-- **Eyes:** slanted almond eyes, with a hot centre and a faint glow.
+- **Eyes:** the earlier Darkness's eyes, two small level bars of warm gold pixels that blink now and then (the user chose these over the sheet's slanted ones).
 - **The Stone Wand is his core**, in the user's words: "the wand is the darkness itself". It turns slowly at his heart, glimpsed through the smoke, and beats faintly gold. Its moves (draw, aim, strike, raise, throw, snap recall) stay, adapted to this form later.
 - No body, so all motion is by rules.
 - Preview: `fteqw/tools/shadow_cloud_preview.html` (published at https://claude.ai/artifact/XgG5yJuaNdfoH9wwwdp3PA, in the pixel-art look).

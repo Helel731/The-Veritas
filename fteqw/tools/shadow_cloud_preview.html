@@ -1,4 +1,4 @@
-<!-- ## The Veritas - a preview page of the remodelled Darkness, after the Shadow Cloud design sheet (fteqw/reference/shadow_cloud/): a tall diamond of churning black smoke with grey edges, thin curling tendrils of smoke (one pixel wide), slanted gold eyes, and the Stone Wand turning at his heart as his core, beating faintly gold. Drawn in 3D pixel art at pixel size 2 before his throne. Needs darkness_model.json from the Workshop export. Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page of the remodelled Darkness, after the Shadow Cloud design sheet (fteqw/reference/shadow_cloud/): a tall diamond of churning black smoke with grey edges, the earlier Darkness's eyes (two small bars of warm gold pixels; no tendrils, the user's call), and the Stone Wand turning at his heart as his core, beating faintly gold. Drawn in 3D pixel art at pixel size 2 before his throne. Needs darkness_model.json from the Workshop export. Preview only; nothing here is in the game. -->
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -114,46 +114,6 @@ fetch("darkness_model.json").then((r) => r.json()).then((j) => {
   });
 }).catch(() => {});
 
-// ---- the tendrils: thin strands of smoke that curl out from every edge and drift
-const STRANDS = 60, PTS = 24, tend = [];
-{
-  const rnd = (() => { let x = 99; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); })();
-  for (let i = 0; i < STRANDS; i++) {
-    // roots spread over the diamond, more of them at the sides and the lower point
-    const yb = rnd() * 2 - 1, ang = rnd() * TAU;
-    const y = Math.sign(yb) * Math.pow(Math.abs(yb), 0.8) * 0.95;
-    const rr = 0.86 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(y) / (y > 0 ? 1.05 : 1.0), 1.6)), 1 / 1.6) * 0.92;
-    const root = new THREE.Vector3(Math.cos(ang) * rr, y, Math.sin(ang) * rr);
-    const dir = new THREE.Vector3(Math.cos(ang) * (0.55 + 0.45 * (1 - Math.abs(y))), y * 1.2 + (y < -0.6 ? -0.6 : 0), Math.sin(ang) * (0.55 + 0.45 * (1 - Math.abs(y)))).normalize();
-    const a = new THREE.Vector3().crossVectors(dir, Math.abs(dir.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).normalize();
-    const b = new THREE.Vector3().crossVectors(dir, a);
-    tend.push({ root, dir, a, b, len: 0.22 + 0.35 * rnd() + (y < -0.7 ? 0.35 : 0), turns: 1.4 + 1.8 * rnd(), phase: rnd() * TAU, speed: 0.4 + 0.6 * rnd(), amp: 0.1 + 0.14 * rnd() });
-  }
-}
-const tPos = new Float32Array(STRANDS * (PTS - 1) * 2 * 3), tCol = new Float32Array(tPos.length);
-const tGeo = new THREE.BufferGeometry();
-tGeo.setAttribute("position", new THREE.BufferAttribute(tPos, 3));
-tGeo.setAttribute("color", new THREE.BufferAttribute(tCol, 3));
-const tendrils = new THREE.LineSegments(tGeo, new THREE.LineBasicMaterial({ vertexColors: true }));
-tendrils.frustumCulled = false; scene.add(tendrils);
-const tp = new THREE.Vector3(), tq = new THREE.Vector3();
-function moveTendrils(c, time) {
-  let k = 0;
-  for (const t of tend) {
-    for (let j = 0; j < PTS - 1; j++) for (const s of [j / (PTS - 1), (j + 1) / (PTS - 1)]) {
-      const ang = t.phase + s * t.turns * TAU + time * t.speed;
-      const amp = t.amp * s * (0.6 + 0.4 * Math.sin(time * 0.4 + t.phase));
-      tp.copy(t.root).add(c).addScaledVector(t.dir, s * t.len)
-        .addScaledVector(t.a, Math.cos(ang) * amp).addScaledVector(t.b, Math.sin(ang) * amp);
-      tp.y += 0.1 * s * s * Math.sin(time * 0.5 + t.phase);
-      tPos.set([tp.x, tp.y, tp.z], k * 3);
-      const g = 0.04 * Math.pow(1 - s, 1.6) + 0.004;                                  // grey smoke at the root, fading to black
-      tCol.set([g, g, g * 1.04], k * 3); k++;
-    }
-  }
-  tGeo.attributes.position.needsUpdate = true; tGeo.attributes.color.needsUpdate = true;
-}
-
 // ---- the cloud of darkness, marched through animated noise at the same low resolution
 const U = {
   tDepth: { value: null }, invVP: { value: new THREE.Matrix4() }, time: { value: 0 },
@@ -248,15 +208,7 @@ const finish = new THREE.ShaderMaterial({
     float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
     float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
     float dep(vec2 o) { return texture2D(tDepth, vUv + o / res).r; }
-    // an eye: 0 outside, 1 its glow, 2 the eye, 3 its hot centre. Slanted so its outer corner rises.
-    float eye(vec2 px, vec2 e, float outward) {
-      vec2 d = px - e; float x = d.x * outward, w = eyeSize.x, hgt = eyeSize.y;
-      float y = d.y - 0.42 * x + 0.12 * w;
-      float k = clamp(x / w, -1.0, 1.0), hh = hgt * (1.0 - k * k) * (x > 0.0 ? 1.0 - 0.35 * k : 1.0) * blink;
-      if (abs(x) <= w && abs(y) <= hh + 0.01) return abs(y) <= hh * 0.45 && abs(x) < w * 0.55 ? 3.0 : 2.0;
-      if ((x * x) / (w * w * 2.4) + (y * y) / (hgt * hgt * 5.0) < 1.0) return 1.0;
-      return 0.0;
-    }
+    bool inEye(vec2 px, vec2 e) { vec2 d = px - e; return d.x >= 0.0 && d.x < eyeSize.x && d.y >= 0.0 && d.y < eyeSize.y; }
     void main() {
       vec2 px = floor(vUv * res);
       vec3 s = texture2D(tScene, vUv).rgb;
@@ -287,13 +239,7 @@ const finish = new THREE.ShaderMaterial({
         col = s * (1.0 - c.a) + c.rgb;
         col = pow(1.0 - exp(-col * 1.5), vec3(1.0 / 2.2));
       }
-      if (eyeOn > 0.5) {
-        float side = sign(eyeB.x - eyeA.x);
-        float e = max(eye(px, eyeA, -side), eye(px, eyeB, side));
-        if (e > 2.5) col = vec3(1.0, 0.93, 0.55);
-        else if (e > 1.5) col = vec3(1.0, 0.84, 0.0);
-        else if (e > 0.5 && bayer4(px) > 0.45) col = max(col, vec3(0.42, 0.33, 0.02));
-      }
+      if (eyeOn > 0.5 && (inEye(px, eyeA) || inEye(px, eyeB))) col = vec3(0.86, 0.66, 0.24);
       gl_FragColor = vec4(col, 1.0);
     }`,
 });
@@ -347,8 +293,7 @@ function toPixel(world) {
   // he hovers in front of his throne, rising and falling slowly
   centre.set(2.0, 0.85 + 0.12 * Math.sin(time * 0.6), 0.08 * Math.sin(time * 0.23));
   U.centre.value.copy(centre); U.time.value = time;
-  const eyeY = 0.36, eyeX = 0.66, gap = 0.17;
-  moveTendrils(centre, time);
+  const eyeY = 0.36, eyeX = 0.66, gap = 0.13;
   U.pulse.value = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(time * 1.6)), 6);   // a slow heartbeat
   U.eyeL.value.copy(centre).addScaledVector(fwd, eyeX).add(new THREE.Vector3(0, eyeY, 0)).addScaledVector(side, gap);
   U.eyeR.value.copy(centre).addScaledVector(fwd, eyeX).add(new THREE.Vector3(0, eyeY, 0)).addScaledVector(side, -gap);
@@ -379,11 +324,11 @@ function toPixel(world) {
   const look = new THREE.Vector3(); camera.getWorldDirection(look);
   const facing = -look.dot(fwd) > -0.15;
   const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
-  const ew = Math.max(2, Math.round(0.1 / texel)), eh = Math.max(1, Math.round(ew * 0.42));
-  finish.uniforms.eyeSize.value.set(ew, eh); finish.uniforms.blink.value = blink ? 1 : 0;
+  const ew = Math.max(1, Math.round(0.09 / texel)), eh = Math.max(1, Math.round(ew / 2.5));
+  finish.uniforms.eyeSize.value.set(ew, blink ? eh : 0);
   if (facing) {
     const a = toPixel(U.eyeL.value), b = toPixel(U.eyeR.value);
-    finish.uniforms.eyeA.value.set(a.x, a.y); finish.uniforms.eyeB.value.set(b.x, b.y);
+    finish.uniforms.eyeA.value.set(a.x - Math.floor(ew / 2), a.y); finish.uniforms.eyeB.value.set(b.x - Math.floor(ew / 2), b.y);
   } else { finish.uniforms.eyeA.value.set(-99, -99); finish.uniforms.eyeB.value.set(-99, -99); }
 
   renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
