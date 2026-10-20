@@ -106,6 +106,22 @@ P = {
  ("Bone", [("Shadow","#9C9384"),("Base","#D9CBB5"),("Light","#ECE2D0"),("Glint","#F7F1E6")]),
  ("Obsidian", [("Shadow","#0B0B0F"),("Base","#1A1820"),("Light","#3A3546"),("Glint","#8E8A99")]),
 ],
+"Beasts": [
+ ("Forest", [("Red deer","#8B4A2B"),("Wild boar","#3A2A20"),("Hare","#8B6B4A"),("Thornback's thorns","#C9B48A")]),
+ ("Jungle and water", [("River lizard","#1F3A2A"),("Mirebull","#5E6A5A"),("Shark","#5B6A73"),("Riding turtle's shell","#5A6B3A"),("Whale","#4F5A63")]),
+ ("Frost, desert and heights", [("Frost elk","#C8CED2"),("Camel","#C9A06B"),("Scorpion","#C98A2B"),("Glass beetle","#6FA88A"),("Great eagle","#8B6B3A"),("Cloudgrazer","#F4F4F4")]),
+ ("Demonic and the deep", [("Cinder bull's hide","#1A1214"),("Weed of the drowned","#2F4A22"),("Rotbloom","#D8D0C0")]),
+],
+"Hilts by people (shadow to light)": [
+ ("Unkindled", [("Shadow","#4A2F1E"),("Base","#7B5134"),("Light","#9C6C48"),("Glint","#C08A60")]),
+ ("Rootkin", [("Shadow","#2F4A22"),("Base","#4E7D3A"),("Light","#6E9A55"),("Glint","#8FB574")]),
+ ("Firebrands", [("Shadow","#0E0A0B"),("Base","#1B1416"),("Light","#3A2A2C"),("Glint","#5A4446")]),
+ ("Tidefolk", [("Shadow","#0F4A47"),("Base","#1D7874"),("Light","#3A9C97"),("Glint","#62BAB5")]),
+ ("Rimeborn", [("Shadow","#4A3828"),("Base","#7A5C43"),("Light","#9C7D62"),("Glint","#BBA084")]),
+ ("Skyborn", [("Shadow","#B8B2A6"),("Base","#F5F3EE"),("Light","#FFFFFF")]),
+ ("Duskbound", [("Shadow","#08070A"),("Base","#141217"),("Light","#2B2830"),("Glint","#3D3946")]),
+ ("The Rebuilt", [("Shadow","#2B2E33"),("Base","#4B4F55"),("Light","#6C6F73"),("Glint","#8A8E94")]),
+],
 "Monsters and Lords": [
  ("The Lords of the Abyss", [("Cinder King","#2A1A14"),("Cinder King's fire","#FF7A1A"),("Fallen Seraph","#E8E4DA"),("Seraph light","#FFF6CC"),("Deep Mother","#0F2E3A"),("Deep Mother's glow","#4FD1C5"),("Rime Wyrm","#BFE3F2"),("The Bloom","#2E6B2F"),("Bloom flowers","#C2183C"),("Sandmaw","#B9783C"),("Hollow Stag bark","#5A3E2B"),("Hollow Stag bone","#D9CBB5"),("Grave Herald","#0F0D12"),("Grave Herald's light","#6FCFB8")]),
  ("Lesser monsters", [("Shades","#1C1E24"),("Rime wraiths","#D6EBF5"),("Cinder imps","#E2552C"),("The drowned","#3E5C5A"),("Tomb wardens","#8A8170"),("Warden rune light","#E9C46A")]),
