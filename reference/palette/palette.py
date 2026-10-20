@@ -1,4 +1,5 @@
-# The Veritas - the realm's colour palette: one source for the Codex tab and the swatch page.
+## The Veritas - the realm's colour palette: one source for the Codex tab and the swatch page.
+## Run it to rewrite the palette inside swatches.html (the published colour page).
 P = {
 "The Darkness and his own": [
  ("The Darkness", [("Dark smoke","#0A0A0A"),("Grey smoke edge","#3A3A3A"),("Eyes, warm gold","#DBA83D"),("Wand's heartbeat","#FFD700")]),
@@ -25,19 +26,20 @@ P = {
  ("Death and decay", [("Core","#8E8A99"),("Body","#3B3346"),("Edge","#0F0D12")]),
  ("Healing (life)", [("Glow","#B8F2C9"),("Edge","#6FCF97")]),
  ("Lightning", [("Core","#F4F8FF"),("Edge","#CDE7FF")]),
- ("Ward runes and rune light", [("Rune glow","#E9C46A"),("Ward shimmer","#D8E2FF")]),
+ ("Ward runes and rune light", [("Rune glow","#E9C46A"),("Ward shimmer","#D8E2FF"),("Machine runes","#3FD0E0"),("Way runes","#C9D6E8")]),
 ],
 "Biomes": [
  ("Forest", [("Sky by day","#8FC1E3"),("Sky by night","#0E1A2B"),("Ground","#4E6B32"),("Leaves","#2F5D34"),("Bark","#5A3E2B"),("Rock","#6E6A63"),("Sunlight","#F2D27A")]),
  ("Jungle", [("Sky by day","#7FC8B8"),("Sky by night","#0B1E1A"),("Ground","#3B5A2A"),("Leaves","#1F7A3A"),("Wet shadow","#101A14"),("Flowers, red","#C2183C"),("Flowers, violet","#7B2D8B")]),
  ("Water", [("Sky by day","#9AD1F0"),("Sky by night","#0C1C33"),("Sea","#1D6F8C"),("Deep sea","#0B2E4A"),("Foam","#F1F7F9"),("Sand","#E3C88E"),("Coral","#E07A5F")]),
- ("Frost", [("Sky by day","#D6E6F2"),("Sky by night","#0F1A2A"),("Snow","#F5F8FA"),("Ice","#BFE3F2"),("Deep ice","#6FA8C9"),("Stone","#7C838C"),("Aurora","#6BE3B0")]),
+ ("Frost", [("Sky by day","#D6E6F2"),("Sky by night","#0F1A2A"),("Snow","#F5F8FA"),("Ice","#BFE3F2"),("Deep ice","#6FA8C9"),("Stone","#7C838C"),("Aurora","#6BE3B0"),("Winter twilight","#3E5A7A")]),
  ("Desert", [("Sky by day","#A9CFE8"),("Sky by night","#141B2E"),("Sand","#D9A85B"),("Ochre rock","#B9783C"),("Shadow","#2B1E14"),("The Glass Flats","#C9E2DA")]),
  ("Demonic", [("Sky by day","#5A0F0F"),("Sky by night","#1A0505"),("Black rock","#141012"),("Embers","#F26B1D"),("Lava","#FF9F1C"),("Ash","#8A8580")]),
  ("Heavenly", [("Sky by day","#A8D8F0"),("Twilight (its night)","#2C3557"),("Pale stone","#E8E4DA"),("Cloud","#FFFFFF"),("Morning gold","#F6D58E"),("Ridge shadow","#B8B2A6")]),
  ("Dark", [("Sky","#1B1D22"),("Night","#08090B"),("Black soil","#17151A"),("Dead wood","#3A3530"),("Black fog","#2A2D33"),("The one light","#6FCFB8")]),
  ("The Underneath", [("Black glass","#0B0B0F"),("Quicksilver rivers","#C7CDD3"),("Heartshard glints","#FFFFFF")]),
  ("Sea and sky beyond", [("Open sea","#16597A"),("Sky isles","#E2DED3"),("High air","#C4E4F5")]),
+ ("A Waste", [("Tainted ground","#4A4A3A"),("Withered growth","#6B6A4E"),("Taint haze, seen through a moonstone","#B8F0A0")]),
 ],
 "Metals and coins": [
  ("Gold", [("Metal","#D4AF37"),("Shine","#F6E27F")]),
@@ -49,6 +51,9 @@ P = {
  ("Quicksilver", [("Metal","#C7CDD3"),("Cinnabar ore","#B22222")]),
  ("Bronze", [("Metal","#A97142")]),
  ("Starsteel", [("Metal","#8FA6C8"),("Glint","#E6F0FF")]),
+ ("Steel", [("Metal","#6E737A"),("Blued","#2F3A44")]),
+ ("Graphite", [("Block","#3C3D40"),("Sheen","#6A6C70")]),
+ ("Sunderstone", [("Pitchblende","#1C1A17"),("Pitch gloss","#3A352C"),("Heartcell glow","#9BE07A"),("Pile water glow","#4FA7FF")]),
  ("Coins", [("Gold mark","#D4AF37"),("Silver mark","#C0C0C8"),("Copper bit","#B87333")]),
 ],
 "Gemstones": [
@@ -68,7 +73,7 @@ P = {
  ("The Rebuilt", [("Iron","#4B4F55"),("Copper","#B87333"),("Lamplight","#F2C14E")]),
 ],
 "Machine traditions": [
- ("Steam", [("Copper","#B87333"),("Brass","#C9A227"),("Steam","#E8E8E8"),("Furnace","#D9480F")]),
+ ("Steam", [("Copper","#B87333"),("Bronze","#A97142"),("Steam","#E8E8E8"),("Furnace","#D9480F")]),
  ("Sun", [("White stone","#F2F0E6"),("Growth","#6A994E"),("Glass glint","#CFF1EF"),("Sail","#FAF7EF")]),
  ("Engine", [("Rust","#8B3A1A"),("Soot","#1C1A19"),("Flame","#F28C28"),("Blackmarrow","#0B0A0A")]),
  ("Wire", [("Black iron","#121314"),("Copper","#B87333"),("Signal glow","#3FD0E0"),("Valve glow","#FF9E3D")]),
@@ -84,6 +89,22 @@ P = {
  ("Wood and stone", [("Oak","#7A5230"),("Pine","#A07850"),("Jungle wood","#4E2E1E"),("Living wood","#6B5A3A"),("Grey stone","#7D7A75"),("Basalt","#2C2A2D"),("Marble","#ECE8E1"),("Glass","#CFE8E6")]),
  ("Cloth and leather", [("Undyed wool","#D8CFC0"),("Linen","#E6DCC8"),("Jungle silk","#F3EEE4"),("Leather","#7B5134"),("Fur","#7A5C43"),("Rubber","#262626")]),
  ("Dyes", [("Indigo","#2E3A87"),("Madder red","#A4243B"),("Ash black","#1E1E1E"),("Salt white","#F2F0EA"),("Glowdust shimmer","#E9E4FF"),("Saffron yellow","#E9B824"),("Moss green","#5A7A3A")]),
+],
+"Arms and armour": [
+ ("Guns", [("Blued gun metal","#2F3A44"),("Walnut stock","#5C3A21"),("Copper cartridge","#B87333"),("Marrowpowder smoke","#E8E6E0"),("Muzzle flash","#FFE08A"),("Burning match cord","#FF5A1F")]),
+ ("Armour finishes", [("Red lacquer","#8E1B1B"),("Black lacquer","#15131A"),("Silk lacing, red","#B3262E"),("Silk lacing, blue","#2C4C8C"),("Silk lacing, white","#EDE7DA"),("Gilding","#D4AF37")]),
+ ("Edges of old", [("Obsidian","#1A1820"),("Obsidian glint","#8E8A99"),("Shark teeth","#E8E4DA")]),
+],
+"Metal shading steps (shadow, base, light, glint)": [
+ ("Iron", [("Shadow","#2E3034"),("Base","#5B5E63"),("Light","#8A8E94"),("Glint","#C9CDD2")]),
+ ("Silver", [("Shadow","#6E6E78"),("Base","#A4A4AE"),("Light","#C0C0C8"),("Glint","#F2F2F6")]),
+ ("Gold", [("Shadow","#8A6A1C"),("Base","#D4AF37"),("Light","#E8C95A"),("Glint","#F6E27F")]),
+ ("Bronze", [("Shadow","#6B4527"),("Base","#A97142"),("Light","#C99062"),("Glint","#E3B88A")]),
+ ("Copper", [("Shadow","#6E4420"),("Base","#B87333"),("Light","#D08F55"),("Glint","#E8B58A")]),
+ ("Blackened iron", [("Shadow","#141012"),("Base","#2C2A2D"),("Light","#4F5359"),("Glint","#8A8E94")]),
+ ("Wood", [("Shadow","#4A3220"),("Base","#7A5230"),("Light","#9A7048"),("Glint","#B88E64")]),
+ ("Bone", [("Shadow","#9C9384"),("Base","#D9CBB5"),("Light","#ECE2D0"),("Glint","#F7F1E6")]),
+ ("Obsidian", [("Shadow","#0B0B0F"),("Base","#1A1820"),("Light","#3A3546"),("Glint","#8E8A99")]),
 ],
 "Monsters and Lords": [
  ("The Lords of the Abyss", [("Cinder King","#2A1A14"),("Cinder King's fire","#FF7A1A"),("Fallen Seraph","#E8E4DA"),("Seraph light","#FFF6CC"),("Deep Mother","#0F2E3A"),("Deep Mother's glow","#4FD1C5"),("Rime Wyrm","#BFE3F2"),("The Bloom","#2E6B2F"),("Bloom flowers","#C2183C"),("Sandmaw","#B9783C"),("Hollow Stag bark","#5A3E2B"),("Hollow Stag bone","#D9CBB5"),("Grave Herald","#0F0D12"),("Grave Herald's light","#6FCFB8")]),
@@ -103,3 +124,14 @@ P = {
  ("Eclipse", [("Dimmed crystal","#3A3A3A")]),
 ],
 }
+
+
+if __name__ == "__main__":
+    import json, os, re
+    here = os.path.dirname(os.path.abspath(__file__))
+    page = os.path.join(here, "swatches.html")
+    html = open(page).read()
+    data = {cat: [[name, [list(c) for c in cols]] for name, cols in groups] for cat, groups in P.items()}
+    html = re.sub(r"const P = \{.*?\};\n", lambda m: "const P = " + json.dumps(data, ensure_ascii=False) + ";\n", html, count=1, flags=re.S)
+    open(page, "w").write(html)
+    print(sum(len(c) for g in P.values() for _, c in g), "colours in", len(P), "groups")
