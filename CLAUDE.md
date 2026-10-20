@@ -41,7 +41,7 @@ Textures for the new engine should be painted as small, deliberate pixel art.
 
 ## The realm (the user's vision, October 2026)
 
-One shared, procedurally generated realm grown from a single seed, with The Darkness as its sole master who sets its universal laws. It has eight biomes (demonic, heavenly, water, frost, jungle, desert, forest, dark), caves in every biome, and weather patterns; specifics are to be decided later. The living design document is **The Codex of the Realm**, a Claude Doc: https://claude.ai/code/artifact/149baec1-29e5-4c36-afce-f5e7e3ead33a. Record new decisions there.
+The game keeps its name, **The Veritas** (the user's decision). One shared, procedurally generated realm grown from a single seed, with The Darkness as its sole master who sets its universal laws. It has eight biomes (demonic, heavenly, water, frost, jungle, desert, forest, dark), caves in every biome, and weather patterns; specifics are to be decided later. The living design document is **The Codex of the Realm**, a Claude Doc: https://claude.ai/code/artifact/149baec1-29e5-4c36-afce-f5e7e3ead33a. Record new decisions there.
 
 ## Commands
 
