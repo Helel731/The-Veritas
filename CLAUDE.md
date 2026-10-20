@@ -39,6 +39,10 @@ Textures for the new engine should be painted as small, deliberate pixel art.
 - No body, so all motion is by rules.
 - Preview: `fteqw/tools/shadow_cloud_preview.html` (published at https://claude.ai/artifact/XgG5yJuaNdfoH9wwwdp3PA, in the pixel-art look).
 
+## The realm (the user's vision, October 2026)
+
+One shared, procedurally generated realm grown from a single seed, with The Darkness as its sole master who sets its universal laws. It has eight biomes (demonic, heavenly, water, frost, jungle, desert, forest, dark), caves in every biome, and weather patterns; specifics are to be decided later. The living design document is **The Codex of the Realm**, a Claude Doc: https://claude.ai/code/artifact/149baec1-29e5-4c36-afce-f5e7e3ead33a. Record new decisions there.
+
 ## Commands
 
 FTEQW (run from `fteqw/`):
