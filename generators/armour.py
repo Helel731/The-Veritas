@@ -190,7 +190,7 @@ def to_markdown():
     W("# The Armour of the Realm")
     W("Every kind of armour Earth's history has known can be made in the realm: %d armours in %d families, from quilted linen to steel, with their variations. Each one belongs to an armour class from the Items tab, so it follows the Codex's laws for what it guards against, how much it weighs and how it sounds." % (len(A), len(FAMILIES)))
     W("## How armour works in the realm")
-    W("**Four places.** Armour is worn on the head (helm), body, arms and legs; gauntlets, vambraces and pauldrons count as arms, greaves, cuisses and sabatons as legs. A full set is all four. **Guard** is the share of each blow it stops, before the material laws below, and **no armour stops more than 60% of a blow, however it is made**.")
+    W("**Four places.** Armour is worn on the head (helm), body, arms and legs; gauntlets, vambraces and pauldrons count as arms, greaves, cuisses and sabatons as legs. A full set is all four. **Guard** is the share of each blow it stops, before the material laws below, and **no armour stops more than 60% of a blow, however it is made, its ward runes and traits counted in**.")
     W("**Armour classes.** Every armour on this page belongs to a class; the class sets its guard and weight. Leather, mail, plate, bronze plate and starsteel keep the Items tab's numbers; the other classes fill the gaps between them.")
     rows = ["| Class | Guard, full set | Weight, full set | Noise | Warmth |", "| --- | --- | --- | --- | --- |"]
     for k, (n, g, w, law, noise, warm) in CLASSES.items():

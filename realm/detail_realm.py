@@ -400,15 +400,15 @@ def detail(w):
         named.append((nm, pt))
 
     # ------------------------------------------------ caves, their depths, ores and tombs
-    ORES = {    # common (shallows), uncommon (the deep), rare (the abyss)
-        "forest": (["iron", "copper"], ["tin"], ["forest shards", "heartshards"]),
+    ORES = {    # common (shallows), uncommon (the deep), rare (the abyss): the Codex's one table of cave metals
+        "forest": (["iron", "copper"], ["tin", "silver"], ["forest shards", "heartshards"]),
         "jungle": (["copper"], ["gold"], ["jungle shards", "heartshards"]),
-        "frost": (["iron", "tin"], ["silver"], ["frost shards", "heartshards"]),
-        "dark": (["iron", "silver"], ["silver (rich veins)"], ["cinnabar (quicksilver)", "dark shards", "heartshards"]),
-        "desert": (["iron"], ["gold", "lead"], ["blackmarrow (deepest)"]),
+        "frost": (["silver", "tin"], ["iron"], ["frost shards", "heartshards"]),
+        "dark": (["silver"], ["iron", "silver (rich veins)"], ["cinnabar (quicksilver)", "dark shards", "heartshards"]),
+        "desert": (["iron", "gold"], ["copper", "lead"], ["blackmarrow (deepest)"]),
         "demonic": (["iron", "sulphur"], ["gold"], ["blackmarrow", "cinnabar (quicksilver)", "demonic shards", "heartshards"]),
-        "heavenly": (["cloudstone"], ["silver"], ["gold", "heavenly shards", "heartshards"]),
-        "water": (["copper", "salt"], ["lead"], ["water shards", "pearls of the deep", "heartshards"]),
+        "heavenly": (["silver", "cloudstone"], ["gold"], ["heavenly shards", "heartshards"]),
+        "water": (["copper", "salt"], ["iron", "lead"], ["water shards", "pearls of the deep", "heartshards"]),
     }
     LORDS = {"demonic": "the Cinder King", "heavenly": "the Fallen Seraph", "water": "the Deep Mother",
              "frost": "the Rime Wyrm", "jungle": "the Bloom", "desert": "the Sandmaw",
