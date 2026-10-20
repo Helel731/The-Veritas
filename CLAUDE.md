@@ -22,6 +22,14 @@ The user has chosen a new design for The Darkness: **no body, a living cloud of 
 
 **The cloak was tried and rejected (the user's decision, October 2026):** a hooded cloak around the cloud, built from `fteqw/reference/cloak/cloak_design_sheet.png`, was deleted at the user's request. Its code lives only in git history. Don't bring it back unless the user asks. The cloud on its own stays his form.
 
+**The look: 3D pixel art (the user's choice, October 2026).** Inspired by Project Shadowglass (Starhelm Studios): a real 3D world drawn as pixel art. Each pixel of the art is **2 screen pixels** (the user's pick). The recipe, shown in `fteqw/tools/pixel_preview.html` (published at https://claude.ai/artifact/HcF5EELQmJmpyyvmh7P4Sg):
+- an orthographic camera that moves in whole-pixel steps, so nothing shimmers
+- the scene and the cloud drawn at low resolution and enlarged without smoothing
+- light in a few hard steps, dark outlines where shapes overlap, a limited palette
+- the mist broken into dithered pixel clusters, the eyes a few dim gold pixels
+
+Textures for the new engine should be painted as small, deliberate pixel art.
+
 ## Commands
 
 FTEQW (run from `fteqw/`):

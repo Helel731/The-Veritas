@@ -31,7 +31,7 @@ input[type=range] { accent-color: var(--gold); width: 90px; }
 <div class="hint">drag to circle · scroll or pinch to zoom</div>
 <div class="bar">
   <span class="title">The Darkness · pixels</span>
-  <label for="px">pixel size <input id="px" type="range" min="2" max="8" step="1" value="4"><output id="pxv">4</output></label>
+  <label for="px">pixel size <input id="px" type="range" min="2" max="8" step="1" value="2"><output id="pxv">2</output></label>
   <button id="pixels" aria-pressed="true">pixel art</button>
   <button id="eyes" aria-pressed="true">eyes</button>
 </div>
@@ -248,7 +248,7 @@ const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postCam.positi
 
 // low-resolution targets, all sampled without smoothing
 const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
-let sceneT, cloudT, finalT, lowW = 1, lowH = 1, pixel = 4, pixelArt = true;
+let sceneT, cloudT, finalT, lowW = 1, lowH = 1, pixel = 2, pixelArt = true;
 function build() {
   const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
   renderer.setSize(w, h, false);
