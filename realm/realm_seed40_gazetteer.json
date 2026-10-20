@@ -1,0 +1,10295 @@
+{
+ "seed": 40,
+ "places": {
+  "The Threshold": {
+   "kind": "landmark",
+   "km": [
+    8.19,
+    8.19
+   ],
+   "cell": [
+    256,
+    256
+   ],
+   "land": "forest",
+   "height_m": 691,
+   "note": "the ring of standing stones where all arrive; The Darkness's tower floats high above"
+  },
+  "The Old Wood": {
+   "kind": "landmark",
+   "km": [
+    6.91,
+    10.05
+   ],
+   "cell": [
+    216,
+    314
+   ],
+   "land": "forest",
+   "height_m": 411,
+   "note": "the thickest, oldest stand of trees in the realm; ancient wolves den here"
+  },
+  "The Glimmerfall": {
+   "kind": "landmark",
+   "km": [
+    6.69,
+    8.96
+   ],
+   "cell": [
+    209,
+    280
+   ],
+   "land": "forest",
+   "height_m": 553,
+   "note": "the steepest fall of a river in the inner forest; the forest crystal stands in the cavern behind it"
+  },
+  "The Drowned Temple": {
+   "kind": "landmark",
+   "km": [
+    4.19,
+    11.04
+   ],
+   "cell": [
+    131,
+    345
+   ],
+   "land": "jungle",
+   "height_m": 266,
+   "note": "a Forgotten ruin half sunk in the jungle's greatest river"
+  },
+  "The Green Throat": {
+   "kind": "landmark",
+   "km": [
+    3.1,
+    7.23
+   ],
+   "cell": [
+    97,
+    226
+   ],
+   "land": "jungle",
+   "height_m": 626,
+   "note": "the deepest-cut river gorge of the jungle, dark at noon"
+  },
+  "The Canopy Road": {
+   "kind": "landmark",
+   "km": [
+    3.78,
+    8.35
+   ],
+   "cell": [
+    118,
+    261
+   ],
+   "land": "jungle",
+   "height_m": 747,
+   "note": "linked branches high above the jungle's thickest canopy, from here running ~1.5 km"
+  },
+  "The Shattered Isles": {
+   "kind": "landmark",
+   "km": [
+    14.3,
+    5.73
+   ],
+   "cell": [
+    447,
+    179
+   ],
+   "land": "water",
+   "height_m": 143,
+   "note": "the densest cluster of islands; the pirate havens"
+  },
+  "The Maw": {
+   "kind": "landmark",
+   "km": [
+    14.37,
+    13.41
+   ],
+   "cell": [
+    449,
+    419
+   ],
+   "land": "water",
+   "height_m": 0,
+   "note": "the great whirlpool over the deepest sea"
+  },
+  "The Pearl Shallows": {
+   "kind": "landmark",
+   "km": [
+    8.19,
+    15.46
+   ],
+   "cell": [
+    256,
+    483
+   ],
+   "land": "water",
+   "height_m": 0,
+   "note": "the warmest shallows, richest in reefs and pearls"
+  },
+  "Rimehold Peak": {
+   "kind": "landmark",
+   "km": [
+    6.14,
+    5.15
+   ],
+   "cell": [
+    192,
+    161
+   ],
+   "land": "frost",
+   "height_m": 1800,
+   "note": "the realm's highest mountain, crowning the frost"
+  },
+  "The White Silence": {
+   "kind": "landmark",
+   "km": [
+    10.98,
+    2.78
+   ],
+   "cell": [
+    343,
+    87
+   ],
+   "land": "frost",
+   "height_m": 2,
+   "note": "the frost's widest flat ice plain, where no sound carries"
+  },
+  "The Frozen Fleet": {
+   "kind": "landmark",
+   "km": [
+    11.62,
+    1.66
+   ],
+   "cell": [
+    363,
+    52
+   ],
+   "land": "frost",
+   "height_m": 51,
+   "note": "ships of the Forgotten locked in a glacier at the frost's shore"
+  },
+  "The Sunken City": {
+   "kind": "landmark",
+   "km": [
+    11.78,
+    10.08
+   ],
+   "cell": [
+    368,
+    315
+   ],
+   "land": "desert",
+   "height_m": 163,
+   "note": "Forgotten towers, half buried, deep in the desert"
+  },
+  "The Glass Flats": {
+   "kind": "landmark",
+   "km": [
+    12.58,
+    5.82
+   ],
+   "cell": [
+    393,
+    182
+   ],
+   "land": "desert",
+   "height_m": 10,
+   "note": "the desert's widest flat, fused to glass"
+  },
+  "The Black Wells": {
+   "kind": "landmark",
+   "km": [
+    11.42,
+    11.42
+   ],
+   "cell": [
+    357,
+    357
+   ],
+   "land": "desert",
+   "height_m": 2,
+   "note": "the low desert by the demonic border, where blackmarrow seeps up"
+  },
+  "The Cinder Throat": {
+   "kind": "landmark",
+   "km": [
+    8.1,
+    12.74
+   ],
+   "cell": [
+    253,
+    398
+   ],
+   "land": "demonic",
+   "height_m": 1067,
+   "note": "the volcano that never sleeps"
+  },
+  "The Ash Sea": {
+   "kind": "landmark",
+   "km": [
+    9.31,
+    14.11
+   ],
+   "cell": [
+    291,
+    441
+   ],
+   "land": "demonic",
+   "height_m": 83,
+   "note": "a low flat plain of drifting ash"
+  },
+  "The Iron Teeth": {
+   "kind": "landmark",
+   "km": [
+    4.29,
+    12.86
+   ],
+   "cell": [
+    134,
+    402
+   ],
+   "land": "demonic",
+   "height_m": 398,
+   "note": "the most broken, spired ground of the demonic lands, full of ore"
+  },
+  "The Spires of Morning": {
+   "kind": "landmark",
+   "km": [
+    3.84,
+    5.79
+   ],
+   "cell": [
+    120,
+    181
+   ],
+   "land": "heavenly",
+   "height_m": 1571,
+   "note": "the highest plateau, where the sun rises first"
+  },
+  "The Wind Stair": {
+   "kind": "landmark",
+   "km": [
+    4.22,
+    6.08
+   ],
+   "cell": [
+    132,
+    190
+   ],
+   "land": "heavenly",
+   "height_m": 1293,
+   "note": "a ridge of Forgotten-cut steps between the two highest plateaus",
+   "from_to_km": [
+    [
+     3.84,
+     5.79
+    ],
+    [
+     4.64,
+     6.37
+    ]
+   ]
+  },
+  "The Cloud Gardens": {
+   "kind": "landmark",
+   "km": [
+    0.26,
+    7.42
+   ],
+   "cell": [
+    8,
+    232
+   ],
+   "land": "heavenly",
+   "height_m": 1113,
+   "note": "a high, level plateau where cloudberries grow wild"
+  },
+  "The Hollow Crown": {
+   "kind": "landmark",
+   "km": [
+    8.06,
+    2.11
+   ],
+   "cell": [
+    252,
+    66
+   ],
+   "land": "dark",
+   "height_m": 206,
+   "note": "dead stone spires ringing the dark crystal"
+  },
+  "The Weeping Fields": {
+   "kind": "landmark",
+   "km": [
+    10.14,
+    1.86
+   ],
+   "cell": [
+    317,
+    58
+   ],
+   "land": "dark",
+   "height_m": 12,
+   "note": "the dark's widest flat, a battlefield of the Forgotten where shades walk"
+  },
+  "The Last Lamp": {
+   "kind": "landmark",
+   "km": [
+    10.62,
+    1.47
+   ],
+   "cell": [
+    332,
+    46
+   ],
+   "land": "dark",
+   "height_m": 2,
+   "note": "a Forgotten lighthouse on the dark shore that still burns"
+  },
+  "The Forest crystal": {
+   "kind": "crystal",
+   "km": [
+    6.69,
+    8.96
+   ],
+   "cell": [
+    209,
+    280
+   ],
+   "land": "forest",
+   "height_m": 553,
+   "element": "earth and nature"
+  },
+  "The Frost crystal": {
+   "kind": "crystal",
+   "km": [
+    10.82,
+    4.19
+   ],
+   "cell": [
+    338,
+    131
+   ],
+   "land": "frost",
+   "height_m": 224,
+   "element": "water (life and healing)"
+  },
+  "The Dark crystal": {
+   "kind": "crystal",
+   "km": [
+    8.06,
+    2.11
+   ],
+   "cell": [
+    252,
+    66
+   ],
+   "land": "dark",
+   "height_m": 206,
+   "element": "death and decay"
+  },
+  "The Demonic crystal": {
+   "kind": "crystal",
+   "km": [
+    6.43,
+    12.38
+   ],
+   "cell": [
+    201,
+    387
+   ],
+   "land": "demonic",
+   "height_m": 107,
+   "element": "fire"
+  },
+  "The Jungle crystal": {
+   "kind": "crystal",
+   "km": [
+    3.42,
+    10.91
+   ],
+   "cell": [
+    107,
+    341
+   ],
+   "land": "jungle",
+   "height_m": 610,
+   "element": "earth and nature"
+  },
+  "The Heavenly crystal": {
+   "kind": "crystal",
+   "km": [
+    2.27,
+    5.57
+   ],
+   "cell": [
+    71,
+    174
+   ],
+   "land": "heavenly",
+   "height_m": 610,
+   "element": "light and air (life and healing)"
+  },
+  "The Water crystal": {
+   "kind": "crystal",
+   "km": [
+    14.78,
+    5.57
+   ],
+   "cell": [
+    462,
+    174
+   ],
+   "land": "water",
+   "height_m": 60,
+   "element": "water"
+  },
+  "the Mirror of Lucenium": {
+   "kind": "lake",
+   "km": [
+    2.21,
+    6.46
+   ],
+   "cell": [
+    69,
+    202
+   ],
+   "land": "heavenly",
+   "height_m": 499,
+   "area_km2": 2.99,
+   "frozen": false
+  },
+  "Kolfell Tarn": {
+   "kind": "lake",
+   "km": [
+    8.29,
+    4.67
+   ],
+   "cell": [
+    259,
+    146
+   ],
+   "land": "frost",
+   "height_m": 158,
+   "area_km2": 1.51,
+   "frozen": true
+  },
+  "Lake Xolotl": {
+   "kind": "lake",
+   "km": [
+    2.75,
+    9.09
+   ],
+   "cell": [
+    86,
+    284
+   ],
+   "land": "jungle",
+   "height_m": 374,
+   "area_km2": 1.03,
+   "frozen": false
+  },
+  "Elderstead Mere": {
+   "kind": "lake",
+   "km": [
+    6.21,
+    8.7
+   ],
+   "cell": [
+    194,
+    272
+   ],
+   "land": "forest",
+   "height_m": 407,
+   "area_km2": 0.34,
+   "frozen": false
+  },
+  "Rushfield Mere": {
+   "kind": "lake",
+   "km": [
+    5.34,
+    9.6
+   ],
+   "cell": [
+    167,
+    300
+   ],
+   "land": "forest",
+   "height_m": 434,
+   "area_km2": 0.13,
+   "frozen": false
+  },
+  "the Mirror of Caelara": {
+   "kind": "lake",
+   "km": [
+    1.31,
+    9.76
+   ],
+   "cell": [
+    41,
+    305
+   ],
+   "land": "heavenly",
+   "height_m": 193,
+   "area_km2": 0.12,
+   "frozen": false
+  },
+  "Molochfall Lava Lake": {
+   "kind": "lava lake",
+   "km": [
+    7.58,
+    11.14
+   ],
+   "cell": [
+    237,
+    348
+   ],
+   "land": "demonic",
+   "height_m": 194,
+   "area_km2": 0.21
+  },
+  "Irerift Lava Lake": {
+   "kind": "lava lake",
+   "km": [
+    8.77,
+    11.68
+   ],
+   "cell": [
+    274,
+    365
+   ],
+   "land": "demonic",
+   "height_m": 190,
+   "area_km2": 0.06
+  },
+  "the Wrenstead Water": {
+   "kind": "river",
+   "km": [
+    6.82,
+    8.99
+   ],
+   "cell": [
+    213,
+    281
+   ],
+   "land": "forest",
+   "height_m": 486,
+   "length_km": 15.6,
+   "rises_km": [
+    5.7,
+    7.33
+   ],
+   "mouth_km": [
+    5.15,
+    13.09
+   ]
+  },
+  "the Isfell Run": {
+   "kind": "river",
+   "km": [
+    8.93,
+    5.15
+   ],
+   "cell": [
+    279,
+    161
+   ],
+   "land": "frost",
+   "height_m": 210,
+   "length_km": 10.3,
+   "rises_km": [
+    8.19,
+    5.89
+   ],
+   "mouth_km": [
+    12.99,
+    4.96
+   ]
+  },
+  "the Ochiquen River": {
+   "kind": "river",
+   "km": [
+    3.17,
+    6.88
+   ],
+   "cell": [
+    99,
+    215
+   ],
+   "land": "jungle",
+   "height_m": 618,
+   "length_km": 8.0,
+   "rises_km": [
+    2.34,
+    7.2
+   ],
+   "mouth_km": [
+    2.27,
+    11.74
+   ]
+  },
+  "the Briarhollow Water": {
+   "kind": "river",
+   "km": [
+    10.66,
+    7.65
+   ],
+   "cell": [
+    333,
+    239
+   ],
+   "land": "forest",
+   "height_m": 201,
+   "length_km": 8.0,
+   "rises_km": [
+    9.28,
+    9.12
+   ],
+   "mouth_km": [
+    13.22,
+    5.76
+   ]
+  },
+  "the Ebonbarrow Weeping": {
+   "kind": "river",
+   "km": [
+    5.25,
+    2.56
+   ],
+   "cell": [
+    164,
+    80
+   ],
+   "land": "dark",
+   "height_m": 94,
+   "length_km": 5.2,
+   "rises_km": [
+    6.5,
+    2.72
+   ],
+   "mouth_km": [
+    4.99,
+    2.46
+   ]
+  },
+  "the Hamesh Wadi": {
+   "kind": "river",
+   "km": [
+    12.61,
+    10.05
+   ],
+   "cell": [
+    394,
+    314
+   ],
+   "land": "desert",
+   "height_m": 99,
+   "length_km": 3.3,
+   "rises_km": [
+    12.0,
+    8.99
+   ],
+   "mouth_km": [
+    12.32,
+    11.42
+   ]
+  },
+  "the Hollowbarrow Weeping": {
+   "kind": "river",
+   "km": [
+    8.0,
+    1.76
+   ],
+   "cell": [
+    250,
+    55
+   ],
+   "land": "dark",
+   "height_m": 127,
+   "length_km": 1.9,
+   "rises_km": [
+    7.71,
+    2.3
+   ],
+   "mouth_km": [
+    8.7,
+    1.12
+   ]
+  },
+  "Thornden Tor": {
+   "kind": "peak",
+   "km": [
+    4.64,
+    9.06
+   ],
+   "cell": [
+    145,
+    283
+   ],
+   "land": "forest",
+   "height_m": 1537
+  },
+  "Lucenon Spire": {
+   "kind": "peak",
+   "km": [
+    0.96,
+    8.61
+   ],
+   "cell": [
+    30,
+    269
+   ],
+   "land": "heavenly",
+   "height_m": 1507
+  },
+  "Solence Spire": {
+   "kind": "peak",
+   "km": [
+    4.48,
+    7.49
+   ],
+   "cell": [
+    140,
+    234
+   ],
+   "land": "heavenly",
+   "height_m": 1359
+  },
+  "Albine Spire": {
+   "kind": "peak",
+   "km": [
+    3.49,
+    7.36
+   ],
+   "cell": [
+    109,
+    230
+   ],
+   "land": "heavenly",
+   "height_m": 1314
+  },
+  "Lumium Spire": {
+   "kind": "peak",
+   "km": [
+    1.54,
+    4.64
+   ],
+   "cell": [
+    48,
+    145
+   ],
+   "land": "heavenly",
+   "height_m": 1310
+  },
+  "Solora Spire": {
+   "kind": "peak",
+   "km": [
+    0.7,
+    5.7
+   ],
+   "cell": [
+    22,
+    178
+   ],
+   "land": "heavenly",
+   "height_m": 1243
+  },
+  "Serenon Spire": {
+   "kind": "peak",
+   "km": [
+    2.05,
+    10.27
+   ],
+   "cell": [
+    64,
+    321
+   ],
+   "land": "heavenly",
+   "height_m": 1226
+  },
+  "Oakden Tor": {
+   "kind": "peak",
+   "km": [
+    6.11,
+    10.08
+   ],
+   "cell": [
+    191,
+    315
+   ],
+   "land": "forest",
+   "height_m": 828
+  },
+  "Rushcombe Tor": {
+   "kind": "peak",
+   "km": [
+    8.16,
+    8.19
+   ],
+   "cell": [
+    255,
+    256
+   ],
+   "land": "forest",
+   "height_m": 692
+  },
+  "Shellhaven Isle": {
+   "kind": "island",
+   "km": [
+    14.37,
+    5.7
+   ],
+   "cell": [
+    449,
+    178
+   ],
+   "land": "water",
+   "height_m": 172,
+   "area_km2": 1.5,
+   "in_shattered_isles": true
+  },
+  "Shellay Isle": {
+   "kind": "island",
+   "km": [
+    9.7,
+    0.58
+   ],
+   "cell": [
+    303,
+    18
+   ],
+   "land": "water",
+   "height_m": 62,
+   "area_km2": 0.47,
+   "in_shattered_isles": false
+  },
+  "Kelpay Isle": {
+   "kind": "island",
+   "km": [
+    3.94,
+    1.66
+   ],
+   "cell": [
+    123,
+    52
+   ],
+   "land": "water",
+   "height_m": 280,
+   "area_km2": 0.4,
+   "in_shattered_isles": false
+  },
+  "Shellness Isle": {
+   "kind": "island",
+   "km": [
+    8.1,
+    15.65
+   ],
+   "cell": [
+    253,
+    489
+   ],
+   "land": "water",
+   "height_m": 66,
+   "area_km2": 0.25,
+   "in_shattered_isles": false
+  },
+  "Thalhaven Isle": {
+   "kind": "island",
+   "km": [
+    13.6,
+    2.72
+   ],
+   "cell": [
+    425,
+    85
+   ],
+   "land": "water",
+   "height_m": 2,
+   "area_km2": 0.17,
+   "in_shattered_isles": false
+  },
+  "Skerryholm Isle": {
+   "kind": "island",
+   "km": [
+    11.65,
+    12.9
+   ],
+   "cell": [
+    364,
+    403
+   ],
+   "land": "water",
+   "height_m": 26,
+   "area_km2": 0.1,
+   "in_shattered_isles": false
+  },
+  "Kelprock Isle": {
+   "kind": "island",
+   "km": [
+    1.28,
+    12.26
+   ],
+   "cell": [
+    40,
+    383
+   ],
+   "land": "water",
+   "height_m": 78,
+   "area_km2": 0.1,
+   "in_shattered_isles": false
+  },
+  "Tidehaven Isle": {
+   "kind": "island",
+   "km": [
+    8.35,
+    15.68
+   ],
+   "cell": [
+    261,
+    490
+   ],
+   "land": "water",
+   "height_m": 52,
+   "area_km2": 0.08,
+   "in_shattered_isles": false
+  },
+  "Tidewick Abyss": {
+   "kind": "cave",
+   "km": [
+    14.72,
+    5.89
+   ],
+   "cell": [
+    460,
+    184
+   ],
+   "land": "water",
+   "height_m": 155,
+   "reaches": "the abyss",
+   "depth_m": 443,
+   "ores": [
+    "copper",
+    "salt",
+    "lead",
+    "water shards",
+    "pearls of the deep",
+    "heartshards"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Ochipan Delve": {
+   "kind": "cave",
+   "km": [
+    3.49,
+    10.46
+   ],
+   "cell": [
+    109,
+    327
+   ],
+   "land": "jungle",
+   "height_m": 955,
+   "reaches": "the deep",
+   "depth_m": 198,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Duskmoor Hole": {
+   "kind": "cave",
+   "km": [
+    6.85,
+    1.47
+   ],
+   "cell": [
+    214,
+    46
+   ],
+   "land": "dark",
+   "height_m": 155,
+   "reaches": "the shallows",
+   "depth_m": 37,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Teoca Hole": {
+   "kind": "cave",
+   "km": [
+    3.07,
+    10.4
+   ],
+   "cell": [
+    96,
+    325
+   ],
+   "land": "jungle",
+   "height_m": 519,
+   "reaches": "the shallows",
+   "depth_m": 41,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Duskfen Delve": {
+   "kind": "cave",
+   "km": [
+    7.07,
+    2.27
+   ],
+   "cell": [
+    221,
+    71
+   ],
+   "land": "dark",
+   "height_m": 426,
+   "reaches": "the deep",
+   "depth_m": 122,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Sigrfjord Abyss": {
+   "kind": "cave",
+   "km": [
+    11.26,
+    2.78
+   ],
+   "cell": [
+    352,
+    87
+   ],
+   "land": "frost",
+   "height_m": 2,
+   "reaches": "the abyss",
+   "depth_m": 275,
+   "ores": [
+    "iron",
+    "tin",
+    "silver",
+    "frost shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Eldermere Hole": {
+   "kind": "cave",
+   "km": [
+    6.21,
+    6.85
+   ],
+   "cell": [
+    194,
+    214
+   ],
+   "land": "forest",
+   "height_m": 748,
+   "reaches": "the shallows",
+   "depth_m": 47,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Skarfjord Hole": {
+   "kind": "cave",
+   "km": [
+    8.0,
+    4.16
+   ],
+   "cell": [
+    250,
+    130
+   ],
+   "land": "frost",
+   "height_m": 197,
+   "reaches": "the shallows",
+   "depth_m": 34,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Nalan Hole": {
+   "kind": "cave",
+   "km": [
+    3.1,
+    7.46
+   ],
+   "cell": [
+    97,
+    233
+   ],
+   "land": "jungle",
+   "height_m": 658,
+   "reaches": "the shallows",
+   "depth_m": 43,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Cielith Delve": {
+   "kind": "cave",
+   "km": [
+    4.45,
+    5.98
+   ],
+   "cell": [
+    139,
+    187
+   ],
+   "land": "heavenly",
+   "height_m": 1453,
+   "reaches": "the deep",
+   "depth_m": 161,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Snaeby Delve": {
+   "kind": "cave",
+   "km": [
+    5.47,
+    5.15
+   ],
+   "cell": [
+    171,
+    161
+   ],
+   "land": "frost",
+   "height_m": 910,
+   "reaches": "the deep",
+   "depth_m": 186,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Sorrowmoor Hole": {
+   "kind": "cave",
+   "km": [
+    3.39,
+    3.01
+   ],
+   "cell": [
+    106,
+    94
+   ],
+   "land": "dark",
+   "height_m": 200,
+   "reaches": "the shallows",
+   "depth_m": 22,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Kolnes Delve": {
+   "kind": "cave",
+   "km": [
+    5.34,
+    4.67
+   ],
+   "cell": [
+    167,
+    146
+   ],
+   "land": "frost",
+   "height_m": 734,
+   "reaches": "the deep",
+   "depth_m": 117,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Naca Hole": {
+   "kind": "cave",
+   "km": [
+    1.86,
+    8.48
+   ],
+   "cell": [
+    58,
+    265
+   ],
+   "land": "jungle",
+   "height_m": 766,
+   "reaches": "the shallows",
+   "depth_m": 22,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Embermaw Hole": {
+   "kind": "cave",
+   "km": [
+    7.2,
+    14.02
+   ],
+   "cell": [
+    225,
+    438
+   ],
+   "land": "demonic",
+   "height_m": 157,
+   "reaches": "the shallows",
+   "depth_m": 16,
+   "ores": [
+    "iron",
+    "sulphur"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Malco Abyss": {
+   "kind": "cave",
+   "km": [
+    4.13,
+    10.59
+   ],
+   "cell": [
+    129,
+    331
+   ],
+   "land": "jungle",
+   "height_m": 347,
+   "reaches": "the abyss",
+   "depth_m": 417,
+   "ores": [
+    "copper",
+    "gold",
+    "jungle shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Aurara Delve": {
+   "kind": "cave",
+   "km": [
+    4.32,
+    6.4
+   ],
+   "cell": [
+    135,
+    200
+   ],
+   "land": "heavenly",
+   "height_m": 1174,
+   "reaches": "the deep",
+   "depth_m": 186,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Nightwold Abyss": {
+   "kind": "cave",
+   "km": [
+    8.29,
+    2.11
+   ],
+   "cell": [
+    259,
+    66
+   ],
+   "land": "dark",
+   "height_m": 187,
+   "reaches": "the abyss",
+   "depth_m": 618,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)",
+    "cinnabar (quicksilver)",
+    "dark shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Grave Herald",
+   "monsters": "the worst, and their lairs"
+  },
+  "Aurine Hole": {
+   "kind": "cave",
+   "km": [
+    0.77,
+    8.45
+   ],
+   "cell": [
+    24,
+    264
+   ],
+   "land": "heavenly",
+   "height_m": 784,
+   "reaches": "the shallows",
+   "depth_m": 49,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Lorngate Hole": {
+   "kind": "cave",
+   "km": [
+    6.11,
+    4.22
+   ],
+   "cell": [
+    191,
+    132
+   ],
+   "land": "dark",
+   "height_m": 607,
+   "reaches": "the shallows",
+   "depth_m": 22,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Nightbarrow Abyss": {
+   "kind": "cave",
+   "km": [
+    8.22,
+    3.23
+   ],
+   "cell": [
+    257,
+    101
+   ],
+   "land": "dark",
+   "height_m": 218,
+   "reaches": "the abyss",
+   "depth_m": 490,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)",
+    "cinnabar (quicksilver)",
+    "dark shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Cielora Hole": {
+   "kind": "cave",
+   "km": [
+    1.38,
+    5.15
+   ],
+   "cell": [
+    43,
+    161
+   ],
+   "land": "heavenly",
+   "height_m": 895,
+   "reaches": "the shallows",
+   "depth_m": 35,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Velara Hole": {
+   "kind": "cave",
+   "km": [
+    4.61,
+    7.17
+   ],
+   "cell": [
+    144,
+    224
+   ],
+   "land": "heavenly",
+   "height_m": 994,
+   "reaches": "the shallows",
+   "depth_m": 21,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hartfield Hole": {
+   "kind": "cave",
+   "km": [
+    9.12,
+    6.34
+   ],
+   "cell": [
+    285,
+    198
+   ],
+   "land": "forest",
+   "height_m": 346,
+   "reaches": "the shallows",
+   "depth_m": 19,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Blackbrook Abyss": {
+   "kind": "cave",
+   "km": [
+    6.66,
+    9.22
+   ],
+   "cell": [
+    208,
+    288
+   ],
+   "land": "forest",
+   "height_m": 492,
+   "reaches": "the abyss",
+   "depth_m": 703,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Hollow Stag",
+   "monsters": "the worst, and their lairs"
+  },
+  "Itzlotl Hole": {
+   "kind": "cave",
+   "km": [
+    3.26,
+    12.29
+   ],
+   "cell": [
+    102,
+    384
+   ],
+   "land": "jungle",
+   "height_m": 54,
+   "reaches": "the shallows",
+   "depth_m": 38,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hvitdal Abyss": {
+   "kind": "cave",
+   "km": [
+    11.49,
+    3.55
+   ],
+   "cell": [
+    359,
+    111
+   ],
+   "land": "frost",
+   "height_m": 68,
+   "reaches": "the abyss",
+   "depth_m": 210,
+   "ores": [
+    "iron",
+    "tin",
+    "silver",
+    "frost shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Emberpit Abyss": {
+   "kind": "cave",
+   "km": [
+    4.54,
+    12.26
+   ],
+   "cell": [
+    142,
+    383
+   ],
+   "land": "demonic",
+   "height_m": 370,
+   "reaches": "the abyss",
+   "depth_m": 342,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Greenfield Hole": {
+   "kind": "cave",
+   "km": [
+    4.38,
+    9.63
+   ],
+   "cell": [
+    137,
+    301
+   ],
+   "land": "forest",
+   "height_m": 723,
+   "reaches": "the shallows",
+   "depth_m": 34,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Huitlotl Hole": {
+   "kind": "cave",
+   "km": [
+    2.11,
+    10.56
+   ],
+   "cell": [
+    66,
+    330
+   ],
+   "land": "jungle",
+   "height_m": 883,
+   "reaches": "the shallows",
+   "depth_m": 38,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hvitby Delve": {
+   "kind": "cave",
+   "km": [
+    6.98,
+    4.7
+   ],
+   "cell": [
+    218,
+    147
+   ],
+   "land": "frost",
+   "height_m": 440,
+   "reaches": "the deep",
+   "depth_m": 67,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Thornley Abyss": {
+   "kind": "cave",
+   "km": [
+    10.91,
+    8.38
+   ],
+   "cell": [
+    341,
+    262
+   ],
+   "land": "forest",
+   "height_m": 210,
+   "reaches": "the abyss",
+   "depth_m": 391,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Cielae Abyss": {
+   "kind": "cave",
+   "km": [
+    0.99,
+    9.15
+   ],
+   "cell": [
+    31,
+    286
+   ],
+   "land": "heavenly",
+   "height_m": 719,
+   "reaches": "the abyss",
+   "depth_m": 429,
+   "ores": [
+    "cloudstone",
+    "silver",
+    "gold",
+    "heavenly shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Ashley Hole": {
+   "kind": "cave",
+   "km": [
+    6.94,
+    7.9
+   ],
+   "cell": [
+    217,
+    247
+   ],
+   "land": "forest",
+   "height_m": 488,
+   "reaches": "the shallows",
+   "depth_m": 46,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Albae Delve": {
+   "kind": "cave",
+   "km": [
+    3.68,
+    5.63
+   ],
+   "cell": [
+    115,
+    176
+   ],
+   "land": "heavenly",
+   "height_m": 1519,
+   "reaches": "the deep",
+   "depth_m": 161,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Hamum Delve": {
+   "kind": "cave",
+   "km": [
+    13.02,
+    4.26
+   ],
+   "cell": [
+    407,
+    133
+   ],
+   "land": "desert",
+   "height_m": 99,
+   "reaches": "the deep",
+   "depth_m": 195,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Halence Delve": {
+   "kind": "cave",
+   "km": [
+    3.84,
+    4.9
+   ],
+   "cell": [
+    120,
+    153
+   ],
+   "land": "heavenly",
+   "height_m": 1022,
+   "reaches": "the deep",
+   "depth_m": 164,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Ixitan Delve": {
+   "kind": "cave",
+   "km": [
+    5.09,
+    10.56
+   ],
+   "cell": [
+    159,
+    330
+   ],
+   "land": "jungle",
+   "height_m": 650,
+   "reaches": "the deep",
+   "depth_m": 165,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Wrenwick Delve": {
+   "kind": "cave",
+   "km": [
+    7.42,
+    6.69
+   ],
+   "cell": [
+    232,
+    209
+   ],
+   "land": "forest",
+   "height_m": 494,
+   "reaches": "the deep",
+   "depth_m": 139,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Suldeep Delve": {
+   "kind": "cave",
+   "km": [
+    8.48,
+    13.57
+   ],
+   "cell": [
+    265,
+    424
+   ],
+   "land": "demonic",
+   "height_m": 98,
+   "reaches": "the deep",
+   "depth_m": 105,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Elderbrook Abyss": {
+   "kind": "cave",
+   "km": [
+    6.75,
+    7.49
+   ],
+   "cell": [
+    211,
+    234
+   ],
+   "land": "forest",
+   "height_m": 524,
+   "reaches": "the abyss",
+   "depth_m": 236,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Elyson Delve": {
+   "kind": "cave",
+   "km": [
+    3.26,
+    4.54
+   ],
+   "cell": [
+    102,
+    142
+   ],
+   "land": "heavenly",
+   "height_m": 821,
+   "reaches": "the deep",
+   "depth_m": 120,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Holton Abyss": {
+   "kind": "cave",
+   "km": [
+    5.28,
+    9.79
+   ],
+   "cell": [
+    165,
+    306
+   ],
+   "land": "forest",
+   "height_m": 603,
+   "reaches": "the abyss",
+   "depth_m": 317,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Cinfall Delve": {
+   "kind": "cave",
+   "km": [
+    7.58,
+    11.46
+   ],
+   "cell": [
+    237,
+    358
+   ],
+   "land": "demonic",
+   "height_m": 261,
+   "reaches": "the deep",
+   "depth_m": 117,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Hartdale Hole": {
+   "kind": "cave",
+   "km": [
+    8.19,
+    5.57
+   ],
+   "cell": [
+    256,
+    174
+   ],
+   "land": "forest",
+   "height_m": 202,
+   "reaches": "the shallows",
+   "depth_m": 46,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Clarara Hole": {
+   "kind": "cave",
+   "km": [
+    1.18,
+    8.03
+   ],
+   "cell": [
+    37,
+    251
+   ],
+   "land": "heavenly",
+   "height_m": 1477,
+   "reaches": "the shallows",
+   "depth_m": 30,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Serenis Hole": {
+   "kind": "cave",
+   "km": [
+    0.77,
+    6.14
+   ],
+   "cell": [
+    24,
+    192
+   ],
+   "land": "heavenly",
+   "height_m": 633,
+   "reaches": "the shallows",
+   "depth_m": 24,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Thornmere Delve": {
+   "kind": "cave",
+   "km": [
+    6.98,
+    10.46
+   ],
+   "cell": [
+    218,
+    327
+   ],
+   "land": "forest",
+   "height_m": 493,
+   "reaches": "the deep",
+   "depth_m": 63,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Wrenford Hole": {
+   "kind": "cave",
+   "km": [
+    9.28,
+    8.22
+   ],
+   "cell": [
+    290,
+    257
+   ],
+   "land": "forest",
+   "height_m": 380,
+   "reaches": "the shallows",
+   "depth_m": 16,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Caelence Hole": {
+   "kind": "cave",
+   "km": [
+    0.96,
+    7.26
+   ],
+   "cell": [
+    30,
+    227
+   ],
+   "land": "heavenly",
+   "height_m": 1059,
+   "reaches": "the shallows",
+   "depth_m": 40,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hazelwell Delve": {
+   "kind": "cave",
+   "km": [
+    11.42,
+    8.06
+   ],
+   "cell": [
+    357,
+    252
+   ],
+   "land": "forest",
+   "height_m": 197,
+   "reaches": "the deep",
+   "depth_m": 152,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Dalah Delve": {
+   "kind": "cave",
+   "km": [
+    13.34,
+    6.75
+   ],
+   "cell": [
+    417,
+    211
+   ],
+   "land": "desert",
+   "height_m": 46,
+   "reaches": "the deep",
+   "depth_m": 172,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Mossden Abyss": {
+   "kind": "cave",
+   "km": [
+    5.92,
+    9.92
+   ],
+   "cell": [
+    185,
+    310
+   ],
+   "land": "forest",
+   "height_m": 673,
+   "reaches": "the abyss",
+   "depth_m": 315,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Stormholt Delve": {
+   "kind": "cave",
+   "km": [
+    9.25,
+    3.33
+   ],
+   "cell": [
+    289,
+    104
+   ],
+   "land": "frost",
+   "height_m": 193,
+   "reaches": "the deep",
+   "depth_m": 188,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Rizira Delve": {
+   "kind": "cave",
+   "km": [
+    9.79,
+    11.04
+   ],
+   "cell": [
+    306,
+    345
+   ],
+   "land": "desert",
+   "height_m": 251,
+   "reaches": "the deep",
+   "depth_m": 188,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Briarley Hole": {
+   "kind": "cave",
+   "km": [
+    5.57,
+    7.97
+   ],
+   "cell": [
+    174,
+    249
+   ],
+   "land": "forest",
+   "height_m": 757,
+   "reaches": "the shallows",
+   "depth_m": 28,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Pyrescar Abyss": {
+   "kind": "cave",
+   "km": [
+    6.3,
+    12.29
+   ],
+   "cell": [
+    197,
+    384
+   ],
+   "land": "demonic",
+   "height_m": 96,
+   "reaches": "the abyss",
+   "depth_m": 789,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Cinder King",
+   "monsters": "the worst, and their lairs"
+  },
+  "Rimeheim Abyss": {
+   "kind": "cave",
+   "km": [
+    10.53,
+    4.32
+   ],
+   "cell": [
+    329,
+    135
+   ],
+   "land": "frost",
+   "height_m": 335,
+   "reaches": "the abyss",
+   "depth_m": 571,
+   "ores": [
+    "iron",
+    "tin",
+    "silver",
+    "frost shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Rime Wyrm",
+   "monsters": "the worst, and their lairs"
+  },
+  "Caelith Delve": {
+   "kind": "cave",
+   "km": [
+    1.47,
+    7.71
+   ],
+   "cell": [
+    46,
+    241
+   ],
+   "land": "heavenly",
+   "height_m": 859,
+   "reaches": "the deep",
+   "depth_m": 194,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Jorfjord Hole": {
+   "kind": "cave",
+   "km": [
+    10.85,
+    3.3
+   ],
+   "cell": [
+    339,
+    103
+   ],
+   "land": "frost",
+   "height_m": 38,
+   "reaches": "the shallows",
+   "depth_m": 27,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Blackcombe Hole": {
+   "kind": "cave",
+   "km": [
+    8.64,
+    6.56
+   ],
+   "cell": [
+    270,
+    205
+   ],
+   "land": "forest",
+   "height_m": 382,
+   "reaches": "the shallows",
+   "depth_m": 16,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hvitnes Abyss": {
+   "kind": "cave",
+   "km": [
+    5.06,
+    4.99
+   ],
+   "cell": [
+    158,
+    156
+   ],
+   "land": "frost",
+   "height_m": 740,
+   "reaches": "the abyss",
+   "depth_m": 376,
+   "ores": [
+    "iron",
+    "tin",
+    "silver",
+    "frost shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Itzquen Delve": {
+   "kind": "cave",
+   "km": [
+    3.74,
+    12.29
+   ],
+   "cell": [
+    117,
+    384
+   ],
+   "land": "jungle",
+   "height_m": 203,
+   "reaches": "the deep",
+   "depth_m": 62,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Brynton Hole": {
+   "kind": "cave",
+   "km": [
+    8.13,
+    6.62
+   ],
+   "cell": [
+    254,
+    207
+   ],
+   "land": "forest",
+   "height_m": 425,
+   "reaches": "the shallows",
+   "depth_m": 31,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Wilfield Delve": {
+   "kind": "cave",
+   "km": [
+    7.97,
+    9.76
+   ],
+   "cell": [
+    249,
+    305
+   ],
+   "land": "forest",
+   "height_m": 302,
+   "reaches": "the deep",
+   "depth_m": 83,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Miroun Abyss": {
+   "kind": "cave",
+   "km": [
+    12.9,
+    7.97
+   ],
+   "cell": [
+    403,
+    249
+   ],
+   "land": "desert",
+   "height_m": 116,
+   "reaches": "the abyss",
+   "depth_m": 316,
+   "ores": [
+    "iron",
+    "gold",
+    "lead",
+    "blackmarrow (deepest)"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Hartwick Delve": {
+   "kind": "cave",
+   "km": [
+    7.36,
+    10.75
+   ],
+   "cell": [
+    230,
+    336
+   ],
+   "land": "forest",
+   "height_m": 328,
+   "reaches": "the deep",
+   "depth_m": 147,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Oakcombe Abyss": {
+   "kind": "cave",
+   "km": [
+    8.22,
+    7.39
+   ],
+   "cell": [
+    257,
+    231
+   ],
+   "land": "forest",
+   "height_m": 499,
+   "reaches": "the abyss",
+   "depth_m": 430,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Charfall Abyss": {
+   "kind": "cave",
+   "km": [
+    7.65,
+    13.86
+   ],
+   "cell": [
+    239,
+    433
+   ],
+   "land": "demonic",
+   "height_m": 99,
+   "reaches": "the abyss",
+   "depth_m": 281,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Dalesh Hole": {
+   "kind": "cave",
+   "km": [
+    12.26,
+    7.94
+   ],
+   "cell": [
+    383,
+    248
+   ],
+   "land": "desert",
+   "height_m": 165,
+   "reaches": "the shallows",
+   "depth_m": 26,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Blackton Delve": {
+   "kind": "cave",
+   "km": [
+    10.05,
+    9.57
+   ],
+   "cell": [
+    314,
+    299
+   ],
+   "land": "forest",
+   "height_m": 372,
+   "reaches": "the deep",
+   "depth_m": 111,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Itzlan Abyss": {
+   "kind": "cave",
+   "km": [
+    3.23,
+    8.19
+   ],
+   "cell": [
+    101,
+    256
+   ],
+   "land": "jungle",
+   "height_m": 706,
+   "reaches": "the abyss",
+   "depth_m": 331,
+   "ores": [
+    "copper",
+    "gold",
+    "jungle shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Slagmaw Abyss": {
+   "kind": "cave",
+   "km": [
+    8.51,
+    12.32
+   ],
+   "cell": [
+    266,
+    385
+   ],
+   "land": "demonic",
+   "height_m": 597,
+   "reaches": "the abyss",
+   "depth_m": 289,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Greenstead Hole": {
+   "kind": "cave",
+   "km": [
+    4.16,
+    8.64
+   ],
+   "cell": [
+    130,
+    270
+   ],
+   "land": "forest",
+   "height_m": 841,
+   "reaches": "the shallows",
+   "depth_m": 32,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Ochihua Delve": {
+   "kind": "cave",
+   "km": [
+    3.04,
+    11.3
+   ],
+   "cell": [
+    95,
+    353
+   ],
+   "land": "jungle",
+   "height_m": 401,
+   "reaches": "the deep",
+   "depth_m": 89,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Zahat Hole": {
+   "kind": "cave",
+   "km": [
+    12.19,
+    5.86
+   ],
+   "cell": [
+    381,
+    183
+   ],
+   "land": "desert",
+   "height_m": 11,
+   "reaches": "the shallows",
+   "depth_m": 26,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Ruinend Abyss": {
+   "kind": "cave",
+   "km": [
+    6.98,
+    3.71
+   ],
+   "cell": [
+    218,
+    116
+   ],
+   "land": "dark",
+   "height_m": 498,
+   "reaches": "the abyss",
+   "depth_m": 241,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)",
+    "cinnabar (quicksilver)",
+    "dark shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Brynford Delve": {
+   "kind": "cave",
+   "km": [
+    9.09,
+    7.04
+   ],
+   "cell": [
+    284,
+    220
+   ],
+   "land": "forest",
+   "height_m": 470,
+   "reaches": "the deep",
+   "depth_m": 61,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Huitpan Delve": {
+   "kind": "cave",
+   "km": [
+    3.74,
+    8.99
+   ],
+   "cell": [
+    117,
+    281
+   ],
+   "land": "jungle",
+   "height_m": 784,
+   "reaches": "the deep",
+   "depth_m": 154,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Aurence Hole": {
+   "kind": "cave",
+   "km": [
+    1.44,
+    10.37
+   ],
+   "cell": [
+    45,
+    324
+   ],
+   "land": "heavenly",
+   "height_m": 547,
+   "reaches": "the shallows",
+   "depth_m": 36,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Smoulrift Hole": {
+   "kind": "cave",
+   "km": [
+    9.38,
+    11.65
+   ],
+   "cell": [
+    293,
+    364
+   ],
+   "land": "demonic",
+   "height_m": 308,
+   "reaches": "the shallows",
+   "depth_m": 27,
+   "ores": [
+    "iron",
+    "sulphur"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Quetpan Delve": {
+   "kind": "cave",
+   "km": [
+    3.23,
+    9.28
+   ],
+   "cell": [
+    101,
+    290
+   ],
+   "land": "jungle",
+   "height_m": 566,
+   "reaches": "the deep",
+   "depth_m": 86,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Sabesh Hole": {
+   "kind": "cave",
+   "km": [
+    13.34,
+    8.16
+   ],
+   "cell": [
+    417,
+    255
+   ],
+   "land": "desert",
+   "height_m": 60,
+   "reaches": "the shallows",
+   "depth_m": 48,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Maltan Delve": {
+   "kind": "cave",
+   "km": [
+    2.78,
+    8.64
+   ],
+   "cell": [
+    87,
+    270
+   ],
+   "land": "jungle",
+   "height_m": 515,
+   "reaches": "the deep",
+   "depth_m": 123,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Wrenhurst Abyss": {
+   "kind": "cave",
+   "km": [
+    9.57,
+    6.72
+   ],
+   "cell": [
+    299,
+    210
+   ],
+   "land": "forest",
+   "height_m": 332,
+   "reaches": "the abyss",
+   "depth_m": 333,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Arkum Abyss": {
+   "kind": "cave",
+   "km": [
+    9.79,
+    10.24
+   ],
+   "cell": [
+    306,
+    320
+   ],
+   "land": "desert",
+   "height_m": 381,
+   "reaches": "the abyss",
+   "depth_m": 221,
+   "ores": [
+    "iron",
+    "gold",
+    "lead",
+    "blackmarrow (deepest)"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Serenara Hole": {
+   "kind": "cave",
+   "km": [
+    1.66,
+    9.89
+   ],
+   "cell": [
+    52,
+    309
+   ],
+   "land": "heavenly",
+   "height_m": 408,
+   "reaches": "the shallows",
+   "depth_m": 31,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Vintby Delve": {
+   "kind": "cave",
+   "km": [
+    11.84,
+    4.64
+   ],
+   "cell": [
+    370,
+    145
+   ],
+   "land": "frost",
+   "height_m": 66,
+   "reaches": "the deep",
+   "depth_m": 123,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Halara Delve": {
+   "kind": "cave",
+   "km": [
+    2.5,
+    4.54
+   ],
+   "cell": [
+    78,
+    142
+   ],
+   "land": "heavenly",
+   "height_m": 1131,
+   "reaches": "the deep",
+   "depth_m": 150,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Caelon Hole": {
+   "kind": "cave",
+   "km": [
+    4.42,
+    5.5
+   ],
+   "cell": [
+    138,
+    172
+   ],
+   "land": "heavenly",
+   "height_m": 976,
+   "reaches": "the shallows",
+   "depth_m": 26,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Belul Hole": {
+   "kind": "cave",
+   "km": [
+    12.83,
+    9.89
+   ],
+   "cell": [
+    401,
+    309
+   ],
+   "land": "desert",
+   "height_m": 139,
+   "reaches": "the shallows",
+   "depth_m": 18,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hollowreach Delve": {
+   "kind": "cave",
+   "km": [
+    7.78,
+    2.69
+   ],
+   "cell": [
+    243,
+    84
+   ],
+   "land": "dark",
+   "height_m": 213,
+   "reaches": "the deep",
+   "depth_m": 184,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Suresh Delve": {
+   "kind": "cave",
+   "km": [
+    10.62,
+    12.06
+   ],
+   "cell": [
+    332,
+    377
+   ],
+   "land": "desert",
+   "height_m": 112,
+   "reaches": "the deep",
+   "depth_m": 174,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Crowbarrow Abyss": {
+   "kind": "cave",
+   "km": [
+    2.85,
+    3.46
+   ],
+   "cell": [
+    89,
+    108
+   ],
+   "land": "dark",
+   "height_m": 344,
+   "reaches": "the abyss",
+   "depth_m": 293,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)",
+    "cinnabar (quicksilver)",
+    "dark shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Sigrby Abyss": {
+   "kind": "cave",
+   "km": [
+    10.59,
+    2.62
+   ],
+   "cell": [
+    331,
+    82
+   ],
+   "land": "frost",
+   "height_m": 28,
+   "reaches": "the abyss",
+   "depth_m": 450,
+   "ores": [
+    "iron",
+    "tin",
+    "silver",
+    "frost shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Quetca Hole": {
+   "kind": "cave",
+   "km": [
+    2.3,
+    11.3
+   ],
+   "cell": [
+    72,
+    353
+   ],
+   "land": "jungle",
+   "height_m": 383,
+   "reaches": "the shallows",
+   "depth_m": 49,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Ashmaw Abyss": {
+   "kind": "cave",
+   "km": [
+    8.8,
+    11.46
+   ],
+   "cell": [
+    275,
+    358
+   ],
+   "land": "demonic",
+   "height_m": 223,
+   "reaches": "the abyss",
+   "depth_m": 336,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Ebonmere Delve": {
+   "kind": "cave",
+   "km": [
+    7.33,
+    3.26
+   ],
+   "cell": [
+    229,
+    102
+   ],
+   "land": "dark",
+   "height_m": 331,
+   "reaches": "the deep",
+   "depth_m": 78,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Freyfjord Hole": {
+   "kind": "cave",
+   "km": [
+    5.79,
+    5.76
+   ],
+   "cell": [
+    181,
+    180
+   ],
+   "land": "frost",
+   "height_m": 1037,
+   "reaches": "the shallows",
+   "depth_m": 30,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hazelhurst Hole": {
+   "kind": "cave",
+   "km": [
+    8.42,
+    8.32
+   ],
+   "cell": [
+    263,
+    260
+   ],
+   "land": "forest",
+   "height_m": 624,
+   "reaches": "the shallows",
+   "depth_m": 17,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Elysine Hole": {
+   "kind": "cave",
+   "km": [
+    3.71,
+    7.78
+   ],
+   "cell": [
+    116,
+    243
+   ],
+   "land": "heavenly",
+   "height_m": 1069,
+   "reaches": "the shallows",
+   "depth_m": 45,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Rizid Delve": {
+   "kind": "cave",
+   "km": [
+    12.61,
+    4.61
+   ],
+   "cell": [
+    394,
+    144
+   ],
+   "land": "desert",
+   "height_m": 20,
+   "reaches": "the deep",
+   "depth_m": 196,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Qarul Hole": {
+   "kind": "cave",
+   "km": [
+    11.07,
+    9.5
+   ],
+   "cell": [
+    346,
+    297
+   ],
+   "land": "desert",
+   "height_m": 195,
+   "reaches": "the shallows",
+   "depth_m": 19,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Mournend Delve": {
+   "kind": "cave",
+   "km": [
+    6.02,
+    2.88
+   ],
+   "cell": [
+    188,
+    90
+   ],
+   "land": "dark",
+   "height_m": 214,
+   "reaches": "the deep",
+   "depth_m": 115,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Nightgate Delve": {
+   "kind": "cave",
+   "km": [
+    4.83,
+    4.13
+   ],
+   "cell": [
+    151,
+    129
+   ],
+   "land": "dark",
+   "height_m": 465,
+   "reaches": "the deep",
+   "depth_m": 165,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Mirat Delve": {
+   "kind": "cave",
+   "km": [
+    10.91,
+    9.98
+   ],
+   "cell": [
+    341,
+    312
+   ],
+   "land": "desert",
+   "height_m": 253,
+   "reaches": "the deep",
+   "depth_m": 161,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Halon Delve": {
+   "kind": "cave",
+   "km": [
+    0.26,
+    7.87
+   ],
+   "cell": [
+    8,
+    246
+   ],
+   "land": "heavenly",
+   "height_m": 1183,
+   "reaches": "the deep",
+   "depth_m": 90,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Vintnes Hole": {
+   "kind": "cave",
+   "km": [
+    6.82,
+    5.44
+   ],
+   "cell": [
+    213,
+    170
+   ],
+   "land": "frost",
+   "height_m": 457,
+   "reaches": "the shallows",
+   "depth_m": 36,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Neresound Hole": {
+   "kind": "cave",
+   "km": [
+    14.34,
+    5.73
+   ],
+   "cell": [
+    448,
+    179
+   ],
+   "land": "water",
+   "height_m": 155,
+   "reaches": "the shallows",
+   "depth_m": 28,
+   "ores": [
+    "copper",
+    "salt"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Sorrowmere Hole": {
+   "kind": "cave",
+   "km": [
+    4.67,
+    3.2
+   ],
+   "cell": [
+    146,
+    100
+   ],
+   "land": "dark",
+   "height_m": 277,
+   "reaches": "the shallows",
+   "depth_m": 33,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Linwell Abyss": {
+   "kind": "cave",
+   "km": [
+    6.59,
+    8.22
+   ],
+   "cell": [
+    206,
+    257
+   ],
+   "land": "forest",
+   "height_m": 592,
+   "reaches": "the abyss",
+   "depth_m": 272,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Sedgestead Delve": {
+   "kind": "cave",
+   "km": [
+    5.82,
+    8.86
+   ],
+   "cell": [
+    182,
+    277
+   ],
+   "land": "forest",
+   "height_m": 601,
+   "reaches": "the deep",
+   "depth_m": 125,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Sorrowbarrow Hole": {
+   "kind": "cave",
+   "km": [
+    7.87,
+    1.73
+   ],
+   "cell": [
+    246,
+    54
+   ],
+   "land": "dark",
+   "height_m": 151,
+   "reaches": "the shallows",
+   "depth_m": 25,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Clarora Hole": {
+   "kind": "cave",
+   "km": [
+    1.25,
+    8.58
+   ],
+   "cell": [
+    39,
+    268
+   ],
+   "land": "heavenly",
+   "height_m": 1185,
+   "reaches": "the shallows",
+   "depth_m": 30,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Skarnes Delve": {
+   "kind": "cave",
+   "km": [
+    5.98,
+    4.99
+   ],
+   "cell": [
+    187,
+    156
+   ],
+   "land": "frost",
+   "height_m": 1480,
+   "reaches": "the deep",
+   "depth_m": 187,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Emberforge Abyss": {
+   "kind": "cave",
+   "km": [
+    7.84,
+    12.35
+   ],
+   "cell": [
+    245,
+    386
+   ],
+   "land": "demonic",
+   "height_m": 625,
+   "reaches": "the abyss",
+   "depth_m": 302,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Oakford Delve": {
+   "kind": "cave",
+   "km": [
+    7.36,
+    7.39
+   ],
+   "cell": [
+    230,
+    231
+   ],
+   "land": "forest",
+   "height_m": 450,
+   "reaches": "the deep",
+   "depth_m": 85,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Aurith Abyss": {
+   "kind": "cave",
+   "km": [
+    3.1,
+    6.21
+   ],
+   "cell": [
+    97,
+    194
+   ],
+   "land": "heavenly",
+   "height_m": 763,
+   "reaches": "the abyss",
+   "depth_m": 337,
+   "ores": [
+    "cloudstone",
+    "silver",
+    "gold",
+    "heavenly shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Coamal Delve": {
+   "kind": "cave",
+   "km": [
+    4.61,
+    10.21
+   ],
+   "cell": [
+    144,
+    319
+   ],
+   "land": "jungle",
+   "height_m": 458,
+   "reaches": "the deep",
+   "depth_m": 86,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Elderwick Hole": {
+   "kind": "cave",
+   "km": [
+    4.7,
+    8.96
+   ],
+   "cell": [
+    147,
+    280
+   ],
+   "land": "forest",
+   "height_m": 1385,
+   "reaches": "the shallows",
+   "depth_m": 27,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Zahar Hole": {
+   "kind": "cave",
+   "km": [
+    10.43,
+    10.85
+   ],
+   "cell": [
+    326,
+    339
+   ],
+   "land": "desert",
+   "height_m": 160,
+   "reaches": "the shallows",
+   "depth_m": 43,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Ruinwold Hole": {
+   "kind": "cave",
+   "km": [
+    5.86,
+    3.62
+   ],
+   "cell": [
+    183,
+    113
+   ],
+   "land": "dark",
+   "height_m": 331,
+   "reaches": "the shallows",
+   "depth_m": 24,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Crowmoor Delve": {
+   "kind": "cave",
+   "km": [
+    8.22,
+    0.93
+   ],
+   "cell": [
+    257,
+    29
+   ],
+   "land": "dark",
+   "height_m": 163,
+   "reaches": "the deep",
+   "depth_m": 116,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Cinforge Abyss": {
+   "kind": "cave",
+   "km": [
+    9.41,
+    10.72
+   ],
+   "cell": [
+    294,
+    335
+   ],
+   "land": "demonic",
+   "height_m": 347,
+   "reaches": "the abyss",
+   "depth_m": 437,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold",
+    "blackmarrow",
+    "cinnabar (quicksilver)",
+    "demonic shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Arkesh Hole": {
+   "kind": "cave",
+   "km": [
+    13.47,
+    9.15
+   ],
+   "cell": [
+    421,
+    286
+   ],
+   "land": "desert",
+   "height_m": 235,
+   "reaches": "the shallows",
+   "depth_m": 17,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Mirira Hole": {
+   "kind": "cave",
+   "km": [
+    11.87,
+    5.18
+   ],
+   "cell": [
+    371,
+    162
+   ],
+   "land": "desert",
+   "height_m": 44,
+   "reaches": "the shallows",
+   "depth_m": 46,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Teolan Delve": {
+   "kind": "cave",
+   "km": [
+    2.88,
+    10.02
+   ],
+   "cell": [
+    90,
+    313
+   ],
+   "land": "jungle",
+   "height_m": 504,
+   "reaches": "the deep",
+   "depth_m": 159,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Cielium Delve": {
+   "kind": "cave",
+   "km": [
+    0.77,
+    6.82
+   ],
+   "cell": [
+    24,
+    213
+   ],
+   "land": "heavenly",
+   "height_m": 883,
+   "reaches": "the deep",
+   "depth_m": 90,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Lucenis Hole": {
+   "kind": "cave",
+   "km": [
+    2.08,
+    4.74
+   ],
+   "cell": [
+    65,
+    148
+   ],
+   "land": "heavenly",
+   "height_m": 1207,
+   "reaches": "the shallows",
+   "depth_m": 27,
+   "ores": [
+    "cloudstone"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Zahad Delve": {
+   "kind": "cave",
+   "km": [
+    11.74,
+    6.24
+   ],
+   "cell": [
+    367,
+    195
+   ],
+   "land": "desert",
+   "height_m": 113,
+   "reaches": "the deep",
+   "depth_m": 123,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Isheim Hole": {
+   "kind": "cave",
+   "km": [
+    2.37,
+    3.49
+   ],
+   "cell": [
+    74,
+    109
+   ],
+   "land": "frost",
+   "height_m": 293,
+   "reaches": "the shallows",
+   "depth_m": 29,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Slagforge Hole": {
+   "kind": "cave",
+   "km": [
+    6.3,
+    11.14
+   ],
+   "cell": [
+    197,
+    348
+   ],
+   "land": "demonic",
+   "height_m": 378,
+   "reaches": "the shallows",
+   "depth_m": 26,
+   "ores": [
+    "iron",
+    "sulphur"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Lucenith Delve": {
+   "kind": "cave",
+   "km": [
+    3.52,
+    6.66
+   ],
+   "cell": [
+    110,
+    208
+   ],
+   "land": "heavenly",
+   "height_m": 982,
+   "reaches": "the deep",
+   "depth_m": 194,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Hollowgate Hole": {
+   "kind": "cave",
+   "km": [
+    6.43,
+    1.89
+   ],
+   "cell": [
+    201,
+    59
+   ],
+   "land": "dark",
+   "height_m": 192,
+   "reaches": "the shallows",
+   "depth_m": 31,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Mirum Hole": {
+   "kind": "cave",
+   "km": [
+    13.06,
+    9.22
+   ],
+   "cell": [
+    408,
+    288
+   ],
+   "land": "desert",
+   "height_m": 202,
+   "reaches": "the shallows",
+   "depth_m": 36,
+   "ores": [
+    "iron"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Huitco Delve": {
+   "kind": "cave",
+   "km": [
+    4.86,
+    11.58
+   ],
+   "cell": [
+    152,
+    362
+   ],
+   "land": "jungle",
+   "height_m": 128,
+   "reaches": "the deep",
+   "depth_m": 151,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Weepwold Hole": {
+   "kind": "cave",
+   "km": [
+    4.45,
+    3.55
+   ],
+   "cell": [
+    139,
+    111
+   ],
+   "land": "dark",
+   "height_m": 327,
+   "reaches": "the shallows",
+   "depth_m": 16,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Blackfield Hole": {
+   "kind": "cave",
+   "km": [
+    6.14,
+    6.24
+   ],
+   "cell": [
+    192,
+    195
+   ],
+   "land": "forest",
+   "height_m": 735,
+   "reaches": "the shallows",
+   "depth_m": 22,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Lincombe Hole": {
+   "kind": "cave",
+   "km": [
+    4.42,
+    8.13
+   ],
+   "cell": [
+    138,
+    254
+   ],
+   "land": "forest",
+   "height_m": 1028,
+   "reaches": "the shallows",
+   "depth_m": 31,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Rimestrand Abyss": {
+   "kind": "cave",
+   "km": [
+    11.04,
+    3.9
+   ],
+   "cell": [
+    345,
+    122
+   ],
+   "land": "frost",
+   "height_m": 121,
+   "reaches": "the abyss",
+   "depth_m": 277,
+   "ores": [
+    "iron",
+    "tin",
+    "silver",
+    "frost shards",
+    "heartshards"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Kelpholm Delve": {
+   "kind": "cave",
+   "km": [
+    9.47,
+    0.51
+   ],
+   "cell": [
+    296,
+    16
+   ],
+   "land": "water",
+   "height_m": 109,
+   "reaches": "the deep",
+   "depth_m": 140,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Linhurst Hole": {
+   "kind": "cave",
+   "km": [
+    4.16,
+    9.22
+   ],
+   "cell": [
+    130,
+    288
+   ],
+   "land": "forest",
+   "height_m": 968,
+   "reaches": "the shallows",
+   "depth_m": 29,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Irescar Delve": {
+   "kind": "cave",
+   "km": [
+    10.11,
+    12.03
+   ],
+   "cell": [
+    316,
+    376
+   ],
+   "land": "demonic",
+   "height_m": 253,
+   "reaches": "the deep",
+   "depth_m": 105,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Bramley Abyss": {
+   "kind": "cave",
+   "km": [
+    9.5,
+    9.34
+   ],
+   "cell": [
+    297,
+    292
+   ],
+   "land": "forest",
+   "height_m": 359,
+   "reaches": "the abyss",
+   "depth_m": 391,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Weepmoor Delve": {
+   "kind": "cave",
+   "km": [
+    9.22,
+    1.73
+   ],
+   "cell": [
+    288,
+    54
+   ],
+   "land": "dark",
+   "height_m": 129,
+   "reaches": "the deep",
+   "depth_m": 73,
+   "ores": [
+    "iron",
+    "silver",
+    "silver (rich veins)"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Xolan Hole": {
+   "kind": "cave",
+   "km": [
+    1.89,
+    9.09
+   ],
+   "cell": [
+    59,
+    284
+   ],
+   "land": "jungle",
+   "height_m": 590,
+   "reaches": "the shallows",
+   "depth_m": 36,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Nabum Delve": {
+   "kind": "cave",
+   "km": [
+    11.94,
+    8.77
+   ],
+   "cell": [
+    373,
+    274
+   ],
+   "land": "desert",
+   "height_m": 204,
+   "reaches": "the deep",
+   "depth_m": 179,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Serenel Delve": {
+   "kind": "cave",
+   "km": [
+    5.15,
+    6.46
+   ],
+   "cell": [
+    161,
+    202
+   ],
+   "land": "heavenly",
+   "height_m": 1109,
+   "reaches": "the deep",
+   "depth_m": 80,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Wavehaven Hole": {
+   "kind": "cave",
+   "km": [
+    4.06,
+    1.38
+   ],
+   "cell": [
+    127,
+    43
+   ],
+   "land": "water",
+   "height_m": 338,
+   "reaches": "the shallows",
+   "depth_m": 22,
+   "ores": [
+    "copper",
+    "salt"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Wilhurst Hole": {
+   "kind": "cave",
+   "km": [
+    5.06,
+    8.35
+   ],
+   "cell": [
+    158,
+    261
+   ],
+   "land": "forest",
+   "height_m": 915,
+   "reaches": "the shallows",
+   "depth_m": 42,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Qarah Delve": {
+   "kind": "cave",
+   "km": [
+    12.26,
+    3.74
+   ],
+   "cell": [
+    383,
+    117
+   ],
+   "land": "desert",
+   "height_m": 96,
+   "reaches": "the deep",
+   "depth_m": 75,
+   "ores": [
+    "iron",
+    "gold",
+    "lead"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Hazelfield Delve": {
+   "kind": "cave",
+   "km": [
+    9.5,
+    9.92
+   ],
+   "cell": [
+    297,
+    310
+   ],
+   "land": "forest",
+   "height_m": 357,
+   "reaches": "the deep",
+   "depth_m": 168,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Molochreach Delve": {
+   "kind": "cave",
+   "km": [
+    5.28,
+    12.9
+   ],
+   "cell": [
+    165,
+    403
+   ],
+   "land": "demonic",
+   "height_m": 14,
+   "reaches": "the deep",
+   "depth_m": 116,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Charmaw Hole": {
+   "kind": "cave",
+   "km": [
+    7.1,
+    11.52
+   ],
+   "cell": [
+    222,
+    360
+   ],
+   "land": "demonic",
+   "height_m": 262,
+   "reaches": "the shallows",
+   "depth_m": 38,
+   "ores": [
+    "iron",
+    "sulphur"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Tzulotl Delve": {
+   "kind": "cave",
+   "km": [
+    2.43,
+    11.71
+   ],
+   "cell": [
+    76,
+    366
+   ],
+   "land": "jungle",
+   "height_m": 166,
+   "reaches": "the deep",
+   "depth_m": 92,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Aurium Abyss": {
+   "kind": "cave",
+   "km": [
+    3.42,
+    7.17
+   ],
+   "cell": [
+    107,
+    224
+   ],
+   "land": "heavenly",
+   "height_m": 1125,
+   "reaches": "the abyss",
+   "depth_m": 285,
+   "ores": [
+    "cloudstone",
+    "silver",
+    "gold",
+    "heavenly shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Smoulmaw Delve": {
+   "kind": "cave",
+   "km": [
+    6.34,
+    12.99
+   ],
+   "cell": [
+    198,
+    406
+   ],
+   "land": "demonic",
+   "height_m": 88,
+   "reaches": "the deep",
+   "depth_m": 125,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Ixiquen Abyss": {
+   "kind": "cave",
+   "km": [
+    4.22,
+    11.81
+   ],
+   "cell": [
+    132,
+    369
+   ],
+   "land": "jungle",
+   "height_m": 733,
+   "reaches": "the abyss",
+   "depth_m": 479,
+   "ores": [
+    "copper",
+    "gold",
+    "jungle shards",
+    "heartshards"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Sigrnes Hole": {
+   "kind": "cave",
+   "km": [
+    8.26,
+    4.51
+   ],
+   "cell": [
+    258,
+    141
+   ],
+   "land": "frost",
+   "height_m": 191,
+   "reaches": "the shallows",
+   "depth_m": 42,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Ashpit Delve": {
+   "kind": "cave",
+   "km": [
+    5.31,
+    12.13
+   ],
+   "cell": [
+    166,
+    379
+   ],
+   "land": "demonic",
+   "height_m": 65,
+   "reaches": "the deep",
+   "depth_m": 194,
+   "ores": [
+    "iron",
+    "sulphur",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Wrenwell Hole": {
+   "kind": "cave",
+   "km": [
+    10.69,
+    7.07
+   ],
+   "cell": [
+    334,
+    221
+   ],
+   "land": "forest",
+   "height_m": 191,
+   "reaches": "the shallows",
+   "depth_m": 42,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Crowmere Hole": {
+   "kind": "cave",
+   "km": [
+    7.74,
+    0.96
+   ],
+   "cell": [
+    242,
+    30
+   ],
+   "land": "dark",
+   "height_m": 192,
+   "reaches": "the shallows",
+   "depth_m": 21,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Isdal Hole": {
+   "kind": "cave",
+   "km": [
+    3.65,
+    3.84
+   ],
+   "cell": [
+    114,
+    120
+   ],
+   "land": "frost",
+   "height_m": 471,
+   "reaches": "the shallows",
+   "depth_m": 22,
+   "ores": [
+    "iron",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Pyreforge Hole": {
+   "kind": "cave",
+   "km": [
+    4.61,
+    12.96
+   ],
+   "cell": [
+    144,
+    405
+   ],
+   "land": "demonic",
+   "height_m": 123,
+   "reaches": "the shallows",
+   "depth_m": 29,
+   "ores": [
+    "iron",
+    "sulphur"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Rizum Abyss": {
+   "kind": "cave",
+   "km": [
+    12.22,
+    10.08
+   ],
+   "cell": [
+    382,
+    315
+   ],
+   "land": "desert",
+   "height_m": 127,
+   "reaches": "the abyss",
+   "depth_m": 668,
+   "ores": [
+    "iron",
+    "gold",
+    "lead",
+    "blackmarrow (deepest)"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Sandmaw",
+   "monsters": "the worst, and their lairs"
+  },
+  "Fernley Delve": {
+   "kind": "cave",
+   "km": [
+    9.02,
+    9.79
+   ],
+   "cell": [
+    282,
+    306
+   ],
+   "land": "forest",
+   "height_m": 366,
+   "reaches": "the deep",
+   "depth_m": 89,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Brynmere Delve": {
+   "kind": "cave",
+   "km": [
+    5.54,
+    7.2
+   ],
+   "cell": [
+    173,
+    225
+   ],
+   "land": "forest",
+   "height_m": 765,
+   "reaches": "the deep",
+   "depth_m": 74,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Teoco Hole": {
+   "kind": "cave",
+   "km": [
+    5.82,
+    10.82
+   ],
+   "cell": [
+    182,
+    338
+   ],
+   "land": "jungle",
+   "height_m": 397,
+   "reaches": "the shallows",
+   "depth_m": 33,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Ochico Hole": {
+   "kind": "cave",
+   "km": [
+    1.6,
+    10.94
+   ],
+   "cell": [
+    50,
+    342
+   ],
+   "land": "jungle",
+   "height_m": 930,
+   "reaches": "the shallows",
+   "depth_m": 31,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Tzumal Delve": {
+   "kind": "cave",
+   "km": [
+    2.05,
+    9.63
+   ],
+   "cell": [
+    64,
+    301
+   ],
+   "land": "jungle",
+   "height_m": 691,
+   "reaches": "the deep",
+   "depth_m": 169,
+   "ores": [
+    "copper",
+    "gold"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Mosston Delve": {
+   "kind": "cave",
+   "km": [
+    5.22,
+    9.12
+   ],
+   "cell": [
+    163,
+    285
+   ],
+   "land": "forest",
+   "height_m": 1015,
+   "reaches": "the deep",
+   "depth_m": 75,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Yaxhua Abyss": {
+   "kind": "cave",
+   "km": [
+    3.81,
+    10.91
+   ],
+   "cell": [
+    119,
+    341
+   ],
+   "land": "jungle",
+   "height_m": 530,
+   "reaches": "the abyss",
+   "depth_m": 699,
+   "ores": [
+    "copper",
+    "gold",
+    "jungle shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Bloom",
+   "monsters": "the worst, and their lairs"
+  },
+  "Murkfen Hole": {
+   "kind": "cave",
+   "km": [
+    9.44,
+    2.3
+   ],
+   "cell": [
+    295,
+    72
+   ],
+   "land": "dark",
+   "height_m": 97,
+   "reaches": "the shallows",
+   "depth_m": 37,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Elysith Abyss": {
+   "kind": "cave",
+   "km": [
+    1.76,
+    5.79
+   ],
+   "cell": [
+    55,
+    181
+   ],
+   "land": "heavenly",
+   "height_m": 672,
+   "reaches": "the abyss",
+   "depth_m": 746,
+   "ores": [
+    "cloudstone",
+    "silver",
+    "gold",
+    "heavenly shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Fallen Seraph",
+   "monsters": "the worst, and their lairs"
+  },
+  "Briarmere Abyss": {
+   "kind": "cave",
+   "km": [
+    10.27,
+    7.97
+   ],
+   "cell": [
+    321,
+    249
+   ],
+   "land": "forest",
+   "height_m": 240,
+   "reaches": "the abyss",
+   "depth_m": 478,
+   "ores": [
+    "iron",
+    "copper",
+    "tin",
+    "forest shards",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Sorrowhythe Hole": {
+   "kind": "cave",
+   "km": [
+    8.74,
+    2.43
+   ],
+   "cell": [
+    273,
+    76
+   ],
+   "land": "dark",
+   "height_m": 252,
+   "reaches": "the shallows",
+   "depth_m": 33,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Gravefen Hole": {
+   "kind": "cave",
+   "km": [
+    5.02,
+    2.94
+   ],
+   "cell": [
+    157,
+    92
+   ],
+   "land": "dark",
+   "height_m": 150,
+   "reaches": "the shallows",
+   "depth_m": 46,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Hartford Delve": {
+   "kind": "cave",
+   "km": [
+    9.82,
+    6.21
+   ],
+   "cell": [
+    307,
+    194
+   ],
+   "land": "forest",
+   "height_m": 246,
+   "reaches": "the deep",
+   "depth_m": 137,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Yaxmal Hole": {
+   "kind": "cave",
+   "km": [
+    2.66,
+    10.46
+   ],
+   "cell": [
+    83,
+    327
+   ],
+   "land": "jungle",
+   "height_m": 460,
+   "reaches": "the shallows",
+   "depth_m": 26,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Tlapan Hole": {
+   "kind": "cave",
+   "km": [
+    5.5,
+    11.26
+   ],
+   "cell": [
+    172,
+    352
+   ],
+   "land": "jungle",
+   "height_m": 326,
+   "reaches": "the shallows",
+   "depth_m": 17,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Qarira Abyss": {
+   "kind": "cave",
+   "km": [
+    10.75,
+    11.3
+   ],
+   "cell": [
+    336,
+    353
+   ],
+   "land": "desert",
+   "height_m": 64,
+   "reaches": "the abyss",
+   "depth_m": 461,
+   "ores": [
+    "iron",
+    "gold",
+    "lead",
+    "blackmarrow (deepest)"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Wilwick Delve": {
+   "kind": "cave",
+   "km": [
+    7.26,
+    10.02
+   ],
+   "cell": [
+    227,
+    313
+   ],
+   "land": "forest",
+   "height_m": 399,
+   "reaches": "the deep",
+   "depth_m": 114,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Sigrvik Delve": {
+   "kind": "cave",
+   "km": [
+    2.85,
+    4.1
+   ],
+   "cell": [
+    89,
+    128
+   ],
+   "land": "frost",
+   "height_m": 562,
+   "reaches": "the deep",
+   "depth_m": 125,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Lucenora Delve": {
+   "kind": "cave",
+   "km": [
+    1.92,
+    7.87
+   ],
+   "cell": [
+    60,
+    246
+   ],
+   "land": "heavenly",
+   "height_m": 985,
+   "reaches": "the deep",
+   "depth_m": 162,
+   "ores": [
+    "cloudstone",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Pyremaw Hole": {
+   "kind": "cave",
+   "km": [
+    8.06,
+    14.34
+   ],
+   "cell": [
+    252,
+    448
+   ],
+   "land": "demonic",
+   "height_m": 81,
+   "reaches": "the shallows",
+   "depth_m": 32,
+   "ores": [
+    "iron",
+    "sulphur"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Grimstrand Delve": {
+   "kind": "cave",
+   "km": [
+    6.88,
+    4.26
+   ],
+   "cell": [
+    215,
+    133
+   ],
+   "land": "frost",
+   "height_m": 580,
+   "reaches": "the deep",
+   "depth_m": 168,
+   "ores": [
+    "iron",
+    "tin",
+    "silver"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Oakwick Hole": {
+   "kind": "cave",
+   "km": [
+    6.08,
+    9.47
+   ],
+   "cell": [
+    190,
+    296
+   ],
+   "land": "forest",
+   "height_m": 674,
+   "reaches": "the shallows",
+   "depth_m": 40,
+   "ores": [
+    "iron",
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Murkbarrow Hole": {
+   "kind": "cave",
+   "km": [
+    4.26,
+    3.1
+   ],
+   "cell": [
+    133,
+    97
+   ],
+   "land": "dark",
+   "height_m": 235,
+   "reaches": "the shallows",
+   "depth_m": 29,
+   "ores": [
+    "iron",
+    "silver"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Sedgehollow Delve": {
+   "kind": "cave",
+   "km": [
+    9.73,
+    7.81
+   ],
+   "cell": [
+    304,
+    244
+   ],
+   "land": "forest",
+   "height_m": 326,
+   "reaches": "the deep",
+   "depth_m": 64,
+   "ores": [
+    "iron",
+    "copper",
+    "tin"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Quetmal Hole": {
+   "kind": "cave",
+   "km": [
+    3.84,
+    10.02
+   ],
+   "cell": [
+    120,
+    313
+   ],
+   "land": "jungle",
+   "height_m": 764,
+   "reaches": "the shallows",
+   "depth_m": 33,
+   "ores": [
+    "copper"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Corholm Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    13.63,
+    2.91
+   ],
+   "cell": [
+    426,
+    91
+   ],
+   "land": "water",
+   "height_m": 2,
+   "reaches": "the deep",
+   "depth_m": 102,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Kelpness Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    8.51,
+    15.81
+   ],
+   "cell": [
+    266,
+    494
+   ],
+   "land": "water",
+   "height_m": 71,
+   "reaches": "the shallows",
+   "depth_m": 45,
+   "ores": [
+    "copper",
+    "salt"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Nereholm Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    1.54,
+    12.26
+   ],
+   "cell": [
+    48,
+    383
+   ],
+   "land": "water",
+   "height_m": 37,
+   "reaches": "the deep",
+   "depth_m": 64,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": "a first tomb of the Forgotten",
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Saley Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    3.42,
+    1.73
+   ],
+   "cell": [
+    107,
+    54
+   ],
+   "land": "water",
+   "height_m": 229,
+   "reaches": "the deep",
+   "depth_m": 101,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Shellmouth Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    13.89,
+    10.62
+   ],
+   "cell": [
+    434,
+    332
+   ],
+   "land": "water",
+   "height_m": 221,
+   "reaches": "the shallows",
+   "depth_m": 45,
+   "ores": [
+    "copper",
+    "salt"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Skerrysound Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    15.39,
+    5.41
+   ],
+   "cell": [
+    481,
+    169
+   ],
+   "land": "water",
+   "height_m": 2,
+   "reaches": "the abyss",
+   "depth_m": 755,
+   "ores": [
+    "copper",
+    "salt",
+    "lead",
+    "water shards",
+    "pearls of the deep",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten, guarded by its Lord",
+   "lord": "the Deep Mother",
+   "monsters": "the worst, and their lairs"
+  },
+  "Shellwick Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    11.65,
+    12.8
+   ],
+   "cell": [
+    364,
+    400
+   ],
+   "land": "water",
+   "height_m": 22,
+   "reaches": "the shallows",
+   "depth_m": 48,
+   "ores": [
+    "copper",
+    "salt"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Tideness Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    1.63,
+    3.9
+   ],
+   "cell": [
+    51,
+    122
+   ],
+   "land": "water",
+   "height_m": 714,
+   "reaches": "the deep",
+   "depth_m": 137,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Salsey Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    0.77,
+    5.5
+   ],
+   "cell": [
+    24,
+    172
+   ],
+   "land": "water",
+   "height_m": 1061,
+   "reaches": "the abyss",
+   "depth_m": 280,
+   "ores": [
+    "copper",
+    "salt",
+    "lead",
+    "water shards",
+    "pearls of the deep",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Gullrock Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    15.2,
+    6.85
+   ],
+   "cell": [
+    475,
+    214
+   ],
+   "land": "water",
+   "height_m": 31,
+   "reaches": "the deep",
+   "depth_m": 69,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Wavesound Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    7.74,
+    15.49
+   ],
+   "cell": [
+    242,
+    484
+   ],
+   "land": "water",
+   "height_m": 103,
+   "reaches": "the deep",
+   "depth_m": 63,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Corey Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    5.76,
+    13.44
+   ],
+   "cell": [
+    180,
+    420
+   ],
+   "land": "water",
+   "height_m": 133,
+   "reaches": "the shallows",
+   "depth_m": 30,
+   "ores": [
+    "copper",
+    "salt"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "weak, in ones and twos"
+  },
+  "Marhaven Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    10.21,
+    13.28
+   ],
+   "cell": [
+    319,
+    415
+   ],
+   "land": "water",
+   "height_m": 100,
+   "reaches": "the deep",
+   "depth_m": 120,
+   "ores": [
+    "copper",
+    "salt",
+    "lead"
+   ],
+   "tomb": null,
+   "lord": null,
+   "monsters": "strong, in groups"
+  },
+  "Kelpwick Sea Cave": {
+   "kind": "sea cave",
+   "km": [
+    0.67,
+    9.76
+   ],
+   "cell": [
+    21,
+    305
+   ],
+   "land": "water",
+   "height_m": 501,
+   "reaches": "the abyss",
+   "depth_m": 270,
+   "ores": [
+    "copper",
+    "salt",
+    "lead",
+    "water shards",
+    "pearls of the deep",
+    "heartshards"
+   ],
+   "tomb": "a great tomb of the Forgotten",
+   "lord": null,
+   "monsters": "the worst, and their lairs"
+  },
+  "Rushwell": {
+   "kind": "place to settle",
+   "km": [
+    8.93,
+    5.47
+   ],
+   "cell": [
+    279,
+    171
+   ],
+   "land": "forest",
+   "height_m": 222,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.74,
+   "nearest_cave": "Hartdale Hole",
+   "nearest_deep_cave": "Hartford Delve",
+   "nearest_deep_cave_km": 1.16,
+   "danger": "low"
+  },
+  "Fernhollow": {
+   "kind": "place to settle",
+   "km": [
+    8.26,
+    6.85
+   ],
+   "cell": [
+    258,
+    214
+   ],
+   "land": "forest",
+   "height_m": 439,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.26,
+   "nearest_cave": "Brynton Hole",
+   "nearest_deep_cave": "Oakcombe Abyss",
+   "nearest_deep_cave_km": 0.54,
+   "danger": "moderate"
+  },
+  "Ashwick": {
+   "kind": "place to settle",
+   "km": [
+    11.07,
+    7.9
+   ],
+   "cell": [
+    346,
+    247
+   ],
+   "land": "forest",
+   "height_m": 201,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.39,
+   "nearest_cave": "Hazelwell Delve",
+   "nearest_deep_cave": "Hazelwell Delve",
+   "nearest_deep_cave_km": 0.39,
+   "danger": "moderate"
+  },
+  "Kelpsey": {
+   "kind": "place to settle",
+   "km": [
+    3.42,
+    1.82
+   ],
+   "cell": [
+    107,
+    57
+   ],
+   "land": "water",
+   "height_m": 205,
+   "water": "wells",
+   "harbour": true,
+   "wood": "salt-pines and driftwood",
+   "stone": "pale coral rock",
+   "nearest_cave_km": 0.1,
+   "nearest_cave": "Saley Sea Cave",
+   "nearest_deep_cave": "Saley Sea Cave",
+   "nearest_deep_cave_km": 0.1,
+   "danger": "high"
+  },
+  "Lornreach": {
+   "kind": "place to settle",
+   "km": [
+    4.67,
+    2.59
+   ],
+   "cell": [
+    146,
+    81
+   ],
+   "land": "dark",
+   "height_m": 130,
+   "water": "wells",
+   "harbour": true,
+   "wood": "dead black trees",
+   "stone": "black stone",
+   "nearest_cave_km": 0.5,
+   "nearest_cave": "Gravefen Hole",
+   "nearest_deep_cave": "Mournend Delve",
+   "nearest_deep_cave_km": 1.37,
+   "danger": "high"
+  },
+  "Blackwell": {
+   "kind": "place to settle",
+   "km": [
+    10.98,
+    6.24
+   ],
+   "cell": [
+    343,
+    195
+   ],
+   "land": "forest",
+   "height_m": 258,
+   "water": "wells",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.77,
+   "nearest_cave": "Zahad Delve",
+   "nearest_deep_cave": "Zahad Delve",
+   "nearest_deep_cave_km": 0.77,
+   "danger": "moderate"
+  },
+  "Hazelhollow": {
+   "kind": "place to settle",
+   "km": [
+    10.27,
+    5.38
+   ],
+   "cell": [
+    321,
+    168
+   ],
+   "land": "forest",
+   "height_m": 204,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.94,
+   "nearest_cave": "Hartford Delve",
+   "nearest_deep_cave": "Hartford Delve",
+   "nearest_deep_cave_km": 0.94,
+   "danger": "low"
+  },
+  "Aldmere": {
+   "kind": "place to settle",
+   "km": [
+    9.5,
+    8.45
+   ],
+   "cell": [
+    297,
+    264
+   ],
+   "land": "forest",
+   "height_m": 360,
+   "water": "wells",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.32,
+   "nearest_cave": "Wrenford Hole",
+   "nearest_deep_cave": "Sedgehollow Delve",
+   "nearest_deep_cave_km": 0.68,
+   "danger": "moderate"
+  },
+  "Thalholm": {
+   "kind": "place to settle",
+   "km": [
+    11.58,
+    12.83
+   ],
+   "cell": [
+    362,
+    401
+   ],
+   "land": "water",
+   "height_m": 20,
+   "water": "wells",
+   "harbour": true,
+   "wood": "salt-pines and driftwood",
+   "stone": "pale coral rock",
+   "nearest_cave_km": 0.07,
+   "nearest_cave": "Shellwick Sea Cave",
+   "nearest_deep_cave": "Suresh Delve",
+   "nearest_deep_cave_km": 1.23,
+   "danger": "low"
+  },
+  "Ashbrand": {
+   "kind": "place to settle",
+   "km": [
+    9.7,
+    12.96
+   ],
+   "cell": [
+    303,
+    405
+   ],
+   "land": "demonic",
+   "height_m": 54,
+   "water": "a river",
+   "harbour": false,
+   "wood": "ash-trees of grey bark",
+   "stone": "basalt",
+   "nearest_cave_km": 0.6,
+   "nearest_cave": "Marhaven Sea Cave",
+   "nearest_deep_cave": "Marhaven Sea Cave",
+   "nearest_deep_cave_km": 0.6,
+   "danger": "high"
+  },
+  "Belah": {
+   "kind": "place to settle",
+   "km": [
+    12.64,
+    6.91
+   ],
+   "cell": [
+    395,
+    216
+   ],
+   "land": "desert",
+   "height_m": 37,
+   "water": "wells",
+   "harbour": false,
+   "wood": "thorn scrub and date palms at the oases",
+   "stone": "red sandstone",
+   "nearest_cave_km": 0.72,
+   "nearest_cave": "Dalah Delve",
+   "nearest_deep_cave": "Dalah Delve",
+   "nearest_deep_cave_km": 0.72,
+   "danger": "moderate"
+  },
+  "Ruinreach": {
+   "kind": "place to settle",
+   "km": [
+    7.55,
+    1.02
+   ],
+   "cell": [
+    236,
+    32
+   ],
+   "land": "dark",
+   "height_m": 169,
+   "water": "wells",
+   "harbour": true,
+   "wood": "dead black trees",
+   "stone": "black stone",
+   "nearest_cave_km": 0.2,
+   "nearest_cave": "Crowmere Hole",
+   "nearest_deep_cave": "Crowmoor Delve",
+   "nearest_deep_cave_km": 0.68,
+   "danger": "high"
+  },
+  "Greenley": {
+   "kind": "place to settle",
+   "km": [
+    8.99,
+    9.76
+   ],
+   "cell": [
+    281,
+    305
+   ],
+   "land": "forest",
+   "height_m": 370,
+   "water": "wells",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.05,
+   "nearest_cave": "Fernley Delve",
+   "nearest_deep_cave": "Fernley Delve",
+   "nearest_deep_cave_km": 0.05,
+   "danger": "high"
+  },
+  "Pelness": {
+   "kind": "place to settle",
+   "km": [
+    15.42,
+    5.6
+   ],
+   "cell": [
+    482,
+    175
+   ],
+   "land": "water",
+   "height_m": 2,
+   "water": "wells",
+   "harbour": true,
+   "wood": "salt-pines and driftwood",
+   "stone": "pale coral rock",
+   "nearest_cave_km": 0.19,
+   "nearest_cave": "Skerrysound Sea Cave",
+   "nearest_deep_cave": "Skerrysound Sea Cave",
+   "nearest_deep_cave_km": 0.19,
+   "danger": "high"
+  },
+  "Isvik": {
+   "kind": "place to settle",
+   "km": [
+    12.26,
+    2.82
+   ],
+   "cell": [
+    383,
+    88
+   ],
+   "land": "frost",
+   "height_m": 17,
+   "water": "wells",
+   "harbour": true,
+   "wood": "dark pines and birch",
+   "stone": "grey granite",
+   "nearest_cave_km": 0.93,
+   "nearest_cave": "Qarah Delve",
+   "nearest_deep_cave": "Qarah Delve",
+   "nearest_deep_cave_km": 0.93,
+   "danger": "moderate"
+  },
+  "Qaroun": {
+   "kind": "place to settle",
+   "km": [
+    12.64,
+    11.17
+   ],
+   "cell": [
+    395,
+    349
+   ],
+   "land": "desert",
+   "height_m": 2,
+   "water": "wells",
+   "harbour": true,
+   "wood": "thorn scrub and date palms at the oases",
+   "stone": "red sandstone",
+   "nearest_cave_km": 1.16,
+   "nearest_cave": "Rizum Abyss",
+   "nearest_deep_cave": "Rizum Abyss",
+   "nearest_deep_cave_km": 1.16,
+   "danger": "moderate"
+  },
+  "Stormnes": {
+   "kind": "place to settle",
+   "km": [
+    11.68,
+    4.99
+   ],
+   "cell": [
+    365,
+    156
+   ],
+   "land": "frost",
+   "height_m": 61,
+   "water": "a river",
+   "harbour": false,
+   "wood": "dark pines and birch",
+   "stone": "grey granite",
+   "nearest_cave_km": 0.27,
+   "nearest_cave": "Mirira Hole",
+   "nearest_deep_cave": "Vintby Delve",
+   "nearest_deep_cave_km": 0.39,
+   "danger": "moderate"
+  },
+  "Holbrook": {
+   "kind": "place to settle",
+   "km": [
+    6.78,
+    7.39
+   ],
+   "cell": [
+    212,
+    231
+   ],
+   "land": "forest",
+   "height_m": 528,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.1,
+   "nearest_cave": "Elderbrook Abyss",
+   "nearest_deep_cave": "Elderbrook Abyss",
+   "nearest_deep_cave_km": 0.1,
+   "danger": "high"
+  },
+  "Zahum": {
+   "kind": "place to settle",
+   "km": [
+    12.8,
+    4.67
+   ],
+   "cell": [
+    400,
+    146
+   ],
+   "land": "desert",
+   "height_m": 7,
+   "water": "wells",
+   "harbour": true,
+   "wood": "thorn scrub and date palms at the oases",
+   "stone": "red sandstone",
+   "nearest_cave_km": 0.2,
+   "nearest_cave": "Rizid Delve",
+   "nearest_deep_cave": "Rizid Delve",
+   "nearest_deep_cave_km": 0.2,
+   "danger": "high"
+  },
+  "Pyrereach": {
+   "kind": "place to settle",
+   "km": [
+    5.6,
+    13.31
+   ],
+   "cell": [
+    175,
+    416
+   ],
+   "land": "demonic",
+   "height_m": 126,
+   "water": "wells",
+   "harbour": true,
+   "wood": "ash-trees of grey bark",
+   "stone": "basalt",
+   "nearest_cave_km": 0.2,
+   "nearest_cave": "Corey Sea Cave",
+   "nearest_deep_cave": "Molochreach Delve",
+   "nearest_deep_cave_km": 0.52,
+   "danger": "high"
+  },
+  "Salay": {
+   "kind": "place to settle",
+   "km": [
+    13.76,
+    2.75
+   ],
+   "cell": [
+    430,
+    86
+   ],
+   "land": "water",
+   "height_m": 2,
+   "water": "wells",
+   "harbour": true,
+   "wood": "salt-pines and driftwood",
+   "stone": "pale coral rock",
+   "nearest_cave_km": 0.2,
+   "nearest_cave": "Corholm Sea Cave",
+   "nearest_deep_cave": "Corholm Sea Cave",
+   "nearest_deep_cave_km": 0.2,
+   "danger": "high"
+  },
+  "Nabul": {
+   "kind": "place to settle",
+   "km": [
+    12.06,
+    8.99
+   ],
+   "cell": [
+    377,
+    281
+   ],
+   "land": "desert",
+   "height_m": 182,
+   "water": "a river",
+   "harbour": false,
+   "wood": "thorn scrub and date palms at the oases",
+   "stone": "red sandstone",
+   "nearest_cave_km": 0.26,
+   "nearest_cave": "Nabum Delve",
+   "nearest_deep_cave": "Nabum Delve",
+   "nearest_deep_cave_km": 0.26,
+   "danger": "high"
+  },
+  "Gravegate": {
+   "kind": "place to settle",
+   "km": [
+    8.96,
+    1.25
+   ],
+   "cell": [
+    280,
+    39
+   ],
+   "land": "dark",
+   "height_m": 113,
+   "water": "wells",
+   "harbour": true,
+   "wood": "dead black trees",
+   "stone": "black stone",
+   "nearest_cave_km": 0.54,
+   "nearest_cave": "Weepmoor Delve",
+   "nearest_deep_cave": "Weepmoor Delve",
+   "nearest_deep_cave_km": 0.54,
+   "danger": "high"
+  },
+  "Freystrand": {
+   "kind": "place to settle",
+   "km": [
+    7.87,
+    3.81
+   ],
+   "cell": [
+    246,
+    119
+   ],
+   "land": "frost",
+   "height_m": 172,
+   "water": "a river",
+   "harbour": false,
+   "wood": "dark pines and birch",
+   "stone": "grey granite",
+   "nearest_cave_km": 0.37,
+   "nearest_cave": "Skarfjord Hole",
+   "nearest_deep_cave": "Nightbarrow Abyss",
+   "nearest_deep_cave_km": 0.68,
+   "danger": "moderate"
+  },
+  "Hartcombe": {
+   "kind": "place to settle",
+   "km": [
+    8.03,
+    10.4
+   ],
+   "cell": [
+    251,
+    325
+   ],
+   "land": "forest",
+   "height_m": 254,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.64,
+   "nearest_cave": "Wilfield Delve",
+   "nearest_deep_cave": "Wilfield Delve",
+   "nearest_deep_cave_km": 0.64,
+   "danger": "moderate"
+  },
+  "Coray": {
+   "kind": "place to settle",
+   "km": [
+    1.28,
+    12.16
+   ],
+   "cell": [
+    40,
+    380
+   ],
+   "land": "water",
+   "height_m": 78,
+   "water": "wells",
+   "harbour": true,
+   "wood": "salt-pines and driftwood",
+   "stone": "pale coral rock",
+   "nearest_cave_km": 0.27,
+   "nearest_cave": "Nereholm Sea Cave",
+   "nearest_deep_cave": "Nereholm Sea Cave",
+   "nearest_deep_cave_km": 0.27,
+   "danger": "high"
+  },
+  "Salness": {
+   "kind": "place to settle",
+   "km": [
+    15.01,
+    6.94
+   ],
+   "cell": [
+    469,
+    217
+   ],
+   "land": "water",
+   "height_m": 38,
+   "water": "wells",
+   "harbour": true,
+   "wood": "salt-pines and driftwood",
+   "stone": "pale coral rock",
+   "nearest_cave_km": 0.21,
+   "nearest_cave": "Gullrock Sea Cave",
+   "nearest_deep_cave": "Gullrock Sea Cave",
+   "nearest_deep_cave_km": 0.21,
+   "danger": "high"
+  },
+  "Bramton": {
+   "kind": "place to settle",
+   "km": [
+    7.33,
+    5.89
+   ],
+   "cell": [
+    229,
+    184
+   ],
+   "land": "forest",
+   "height_m": 315,
+   "water": "wells",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.68,
+   "nearest_cave": "Vintnes Hole",
+   "nearest_deep_cave": "Wrenwick Delve",
+   "nearest_deep_cave_km": 0.81,
+   "danger": "moderate"
+  },
+  "Crowreach": {
+   "kind": "place to settle",
+   "km": [
+    6.11,
+    2.02
+   ],
+   "cell": [
+    191,
+    63
+   ],
+   "land": "dark",
+   "height_m": 302,
+   "water": "wells",
+   "harbour": true,
+   "wood": "dead black trees",
+   "stone": "black stone",
+   "nearest_cave_km": 0.34,
+   "nearest_cave": "Hollowgate Hole",
+   "nearest_deep_cave": "Mournend Delve",
+   "nearest_deep_cave_km": 0.87,
+   "danger": "high"
+  },
+  "Sabad": {
+   "kind": "place to settle",
+   "km": [
+    13.38,
+    7.81
+   ],
+   "cell": [
+    418,
+    244
+   ],
+   "land": "desert",
+   "height_m": 79,
+   "water": "wells",
+   "harbour": true,
+   "wood": "thorn scrub and date palms at the oases",
+   "stone": "red sandstone",
+   "nearest_cave_km": 0.35,
+   "nearest_cave": "Sabesh Hole",
+   "nearest_deep_cave": "Miroun Abyss",
+   "nearest_deep_cave_km": 0.51,
+   "danger": "moderate"
+  },
+  "Kaldholt": {
+   "kind": "place to settle",
+   "km": [
+    9.15,
+    3.97
+   ],
+   "cell": [
+    286,
+    124
+   ],
+   "land": "frost",
+   "height_m": 237,
+   "water": "wells",
+   "harbour": false,
+   "wood": "dark pines and birch",
+   "stone": "grey granite",
+   "nearest_cave_km": 0.65,
+   "nearest_cave": "Stormholt Delve",
+   "nearest_deep_cave": "Stormholt Delve",
+   "nearest_deep_cave_km": 0.65,
+   "danger": "moderate"
+  },
+  "Slagrift": {
+   "kind": "place to settle",
+   "km": [
+    7.17,
+    13.98
+   ],
+   "cell": [
+    224,
+    437
+   ],
+   "land": "demonic",
+   "height_m": 156,
+   "water": "wells",
+   "harbour": true,
+   "wood": "ash-trees of grey bark",
+   "stone": "basalt",
+   "nearest_cave_km": 0.05,
+   "nearest_cave": "Embermaw Hole",
+   "nearest_deep_cave": "Charfall Abyss",
+   "nearest_deep_cave_km": 0.5,
+   "danger": "high"
+  },
+  "Ashstead": {
+   "kind": "place to settle",
+   "km": [
+    10.08,
+    7.14
+   ],
+   "cell": [
+    315,
+    223
+   ],
+   "land": "forest",
+   "height_m": 215,
+   "water": "a river",
+   "harbour": false,
+   "wood": "oak, ash and pine",
+   "stone": "grey stone",
+   "nearest_cave_km": 0.61,
+   "nearest_cave": "Wrenwell Hole",
+   "nearest_deep_cave": "Wrenhurst Abyss",
+   "nearest_deep_cave_km": 0.66,
+   "danger": "moderate"
+  },
+  "Qarat": {
+   "kind": "place to settle",
+   "km": [
+    13.6,
+    10.43
+   ],
+   "cell": [
+    425,
+    326
+   ],
+   "land": "desert",
+   "height_m": 204,
+   "water": "wells",
+   "harbour": true,
+   "wood": "thorn scrub and date palms at the oases",
+   "stone": "red sandstone",
+   "nearest_cave_km": 0.35,
+   "nearest_cave": "Shellmouth Sea Cave",
+   "nearest_deep_cave": "Rizum Abyss",
+   "nearest_deep_cave_km": 1.42,
+   "danger": "moderate"
+  }
+ },
+ "riches": [
+  {
+   "kind": "quarry",
+   "km": [
+    4.67,
+    8.9
+   ],
+   "cell": [
+    146,
+    278
+   ],
+   "land": "forest",
+   "note": "grey stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.11,
+    7.14
+   ],
+   "cell": [
+    191,
+    223
+   ],
+   "land": "forest",
+   "note": "grey stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    5.44,
+    9.47
+   ],
+   "cell": [
+    170,
+    296
+   ],
+   "land": "forest",
+   "note": "grey stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    5.66,
+    7.9
+   ],
+   "cell": [
+    177,
+    247
+   ],
+   "land": "forest",
+   "note": "grey stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.02,
+    5.12
+   ],
+   "cell": [
+    188,
+    160
+   ],
+   "land": "frost",
+   "note": "grey granite"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    4.32,
+    4.61
+   ],
+   "cell": [
+    135,
+    144
+   ],
+   "land": "frost",
+   "note": "grey granite"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    5.95,
+    6.05
+   ],
+   "cell": [
+    186,
+    189
+   ],
+   "land": "frost",
+   "note": "grey granite"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    3.14,
+    3.49
+   ],
+   "cell": [
+    98,
+    109
+   ],
+   "land": "frost",
+   "note": "grey granite"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.14,
+    1.89
+   ],
+   "cell": [
+    192,
+    59
+   ],
+   "land": "dark",
+   "note": "black stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.94,
+    2.53
+   ],
+   "cell": [
+    217,
+    79
+   ],
+   "land": "dark",
+   "note": "black stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.11,
+    4.13
+   ],
+   "cell": [
+    191,
+    129
+   ],
+   "land": "dark",
+   "note": "black stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    5.31,
+    4.1
+   ],
+   "cell": [
+    166,
+    128
+   ],
+   "land": "dark",
+   "note": "black stone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    13.5,
+    9.28
+   ],
+   "cell": [
+    422,
+    290
+   ],
+   "land": "desert",
+   "note": "red sandstone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    13.06,
+    4.19
+   ],
+   "cell": [
+    408,
+    131
+   ],
+   "land": "desert",
+   "note": "red sandstone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    13.25,
+    10.4
+   ],
+   "cell": [
+    414,
+    325
+   ],
+   "land": "desert",
+   "note": "red sandstone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    13.44,
+    7.62
+   ],
+   "cell": [
+    420,
+    238
+   ],
+   "land": "desert",
+   "note": "red sandstone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    8.54,
+    12.99
+   ],
+   "cell": [
+    267,
+    406
+   ],
+   "land": "demonic",
+   "note": "basalt"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.56,
+    13.76
+   ],
+   "cell": [
+    205,
+    430
+   ],
+   "land": "demonic",
+   "note": "basalt"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    6.85,
+    11.23
+   ],
+   "cell": [
+    214,
+    351
+   ],
+   "land": "demonic",
+   "note": "basalt"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    8.35,
+    14.88
+   ],
+   "cell": [
+    261,
+    465
+   ],
+   "land": "demonic",
+   "note": "basalt"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    2.34,
+    11.46
+   ],
+   "cell": [
+    73,
+    358
+   ],
+   "land": "jungle",
+   "note": "green-veined limestone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    2.27,
+    7.14
+   ],
+   "cell": [
+    71,
+    223
+   ],
+   "land": "jungle",
+   "note": "green-veined limestone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    2.85,
+    7.94
+   ],
+   "cell": [
+    89,
+    248
+   ],
+   "land": "jungle",
+   "note": "green-veined limestone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    3.87,
+    10.66
+   ],
+   "cell": [
+    121,
+    333
+   ],
+   "land": "jungle",
+   "note": "green-veined limestone"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    0.77,
+    8.26
+   ],
+   "cell": [
+    24,
+    258
+   ],
+   "land": "heavenly",
+   "note": "marble"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    1.18,
+    7.07
+   ],
+   "cell": [
+    37,
+    221
+   ],
+   "land": "heavenly",
+   "note": "marble"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    1.41,
+    10.4
+   ],
+   "cell": [
+    44,
+    325
+   ],
+   "land": "heavenly",
+   "note": "marble"
+  },
+  {
+   "kind": "quarry",
+   "km": [
+    4.1,
+    6.4
+   ],
+   "cell": [
+    128,
+    200
+   ],
+   "land": "heavenly",
+   "note": "marble"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    10.4,
+    6.85
+   ],
+   "cell": [
+    325,
+    214
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    7.94,
+    10.05
+   ],
+   "cell": [
+    248,
+    314
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    6.27,
+    9.09
+   ],
+   "cell": [
+    196,
+    284
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    5.57,
+    8.51
+   ],
+   "cell": [
+    174,
+    266
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    8.16,
+    5.98
+   ],
+   "cell": [
+    255,
+    187
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    8.16,
+    6.85
+   ],
+   "cell": [
+    255,
+    214
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    4.86,
+    11.52
+   ],
+   "cell": [
+    152,
+    360
+   ],
+   "land": "jungle",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    9.89,
+    5.34
+   ],
+   "cell": [
+    309,
+    167
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    11.26,
+    7.87
+   ],
+   "cell": [
+    352,
+    246
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    11.2,
+    8.74
+   ],
+   "cell": [
+    350,
+    273
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    7.39,
+    7.39
+   ],
+   "cell": [
+    231,
+    231
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    9.28,
+    8.16
+   ],
+   "cell": [
+    290,
+    255
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    10.05,
+    7.84
+   ],
+   "cell": [
+    314,
+    245
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "clay bank",
+   "km": [
+    9.89,
+    8.7
+   ],
+   "cell": [
+    309,
+    272
+   ],
+   "land": "forest",
+   "note": "clay for brick and pottery"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    13.09,
+    6.18
+   ],
+   "cell": [
+    409,
+    193
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    12.1,
+    4.7
+   ],
+   "cell": [
+    378,
+    147
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    12.8,
+    7.1
+   ],
+   "cell": [
+    400,
+    222
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    11.68,
+    11.71
+   ],
+   "cell": [
+    365,
+    366
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    12.64,
+    11.2
+   ],
+   "cell": [
+    395,
+    350
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    12.13,
+    5.66
+   ],
+   "cell": [
+    379,
+    177
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    12.96,
+    5.15
+   ],
+   "cell": [
+    405,
+    161
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    13.12,
+    3.42
+   ],
+   "cell": [
+    410,
+    107
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    13.89,
+    10.37
+   ],
+   "cell": [
+    434,
+    324
+   ],
+   "land": "desert",
+   "note": "salt"
+  },
+  {
+   "kind": "salt pan",
+   "km": [
+    5.12,
+    13.02
+   ],
+   "cell": [
+    160,
+    407
+   ],
+   "land": "demonic",
+   "note": "salt"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    10.08,
+    11.84
+   ],
+   "cell": [
+    315,
+    370
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    4.83,
+    12.06
+   ],
+   "cell": [
+    151,
+    377
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    4.42,
+    12.86
+   ],
+   "cell": [
+    138,
+    402
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    8.26,
+    11.49
+   ],
+   "cell": [
+    258,
+    359
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    8.7,
+    10.94
+   ],
+   "cell": [
+    272,
+    342
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    9.15,
+    13.6
+   ],
+   "cell": [
+    286,
+    425
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    9.6,
+    12.83
+   ],
+   "cell": [
+    300,
+    401
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    8.0,
+    13.7
+   ],
+   "cell": [
+    250,
+    428
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    5.95,
+    11.33
+   ],
+   "cell": [
+    186,
+    354
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    5.12,
+    12.7
+   ],
+   "cell": [
+    160,
+    397
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    7.52,
+    13.34
+   ],
+   "cell": [
+    235,
+    417
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "sulphur vent",
+   "km": [
+    7.26,
+    12.03
+   ],
+   "cell": [
+    227,
+    376
+   ],
+   "land": "demonic",
+   "note": "yellow sulphur crusts"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    10.85,
+    10.75
+   ],
+   "cell": [
+    339,
+    336
+   ],
+   "land": "desert",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    8.0,
+    14.27
+   ],
+   "cell": [
+    250,
+    446
+   ],
+   "land": "demonic",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    7.07,
+    13.92
+   ],
+   "cell": [
+    221,
+    435
+   ],
+   "land": "demonic",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    9.79,
+    13.47
+   ],
+   "cell": [
+    306,
+    421
+   ],
+   "land": "demonic",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    11.84,
+    11.65
+   ],
+   "cell": [
+    370,
+    364
+   ],
+   "land": "desert",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    10.24,
+    13.06
+   ],
+   "cell": [
+    320,
+    408
+   ],
+   "land": "demonic",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    10.85,
+    12.16
+   ],
+   "cell": [
+    339,
+    380
+   ],
+   "land": "desert",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "blackmarrow seep",
+   "km": [
+    7.07,
+    12.38
+   ],
+   "cell": [
+    221,
+    387
+   ],
+   "land": "demonic",
+   "note": "blackmarrow welling to the surface"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    3.39,
+    8.03
+   ],
+   "cell": [
+    106,
+    251
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    4.1,
+    10.21
+   ],
+   "cell": [
+    128,
+    319
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    5.28,
+    10.27
+   ],
+   "cell": [
+    165,
+    321
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    4.61,
+    11.17
+   ],
+   "cell": [
+    144,
+    349
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    3.07,
+    6.75
+   ],
+   "cell": [
+    96,
+    211
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    2.5,
+    11.14
+   ],
+   "cell": [
+    78,
+    348
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    2.05,
+    9.79
+   ],
+   "cell": [
+    64,
+    306
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    3.1,
+    12.1
+   ],
+   "cell": [
+    97,
+    378
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    3.01,
+    10.02
+   ],
+   "cell": [
+    94,
+    313
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    2.4,
+    8.03
+   ],
+   "cell": [
+    75,
+    251
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    6.18,
+    10.27
+   ],
+   "cell": [
+    193,
+    321
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "vine-oil and rubber grove",
+   "km": [
+    1.73,
+    8.9
+   ],
+   "cell": [
+    54,
+    278
+   ],
+   "land": "jungle",
+   "note": "vine-oil palms and rubber trees"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    11.2,
+    7.39
+   ],
+   "cell": [
+    350,
+    231
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    10.56,
+    6.11
+   ],
+   "cell": [
+    330,
+    191
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    11.42,
+    8.54
+   ],
+   "cell": [
+    357,
+    267
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    8.61,
+    6.53
+   ],
+   "cell": [
+    269,
+    204
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    7.87,
+    10.75
+   ],
+   "cell": [
+    246,
+    336
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    7.9,
+    7.26
+   ],
+   "cell": [
+    247,
+    227
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    9.5,
+    8.93
+   ],
+   "cell": [
+    297,
+    279
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    9.09,
+    10.11
+   ],
+   "cell": [
+    284,
+    316
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    9.66,
+    5.63
+   ],
+   "cell": [
+    302,
+    176
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "herb meadow",
+   "km": [
+    10.43,
+    8.06
+   ],
+   "cell": [
+    326,
+    252
+   ],
+   "land": "forest",
+   "note": "healing herbs, honey"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    7.17,
+    2.21
+   ],
+   "cell": [
+    224,
+    69
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    5.09,
+    4.0
+   ],
+   "cell": [
+    159,
+    125
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    8.1,
+    3.23
+   ],
+   "cell": [
+    253,
+    101
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    9.38,
+    1.54
+   ],
+   "cell": [
+    293,
+    48
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    6.43,
+    3.36
+   ],
+   "cell": [
+    201,
+    105
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    6.82,
+    1.44
+   ],
+   "cell": [
+    213,
+    45
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    5.18,
+    2.88
+   ],
+   "cell": [
+    162,
+    90
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    8.38,
+    1.38
+   ],
+   "cell": [
+    262,
+    43
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    8.96,
+    2.3
+   ],
+   "cell": [
+    280,
+    72
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "nightshade patch",
+   "km": [
+    6.18,
+    2.37
+   ],
+   "cell": [
+    193,
+    74
+   ],
+   "land": "dark",
+   "note": "nightshade"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    4.83,
+    6.27
+   ],
+   "cell": [
+    151,
+    196
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    1.57,
+    8.16
+   ],
+   "cell": [
+    49,
+    255
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    0.54,
+    9.02
+   ],
+   "cell": [
+    17,
+    282
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    3.71,
+    5.82
+   ],
+   "cell": [
+    116,
+    182
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    0.7,
+    7.04
+   ],
+   "cell": [
+    22,
+    220
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    3.49,
+    4.96
+   ],
+   "cell": [
+    109,
+    155
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    3.33,
+    7.3
+   ],
+   "cell": [
+    104,
+    228
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "cloudberry slope",
+   "km": [
+    0.93,
+    5.41
+   ],
+   "cell": [
+    29,
+    169
+   ],
+   "land": "heavenly",
+   "note": "cloudberries"
+  },
+  {
+   "kind": "ash-pepper field",
+   "km": [
+    6.88,
+    13.28
+   ],
+   "cell": [
+    215,
+    415
+   ],
+   "land": "demonic",
+   "note": "ash peppers"
+  },
+  {
+   "kind": "ash-pepper field",
+   "km": [
+    10.14,
+    12.1
+   ],
+   "cell": [
+    317,
+    378
+   ],
+   "land": "demonic",
+   "note": "ash peppers"
+  },
+  {
+   "kind": "ash-pepper field",
+   "km": [
+    6.88,
+    11.46
+   ],
+   "cell": [
+    215,
+    358
+   ],
+   "land": "demonic",
+   "note": "ash peppers"
+  },
+  {
+   "kind": "ash-pepper field",
+   "km": [
+    9.41,
+    13.57
+   ],
+   "cell": [
+    294,
+    424
+   ],
+   "land": "demonic",
+   "note": "ash peppers"
+  },
+  {
+   "kind": "ash-pepper field",
+   "km": [
+    5.09,
+    12.51
+   ],
+   "cell": [
+    159,
+    391
+   ],
+   "land": "demonic",
+   "note": "ash peppers"
+  },
+  {
+   "kind": "ash-pepper field",
+   "km": [
+    8.32,
+    14.11
+   ],
+   "cell": [
+    260,
+    441
+   ],
+   "land": "demonic",
+   "note": "ash peppers"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    4.7,
+    5.02
+   ],
+   "cell": [
+    147,
+    157
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    2.24,
+    4.22
+   ],
+   "cell": [
+    70,
+    132
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    3.97,
+    3.9
+   ],
+   "cell": [
+    124,
+    122
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    6.18,
+    5.12
+   ],
+   "cell": [
+    193,
+    160
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    5.73,
+    6.08
+   ],
+   "cell": [
+    179,
+    190
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    7.04,
+    3.84
+   ],
+   "cell": [
+    220,
+    120
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    7.17,
+    5.12
+   ],
+   "cell": [
+    224,
+    160
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "frost lichen",
+   "km": [
+    10.21,
+    4.35
+   ],
+   "cell": [
+    319,
+    136
+   ],
+   "land": "frost",
+   "note": "frost lichen"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    13.54,
+    7.52
+   ],
+   "cell": [
+    423,
+    235
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    8.22,
+    16.03
+   ],
+   "cell": [
+    257,
+    501
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    4.8,
+    13.28
+   ],
+   "cell": [
+    150,
+    415
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    13.95,
+    10.75
+   ],
+   "cell": [
+    436,
+    336
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    1.6,
+    11.23
+   ],
+   "cell": [
+    50,
+    351
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    9.38,
+    14.18
+   ],
+   "cell": [
+    293,
+    443
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    15.3,
+    6.75
+   ],
+   "cell": [
+    478,
+    211
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    7.52,
+    14.66
+   ],
+   "cell": [
+    235,
+    458
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    1.28,
+    12.54
+   ],
+   "cell": [
+    40,
+    392
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    1.06,
+    10.85
+   ],
+   "cell": [
+    33,
+    339
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    0.03,
+    7.49
+   ],
+   "cell": [
+    1,
+    234
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    13.57,
+    9.44
+   ],
+   "cell": [
+    424,
+    295
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    3.71,
+    12.93
+   ],
+   "cell": [
+    116,
+    404
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    11.71,
+    12.67
+   ],
+   "cell": [
+    366,
+    396
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    11.23,
+    13.18
+   ],
+   "cell": [
+    351,
+    412
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "reef",
+   "km": [
+    7.49,
+    15.3
+   ],
+   "cell": [
+    234,
+    478
+   ],
+   "land": "water",
+   "note": "coral, pearls, fish"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    4.0,
+    1.92
+   ],
+   "cell": [
+    125,
+    60
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    15.33,
+    6.27
+   ],
+   "cell": [
+    479,
+    196
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    13.41,
+    3.26
+   ],
+   "cell": [
+    419,
+    102
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    7.07,
+    1.22
+   ],
+   "cell": [
+    221,
+    38
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    11.55,
+    1.25
+   ],
+   "cell": [
+    361,
+    39
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    13.92,
+    5.54
+   ],
+   "cell": [
+    435,
+    173
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    9.18,
+    0.74
+   ],
+   "cell": [
+    287,
+    23
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    11.78,
+    2.46
+   ],
+   "cell": [
+    368,
+    77
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    9.98,
+    0.26
+   ],
+   "cell": [
+    312,
+    8
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "kelp bed",
+   "km": [
+    1.7,
+    3.58
+   ],
+   "cell": [
+    53,
+    112
+   ],
+   "land": "water",
+   "note": "sea kelp"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    11.71,
+    14.02
+   ],
+   "cell": [
+    366,
+    438
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    7.07,
+    0.58
+   ],
+   "cell": [
+    221,
+    18
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    1.5,
+    12.7
+   ],
+   "cell": [
+    47,
+    397
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    13.44,
+    5.02
+   ],
+   "cell": [
+    420,
+    157
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    4.54,
+    1.82
+   ],
+   "cell": [
+    142,
+    57
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    13.44,
+    1.73
+   ],
+   "cell": [
+    420,
+    54
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    0.38,
+    4.45
+   ],
+   "cell": [
+    12,
+    139
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    5.86,
+    14.27
+   ],
+   "cell": [
+    183,
+    446
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    16.35,
+    5.86
+   ],
+   "cell": [
+    511,
+    183
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    14.94,
+    7.87
+   ],
+   "cell": [
+    467,
+    246
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    8.32,
+    15.01
+   ],
+   "cell": [
+    260,
+    469
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "shipwreck",
+   "km": [
+    13.15,
+    11.23
+   ],
+   "cell": [
+    411,
+    351
+   ],
+   "land": "water",
+   "note": "a wreck of the Forgotten, with what it carried"
+  },
+  {
+   "kind": "oasis",
+   "km": [
+    12.9,
+    6.02
+   ],
+   "cell": [
+    403,
+    188
+   ],
+   "land": "desert",
+   "note": "fresh water, date palms"
+  },
+  {
+   "kind": "oasis",
+   "km": [
+    11.94,
+    11.58
+   ],
+   "cell": [
+    373,
+    362
+   ],
+   "land": "desert",
+   "note": "fresh water, date palms"
+  },
+  {
+   "kind": "oasis",
+   "km": [
+    12.61,
+    9.44
+   ],
+   "cell": [
+    394,
+    295
+   ],
+   "land": "desert",
+   "note": "fresh water, date palms"
+  },
+  {
+   "kind": "oasis",
+   "km": [
+    12.13,
+    7.2
+   ],
+   "cell": [
+    379,
+    225
+   ],
+   "land": "desert",
+   "note": "fresh water, date palms"
+  },
+  {
+   "kind": "oasis",
+   "km": [
+    12.1,
+    4.7
+   ],
+   "cell": [
+    378,
+    147
+   ],
+   "land": "desert",
+   "note": "fresh water, date palms"
+  },
+  {
+   "kind": "hot spring",
+   "km": [
+    3.52,
+    4.16
+   ],
+   "cell": [
+    110,
+    130
+   ],
+   "land": "frost",
+   "note": "warm water in the snow; healing is stronger here"
+  },
+  {
+   "kind": "hot spring",
+   "km": [
+    7.9,
+    4.99
+   ],
+   "cell": [
+    247,
+    156
+   ],
+   "land": "frost",
+   "note": "warm water in the snow; healing is stronger here"
+  },
+  {
+   "kind": "hot spring",
+   "km": [
+    10.85,
+    3.78
+   ],
+   "cell": [
+    339,
+    118
+   ],
+   "land": "frost",
+   "note": "warm water in the snow; healing is stronger here"
+  },
+  {
+   "kind": "hot spring",
+   "km": [
+    8.58,
+    3.49
+   ],
+   "cell": [
+    268,
+    109
+   ],
+   "land": "frost",
+   "note": "warm water in the snow; healing is stronger here"
+  }
+ ],
+ "ruins": [
+  {
+   "kind": "a burned keep",
+   "km": [
+    10.14,
+    2.46
+   ],
+   "cell": [
+    317,
+    77
+   ],
+   "land": "dark",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    11.68,
+    8.7
+   ],
+   "cell": [
+    365,
+    272
+   ],
+   "land": "desert",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a broken bridge",
+   "km": [
+    10.02,
+    8.64
+   ],
+   "cell": [
+    313,
+    270
+   ],
+   "land": "forest",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a buried tower top",
+   "km": [
+    13.06,
+    8.06
+   ],
+   "cell": [
+    408,
+    252
+   ],
+   "land": "desert",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a collapsed beacon",
+   "km": [
+    10.98,
+    4.74
+   ],
+   "cell": [
+    343,
+    148
+   ],
+   "land": "frost",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a carved cliff tomb",
+   "km": [
+    10.24,
+    11.49
+   ],
+   "cell": [
+    320,
+    359
+   ],
+   "land": "desert",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a buried tower top",
+   "km": [
+    12.42,
+    6.94
+   ],
+   "cell": [
+    388,
+    217
+   ],
+   "land": "desert",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a mossy shrine",
+   "km": [
+    3.9,
+    8.86
+   ],
+   "cell": [
+    122,
+    277
+   ],
+   "land": "forest",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a slag-buried forge",
+   "km": [
+    7.36,
+    11.58
+   ],
+   "cell": [
+    230,
+    362
+   ],
+   "land": "demonic",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a chained pillar",
+   "km": [
+    8.38,
+    11.55
+   ],
+   "cell": [
+    262,
+    361
+   ],
+   "land": "demonic",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    11.07,
+    12.1
+   ],
+   "cell": [
+    346,
+    378
+   ],
+   "land": "desert",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a stepped pyramid",
+   "km": [
+    2.5,
+    9.54
+   ],
+   "cell": [
+    78,
+    298
+   ],
+   "land": "jungle",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a ring of stones",
+   "km": [
+    8.93,
+    7.94
+   ],
+   "cell": [
+    279,
+    248
+   ],
+   "land": "forest",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a black obelisk",
+   "km": [
+    3.1,
+    3.3
+   ],
+   "cell": [
+    97,
+    103
+   ],
+   "land": "dark",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a toppled watchtower",
+   "km": [
+    9.63,
+    10.02
+   ],
+   "cell": [
+    301,
+    313
+   ],
+   "land": "forest",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a collapsed beacon",
+   "km": [
+    10.62,
+    4.22
+   ],
+   "cell": [
+    332,
+    132
+   ],
+   "land": "frost",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a carved cliff tomb",
+   "km": [
+    11.74,
+    9.54
+   ],
+   "cell": [
+    367,
+    298
+   ],
+   "land": "desert",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a burned keep",
+   "km": [
+    6.75,
+    2.56
+   ],
+   "cell": [
+    211,
+    80
+   ],
+   "land": "dark",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a carved stone head",
+   "km": [
+    3.58,
+    12.38
+   ],
+   "cell": [
+    112,
+    387
+   ],
+   "land": "jungle",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a buried tower top",
+   "km": [
+    13.18,
+    5.98
+   ],
+   "cell": [
+    412,
+    187
+   ],
+   "land": "desert",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a broken bridge",
+   "km": [
+    8.19,
+    6.85
+   ],
+   "cell": [
+    256,
+    214
+   ],
+   "land": "forest",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a sand-filled temple",
+   "km": [
+    11.46,
+    10.91
+   ],
+   "cell": [
+    358,
+    341
+   ],
+   "land": "desert",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a rune-stone",
+   "km": [
+    9.6,
+    4.48
+   ],
+   "cell": [
+    300,
+    140
+   ],
+   "land": "frost",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a melted gate",
+   "km": [
+    9.44,
+    10.72
+   ],
+   "cell": [
+    295,
+    335
+   ],
+   "land": "demonic",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a sand-filled temple",
+   "km": [
+    12.77,
+    4.99
+   ],
+   "cell": [
+    399,
+    156
+   ],
+   "land": "desert",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a field of grave markers",
+   "km": [
+    9.12,
+    2.5
+   ],
+   "cell": [
+    285,
+    78
+   ],
+   "land": "dark",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    13.02,
+    9.79
+   ],
+   "cell": [
+    407,
+    306
+   ],
+   "land": "desert",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a carved cliff tomb",
+   "km": [
+    10.5,
+    11.04
+   ],
+   "cell": [
+    328,
+    345
+   ],
+   "land": "desert",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a ring of stones",
+   "km": [
+    7.65,
+    6.82
+   ],
+   "cell": [
+    239,
+    213
+   ],
+   "land": "forest",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a sunken plaza",
+   "km": [
+    4.7,
+    11.74
+   ],
+   "cell": [
+    147,
+    367
+   ],
+   "land": "jungle",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "an open-air observatory",
+   "km": [
+    1.66,
+    4.38
+   ],
+   "cell": [
+    52,
+    137
+   ],
+   "land": "heavenly",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a broken bridge",
+   "km": [
+    11.04,
+    6.66
+   ],
+   "cell": [
+    345,
+    208
+   ],
+   "land": "forest",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a frozen longship",
+   "km": [
+    7.46,
+    4.45
+   ],
+   "cell": [
+    233,
+    139
+   ],
+   "land": "frost",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a carved cliff tomb",
+   "km": [
+    12.13,
+    6.37
+   ],
+   "cell": [
+    379,
+    199
+   ],
+   "land": "desert",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a broken bridge",
+   "km": [
+    9.63,
+    5.57
+   ],
+   "cell": [
+    301,
+    174
+   ],
+   "land": "forest",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a roofless chapel",
+   "km": [
+    9.47,
+    1.89
+   ],
+   "cell": [
+    296,
+    59
+   ],
+   "land": "dark",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a stair to nowhere",
+   "km": [
+    4.64,
+    5.7
+   ],
+   "cell": [
+    145,
+    178
+   ],
+   "land": "heavenly",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a broken bridge",
+   "km": [
+    10.02,
+    7.1
+   ],
+   "cell": [
+    313,
+    222
+   ],
+   "land": "forest",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a melted gate",
+   "km": [
+    10.34,
+    12.13
+   ],
+   "cell": [
+    323,
+    379
+   ],
+   "land": "demonic",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a chained pillar",
+   "km": [
+    5.79,
+    12.16
+   ],
+   "cell": [
+    181,
+    380
+   ],
+   "land": "demonic",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    11.68,
+    7.17
+   ],
+   "cell": [
+    365,
+    224
+   ],
+   "land": "desert",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a burned keep",
+   "km": [
+    6.4,
+    2.94
+   ],
+   "cell": [
+    200,
+    92
+   ],
+   "land": "dark",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a field of grave markers",
+   "km": [
+    7.3,
+    3.26
+   ],
+   "cell": [
+    228,
+    102
+   ],
+   "land": "dark",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a white colonnade",
+   "km": [
+    3.94,
+    4.9
+   ],
+   "cell": [
+    123,
+    153
+   ],
+   "land": "heavenly",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    9.95,
+    11.04
+   ],
+   "cell": [
+    311,
+    345
+   ],
+   "land": "desert",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a sand-filled temple",
+   "km": [
+    11.2,
+    9.25
+   ],
+   "cell": [
+    350,
+    289
+   ],
+   "land": "desert",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a sand-filled temple",
+   "km": [
+    13.41,
+    7.42
+   ],
+   "cell": [
+    419,
+    232
+   ],
+   "land": "desert",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "an open-air observatory",
+   "km": [
+    1.47,
+    5.76
+   ],
+   "cell": [
+    46,
+    180
+   ],
+   "land": "heavenly",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a chained pillar",
+   "km": [
+    9.7,
+    13.47
+   ],
+   "cell": [
+    303,
+    421
+   ],
+   "land": "demonic",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a burned keep",
+   "km": [
+    9.92,
+    1.12
+   ],
+   "cell": [
+    310,
+    35
+   ],
+   "land": "dark",
+   "loot": "a sealed stair down"
+  },
+  {
+   "kind": "a buried tower top",
+   "km": [
+    10.75,
+    9.5
+   ],
+   "cell": [
+    336,
+    297
+   ],
+   "land": "desert",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    12.35,
+    10.62
+   ],
+   "cell": [
+    386,
+    332
+   ],
+   "land": "desert",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a fallen statue",
+   "km": [
+    5.34,
+    6.78
+   ],
+   "cell": [
+    167,
+    212
+   ],
+   "land": "heavenly",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a stepped pyramid",
+   "km": [
+    4.03,
+    10.37
+   ],
+   "cell": [
+    126,
+    324
+   ],
+   "land": "jungle",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a black obelisk",
+   "km": [
+    5.28,
+    2.69
+   ],
+   "cell": [
+    165,
+    84
+   ],
+   "land": "dark",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a white colonnade",
+   "km": [
+    4.64,
+    6.94
+   ],
+   "cell": [
+    145,
+    217
+   ],
+   "land": "heavenly",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a broken bridge",
+   "km": [
+    8.83,
+    9.28
+   ],
+   "cell": [
+    276,
+    290
+   ],
+   "land": "forest",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a stepped pyramid",
+   "km": [
+    5.76,
+    10.46
+   ],
+   "cell": [
+    180,
+    327
+   ],
+   "land": "jungle",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a mossy shrine",
+   "km": [
+    8.64,
+    7.14
+   ],
+   "cell": [
+    270,
+    223
+   ],
+   "land": "forest",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a black obelisk",
+   "km": [
+    7.9,
+    1.5
+   ],
+   "cell": [
+    247,
+    47
+   ],
+   "land": "dark",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a buried tower top",
+   "km": [
+    12.7,
+    3.39
+   ],
+   "cell": [
+    397,
+    106
+   ],
+   "land": "desert",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a burned keep",
+   "km": [
+    6.05,
+    2.37
+   ],
+   "cell": [
+    189,
+    74
+   ],
+   "land": "dark",
+   "loot": "old coins"
+  },
+  {
+   "kind": "a vine-choked palace",
+   "km": [
+    2.21,
+    7.33
+   ],
+   "cell": [
+    69,
+    229
+   ],
+   "land": "jungle",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a sand-filled temple",
+   "km": [
+    12.74,
+    6.43
+   ],
+   "cell": [
+    398,
+    201
+   ],
+   "land": "desert",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a dry aqueduct",
+   "km": [
+    12.32,
+    9.98
+   ],
+   "cell": [
+    385,
+    312
+   ],
+   "land": "desert",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a collapsed beacon",
+   "km": [
+    5.86,
+    6.21
+   ],
+   "cell": [
+    183,
+    194
+   ],
+   "land": "frost",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a rune-stone",
+   "km": [
+    11.14,
+    5.98
+   ],
+   "cell": [
+    348,
+    187
+   ],
+   "land": "frost",
+   "loot": "a rune fragment"
+  },
+  {
+   "kind": "a vine-choked palace",
+   "km": [
+    5.38,
+    11.14
+   ],
+   "cell": [
+    168,
+    348
+   ],
+   "land": "jungle",
+   "loot": "a broken tool"
+  },
+  {
+   "kind": "a cracked altar",
+   "km": [
+    5.82,
+    12.7
+   ],
+   "cell": [
+    182,
+    397
+   ],
+   "land": "demonic",
+   "loot": "nothing left"
+  },
+  {
+   "kind": "a ring of stones",
+   "km": [
+    6.37,
+    6.3
+   ],
+   "cell": [
+    199,
+    197
+   ],
+   "land": "forest",
+   "loot": "nothing left"
+  }
+ ],
+ "old_ways": [
+  {
+   "from": "The Threshold",
+   "to": "The Glimmerfall",
+   "length_km": 1.7,
+   "state": "broken in places"
+  },
+  {
+   "from": "The Glimmerfall",
+   "to": "The Old Wood",
+   "length_km": 1.7,
+   "state": "broken in places"
+  },
+  {
+   "from": "The Old Wood",
+   "to": "The Sunken City",
+   "length_km": 5.4,
+   "state": "broken in places"
+  },
+  {
+   "from": "The Sunken City",
+   "to": "The Black Wells",
+   "length_km": 1.5,
+   "state": "worn but whole"
+  },
+  {
+   "from": "The Sunken City",
+   "to": "The Glass Flats",
+   "length_km": 4.7,
+   "state": "mostly lost under the land"
+  },
+  {
+   "from": "The Glass Flats",
+   "to": "The White Silence",
+   "length_km": 3.4,
+   "state": "worn but whole"
+  },
+  {
+   "from": "The White Silence",
+   "to": "The Weeping Fields",
+   "length_km": 1.2,
+   "state": "broken in places"
+  },
+  {
+   "from": "The Weeping Fields",
+   "to": "The Last Lamp",
+   "length_km": 0.6,
+   "state": "worn but whole"
+  },
+  {
+   "from": "The Last Lamp",
+   "to": "The Frozen Fleet",
+   "length_km": 1.2,
+   "state": "worn but whole"
+  },
+  {
+   "from": "The Black Wells",
+   "to": "The Ash Sea",
+   "length_km": 3.8,
+   "state": "mostly lost under the land"
+  },
+  {
+   "from": "The Ash Sea",
+   "to": "The Drowned Temple",
+   "length_km": 6.3,
+   "state": "worn but whole"
+  },
+  {
+   "from": "The Glimmerfall",
+   "to": "The Wind Stair",
+   "length_km": 5.6,
+   "state": "worn but whole"
+  },
+  {
+   "from": "The Drowned Temple",
+   "to": "The Cloud Gardens",
+   "length_km": 5.7,
+   "state": "worn but whole"
+  }
+ ],
+ "dens": [
+  {
+   "beast": "ancient wolves",
+   "km": [
+    6.91,
+    10.02
+   ],
+   "cell": [
+    216,
+    313
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "deer",
+   "km": [
+    7.9,
+    7.36
+   ],
+   "cell": [
+    247,
+    230
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "bears",
+   "km": [
+    9.09,
+    8.42
+   ],
+   "cell": [
+    284,
+    263
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "hares",
+   "km": [
+    11.01,
+    6.37
+   ],
+   "cell": [
+    344,
+    199
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "ancient wolves",
+   "km": [
+    6.37,
+    9.38
+   ],
+   "cell": [
+    199,
+    293
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "wolves",
+   "km": [
+    7.14,
+    6.72
+   ],
+   "cell": [
+    223,
+    210
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "hares",
+   "km": [
+    7.84,
+    6.11
+   ],
+   "cell": [
+    245,
+    191
+   ],
+   "land": "forest"
+  },
+  {
+   "beast": "elk",
+   "km": [
+    6.43,
+    4.8
+   ],
+   "cell": [
+    201,
+    150
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "white bears",
+   "km": [
+    8.9,
+    3.97
+   ],
+   "cell": [
+    278,
+    124
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "foxes",
+   "km": [
+    4.42,
+    5.25
+   ],
+   "cell": [
+    138,
+    164
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "elk",
+   "km": [
+    6.02,
+    5.57
+   ],
+   "cell": [
+    188,
+    174
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "foxes",
+   "km": [
+    3.39,
+    3.87
+   ],
+   "cell": [
+    106,
+    121
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "foxes",
+   "km": [
+    11.55,
+    3.84
+   ],
+   "cell": [
+    361,
+    120
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "elk",
+   "km": [
+    10.14,
+    3.87
+   ],
+   "cell": [
+    317,
+    121
+   ],
+   "land": "frost"
+  },
+  {
+   "beast": "bats",
+   "km": [
+    10.18,
+    2.56
+   ],
+   "cell": [
+    318,
+    80
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "bats",
+   "km": [
+    7.65,
+    1.41
+   ],
+   "cell": [
+    239,
+    44
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "bats",
+   "km": [
+    10.3,
+    1.79
+   ],
+   "cell": [
+    322,
+    56
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "bats",
+   "km": [
+    4.42,
+    2.85
+   ],
+   "cell": [
+    138,
+    89
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "ravens",
+   "km": [
+    5.44,
+    3.3
+   ],
+   "cell": [
+    170,
+    103
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "bats",
+   "km": [
+    4.99,
+    4.42
+   ],
+   "cell": [
+    156,
+    138
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "bats",
+   "km": [
+    5.95,
+    4.29
+   ],
+   "cell": [
+    186,
+    134
+   ],
+   "land": "dark"
+  },
+  {
+   "beast": "camels",
+   "km": [
+    11.23,
+    10.75
+   ],
+   "cell": [
+    351,
+    336
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "camels",
+   "km": [
+    10.14,
+    11.9
+   ],
+   "cell": [
+    317,
+    372
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "scorpions",
+   "km": [
+    12.22,
+    10.69
+   ],
+   "cell": [
+    382,
+    334
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "scorpions",
+   "km": [
+    12.67,
+    4.32
+   ],
+   "cell": [
+    396,
+    135
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "camels",
+   "km": [
+    13.12,
+    3.42
+   ],
+   "cell": [
+    410,
+    107
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "camels",
+   "km": [
+    12.13,
+    5.73
+   ],
+   "cell": [
+    379,
+    179
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "camels",
+   "km": [
+    13.15,
+    9.92
+   ],
+   "cell": [
+    411,
+    310
+   ],
+   "land": "desert"
+  },
+  {
+   "beast": "fire beetles",
+   "km": [
+    6.3,
+    13.22
+   ],
+   "cell": [
+    197,
+    413
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "cinder bulls",
+   "km": [
+    6.82,
+    12.32
+   ],
+   "cell": [
+    213,
+    385
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "cinder bulls",
+   "km": [
+    5.57,
+    13.34
+   ],
+   "cell": [
+    174,
+    417
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "ash lizards",
+   "km": [
+    8.03,
+    13.76
+   ],
+   "cell": [
+    251,
+    430
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "ash lizards",
+   "km": [
+    9.6,
+    13.73
+   ],
+   "cell": [
+    300,
+    429
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "cinder bulls",
+   "km": [
+    9.34,
+    12.99
+   ],
+   "cell": [
+    292,
+    406
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "cinder bulls",
+   "km": [
+    5.73,
+    12.42
+   ],
+   "cell": [
+    179,
+    388
+   ],
+   "land": "demonic"
+  },
+  {
+   "beast": "bright birds",
+   "km": [
+    3.26,
+    9.09
+   ],
+   "cell": [
+    102,
+    284
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "bright birds",
+   "km": [
+    5.82,
+    10.27
+   ],
+   "cell": [
+    182,
+    321
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "monkeys",
+   "km": [
+    2.21,
+    7.94
+   ],
+   "cell": [
+    69,
+    248
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "serpents",
+   "km": [
+    3.1,
+    11.2
+   ],
+   "cell": [
+    97,
+    350
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "great cats",
+   "km": [
+    2.69,
+    8.51
+   ],
+   "cell": [
+    84,
+    266
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "great cats",
+   "km": [
+    4.86,
+    10.69
+   ],
+   "cell": [
+    152,
+    334
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "great cats",
+   "km": [
+    3.65,
+    10.62
+   ],
+   "cell": [
+    114,
+    332
+   ],
+   "land": "jungle"
+  },
+  {
+   "beast": "sky rays",
+   "km": [
+    0.8,
+    7.62
+   ],
+   "cell": [
+    25,
+    238
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "mountain goats",
+   "km": [
+    1.54,
+    9.54
+   ],
+   "cell": [
+    48,
+    298
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "sky rays",
+   "km": [
+    3.55,
+    5.38
+   ],
+   "cell": [
+    111,
+    168
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "sky rays",
+   "km": [
+    1.18,
+    6.21
+   ],
+   "cell": [
+    37,
+    194
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "mountain goats",
+   "km": [
+    3.36,
+    4.51
+   ],
+   "cell": [
+    105,
+    141
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "mountain goats",
+   "km": [
+    3.52,
+    6.5
+   ],
+   "cell": [
+    110,
+    203
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "great eagles",
+   "km": [
+    4.38,
+    5.63
+   ],
+   "cell": [
+    137,
+    176
+   ],
+   "land": "heavenly"
+  },
+  {
+   "beast": "ancient wolves",
+   "km": [
+    6.91,
+    10.05
+   ],
+   "cell": [
+    216,
+    314
+   ],
+   "land": "forest"
+  }
+ ],
+ "climate_by_land": {
+  "forest": {
+   "warmth_c": 10.7,
+   "rain_mm_year": 673,
+   "plant_cover": 0.52,
+   "highest_m": 1537,
+   "area_km2": 30.9
+  },
+  "frost": {
+   "warmth_c": -5.8,
+   "rain_mm_year": 459,
+   "plant_cover": 0.14,
+   "highest_m": 1800,
+   "area_km2": 19.7
+  },
+  "dark": {
+   "warmth_c": 0.4,
+   "rain_mm_year": 602,
+   "plant_cover": 0.26,
+   "highest_m": 755,
+   "area_km2": 15.0
+  },
+  "desert": {
+   "warmth_c": 22.1,
+   "rain_mm_year": 66,
+   "plant_cover": 0.03,
+   "highest_m": 441,
+   "area_km2": 19.1
+  },
+  "demonic": {
+   "warmth_c": 30.8,
+   "rain_mm_year": 103,
+   "plant_cover": 0.01,
+   "highest_m": 1067,
+   "area_km2": 17.6
+  },
+  "jungle": {
+   "warmth_c": 20.0,
+   "rain_mm_year": 2333,
+   "plant_cover": 0.28,
+   "highest_m": 1411,
+   "area_km2": 14.5
+  },
+  "heavenly": {
+   "warmth_c": 5.0,
+   "rain_mm_year": 1850,
+   "plant_cover": 0.05,
+   "highest_m": 1571,
+   "area_km2": 16.7
+  }
+ },
+ "counts": {
+  "by_kind": {
+   "landmark": 24,
+   "crystal": 7,
+   "lake": 6,
+   "lava lake": 2,
+   "river": 7,
+   "peak": 9,
+   "island": 8,
+   "cave": 190,
+   "sea cave": 14,
+   "place to settle": 34,
+   "quarry": 28,
+   "clay bank": 14,
+   "salt pan": 10,
+   "sulphur vent": 12,
+   "blackmarrow seep": 8,
+   "vine-oil and rubber grove": 12,
+   "herb meadow": 10,
+   "nightshade patch": 10,
+   "cloudberry slope": 8,
+   "ash-pepper field": 6,
+   "frost lichen": 8,
+   "reef": 16,
+   "kelp bed": 10,
+   "shipwreck": 12,
+   "oasis": 5,
+   "hot spring": 4,
+   "ruin": 70,
+   "beast den": 50,
+   "old way": 13
+  },
+  "caves_by_depth": {
+   "the abyss": 43,
+   "the deep": 78,
+   "the shallows": 83
+  },
+  "trees_estimate": 706504,
+  "old_way_km": 42.8,
+  "bridges_needed": 51
+ }
+}

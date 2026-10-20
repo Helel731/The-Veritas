@@ -30,7 +30,7 @@ B = {name: i for i, name in enumerate(BIOMES)}
 
 # Colours from the realm's palette (reference/palette/palette.py)
 GROUND = {
-    "forest": ("#4E6B32", "#2F5D34"), "jungle": ("#3B5A2A", "#1F7A3A"),
+    "forest": ("#4E6B32", "#2F5D34"), "jungle": ("#2E6B2F", "#1F7A3A"),
     "frost": ("#F5F8FA", "#6FA8C9"), "dark": ("#17151A", "#3A3530"),
     "desert": ("#D9A85B", "#B9783C"), "demonic": ("#5A0F0F", "#141012"),
     "heavenly": ("#E8E4DA", "#F6D58E"),
@@ -137,9 +137,28 @@ def grow(seed):
     # fill scraps from the nearest kept biome
     holes = biome == 255
     if holes.any():
-        _, (iy, ix) = ndimage.distance_transform_edt(holes, return_indices=True)
-        biome[holes] = biome[iy[holes], ix[holes]]
+        # scraps on the mainland join the nearest land biome; scraps on islands belong to the water
+        lab_all, _ = ndimage.label(land)
+        main_id = 1 + int(np.argmax(np.bincount(lab_all[land])[1:]))
+        on_main = holes & (lab_all == main_id)
+        biome[~land] = B["water"]
+        if on_main.any():
+            _, (iy, ix) = ndimage.distance_transform_edt(holes | ~land, return_indices=True)
+            biome[on_main] = biome[iy[on_main], ix[on_main]]
+        biome[holes & ~on_main] = B["water"]
     biome[~land] = B["water"]
+
+    # Rimehold Peak is the realm's highest mountain (the Codex): raise the frost's highest inner
+    # point into a great summit, above every other height in the realm
+    fm = biome == B["frost"]
+    if fm.any():
+        inner = ndimage.distance_transform_edt(fm) > 12
+        hh = np.where(inner if inner.any() else fm, h, -9)
+        py, px = np.unravel_index(np.argmax(hh), hh.shape)
+        bump = np.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * 14.0 ** 2))
+        bump = bump * ndimage.gaussian_filter(fm.astype(float), 3)      # only the frost's own ground rises
+        need = h[land].max() * 1.08 - h[py, px]
+        h = np.where(land, h + bump * max(need, 0), h)
 
     # --- crystals: one per biome (none in the desert), at the point deepest inside its region
     crystals = {}
@@ -209,8 +228,7 @@ def landmarks(w):
         m = biome == B[name]
         if not m.any():
             return None
-        inner = ndimage.distance_transform_edt(m) > 12      # well inside, not on a border
-        hh = np.where(inner if inner.any() else m, h, -9)
+        hh = np.where(m, h, -9)                            # the true highest point of that land
         py, px = np.unravel_index(np.argmax(hh), hh.shape)
         return (int(px), int(py))
 
@@ -294,6 +312,23 @@ def finish(w, river_cells=420):
     lava_lakes = lakes & (w["biome"] == B["demonic"])
     lakes = lakes & ~dry
     w.update(filled=filled, lakes=lakes, lava_lakes=lava_lakes, rivers=rivers, flow=acc)
+
+    # The Glimmerfall is "a waterfall over the forest crystal's cavern" (the Codex): find the
+    # steepest fall of a sizeable river in the inner forest, and set the forest crystal in the
+    # cavern behind it
+    yy, xx = np.mgrid[0:N, 0:N]
+    c = N // 2
+    dc = np.hypot(xx - c, yy - c)
+    pad = np.pad(filled, 1, constant_values=np.inf)
+    lowest = np.min([pad[1 + oy:1 + oy + N, 1 + ox:1 + ox + N] for oy, ox in
+                     ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1))], axis=0)
+    drop = np.where(rivers, filled - np.minimum(lowest, filled), 0)
+    ok = rivers & (w["biome"] == B["forest"]) & (dc > 25) & (dc < 100) & (acc > 600)
+    if ok.any():
+        score_ = np.where(ok, drop * np.sqrt(acc), -1)
+        py, px = np.unravel_index(np.argmax(score_), score_.shape)
+        w["crystals"]["forest"] = (int(px), int(py))
+        w["glimmerfall"] = (int(px), int(py))
     return w
 
 
@@ -301,7 +336,8 @@ LANDMARK_ORDER = ["The Threshold", "Rimehold Peak", "The Last Lamp", "The Sunken
                   "The Cinder Throat", "The Spires of Morning", "The Maw"]
 
 
-def draw(w, marks, path, scale=2):
+def terrain_image(w):
+    """The bare land and sea as pixel art, one pixel per cell, with no marks on it."""
     land, h, biome, rivers, lakes = w["land"], w["h"], w["biome"], w["rivers"], w["lakes"]
     img = np.zeros((N, N, 3))
     # the sea: shallows near the shore, the deep beyond
@@ -339,7 +375,11 @@ def draw(w, marks, path, scale=2):
     lava = land & (biome == B["demonic"]) & ((t > 0.78) | w["lava_lakes"])
     img[lava] = hexrgb("#F26B1D")
     img[lava & by] = hexrgb(LAVA)
-    img = img.clip(0, 255).astype(np.uint8)
+    return img.clip(0, 255).astype(np.uint8)
+
+
+def draw(w, marks, path, scale=2):
+    img = terrain_image(w)
 
     # the map, enlarged without smoothing, with a pixel-art panel beside it
     PW = 190                                      # panel width before enlarging
