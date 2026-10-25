@@ -62,6 +62,8 @@ fteqcc -srcfile veritas/qcsrc/csqc/csprogs.src  # client QuakeC -> veritas/cspro
 ```
 The game is started with `map darkspace`.
 
+**Blender for modelling (the user's choice, 25 October 2026):** models are now built with Blender driven from Python (`pip install bpy --break-system-packages`, Blender 5.2): subdivision, remeshing into one skin, decimating, automatic weights, renders to check from every angle, and glTF export. Headless renders: Workbench for quick checks, EEVEE for finished looks (about a minute a frame on the container). The user writes the prompt for each model.
+
 Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQW tools can be built from source:
 - **fteqcc:** clone `fte-team/fteqw`, then run `make qcc` in `engine/qclib`. This gives `fteqcc.bin`.
 - **The client, for headless checks:** `make gl-rel FTE_TARGET=linux64` in `engine` (needs the X11, GL, jpeg, png, freetype, vorbis/opus, speex, gnutls, SDL2 and OpenAL development packages). Run it under `xvfb-run` with `-basedir <dir> -nosound`.
