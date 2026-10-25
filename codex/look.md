@@ -1316,6 +1316,21 @@ Stakes are 40 cm of pale oak or dark ironwood, sharpened, the top bound with cor
 - **The shade on the Darkening's Eve:** the old character as a grey figure at their gravestone (the shades' grey #1C1E24, lit faintly from within), still and silent.
 - **The reborn** arrive at the Threshold like any newcomer; nothing on them shows their past life, save an heirloom if they carry one.
 
+## Rune-breaking
+
+The look of Rune-breaking (main tab). Colours are in the Colours tab under Rune-breaking.
+
+- **The Lattice:** a square grid of rune-cells on a black glow screen (#0E0D10), each cell 6 × 6 art pixels holding one machine rune in signal blue #3FD0E0. Cells the breaker has lined up glow brighter #9FF4FF along their path; the heart of the grid is a ring of seal runes in ward shimmer #D8E2FF. A Shifting warden makes the grid ripple and rearrange; a Baited warden's false heart pulses a little too evenly.
+- **Trace** is a thin bar along the screen's top that fills from signal blue to warden red #D23A3A; at 100 it flashes and the grid goes dark.
+- **A marked breaker** shows on the owner's reckoner map as a small red ring #D23A3A that fades over the hour.
+- **The breaker at work** sits or crouches over their slate, its glow lighting their face from below in signal blue; by hand, they kneel at the machine with its panel open.
+- **A line tap:** a copper clip (#B87333) the size of a thumb on a message line, with a short wire to the breaker's slate.
+- **Ether ears:** a small bronze dish 15 cm across on a folding stand, turned towards a node.
+- **A Rebuilt breaking by implant** stands still, eyes unfocused, a faint signal-blue flicker in their implant's lens.
+- **A Biting warden's shock:** a white spark #FFF1C9 jumps from the slate; the slate's screen dies.
+- **A sleeper waking:** the reckoner's lamps blink once out of rhythm.
+- **A burnt reckoning core (Shatter):** smoke from its housing, valves dark, rune plates scorched.
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.

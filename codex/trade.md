@@ -252,6 +252,17 @@ Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they
 | Engine heart, fitted | each | 2,500 and up (starsteel sets the price) | Wire cities after a Skyfall | Everywhere |
 | Starsteel | 100 g | 300 (3,000 a kg, as under Metals and ores) | Near a fresh Skyfall crater | Everywhere |
 
+### Rune-breaking
+
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Breaker's slate (valve age) | each | 80 | Wire cities | Elsewhere |
+| Breaker's slate (rune age) | each | 400 | Wire cities with a rune net | Everywhere |
+| Line tap | each | 3 | Wire towns | Nowhere much |
+| Ether ears | each | 25 | Wire towns | Elsewhere |
+| Warden program (journeyman / master) | copy | 20 / 300 | Wire cities | Everywhere |
+| A breaker's hire, one break | each | 30 to 1,000 | Wire cities | Sieges |
+
 ## Trade routes, caravans and the merchant's craft
 
 **The great routes.** The land itself lays out the realm's trade (seed 40): the forest sits at the centre, so most routes run through it; rivers run from the forest to every coast; the desert holds the east coast and the Black Wells; the frost the north.

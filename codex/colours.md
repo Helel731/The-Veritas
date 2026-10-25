@@ -226,6 +226,12 @@ Every metal is drawn in four hard steps of light (shadow, base, light, glint), a
 | Coffins and crypts | Crimson lining #5C0F1A; Grave-earth #3E3428 |
 | Age and rebirth | Elder's hair #BDB8B0; Gravestone #6F6B66 |
 
+## Rune-breaking
+
+| What | Colours |
+| --- | --- |
+| The Lattice | Lined-up path #9FF4FF; Warden red #D23A3A (with signal blue #3FD0E0, ward shimmer #D8E2FF and behind words #0E0D10 from their own groups) |
+
 ## Monsters and Lords
 
 | What | Colours |
