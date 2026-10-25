@@ -221,6 +221,22 @@ Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they
 
 **Smuggled potions.** Most towns ban sleep incense, venom clouds and the alkahest; they travel in hidden compartments with the other banned goods.
 
+### The dark arts, shadow and lore
+
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Hex token | each | 30 to 150 | Duskbound towers (sold quietly) | Everywhere; banned in most towns |
+| Bound shade in a lamp | each | 40 | The dark land's edge | Elsewhere |
+| Black glass lamp (empty) | each | 15 | Underneath delvers' towns | Elsewhere |
+| Grimoire, shallows (a copy) | each | 50 to 150 | Duskbound halls | Everywhere |
+| Grimoire, deep or great (a Forgotten tablet) | each | 500 to 5,000 | Near great tombs | Everywhere |
+| Binding tablet (shadow-weaving) | each | 1,500 | Near great tombs | Everywhere |
+| The last breath, cast for a court | each | 20 | Duskbound towns | Elsewhere |
+| Map of a tract's stocks (hunter's map) | each | 10 to 60 | Hunters' towns | Elsewhere |
+| Sealed lore (an oath-wrapped page) | each | As its lore, plus 10 for the rune | Lore-brokers |  |
+| Parley banner | each | 12 | Any town with a rune carver | Sieges |
+| Delvers' camp kit (stones, bedrolls, rope, fuel for a day) | set | 25 | Delvers' towns | The deep |
+
 ## Trade routes, caravans and the merchant's craft
 
 **The great routes.** The land itself lays out the realm's trade (seed 40): the forest sits at the centre, so most routes run through it; rivers run from the forest to every coast; the desert holds the east coast and the Black Wells; the frost the north.

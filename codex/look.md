@@ -1148,6 +1148,102 @@ Forgotten recipe pages are parchment (#E9DFC7, browned at the edges) written in 
 
 Each ingredient has a 32 × 32 icon drawn as itself: herbs in tied bundles; dusts in small paper twists or glass jars; remains as what the Creatures tab names (pearls, wings, sap in a stoppered horn, ice that smokes with cold). Dried ingredients are one step darker and shrunken. Quicksilver is always carried in an iron flask, cinnabar as red ore #B22222.
 
+## The dark arts and shadow-weaving
+
+The look of The dark arts and Shadow-weaving (main tab). Colours are in the Colours tab under Dark magic and shadow.
+
+### The dark arts
+
+Dark arts are cast like death-and-decay spells (Magic): the staff's head darkens, grey motes gather. Each art has its own sign:
+
+| Art | What is seen |
+| --- | --- |
+| Drain | A thread of grey #8A8F99, 1 art pixel wide, from the staff to the target, with red pulses #9E2A2B running back along it to the caster, one every half-second |
+| Wither | Grey-brown rot spreads over the thing from the touched point outwards; wood darkens and splits, rope frays, leaves curl and fall |
+| Dread | A ring 8 m across on the ground of slow-moving darker pixels, as if the light had thinned; beasts in it turn and run |
+| The last breath | The caster's view goes grey, narrows to an oval, and plays the dead's last 10 seconds without colour, with a soft ringing |
+| Shade-binding | The shade is pulled into a black glass lamp (#0B0B0F, 20 cm tall, square, iron-bound); inside it glows a dim blue-grey #5E7A86 and presses at the glass |
+| Raising | The carcass jerks upright, its eyes lit a cold green-white #7FD1B9; it moves too smoothly, like a monster |
+| The hunter's mark | A small black hand-mark appears on the target's back for 1 s, then is gone; the caster sees a faint grey line pointing to them at the screen's edge |
+| Hex | The target's outline flickers grey for 2 s. A hexed player sees a small grey sign of the hex in their journal, nothing on the screen |
+| Hollow ward | A sign scratched on the threshold, glowing faint violet-grey #6B5B7B in the dark; it flares when crossed |
+| The black rite | On the walls, shades rise, each lit from within a pale blue #8FB5C9, standing in a row along the battlements |
+| Severance | A black cut across the air, 1 m long, and a sound like a snapped string |
+
+**The Stain** shows as a haze of grey-violet pixels #4B4453 round the body, 1 in 16 pixels at Marked, 1 in 8 at Darkened (with the eyes black in bright light: 2 art pixels each), 1 in 4 at Hollowing. Only those who can see it (moonstone, alchemy or channelling 50) see the haze.
+
+**Hex tokens** are small figures 8 cm tall of bone, dark wax #3B3530 or black glass, bound with thread round the target's hair or cloth; broken, they crumble to grey dust.
+
+**Grimoires** are Forgotten black tablets (the black glass of the Underneath, 30 × 20 cm) cut with dense script that glows faintly grey-violet in Dark and Black light and is unreadable in Bright light.
+
+### Shadow-weaving
+
+**The tell.** A weaver's shadow follows them a quarter-second late. The game draws every shadow on the ground as a hard-edged pixel shape; a weaver's moves a frame behind.
+
+| Technique | What is seen |
+| --- | --- |
+| Gloom | The light within 5 m drops a step, the edges of shadows creep outwards like spilled ink |
+| Shadow-sight | The weaver's view of dark places brightens to Dim, drawn in greys and violets only |
+| Cling | The weaver sinks into the shadow, which deepens to woven shadow #0D0C12; only a faint edge of umbra violet #5B4A7A shows where they are, seen by those who look hard |
+| Shadow-step | The weaver drops into one shadow and rises out of another: a trace of dark pixels #2A2633 hangs between them for half a second |
+| Grasp | The foe's own shadow rises up their legs as black hands to the knee |
+| Snuff | Every flame within 10 m bends towards the weaver and goes out together; thin smoke rises |
+| Shadow-shape | Shadow pours up into the shape (bridge, wall, hand, rope), flat black with a violet edge of 1 art pixel; in Bright light it boils away into dither in half a second |
+| Shadow-theft | The foe's shadow peels off the ground and flies to the thief's hand; the foe casts none until it returns |
+| Puppet | A creature's shadow stands up off the ground, its own shape in black, and turns on it |
+| The veil of night | A dome 15 m across of near-total black #050407, its edge a ring of violet dither; inside, only light-and-air magic shows |
+| Shade-walk | The weaver slides into shadow and is gone; along the path, shadows ripple once, one after another |
+| The double | The weaver's shadow stands up as a flat black figure of their own shape with two faint violet eyes #8B7FB0, holding a shadow of their weapon |
+| Eclipse-heart | The weaver becomes a figure of woven shadow, edged in violet; blows pass through them as through smoke |
+
+**Light steps on screen.** The five steps are the look's own light steps: Blaze washes colours to their lightest palette step; Bright is the normal palette; Dim is one step darker; Dark two steps darker with cool greys; Black leaves only outlines and lit things. A weaver's umbra bar is drawn under the flow bar in umbra violet, filling as the light falls.
+
+## The living realm
+
+The look of the Five systems of the living realm (main tab). Colours are in the Colours tab under The living realm.
+
+### The living land
+
+- **Stock states:** a Teeming tract shows herds in the open and many tracks; a Thinned one shows few, distant beasts; a Vanishing one only old tracks and droppings; a Gone one none, and the quiet of no birdsong.
+- **Turned predators:** wolves seen at the edge of fields at dusk, torn fences, a stable door hanging open.
+- **Forests below 30% cover:** stumps in rows, bare earth #6B5838 between them, gullies cut by rain.
+- **Fouled rivers:** foul water is a dull olive-brown #5A5A3C with dead fish (silver-white 2-pixel shapes) at the edges; silted rivers run brown #8A7350; quicksilver-fouled water has a faint metal sheen #A9AFB5 on its surface; tar burns on water in low orange flames.
+- **Settling ponds and reed beds:** square stone ponds with still green water; reed beds as dense pale green stalks.
+- **The grey cough:** players cough (a small animation every minute); in a sick town, doors are marked with a chalk cross #F2F2EA; a town in quarantine closes its gates and hangs a yellow cloth over them (Yellow, 1,100 °C step's yellow #F5B43C).
+- **Murrain:** sick herd beasts stand with heads low and coats dull.
+- **Blight:** crops brown and wilt in patches #7A6A3A that spread from field to field.
+- **Wildfire:** a front of flame #FF8C2E moving with the wind, smoke drawn in dithered grey, burnt ground #2B2522 behind; a few real days later green shoots #7FA34A come through the ash.
+
+### Supplies and sieges
+
+- **A guttering hearthfire:** its flames sink to dull embers #5A2A1A; no light reaches the square.
+- **Stores:** a granary is a raised timber building on stone mushroom-shaped legs (to keep rats out); a cistern a stone-lined pit with a roof; a woodstore an open-sided shed stacked with logs; a powder magazine a squat stone building with thick walls and an iron door painted with a red flame sign; an armoury a long building with barred windows.
+- **A cut road** shows on the market board as the road's name crossed through.
+- **A war camp:** tents of pale canvas #B8A98A round a banner pole and a camp hearthfire, ringed with stakes.
+- **Lines:** earthworks #6B5838 in long banks 1.5 m high; gabions as wicker baskets of earth 1 m tall in a row.
+- **Sapping:** a bowl of water on the ground shows ripples when diggers are near.
+- **The parley banner:** white cloth #FAFAF7 on a pole, 1 m square, with an oath rune in rune gold #E9C46A at its centre.
+- **A baggage train:** carts piled high under tied canvas, with spare wheels lashed to their sides.
+- **Delvers' camp:** a small ring of stones in a cave with a low fire, bedrolls round it, and a rope running back towards the surface.
+
+### The Darkness's acts
+
+His acts keep the look set under His powers. The new ones:
+
+- **A quarry:** the named player's place shows on every map as a small black-and-gold eye (#0A0A0A and #DBA83D).
+- **A trial board:** a parchment notice that appears at every hearthfire, edged in black and gold, with the trial's terms in the realm's font.
+- **A gift:** the item gains thin black-and-gold veins across its surface.
+- **A severed shadow:** the weaver's shadow falls still and ordinary at once, with a sound like a snapped string.
+
+### The road to the Reforging
+
+- **Sign 1:** at dusk, every Heart flickers white (Veritas white #F8F8FF) three times.
+- **Sign 2:** a thin white line #EEF3FF glows along every Vein towards the Glass Flats for one night (seen through moonstone, and faintly by all).
+- **Sign 3:** the deepest panes of the Glass Flats glow all at once, every pane showing the Fall.
+- **Sign 4:** for a season, Vein-taps glow a tenth brighter.
+- **Sign 5:** every Heart hums at night (a low note heard across its glow).
+- **Sign 6:** in the Underneath, every monster stops still and turns its head towards the foundations.
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.

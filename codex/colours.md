@@ -203,6 +203,21 @@ Every metal is drawn in four hard steps of light (shadow, base, light, glint), a
 | Mishaps | Sludge #6B6A60; Sulphur fumes #D8C34A; Burst flash #E8FFE0 |
 | The great secrets | Alkahest #DDF3F7; Palingenesis ghost #CFFFE8; Homunculus #D9C4AE; Homunculus eyes #3B2F2A |
 
+## Dark magic and shadow
+
+| What | Colours |
+| --- | --- |
+| The dark arts | Stain haze #4B4453; Drain thread #8A8F99; Drain's blood #9E2A2B; Husk light #7FD1B9; Hex token wax #3B3530; Shade lamp glow #5E7A86; Hollow ward sign #6B5B7B; Black rite light #8FB5C9 |
+| Shadow-weaving | Woven shadow #0D0C12; Umbra edge #5B4A7A; Veil of night #050407; Shadow-step trace #2A2633; The double's eyes #8B7FB0 |
+
+## The living realm
+
+| What | Colours |
+| --- | --- |
+| The living land | Foul water #5A5A3C; Silted river #8A7350; Quicksilver sheen #A9AFB5; Blight #7A6A3A; Wildfire #FF8C2E; Burnt ground #2B2522; Regrowth on ash #7FA34A; Plague chalk #F2F2EA |
+| Supplies and sieges | War-camp canvas #B8A98A; Earthwork #6B5838; Parley white #FAFAF7; Guttering embers #5A2A1A |
+| The road to the Reforging | Vein's white line #EEF3FF |
+
 ## Monsters and Lords
 
 | What | Colours |
