@@ -1298,6 +1298,33 @@ The look of Vampirism and The span of a life (main tab). Colours are in the Colo
 - **A crypt:** a low stone room, often vaulted, with a single coffin on a stone bier; dust on the floor shows footprints.
 - **The Crimson Chapel:** a roofless Forgotten nave in black stone (#16141A), its stone seats along both walls; only vampires see the seats, each faintly outlined in red.
 
+### The lines' marks
+
+Each line's mark (The lines of the Blood) is drawn small and exact: a **frosting breath** as 2 or 3 pale pixels #E8F6FF at the mouth every few seconds; **cold iron** has no look, only a sound; **pooling shadows** deepen by one step within 1 m of them; the **throat sigil** is a 3 × 3 pixel glyph in dark red #7A0A12, each line its own, shown only while they feed; **ringed eyes** carry a 1-pixel ring of the line's second colour round the red (the Drowned Rose's is rose #C2183C); **guttering candles** dip their flames as the vampire passes within 2 m. The founding lines' other marks: the Ashen Vein's grey ash falling from their hems (#6E6A66); the Weeping Lace's tears of blood, two red lines down the cheeks while feeding; the Hollow Wing's sleeping-places hung with small bats.
+
+### The Beast's stages
+
+| Stage | What is seen |
+| --- | --- |
+| Restrained | As any vampire |
+| Stirring | Fang tips show (1 white pixel each) even with the mouth closed |
+| Hungering | Fingers lengthen into claws (2 dark pixels each, #2A1A1C); the eyes sink into shadow #3A2028 that even Masquerade cannot hide up close |
+| Ravening | The face turns: grey skin drawn tight over the bones (vampire pale two steps greyer), long fangs, red eyes with no whites; the posture hunched |
+| Unleashed (Wretched) | As Ravening, with a dark red outline #5A0E14 round the whole body; on maps, a small dark red skull |
+| Frenzy | A red pulse at the edge of the vampire's own view, a heartbeat sound; while it holds, their movement blurs like night speed |
+
+### The hunters
+
+- **Hallowed silver** has a faint warm sheen #E4E7EA over the silver's brightness; a hallowed blade's edge glints once when drawn.
+- **A salt and silver line** across a threshold: a thin white line #F4F3EE with silver specks, 1 art pixel wide.
+- **The dawn lantern** throws a warm white-gold light #FFEFC2, harder-edged than a lamp's, and a vampire in it smokes.
+- **Grave-scent:** for the hunter only, footprints glow a faint grey-green #7A8F6A on the ground, fading over 10 minutes.
+- **Cold sense:** the hunter's own view frosts faintly at its edges when a vampire is near.
+- **The coffin's road:** a faint line of the same grey-green pointing the way, like a compass needle at the screen's edge.
+- **Dawn's oath:** a burst of sunrise light around the hunter, 15 m across, for 10 s, gold #F6D58E at its rim.
+- **A chapterhouse:** a stone hall with a squat bell tower and a bronze bell (#A97142); silver-barred cells in its crypt; a library of hunters' books with silver clasps.
+- **Hunters' dress** (by custom, not law): long dark coats, wide hats against the sun's glare, silver at the throat, stakes in a bandolier, a small round mirror at the belt.
+
 ### Hunters' tools
 
 Stakes are 40 cm of pale oak or dark ironwood, sharpened, the top bound with cord. Hunters' mirrors are small, round, 8 cm, in a bronze rim. Silver chains are thin and bright.

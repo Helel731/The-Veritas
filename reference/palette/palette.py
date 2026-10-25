@@ -158,6 +158,8 @@ P = {
 "Vampires, age and rebirth": [
  ("The Blood", [("Vampire eyes","#B0141E"),("Eyes in the dark","#E0303A"),("Vampire skin","#E6E1DC"),("Blood","#7A0A12"),("Sun smoke","#CFC7BE"),("Ash of the true death","#6E6A66"),("Mist form","#9C98A6"),("Bat swarm","#1A1418"),("Bat wing membrane","#3A2A30"),("Crimson moon","#8E1B22")]),
  ("Coffins and crypts", [("Crimson lining","#5C0F1A"),("Grave-earth","#3E3428")]),
+ ("The Beast within", [("Claws","#2A1A1C"),("Sunken eyes","#3A2028"),("The Wretched","#5A0E14")]),
+ ("The Vigil", [("Hallowed silver","#E4E7EA"),("Salt and silver line","#F4F3EE"),("Dawn lantern","#FFEFC2"),("Grave-scent","#7A8F6A")]),
  ("Age and rebirth", [("Elder's hair","#BDB8B0"),("Gravestone","#6F6B66")]),
 ],
 "Rune-breaking": [

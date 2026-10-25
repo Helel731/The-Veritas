@@ -252,6 +252,15 @@ Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they
 | Engine heart, fitted | each | 2,500 and up (starsteel sets the price) | Wire cities after a Skyfall | Everywhere |
 | Starsteel | 100 g | 300 (3,000 a kg, as under Metals and ores) | Near a fresh Skyfall crater | Everywhere |
 
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Hallowing silver (a night on hallowed ground, as a service) | blade | 5 | Old towns with hallowed ground | Elsewhere |
+| Dawn lantern | each | 20 | Heavenly towns (glowdust) | The dark lands |
+| Salt and silver dust | pouch (one threshold) | 3 | Frost towns | Demonic |
+| Silver-barred cell, fitted | each | 600 | Frost and dark towns | Elsewhere |
+| Bronze vigil bell | each | 150 | Foundry towns | Islands |
+| A hunters' book of a line's nature | each | 50 to 500 | Chapterhouses | Everywhere |
+
 ### Rune-breaking
 
 | Good | Unit | Price | Cheap in | Dear in |
