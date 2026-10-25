@@ -30,6 +30,8 @@ The user has chosen a new design for The Darkness: **no body, a living cloud of 
 
 Textures for the new engine should be painted as small, deliberate pixel art.
 
+**No voxels (the user's decision, 25 October 2026):** voxels were weighed (rigid voxel parts and re-voxelising every frame, tried on Pan) and turned down. The realm stays smooth 3D models drawn as pixel art. Don't propose voxels again unless the user asks.
+
 **The Darkness remodelled: "The Darkness in shadow form" (the user's name for it; designed from the Shadow Cloud sheet, October 2026).** A working model of this form is to come (the user's plan). His form now follows the user's sheet `fteqw/reference/shadow_cloud/shadow_cloud_design_sheet.png`. It replaces the round cloud.
 - **Shape:** a tall diamond of churning black smoke, 2 m tall and 1.8 m wide, widest at the middle and tapering above and below.
 - **No tendrils** (tried, then removed at the user's request).

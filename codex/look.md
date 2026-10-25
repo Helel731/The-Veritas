@@ -6,6 +6,8 @@ How everything in the Codex looks, in enough detail to build it exactly: sizes i
 
 The realm is a real 3D world drawn as pixel art, in the manner of Project Shadowglass: every rule below serves that one look. These are the user's choices (October 2026) made exact.
 
+No voxels (the user's decision, 25 October 2026): building the world or its figures out of cubes was weighed, both as rigid cube parts and as cubes remade every frame, and turned down. Every figure, creature and place stays a smooth 3D model drawn as pixel art.
+
 **Pixel scale.** Each pixel of the art is 2 × 2 screen pixels. The scene is drawn into a low-resolution image (half the screen in each direction: 960 × 540 on a 1920 × 1080 screen) and enlarged without smoothing (nearest-neighbour).
 
 **Texel density: 32 to the metre.** Every texture in the world is painted at 32 texels per metre of surface: a 1 m wall square is a 32 × 32 texture, a 2 m door 64 texels tall. At the default zoom one texel falls on about one art pixel, so nothing blurs and nothing is drawn finer than the screen can show. Small things keep the same density: a sword of 0.9 m is about 29 texels long, which is why its icon is 32 pixels.
