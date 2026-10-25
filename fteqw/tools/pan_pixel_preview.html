@@ -1,0 +1,178 @@
+<!-- ## The Veritas - a preview page for Pan, the dark god of the wild, as a retro 3D pixel-art model. It loads pan_pixel_model.json (written by make_pan_pixel.py): low-poly faceted shapes coloured by one small hand-painted pixel texture read without smoothing. The page draws him at low resolution and enlarges it without smoothing, adds dark outlines where shapes overlap, and moves him a little by rules (breath, a slow gaze, a slight sway). Buttons give the five presentation views: front, three-quarter, side, rear and a close portrait; the scene can also turn slowly. Preview only; nothing here is in the game. -->
+<title>Pan, Pixel Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* A neutral grey stage, the same in both themes, so the model's own colours read true. */
+:root { --stage: #2e2e33; --ink: #dcd8d0; --muted: #8a8690; --red: #d4363c; --rule: #44434a; --bar: rgba(30, 30, 34, .94); color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stage: #2e2e33; } }
+:root[data-theme="dark"] { --stage: #2e2e33; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--stage); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, var(--bar) 35%); }
+.title { color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+.group { display: flex; gap: 4px; flex-wrap: wrap; }
+label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+output { color: var(--ink); min-width: 2ch; }
+button { font: inherit; color: var(--ink); background: #3a3940; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: #ff8a8e; border-color: #7a3a3e; }
+button:focus-visible, input:focus-visible { outline: 1px solid var(--red); outline-offset: 1px; }
+input[type=range] { accent-color: var(--red); width: 80px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: 16px; color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint" id="hint">drag to turn · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">Pan · god of the wild</span>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0">front</button><button data-view="1">¾</button><button data-view="2">side</button><button data-view="3">rear</button><button data-view="4">portrait</button>
+  </div>
+  <button id="turn" aria-pressed="false">turn</button>
+  <label for="px">pixel <input id="px" type="range" min="1" max="6" step="1" value="2"><output id="pxv">2</output></label>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(1);
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.append(renderer.domElement);
+const TEST = location.hash === "#test";
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// an orthographic camera, as the realm is drawn, circling him
+const VIEW_H = 1.15, NEAR = -20, FAR = 40;
+const camera = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.4; controls.maxZoom = 9;
+const VIEWS = [[0, 0.06, 0.92, 1], [0.62, 0.1, 0.92, 1], [Math.PI / 2, 0.05, 0.92, 1], [Math.PI, 0.08, 0.92, 1], [0.38, 0.04, 1.71, 4.6]];
+let view = 1;
+function setView(i) {
+  view = i;
+  const [yaw, pitch, y, zoom] = VIEWS[i];
+  controls.target.set(0, y, 0);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(10).add(controls.target);
+  camera.zoom = zoom; camera.updateProjectionMatrix();
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", +b.dataset.view === i);
+}
+
+const scene = new THREE.Scene();
+const BG = new THREE.Color("#2e2e33");
+scene.background = BG;
+// the light is mostly painted into his texture already; the scene adds a soft key from the upper left
+scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+const key = new THREE.DirectionalLight(0xfff6ee, 0.42); key.position.set(-4, 6, 5); scene.add(key);
+const back = new THREE.DirectionalLight(0xb8b0ff, 0.18); back.position.set(3, 3, -6); scene.add(back);
+
+// a low slab of dark stone to stand on
+const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.5, 0.08, 10), new THREE.MeshLambertMaterial({ color: 0x1c1b20, flatShading: true }));
+slab.position.y = -0.04; scene.add(slab);
+
+const pan = { ready: false };
+fetch("pan_pixel_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene, mats = {};
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material, name = m.name;
+      if (!mats[name]) {
+        const map = m.map; map.magFilter = map.minFilter = THREE.NearestFilter; map.generateMipmaps = false;
+        mats[name] = name === "pan_eyes"
+          ? new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide })
+          : new THREE.MeshLambertMaterial({ map, flatShading: true, side: THREE.DoubleSide });
+      }
+      o.material = mats[name];
+    });
+    scene.add(root);
+    const N = (n) => root.getObjectByName(n);
+    Object.assign(pan, { root, ready: true, chest: N("chest"), head: N("head"), neck: N("neck"), arm_L: N("arm_L"), arm_R: N("arm_R"), fore_L: N("fore_L"), fore_R: N("fore_R"), hips: N("hips") });
+  });
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
+
+// ---- the pixel-art finish: outlines where shapes overlap, then enlarged without smoothing
+const finish = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) }, edge: { value: 0.03 / (FAR - NEAR) }, bg: { value: BG } },
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tDepth; uniform vec2 res; uniform float edge; uniform vec3 bg;
+    varying vec2 vUv;
+    float dep(vec2 o) { return texture2D(tDepth, vUv + o / res).r; }
+    void main() {
+      vec3 col = texture2D(tScene, vUv).rgb;
+      float d = dep(vec2(0.0));
+      float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
+      if (d < 0.9999 && far - d > edge) col = mix(col, vec3(0.05, 0.04, 0.06), 0.72);   // a dark line where he stands in front of something
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const blit = new THREE.MeshBasicMaterial({ map: null, depthTest: false, depthWrite: false });
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), finish);
+const post = new THREE.Scene(); post.add(quad);
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postCam.position.z = 0.5;
+const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+let sceneT, finalT, lowW = 1, lowH = 1, pixel = 2;
+function build() {
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setSize(w, h, false);
+  lowW = Math.max(1, Math.floor(w / pixel)); lowH = Math.max(1, Math.floor(h / pixel));
+  for (const t of [sceneT, finalT]) if (t) t.dispose();
+  sceneT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  sceneT.depthTexture = new THREE.DepthTexture(lowW, lowH); sceneT.depthTexture.type = THREE.UnsignedIntType;
+  finalT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  finish.uniforms.tScene.value = sceneT.texture; finish.uniforms.tDepth.value = sceneT.depthTexture; finish.uniforms.res.value.set(lowW, lowH);
+  blit.map = finalT.texture; blit.needsUpdate = true;
+  const aspect = w / h, vh = VIEW_H * Math.max(1, 0.55 / aspect);
+  camera.top = vh; camera.bottom = -vh; camera.left = -vh * aspect; camera.right = vh * aspect; camera.updateProjectionMatrix();
+}
+new ResizeObserver(build).observe(stage); build(); setView(1);
+
+$("px").addEventListener("input", (e) => { pixel = +e.target.value; $("pxv").textContent = pixel; build(); });
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+let turning = false;
+$("turn").addEventListener("click", () => { turning = !turning; $("turn").setAttribute("aria-pressed", turning); });
+
+// ---- each frame: small motions by rules, then the drawing
+const clock = new THREE.Clock();
+const noise1 = (t, s) => Math.sin(t * 0.37 + s) * 0.6 + Math.sin(t * 0.91 + s * 2.1) * 0.3 + Math.sin(t * 1.73 + s * 0.7) * 0.1;
+const r = new THREE.Vector3(), u = new THREE.Vector3(), saved = new THREE.Vector3();
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1), time = reduce ? 0 : clock.elapsedTime;
+  if (pan.ready && !reduce) {
+    const br = Math.sin(time * Math.PI * 2 / 4.8);
+    pan.chest.scale.set(1 + 0.008 * br, 1 + 0.004 * br, 1 + 0.014 * br);
+    pan.head.rotation.set(0.04 * noise1(time * 0.3, 5), 0.14 * noise1(time * 0.25, 2), 0.03 * noise1(time * 0.2, 9));
+    for (const [s, sg] of [["L", 1], ["R", -1]]) {
+      pan["arm_" + s].rotation.set(0.04 * Math.sin(time * 0.7 + sg), 0, sg * 0.02 * Math.sin(time * 0.5));
+      pan["fore_" + s].rotation.set(-0.05 - 0.03 * Math.sin(time * 0.7 + sg + 0.5), 0, 0);
+    }
+  }
+  if (turning && !reduce) { const a = dt * 0.35, p = camera.position.clone().sub(controls.target); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(p); }
+  controls.update();
+  saved.copy(camera.position); camera.updateMatrixWorld();
+  const texel = (camera.top - camera.bottom) / camera.zoom / lowH;    // move the camera in whole pixels, so nothing shimmers
+  r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
+  const x = camera.position.dot(r), y = camera.position.dot(u);
+  camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
+  camera.updateMatrixWorld();
+  renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
+  quad.material = finish; renderer.setRenderTarget(finalT); renderer.render(post, postCam);
+  quad.material = blit; renderer.setRenderTarget(null); renderer.render(post, postCam);
+  camera.position.copy(saved);
+})();
+})();
+</script>
