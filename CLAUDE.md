@@ -62,7 +62,7 @@ fteqcc -srcfile veritas/qcsrc/csqc/csprogs.src  # client QuakeC -> veritas/cspro
 ```
 The game is started with `map darkspace`.
 
-**Blender for modelling (the user's choice, 25 October 2026):** models are now built with Blender driven from Python (`pip install bpy --break-system-packages`, Blender 5.2): subdivision, remeshing into one skin, decimating, automatic weights, renders to check from every angle, and glTF export. Headless renders: Workbench for quick checks, EEVEE for finished looks (about a minute a frame on the container). The user writes the prompt for each model.
+**Blender (25 October 2026):** Blender can be driven from Python in the container (`pip install bpy --break-system-packages`, Blender 5.2). A Blender model of Pan, built on the MakeHuman base body from the user's own prompt, was made and **rejected by the user**; everything belonging to it was deleted. Pan stays the code-built model from `make_darkness_pan.py`. Don't bring the Blender Pan back unless the user asks.
 
 Neither Godot nor FTEQW is installed in the cloud container by default. The FTEQW tools can be built from source:
 - **fteqcc:** clone `fte-team/fteqw`, then run `make qcc` in `engine/qclib`. This gives `fteqcc.bin`.
