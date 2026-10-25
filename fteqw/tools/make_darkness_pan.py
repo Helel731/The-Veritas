@@ -5,9 +5,10 @@
 ## of the wild, as the Greeks drew him, but made his: a tall, lean man with pale skin from the
 ## waist up, and from the waist down the black, shaggy legs of a goat on cloven hooves. Small
 ## black goat horns curve back from his brow, ridged like a wild goat's; black goat ears stand
-## out from the sides of his head; a black pointed goatee hangs from his chin (no other beard);
+## out from the sides of his head; a small black goatee on his chin (no beard on the jaw);
 ## a short black tail flicks at the small of his back. He has two faces, one shown at a time:
-## the long goat's face and the harder, handsome man's face (nodes face_goat and face_man). His eyes are red, with a goat's level bar of a pupil.
+## the long goat's face and the harder, handsome man's face (nodes face_goat and face_man), both
+## cut sharp. His eyes are fully red. A thick, short moustache sits over his lip.
 ## A sprig of dark pine (for Pitys) rings the roots of his horns. In his right hand he carries
 ## the syrinx, seven reeds of dark wood bound in a row; the Stone Wand, his core, rides at his
 ## left hip through a cord of braided black hair, and beats faintly gold.
