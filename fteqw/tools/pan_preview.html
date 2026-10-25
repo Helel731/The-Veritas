@@ -39,7 +39,6 @@ input[type=range] { accent-color: var(--red); width: 80px; }
   </div>
   <label for="px">pixel <input id="px" type="range" min="2" max="8" step="1" value="2"><output id="pxv">2</output></label>
   <button id="game" aria-pressed="false">game scale</button>
-  <button id="pixels" aria-pressed="true">pixel art</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -304,7 +303,6 @@ build();
 
 // ---- the controls
 $("px").addEventListener("input", (e) => { pixel = +e.target.value; $("pxv").textContent = pixel; build(); });
-$("pixels").addEventListener("click", () => { pixelArt = !pixelArt; $("pixels").setAttribute("aria-pressed", pixelArt); finish.uniforms.pixelArt.value = pixelArt ? 1 : 0; build(); });
 for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
 // the game's own scale: 32 pixels of art to the metre
 function gameScale() { camera.zoom = (32 * (camera.top - camera.bottom)) / lowH; camera.updateProjectionMatrix(); }
@@ -422,7 +420,7 @@ function toPixel(world) { v.copy(world).project(camera); return new THREE.Vector
     playK += (playing ? 1 : -1) * dt / 0.9; playK = Math.min(Math.max(playK, 0), 1);
     const e = smooth(playK);
     // his gaze wanders, unless he is playing
-    const yaw = 0.32 * noise1(time * 0.45, 2) * (1 - e), pitch = 0.07 * noise1(time * 0.35, 5) * (1 - e) + 0.1 * e;
+    const yaw = 0.2 * noise1(time * 0.45, 2) * (1 - e), pitch = 0.07 * noise1(time * 0.35, 5) * (1 - e) + 0.1 * e;
     const bob = playing ? 0.02 * Math.sin(time * 6) * e : 0;
     pan.head.rotation.set(pitch + bob, yaw, 0.04 * noise1(time * 0.3, 9) + 0.05 * e * Math.sin(time * 0.8));
     // blinks

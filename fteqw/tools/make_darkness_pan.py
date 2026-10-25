@@ -10,7 +10,7 @@
 ## the long goat's face and the harder, handsome man's face (nodes face_goat and face_man), both
 ## cut sharp. His eyes are fully red. A thick, short moustache sits over his lip.
 ## A sprig of dark pine (for Pitys) rings the roots of his horns. In his right hand he carries
-## the syrinx, seven reeds of dark wood bound in a row; the Stone Wand, his core, rides at his
+## the syrinx, seven reeds of dark wood bound in a row; long black hair falls to his shoulders; the Stone Wand, his core, rides at his
 ## left hip through a cord of braided black hair, and beats faintly gold.
 ##
 ## The model is built from simple shapes (tubes, swept curves, egg shapes and many small cones
@@ -530,11 +530,35 @@ def hair(c):
             continue
         p = c + d * r * 0.96
         put("head", "hair", *egg(p, np.full(3, RNG.uniform(0.016, 0.026)), 7, 5))
-    # a few locks falling at the nape
-    for k in range(9):
-        x = (k - 4) * 0.018
-        root = c + np.array([x, -0.03, -0.088])
-        put("head", "hair", *cone(root, root + [x * 0.3, -0.07, -0.02], 0.014, 4))
+    # long black hair (the user's call): locks from the back and sides of the skull, falling behind
+    # the ears, over the nape and down onto the shoulders and upper back, each lying just clear of the body
+    sections = [(1.44, 0.175, 0.108, 0.008), (1.48, 0.198, 0.1, 0.0), (1.515, 0.204, 0.086, -0.005),
+                (1.545, 0.17, 0.071, -0.012), (1.565, 0.12, 0.062, -0.012), (1.585, 0.075, 0.055, -0.008),
+                (1.61, 0.052, 0.05, 0.0), (1.70, 0.05, 0.05, 0.0)]
+
+    def clear(y, dx, dz, gap):
+        """A point at height y, in the direction (dx, dz), just outside the shoulders and neck."""
+        ys = [t[0] for t in sections]
+        rx = np.interp(y, ys, [t[1] for t in sections])
+        rz = np.interp(y, ys, [t[2] for t in sections])
+        cz = np.interp(y, ys, [t[3] for t in sections])
+        return np.array([dx * (rx + gap), y, cz + dz * (rz + gap)])
+    for k in range(64):
+        az = math.radians(RNG.uniform(-96, 96))            # 0 is straight behind him
+        dx, dz = math.sin(az), -math.cos(az)
+        el = math.radians(RNG.uniform(15, 55))
+        root = c + np.array([dx * r[0] * math.cos(el), r[1] * math.sin(el), dz * r[2] * math.cos(el)]) * 0.97
+        side = c + np.array([dx * 0.096, -0.02, dz * 0.108])
+        end_y = RNG.uniform(1.46, 1.53)
+        # lower down, every lock swings behind the shoulders, so none lies on top of them
+        bx, bz = dx * 0.5, dz - 0.6
+        n = math.hypot(bx, bz)
+        bx, bz = bx / n, bz / n
+        mx, mz = (dx + bx) / 2, (dz + bz) / 2
+        pts = [root, side, clear(1.64, dx, dz, 0.03), clear(1.575, mx, mz, 0.024), clear(end_y, bx, bz, 0.03)]
+        pts[-1] = pts[-1] + np.array([RNG.uniform(-0.01, 0.01), 0, 0])
+        put("head", "hair" if RNG.uniform() > 0.25 else "fur_sheen",
+            *tube(pts, [0.013, 0.016, 0.014, 0.011, 0.004], seg=5))
 
 
 def beard():
