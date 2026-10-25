@@ -52,7 +52,7 @@ No voxels (the user's decision, 25 October 2026): building the world or its figu
 - **Shape:** the void form's figure at 2 m (above). He floats, his pointed feet a hand's breadth (8 cm) above the ground, rising and falling 4 cm every 10 s and drifting a few centimetres; the low cloud of motes swirls beneath him. *(Earlier: a tall diamond of churning black smoke, 2 m tall and 1.8 m wide, widest at its middle, his lower point 0.3 m off the ground.)*
 - **The smoke (earlier shape, kept for reference):** a soft volume of dark smoke #0A0A0A, grey smoke #3A3A3A only where light catches its edges, churning inward and upward by animated noise. In the figure the smoke lives on as the frayed lower legs, the flicks, the drifting motes and the dark shimmer round his outline.
 - **The Stone Wand, his core:** after its design sheet, 0.35 m of hammered pale stone in seven steps (#2E2B27, #4A4640, #6A665E, #8C877E, #A8A398, #B9B3A8, #CEC9BE), the light painted down the middle of each face and dark hammer marks scattered over it: a faceted six-sided pommel (widest 3 cm across, a third of the way up its 4 cm), a narrow eight-sided band, a long six-sided shaft (1.4 cm across) swelling a little towards the top, a small faceted diamond collar, and at the tip a five-pointed star 8 cm across, ridged from a raised centre, front and back (#B9B3A8 at its lit faces). It stands upright at his heart and turns once every 12 s, rocking a few degrees. It is glimpsed through the thinner smoke round it, never fully shown. Once every 4 s it beats faintly gold (#FFD700): the star warms, the smoke round it glows a little, and the stone of the throne warms with it, then all fade.
-- **The eyes:** now the void form's narrow golden almonds, set deep in the sockets of the smooth head (colours under "The Darkness in void form"), with only a faint halo. *(Earlier: two level bars of #DBA83D in his core above the wand.)*
+- **The eyes:** now the void form's narrow golden almonds, set deep in the sockets of the smooth head (colours under "The Darkness in void form"), with only a faint halo. *(Earlier smoke shape: two level bars in his core above the wand, each 7.5 cm by 2 cm, 12 cm apart, at first gold #DBA83D; at the user's word of 25 October 2026 they glow **red** instead: #E8182A, with a soft halo of #C8102E and a faint red breath in the smoke round them.)*
 - **Moving:** he drifts rather than walks; all motion is by rules: a slow shallow breath every 6.5 s, a slow searching gaze, the long arms swaying a little, the fingers flexing now and then. Moving, his motes stream back from him like smoke in wind.
 - **His sound and light:** where he is, nearby light dims one step and the air stills (the wind drops to 0 within 10 m).
 
@@ -139,19 +139,7 @@ A single dark gothic wizard's tower floating in the upper stratosphere above the
 
 ### The throne
 
-The user's design sheet (in the repository) rules: a throne of jagged black stone slabs, carved ridges and rubble, with broken pieces floating around it that turn, bob and sway slowly. Its seat, armrests and steps keep the heights already built.
-
-The model (`make_darkness_shadow.py`, about 1,700 faceted triangles; front towards the viewer, metres from the ground):
-
-- **Platform:** a broad slab of broken stone 3.1 m wide, 2.1 m deep and 0.45 m high, its edges chipped; two steps in front (0.15 m and 0.30 m), so three treads up to the platform.
-- **Seat:** a block 1.1 m wide with its top at 1.0 m.
-- **Armrests:** heavy blocks 0.32 m wide rising to 1.32 m, capped by a broken overhanging slab to 1.46 m; a pointed arch is carved into each front and outer side (0.24 m wide, 0.67 m tall).
-- **The back:** a slab 1.24 m wide and 0.22 m thick, broken off in a jagged crown of points between 2.95 and 3.95 m. On its face a tall pointed arch (0.72 m wide, its point at 3.1 m) is carved as a groove with a lit lip; inside it a ring 0.28 m across crossed by a thin four-pointed star, and below the ring a long narrow blade running down to 1.6 m.
-- **The shards:** two tall broken pillars beside the back (3.5 m and 3.15 m), two leaning shards further out (2.35 m and 2.6 m) and two lower ones behind (1.9 m and 1.7 m), all with broken points.
-- **Rubble:** about 50 broken stones (7 to 30 cm) heaped round the platform's foot and against the shards, the steps kept clear.
-- **Floating pieces:** twelve broken lumps and shards (9 to 26 cm) in a ring 2 to 2.9 m out and 0.9 to 3.6 m up, each turning slowly about its own tilted axis and bobbing 8 cm on its own rhythm.
-- **The stone:** one tiling texture, 128 × 128 texels for 4 m (32 texels to the metre): dark slabs of near-black stone in seven steps (#09080B, #111014, #18171C, #211F26, #2C2A32, #3B3942, #4E4C56) parted by a network of fine black cracks, each plate's lip catching one lighter step, with a scatter of pale chips. It is laid on each face by the face's direction, so it never stretches. Carvings are painted as grooves (#09080B) with lit lips (#3B3942) and sunken fields one step darker than the face.
-- **Light:** in space, cold starlight from the upper left casts soft shadows; a faint violet light from behind; the wand's gold warms the seat faintly on each beat.
+The user's design sheet (in the repository) rules: a throne of jagged black stone slabs, carved ridges and rubble, with broken pieces floating around it that turn, bob and sway slowly. Its seat, armrests and steps keep the heights already built. The stone takes Black stone #16141A with edges #2B2830; the carved ridges catch one highlight step. **The throne stays the original one of the game** (`build_throne()` in `make_darkness.py`, the user's word, 25 October 2026: a code-built rework of it was made and undone); the preview pages show that original throne.
 
 ### Huginn, the Dark Crow
 

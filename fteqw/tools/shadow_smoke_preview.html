@@ -1,4 +1,4 @@
-<!-- ## The Veritas - the earlier shadow form (restored at the user's request, 25 October 2026): a preview page of The Darkness in shadow form as the smoke diamond, in the realm's look: full 3D with pixel-painted textures (the user's decision of 25 October 2026). He is a tall diamond of churning black smoke (2 m tall, 1.8 m wide, after the Shadow Cloud design sheet), raymarched through animated noise as a soft volume, with his two small gold bar eyes in his core and the Stone Wand turning at his heart, beating faintly gold. Behind him stands his throne of jagged black stone with broken pieces floating round it. The throne and the wand come from darkness_shadow_model.json (written by make_darkness_shadow.py): low-poly faceted shapes with small hand-painted textures read without smoothing. A switch draws the scene instead as the earlier pixel art. Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - the earlier shadow form (restored at the user's request, 25 October 2026, standing before the original throne of the game, with red eyes in place of the gold): a preview page of The Darkness in shadow form as the smoke diamond, in the realm's look: full 3D with pixel-painted textures (the user's decision of 25 October 2026). He is a tall diamond of churning black smoke (2 m tall, 1.8 m wide, after the Shadow Cloud design sheet), raymarched through animated noise as a soft volume, with his two small gold bar eyes in his core and the Stone Wand turning at his heart, beating faintly gold. Behind him stands his throne of jagged black stone with broken pieces floating round it. The throne and the wand come from darkness_shadow_model.json (written by make_darkness_shadow.py): low-poly faceted shapes with small hand-painted textures read without smoothing. A switch draws the scene instead as the earlier pixel art. Preview only; nothing here is in the game. -->
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,14 +65,14 @@ const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.4; controls.maxZoom = 6;
 controls.minDistance = 1.2; controls.maxDistance = 30;
 // where he hovers: in front of his throne, his lower point 0.3 m above the platform
-const HOME = new THREE.Vector3(0, 1.75, 0.72);
+const HOME = new THREE.Vector3(0, 1.45, 1.55);   // before the original throne, his lower point 0.45 m up
 // yaw, pitch, target height, zoom
-const VIEWS = [[0.62, 0.12, 1.75, 1], [0, 0.08, 1.75, 1], [Math.PI / 2, 0.06, 1.75, 1], [Math.PI, 0.12, 1.85, 1], [0.3, 0.05, 1.8, 3.2]];
+const VIEWS = [[0.62, 0.12, 1.6, 1], [0, 0.08, 1.6, 1], [Math.PI / 2, 0.06, 1.6, 1], [Math.PI, 0.12, 1.8, 1], [0.3, 0.05, 1.5, 3.2]];
 let view = 0;
 function setView(i) {
   view = i;
   const [yaw, pitch, y, zoom] = VIEWS[i];
-  controls.target.set(0, y, i === 4 ? HOME.z : 0.1);
+  controls.target.set(0, y, i === 4 ? HOME.z : 0.7);
   const dist = full ? VIEW_H / Math.tan(THREE.MathUtils.degToRad(pcam.fov / 2)) / zoom * Math.max(1, 0.75 / pcam.aspect) : 20;
   camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(controls.target);
   camera.zoom = full ? 1 : zoom; camera.updateProjectionMatrix();
@@ -124,8 +124,10 @@ fetch("darkness_shadow_model.json").then((r) => r.json()).then((j) => {
       o.castShadow = true; o.receiveShadow = true;
     });
     scene.add(root);
+    const nt = root.getObjectByName("throne"); if (nt) nt.visible = false;   // the original throne stands instead (below)
     root.traverse((o) => {
-      if (/^debris_/.test(o.name) && !o.isMesh) {
+      if (/^debris_/.test(o.name)) o.visible = false;
+      if (false) {
         const k = parts.debris.length;
         parts.debris.push({ o, base: o.position.clone(), ph: k * 1.7, sp: 0.15 + (k % 5) * 0.05, ax: new THREE.Vector3(Math.sin(k * 2.1), 1, Math.cos(k * 1.3)).normalize() });
       }
@@ -136,12 +138,32 @@ fetch("darkness_shadow_model.json").then((r) => r.json()).then((j) => {
   });
 }).catch(() => { $("hint").textContent = "the model could not be loaded"; });
 
-// ---- his eyes: two small level bars of warm gold in his core, just above the wand; dim, blinking now and then
+// ---- the throne: the original throne of the game, as the Workshop exports it (darkness_model.json, from make_darkness.py's build_throne)
+// The file stands in Quake's axes, facing +X; it is turned to face +Z and lifted so its foot rests on the ground.
+fetch("darkness_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene, holder = new THREE.Group();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      if (o.material.name !== "throne stone") { o.visible = false; return; }
+      const map = o.material.map;
+      if (map) { map.magFilter = THREE.NearestFilter; map.minFilter = THREE.NearestMipmapNearestFilter; map.generateMipmaps = true; map.needsUpdate = true; }
+      o.material = new THREE.MeshLambertMaterial({ map: map || null, color: map ? 0xffffff : 0x4c4a52, flatShading: true, side: THREE.DoubleSide });
+      o.castShadow = true; o.receiveShadow = true;
+    });
+    holder.add(root); holder.rotation.y = -Math.PI / 2; holder.position.y = 38.37 / 32;
+    scene.add(holder);
+  });
+}).catch(() => {});
+
+// ---- his eyes: two small level bars of glowing red in his core, just above the wand (the user's change, 25 October 2026: red, no longer gold); blinking now and then
 const eyeScene = new THREE.Scene();
-const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xdba83d).multiplyScalar(0.7), depthTest: false, depthWrite: false, toneMapped: false });
+const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xe8182a).convertSRGBToLinear(), depthTest: false, depthWrite: false, toneMapped: false });
 const eyes = new THREE.Group(); eyeScene.add(eyes);
 for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.02), eyeMat); e.position.x = s * 0.06; eyes.add(e); }
-const glowMat = new THREE.SpriteMaterial({ color: 0xdba83d, transparent: true, opacity: 0.07, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+const glowMat = new THREE.SpriteMaterial({ color: new THREE.Color(0xc8102e).convertSRGBToLinear(), transparent: true, opacity: 0.2, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
   map: (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
     g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })() });
 const glow = new THREE.Sprite(glowMat); glow.scale.set(0.34, 0.18, 1); eyes.add(glow);
@@ -206,7 +228,7 @@ const cloudPass = new THREE.ShaderMaterial({
         float dc = distance(p, core), de = distance(p, eyeP);
         vec3 light = vec3(0.003) + vec3(0.04) * lit * exp(-d * 0.9)            // dark smoke #0A0A0A to grey smoke #3A3A3A (linear light)
                    + vec3(1.0, 0.84, 0.0) * pulse * 0.0004 / (dc * dc * 140.0 + 0.02)     // the wand's faint gold at his heart
-                   + vec3(0.86, 0.66, 0.24) * eyeOn * 0.0002 / (de * de * 120.0 + 0.03);  // a breath of the eyes' light in the smoke
+                   + vec3(0.9, 0.06, 0.05) * eyeOn * 0.0004 / (de * de * 120.0 + 0.03);  // a breath of the eyes' red light in the smoke
         float a = 1.0 - exp(-d * dt);
         acc += T * a * light; T *= 1.0 - a;
       }

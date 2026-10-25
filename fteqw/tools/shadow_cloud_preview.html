@@ -65,14 +65,14 @@ const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.4; controls.maxZoom = 8;
 controls.minDistance = 0.4; controls.maxDistance = 30;
 // where he floats: on the platform before his throne (its top is 0.45 m up), his feet a hand's breadth above it
-const HOME = new THREE.Vector3(0, 0.45 + 0.08, 0.84);
+const HOME = new THREE.Vector3(0, 0.33 + 0.08, 1.35);   // before the original throne, at its foot
 // yaw, pitch, target height, zoom
 const VIEWS = [[0.55, 0.10, 1.62, 1.35], [0, 0.06, 1.62, 1.35], [Math.PI / 2, 0.05, 1.62, 1.35], [Math.PI, 0.10, 1.9, 1], [0.22, 0.02, 2.36, 6]];
 let view = 0;
 function setView(i) {
   view = i;
   const [yaw, pitch, y, zoom] = VIEWS[i];
-  controls.target.set(0, y, i === 4 ? HOME.z + 0.03 : i === 3 ? 0.2 : HOME.z * 0.7);
+  controls.target.set(0, y - 0.12, i === 4 ? HOME.z + 0.03 : i === 3 ? 0.2 : HOME.z * 0.7);
   const dist = full ? VIEW_H / Math.tan(THREE.MathUtils.degToRad(pcam.fov / 2)) / zoom * Math.max(1, 0.75 / pcam.aspect) : 20;
   camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(controls.target);
   camera.zoom = full ? 1 : zoom; camera.updateProjectionMatrix();
@@ -123,14 +123,35 @@ load("darkness_shadow_model.json", (gl) => {
     o.material = mats[name]; o.castShadow = true; o.receiveShadow = true;
   });
   const wand = root.getObjectByName("wand"); if (wand) wand.visible = false;
+  root.visible = false;   // the original throne stands instead (below)
   scene.add(root);
   root.traverse((o) => {
     if (/^debris_/.test(o.name) && !o.isMesh) {
       const k = throne.debris.length;
-      throne.debris.push({ o, base: o.position.clone(), ph: k * 1.7, sp: 0.15 + (k % 5) * 0.05, ax: new THREE.Vector3(Math.sin(k * 2.1), 1, Math.cos(k * 1.3)).normalize() });
+      false && throne.debris.push({ o, base: o.position.clone(), ph: k * 1.7, sp: 0.15 + (k % 5) * 0.05, ax: new THREE.Vector3(Math.sin(k * 2.1), 1, Math.cos(k * 1.3)).normalize() });
     }
   });
 });
+
+// ---- the throne: the original throne of the game, as the Workshop exports it (darkness_model.json, from make_darkness.py's build_throne)
+// The file stands in Quake's axes, facing +X; it is turned to face +Z and lifted so its foot rests on the ground.
+fetch("darkness_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene, holder = new THREE.Group();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      if (o.material.name !== "throne stone") { o.visible = false; return; }
+      const map = o.material.map;
+      if (map) { map.magFilter = THREE.NearestFilter; map.minFilter = THREE.NearestMipmapNearestFilter; map.generateMipmaps = true; map.needsUpdate = true; }
+      o.material = new THREE.MeshLambertMaterial({ map: map || null, color: map ? 0xffffff : 0x4c4a52, flatShading: true, side: THREE.DoubleSide });
+      o.castShadow = true; o.receiveShadow = true;
+    });
+    holder.add(root); holder.rotation.y = -Math.PI / 2; holder.position.y = 38.37 / 32;
+    scene.add(holder);
+  });
+}).catch(() => {});
 
 // ---- him: the void form's figure at 2 m
 const him = { ready: false, motes: [] };
