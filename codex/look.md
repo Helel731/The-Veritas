@@ -14,7 +14,7 @@ The realm is a real 3D world drawn as pixel art, in the manner of Project Shadow
 
 **The camera.** Orthographic, looking down at about 35°, circling freely around the player (the Codex's On the screen). It moves in whole art-pixel steps (the view is snapped to the pixel grid, then the small leftover offset is applied to the enlarged image), so nothing shimmers as it moves. At the default zoom a Kindled of 1.8 m is about 58 art pixels tall (matching the 32 texels to the metre); the wheel zooms between 0.3 and 3 times.
 
-**Light in steps.** Every lit surface takes one of four tones: deep shadow, shadow, lit, highlight. Light is computed smoothly, then cut into the four steps; no soft gradients. Each material's four tones are set in The Realm's Colours (metal shading steps, and the land palettes). Point lights (torches, lamps, crystals, spells) light within their radius in the same steps, tinted by their colour.
+**Light in steps.** Every lit surface takes one of four tones: deep shadow, shadow, lit, highlight. Light is computed smoothly, then cut into the four steps; no soft gradients. Each material's four tones are set in The Realm's Colours (metal shading steps, and the land palettes). Point lights (torches, lamps, Hearts, spells) light within their radius in the same steps, tinted by their colour.
 
 **Outlines.** A one-art-pixel dark line where a nearer shape overlaps a farther one (found from depth and surface-direction jumps), drawn in the darker shade of the nearer thing's own colour, never pure black, except for the dark biome and The Darkness, whose outlines are #0A0A0A. Inner creases get a lighter line in the lit tone.
 
@@ -97,13 +97,13 @@ A lean raven, 0.6 of The Darkness's figure's scale as built (about 0.65 m from b
 
 | Mark | How it looks |
 | --- | --- |
-| An awakened core | One pixel in each eye's centre glows in the core's crystal colour (fire #D7263D, water #4FD1C5, frost #4A90E2, earth and nature #3FA34D, light and air #F4E9C1, death and decay #2A2433 with a dark rim); in darkness it lights one pixel around it |
+| An awakened core | One pixel in each eye's centre glows in its Heart's colour (fire #D7263D, water #4FD1C5, frost #4A90E2, earth and nature #3FA34D, light and air #F4E9C1, death and decay #2A2433 with a dark rim); in darkness it lights one pixel around it |
 | The grey brand (the stripped) | A ring of grey (#9A9A9A) with a broken line through it, 5 × 5 pixels, on the back of the right hand, always shown, even through gloves |
 | Implants (the Rebuilt) | Iron (#4B4F55) and copper (#B87333) plates seamed into the skin, rivet pixels around their edge, a signal-blue (#3FD0E0) or lamplight (#F2C14E) point where a part runs on current; shown through any clothing at the joints |
 | Outlaw shadow | A darker ring of dither (#2B2B2B) pooling under the player and trailing behind their steps, seen when looked at closely |
 | Grave-robber | A grey (#5E5E5E) haze clinging to the hands |
-| Attuned (a crystal drawn) | A thin outline of the element's glow colour flickers around the body for one real hour, one pixel wide, at every fourth frame |
-| Called (going to awaken) | A soft white light at the chest, and a faint path of light pixels towards the crystal |
+| Attuned (a Heart drawn) | A thin outline of the element's glow colour flickers around the body for one real hour, one pixel wide, at every fourth frame |
+| Called (going to awaken) | A soft white light at the chest, and a faint path of light pixels towards the Heart |
 
 ### The peoples
 
@@ -192,7 +192,7 @@ The ground is a height field from the seed (cells of 32 m, smoothed and broken i
 - **Ground:** black soil #17151A, grey grass dead and flattened, bones half-buried.
 - **Trees:** dead wood #3A3530: bare twisted trees, broken stumps, ashwillows that move at night.
 - **Fog:** Black fog #2A2D33 lying low in dithered banks, thicker in hollows.
-- **Light:** endless dusk (Sky #1B1D22, Night #08090B); the only colour is the one light, a sickly green-blue #6FCFB8, from the Last Lamp, glowing fungi and the crystal. Outlines here are pure #0A0A0A.
+- **Light:** endless dusk (Sky #1B1D22, Night #08090B); the only colour is the one light, a sickly green-blue #6FCFB8, from the Last Lamp, glowing fungi and the Hollow Heart. Outlines here are pure #0A0A0A.
 - **Weather:** still air, fog, sometimes a cold rain that makes no sound.
 
 ### Borders between lands
@@ -207,7 +207,7 @@ The 24 landmarks of the Codex, as they must be built. Where the seed places them
 | --- | --- | --- | --- |
 | **The Threshold** (forest) | A ring 40 m across | Thirteen standing stones of grey granite, 4 to 6 m tall, leaning slightly inward, lichen-spotted, with a flat round stone at the centre where players appear; worn rings of footpaths radiate from it; The Darkness's tower stands directly above in the sky | New players arrive in a column of soft white light on the centre stone; the stones' carved lines catch Rune glow #E9C46A faintly at dusk |
 | **The Old Wood** (forest) | 2 km of forest | Oaks of 4 m trunks and 30 m crowns, roots arching like doorways, moss over everything, a green-gold gloom; wolf dens under the roots | Light comes through in thin dust-flecked shafts; leaves fall all year |
-| **The Glimmerfall** (forest) | A fall 25 to 40 m high | The steepest fall of a river in the inner forest, falling in a white sheet (drawn as stepped foam bands), a pool below, and behind the water a cavern mouth where the forest crystal's green light shows | The falling water is lit green from behind (Glow #A8E6A1), sparkles drifting up in the spray |
+| **The Glimmerfall** (forest) | A fall 25 to 40 m high | The steepest fall of a river in the inner forest, falling in a white sheet (drawn as stepped foam bands), a pool below, and behind the water a cavern mouth where the Root Heart's green light shows | The falling water is lit green from behind (Glow #A8E6A1), sparkles drifting up in the spray |
 | **The Drowned Temple** (jungle) | 60 × 40 m | A Forgotten step-temple of pale stone half sunk in a brown river, its upper tiers above water, vines hanging into the current, stone faces worn blank | The river moves through its doors; fish and lizards in its sunken halls |
 | **The Canopy Road** (jungle) | Kilometres, 30 to 40 m up | Great branches of neighbouring trees grown together into a walkway 1 to 3 m wide, mossy, with gaps to leap | Birds flock past at eye level; sunlight floods it above the gloom |
 | **The Green Throat** (jungle) | A gorge 1 km long, 80 m deep | A cleft so overgrown that the vines and leaves close over it; inside, dark as night, mist, the sound of water | Pale glowing fungi (a few dim green-blue points) are the only light |
@@ -217,7 +217,7 @@ The 24 landmarks of the Codex, as they must be built. Where the seed places them
 | **The White Silence** (frost) | A plain 3 km across | Flat ice-plain of utter white, no rock, no tree, the horizon lost in pale sky | No wind sound; snow does not drift; footprints vanish |
 | **The Frozen Fleet** (frost) | 12 ships in a glacier | Forgotten ships of strange make (high prows carved with blank faces) locked in blue glacier ice, masts sticking out of the surface | Visible through the ice in Deep ice blue; ice creaks |
 | **Rimehold Peak** (frost) | The realm's highest point | A pyramid-sharp peak of grey stone and snow with a snow-plume streaming from its tip; ice cliffs; a Forgotten stair carved halfway up | The plume blows with the wind; at dawn the summit catches gold first |
-| **The Glass Flats** (desert) | 2 km across | A plain of sand fused to glass (#C9E2DA), smooth and cracked, reflecting the sky; shards at the edges | Blinding glare at noon (the lit tone bleaches to white); the heat shimmer is strongest here |
+| **The Glass Flats** (desert) | 2 km across | The crater of the Fall, where the Veritas struck: a shallow bowl of sand fused to glass (#C9E2DA), smooth and cracked in rings around a deeper centre, reflecting the sky; shards at the edges | Blinding glare at noon (the lit tone bleaches to white); the heat shimmer is strongest here |
 | **The Sunken City** (desert) | 1 km | Forgotten towers of pale stone half buried, tops sticking out of dunes at odd angles; after each sandstorm a different part is uncovered | Sand pours like water through windows |
 | **The Black Wells** (desert) | A dozen pools over 300 m | Pools of black, oily blackmarrow seeping from the ground, rainbow sheen at the edges, stained sand, dead birds | Bubbles rise slowly; a smell shown as faint brown haze |
 | **The Cinder Throat** (demonic) | A volcano 600 m high | A black cone with a red glowing crater, lava spilling down one side in a river, a column of smoke and ash always rising | The crater glows and pulses; fire-rain falls near it; small eruptions every real hour |
@@ -226,7 +226,7 @@ The 24 landmarks of the Codex, as they must be built. Where the seed places them
 | **The Spires of Morning** (heavenly) | Plateaus 300 m above the rest | The highest white plateaus, rising like pillars out of cloud | The first light of dawn hits them gold while all below is still night |
 | **The Wind Stair** (heavenly) | A ridge 2 km long | A knife-edge ridge with steps cut by the Forgotten, worn smooth, drops of hundreds of metres on both sides | Wind always 3 to 4; banners and cloaks snap |
 | **The Cloud Gardens** (heavenly) | 500 m | Terraces of cloudberry bushes (white berries on silver leaves) on a plateau that drifts in and out of cloud | Cloud passes through at walking height |
-| **The Hollow Crown** (dark) | A ring 150 m across | Twelve dead stone spires 30 m tall, curving inward like the points of a crown, around the dark crystal at the centre | The crystal's sheen (#2A2433) lights the inner faces; fog pours outward between the spires |
+| **The Hollow Crown** (dark) | A ring 150 m across | Twelve dead stone spires 30 m tall, curving inward like the points of a crown, around the Hollow Heart at the centre | The Heart's sheen (#2A2433) lights the inner faces; fog pours outward between the spires |
 | **The Weeping Fields** (dark) | 2 km | An old battlefield: grey grass, broken Forgotten weapons, rusted armour half sunk, mounds | Shades walk at all hours; the grass is wet with dew that never dries |
 | **The Last Lamp** (dark) | A lighthouse 45 m tall | A Forgotten lighthouse of black stone on a rock at the dark coast, its lamp burning the one light (#6FCFB8) | The beam turns once every 20 s, sweeping the fog; the only moving light in the dark lands |
 
@@ -238,27 +238,37 @@ The 24 landmarks of the Codex, as they must be built. Where the seed places them
 - **Shipwrecks:** hulls on the sea floor, broken in two, weed streaming, fish around them.
 - **The deep sea:** black water (#0B2E4A deepening to near black), shafts of light dying within 30 m, the lanterns of leviathans.
 
-## Crystals, shards, gems, metals and runes
+## The Hearts, shards, gems, metals and runes
 
-### The seven crystals of power
+### The seven Hearts of the Veritas
 
-Each crystal is a cluster of long six-sided prisms growing out of the ground at angles, the tallest 8 m, the cluster 6 m across, with smaller prisms around its foot. It is drawn in its two colours: the body in its Crystal colour with the four tones, and its Glow colour on the edges facing the viewer and in its heart. It casts its light in steps out to 20 m. Within the 200 m glow, small motes of its glow colour drift upward slowly (one in each 2 m cube of air), and the ground nearby takes a faint tint.
+Each Heart is a cluster of long six-sided prisms growing out of the ground at angles, the tallest 8 m, the cluster 6 m across, with smaller prisms around its foot. It is drawn in its two colours: the body in its Heart colour with the four tones, and its Glow colour on the edges facing the viewer and in its heart. It casts its light in steps out to 20 m. Within the 200 m glow, small motes of its glow colour drift upward slowly (one in each 2 m cube of air), and the ground nearby takes a faint tint.
 
-| Crystal | Colours | Its own shape | Its motes |
+| Heart | Colours | Its own shape | Its motes |
 | --- | --- | --- | --- |
-| Demonic (fire) | #D7263D, glow #FF6B6B | Jagged, splintered prisms, black at the roots where they grow from basalt; heat shimmer above | Sparks that rise and wink out |
-| Water | #4FD1C5, glow #A7F3EC | Smooth, rounded columns like worn sea-glass, always wet, water running down them | Bubbles that rise even in air |
-| Frost | #4A90E2, glow #BDE0FE | Long clear needles with frost feathers on them; the ground about it frozen in a ring | Slow snowflakes |
-| Forest | #3FA34D, glow #A8E6A1 | Tall straight prisms grown through with roots and moss; behind the Glimmerfall, in its cavern | Pollen-like specks, drifting sideways |
-| Jungle | #2E8B57, glow #7FD8A6 | Prisms leaning like trees, vines climbing them, flowers opening at their foot | Tiny glowing seeds |
-| Heavenly | #F4E9C1, glow #FFF8DC | Slender, very tall prisms, almost white, catching gold at dawn and dusk | Feather-like flecks of light |
-| Dark | #0D0B10, sheen #2A2433 | Black prisms that swallow light, only their edges catching a violet sheen; in the Hollow Crown | Motes of darkness that dim what they pass |
+| The Ember Heart (fire) | #D7263D, glow #FF6B6B | Jagged, splintered prisms, black at the roots where they grow from basalt; heat shimmer above | Sparks that rise and wink out |
+| The Tide Heart (water) | #4FD1C5, glow #A7F3EC | Smooth, rounded columns like worn sea-glass, always wet, water running down them | Bubbles that rise even in air |
+| The Rime Heart (frost) | #4A90E2, glow #BDE0FE | Long clear needles with frost feathers on them; the ground about it frozen in a ring | Slow snowflakes |
+| The Root Heart (forest) | #3FA34D, glow #A8E6A1 | Tall straight prisms grown through with roots and moss; behind the Glimmerfall, in its cavern | Pollen-like specks, drifting sideways |
+| The Vine Heart (jungle) | #2E8B57, glow #7FD8A6 | Prisms leaning like trees, vines climbing them, flowers opening at their foot | Tiny glowing seeds |
+| The Dawn Heart (heavenly) | #F4E9C1, glow #FFF8DC | Slender, very tall prisms, almost white, catching gold at dawn and dusk | Feather-like flecks of light |
+| The Hollow Heart (dark) | #0D0B10, sheen #2A2433 | Black prisms that swallow light, only their edges catching a violet sheen; in the Hollow Crown | Motes of darkness that dim what they pass |
 
-**Drawn from (dimmed).** For an hour after a player draws from it, the crystal's glow steps down one tone and its motes thin to half. **Corrupted:** the crystal turns black like the dark crystal and its motes stop.
+**Drawn from (dimmed).** For an hour after a player draws from it, the Heart's glow steps down one tone and its motes thin to half. **In its black sleep:** the Heart turns black like the Hollow Heart and its motes stop.
+
+**A Heart's kin, by sight.** How many kin a Heart has shows from afar. **Guttering:** its glow shrinks to 100 m and flickers, thin lines of darkness run through its prisms like cracks, and only a few motes rise. **Steady:** as described above. **Bright:** a second, fainter ring of light lies on the ground at the edge of its glow. **Blazing:** a faint column of its glow colour rises 30 m into the sky above it, dithered, seen from 2 km away.
+
+**A Heart's temper, by sight.** **Radiant:** its light is soft and warm, its motes drift slowly, and its land's own flowers grow thick at its foot (fire-lilies, sea-pinks, frost-roses, bluebells, orchids, cloudberry blossom, pale moonflowers). **Calm:** as described above. **Troubled:** its light flickers in an uneven pulse and its motes swirl instead of rising. **Bitter:** its light turns hard, a dull red-dark edge (Bitter edge #6B1E24) runs along every prism, the ground within 10 m is bare and cracked, and its motes fall instead of rise.
+
+**Awakening.** When an unawakened player lays a hand on a Heart, a splinter of light (one pixel wide, in the Heart's glow colour) leaves the nearest prism and passes into their chest; their eyes kindle with the same colour, one pixel each; the Heart dims one step for a moment. **Stripping** reverses it: the grey thread from The Darkness's wand carries a single mote out of the stripped player's chest, and somewhere in the realm the Heart it came from brightens for a second.
+
+**Dreams.** A dream plays on the screen as a short pixel-art scene in the Heart's own colours only, its edges fading into black, with no words but those the dream itself shows; it ends by fading to the Heart's glow colour, then to the player's waking view.
+
+**The Veritas itself** is seen only in dreams, in the deep memory-glass of the Glass Flats, and at the Reforging, if it ever comes: a faceted stone the size of a head, burning white (Veritas white #F8F8FF), with each of its facets flashing one of the seven Hearts' colours in turn as it turns.
 
 ### Shards
 
-- **Sliver:** a splinter 3 cm long (1 art pixel wide, 2 long in hand), its crystal's colour, faint glow.
+- **Sliver:** a splinter 3 cm long (1 art pixel wide, 2 long in hand), its Heart's colour, faint glow.
 - **Shard:** a clean prism 6 cm long with a pointed end, glowing.
 - **Heartshard:** a double-ended prism 10 cm long, its glow lighting its holder's hand; in the Underneath they grow in clusters out of the black glass like frost.
 - **Set in a weapon or jewel:** the shard shows as a 2 × 2 or 3 × 3 pixel stone in its colour with one glow pixel; the runes around a set shard glow in its colour when it is used.
@@ -320,7 +330,7 @@ Every spell is drawn in its element's three colours (The Realm's Colours, Magic)
 
 ### Casting
 
-- **With a staff:** the staff's crystal or shard flares; the carved runes along its shaft light from the hand upward one by one, in the element's colour; the spell leaves from the staff's head.
+- **With a staff:** the staff's shard flares; the carved runes along its shaft light from the hand upward one by one, in the element's colour; the spell leaves from the staff's head.
 - **By hand (a core's own magic):** the hands glow in the element's body colour, the eye-glow brightens one step, and the spell leaves from the palm.
 - **Flow spent:** the caster's eye-glow dims one step for each fifth of flow spent and fills again slowly.
 - **Rituals:** a circle of runes laid out on the ground, each lighting in turn as the ritual proceeds; at completion all flash and a column of the element's light rises for 2 s.
@@ -358,7 +368,7 @@ Caves are carved from the rock as tunnels 3 to 8 m wide and chambers up to 60 m 
 | --- | --- | --- |
 | Shallows | To 50 m | Rock of the land above, roots hanging from the roof near the surface, daylight at the mouths, water dripping, bats; ore as specks in the walls |
 | Deep | 50 to 150 m | Rock darkens a step; chambers widen; stalactites and stalagmites; underground rivers and still pools that mirror the roof; ore in visible veins; glowing fungi (a few green-blue points) the only natural light |
-| Abyss | Below 150 m | Huge black chambers whose far walls are never seen; cold air moving; shard veins glowing faintly in their crystal's colour; the rock begins to turn glassy at its deepest |
+| Abyss | Below 150 m | Huge black chambers whose far walls are never seen; cold air moving; shard veins glowing faintly in their Heart's colour; the rock begins to turn glassy at its deepest |
 
 Each land's caves take its rock: red-black basalt and lava falls in the demonic; white stone and pale echoing halls in the heavenly; sea caves flooded by the tide in the water; blue ice caverns with frozen falls in the frost; root-choked, dripping, glowing caves in the jungle; dry sandstone with carved Forgotten niches in the desert; mossy limestone with underground streams in the forest; black slate with bones and silent pools in the dark.
 
@@ -562,7 +572,7 @@ The Sword Forge (approved by the user) is the reference: each of the 107 pattern
 | Duskbound | Black #08070A to #3D3946 | Black iron with lamp-gold #D9A441 | Narrow, raven-beak pommels, runes on the guard |
 | The Rebuilt | Iron grey #2B2E33 to #8A8E94 | Copper | Riveted, with a cable-wrapped grip |
 
-**Grade** follows the rules of the look (crude to perfect). **A shard** sits in the pommel as a 3 × 3 pixel stone in its crystal's colour; small runes cut around it glow in its colour; when struck with, the blade trails its element.
+**Grade** follows the rules of the look (crude to perfect). **A shard** sits in the pommel as a 3 × 3 pixel stone in its Heart's colour; small runes cut around it glow in its colour; when struck with, the blade trails its element.
 
 ### Other weapons of the hand
 
@@ -733,7 +743,7 @@ Clothes are real meshes worn over the body and its skin, in layers by the seven 
 ### Garments in the world
 
 - **Cut follows place:** underlayers show only at collars and cuffs; garments define the silhouette (tunic, robe, coat, dress, kilt); outer layers (cloaks, mantles, oilskins) hang from the shoulders and swing; head, hands, feet and girdle are small pieces that read as accents.
-- **Each named garment** in Clothing of the Realm is drawn from its cloth and its people's dress: the rime-mantle a white hooded cape of crystal fur; the dune robe long and loose with a head-cloth; the stoker's coat a long cinderhide coat with deep pockets; the oilskin a wax-shining yellow-brown coat; the shade-cloak a hooded cloak of shade-silk; the wind-robe long and slit to the hip; the glider cape wide, with batten ribs that spread like a bat's wing when opened; the barkplate coat plated like a pinecone; the leafwrap layered with real leaves; the smith's apron of emberskin with a bib; the pilgrim's cloak grey wool with a patch sewn on for each crystal visited, each patch in that crystal's colour; the crown-mantle long, furred and edged in gold; the grey cloak of welcome plain undyed grey; festival masks painted wood or paper in the festival's colours; the black-and-gold of the Darkening, black cloth with gold stitching.
+- **Each named garment** in Clothing of the Realm is drawn from its cloth and its people's dress: the rime-mantle a white hooded cape of crystal fur; the dune robe long and loose with a head-cloth; the stoker's coat a long cinderhide coat with deep pockets; the oilskin a wax-shining yellow-brown coat; the shade-cloak a hooded cloak of shade-silk; the wind-robe long and slit to the hip; the glider cape wide, with batten ribs that spread like a bat's wing when opened; the barkplate coat plated like a pinecone; the leafwrap layered with real leaves; the smith's apron of emberskin with a bib; the pilgrim's cloak grey wool with a patch sewn on for each Heart visited, each patch in that Heart's colour; the crown-mantle long, furred and edged in gold; the grey cloak of welcome plain undyed grey; festival masks painted wood or paper in the festival's colours; the black-and-gold of the Darkening, black cloth with gold stitching.
 - **Wear and dirt:** clothes fray at hems, fade one step in strong sun over weeks, stain at knees and cuffs; a soaked garment darkens one step and drips.
 
 ## Vehicles
@@ -927,7 +937,7 @@ Seasons follow the real calendar in Bulgaria, and the land changes with them (th
 | Fallow, Ashfall | Leaves turning gold, red and brown, then falling (drifting leaf pixels in the wind); first frost white on grass at dawn |
 | Longnight, The Darkening | Bare branches, long blue dusks, mist, early snow; lit windows everywhere |
 
-**Day and night:** the sun's light warms at dawn and dusk (the lit tone shifts towards Morning gold) and cools at night (towards Moon #C9D6E8). Night is truly dark away from lights: the land falls to its two darkest tones and only lights, crystals and eyes show colour. The moon's real phase is drawn in the sky; at full moon the land is lit in silver-blue; at new moon it is black.
+**Day and night:** the sun's light warms at dawn and dusk (the lit tone shifts towards Morning gold) and cools at night (towards Moon #C9D6E8). Night is truly dark away from lights: the land falls to its two darkest tones and only lights, Hearts and eyes show colour. The moon's real phase is drawn in the sky; at full moon the land is lit in silver-blue; at new moon it is black.
 
 ### The sky
 
@@ -950,11 +960,11 @@ The sky is a dome painted in pixel art: the land's sky colour, dithered bands ne
 | Skyfall | The warning star: one bright extra point (#E6F0FF) for a night. Then a streak of white fire across the sky and a flash; at the crater, glowing rock (Crater glow #FF7A1A) fading over a day, a black-silver starsteel lump at the centre, smoke rising |
 | Abyss surge | The ground's tones dim a step in that land; cave mouths breathe dark mist; animals running from caves; at night, monster eyes everywhere |
 | Grey plague | The sick cough (a small grey puff), skin a step greyer; quarantine marked by grey cloth on doors |
-| Crystal flare | The crystal brightens two steps; its motes thicken across its whole land; a column of its glow rises into the sky, seen from anywhere |
+| Heart flare | The Heart brightens two steps; its motes thicken across its whole land; a column of its glow rises into the sky, seen from anywhere |
 | Leviathan rising | The sea goes glassy calm and darker; wreckage floats |
 | Locust year | Clouds of brown pixels moving over fields; crops stripped to stalks |
 | Great storm | The sky blackens across several lands; rain in heavy streaks, trees bent at wind 4, lightning every few seconds |
-| Eclipse | The sun or moon darkens on its real path; every crystal dims (Dimmed crystal #3A3A3A) |
+| Eclipse | The sun or moon darkens on its real path; every Heart dims (Dimmed Heart #3A3A3A) |
 | The Darkness's trial | His voice in every ear; the light dims a step for a second everywhere; his words shown as a gold subtitle while he speaks |
 
 ### Marks of law and rank
@@ -1053,7 +1063,7 @@ A pixel font of the realm's own, 5 pixels tall for capitals and 7 with descender
 
 | Element | Look | When |
 | --- | --- | --- |
-| Health, stamina and flow | Three thin bars, 2 pixels tall and 60 long, bottom-left: Health #B83232, Stamina #D9A441, Flow in the player's crystal colour; a darker trough behind each | Only when one changes; they fade after 3 s |
+| Health, stamina and flow | Three thin bars, 2 pixels tall and 60 long, bottom-left: Health #B83232, Stamina #D9A441, Flow in the colour of the player's Heart; a darker trough behind each | Only when one changes; they fade after 3 s |
 | Crosshair | A single 3 × 3 pixel cross in Words colour, only while aiming | When aiming a bow, gun or staff |
 | Speech | Subtitles in Words colour, the speaker's name in their people's colour, at the bottom centre | When someone speaks nearby or a sound plays (with subtitles on) |
 | A player looked at closely | Their name, title mark and any marks (outlaw, brand, bounty) in a small plate above them | Holding the look key on someone |

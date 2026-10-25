@@ -41,7 +41,7 @@
    ],
    "land": "forest",
    "height_m": 553,
-   "note": "the steepest fall of a river in the inner forest; the forest crystal stands in the cavern behind it"
+   "note": "the steepest fall of a river in the inner forest; the Root Heart stands in the cavern behind it"
   },
   "The Drowned Temple": {
    "kind": "landmark",
@@ -317,7 +317,7 @@
    ],
    "land": "dark",
    "height_m": 206,
-   "note": "dead stone spires ringing the dark crystal"
+   "note": "dead stone spires ringing the Hollow Heart"
   },
   "The Weeping Fields": {
    "kind": "landmark",
@@ -347,8 +347,8 @@
    "height_m": 2,
    "note": "a Forgotten lighthouse on the dark shore that still burns"
   },
-  "The Forest crystal": {
-   "kind": "crystal",
+  "The Root Heart": {
+   "kind": "heart",
    "km": [
     6.69,
     8.96
@@ -361,8 +361,8 @@
    "height_m": 553,
    "element": "earth and nature"
   },
-  "The Frost crystal": {
-   "kind": "crystal",
+  "The Rime Heart": {
+   "kind": "heart",
    "km": [
     10.82,
     4.19
@@ -375,8 +375,8 @@
    "height_m": 224,
    "element": "water (life and healing)"
   },
-  "The Dark crystal": {
-   "kind": "crystal",
+  "The Hollow Heart": {
+   "kind": "heart",
    "km": [
     8.06,
     2.11
@@ -389,8 +389,8 @@
    "height_m": 206,
    "element": "death and decay"
   },
-  "The Demonic crystal": {
-   "kind": "crystal",
+  "The Ember Heart": {
+   "kind": "heart",
    "km": [
     6.43,
     12.38
@@ -403,8 +403,8 @@
    "height_m": 107,
    "element": "fire"
   },
-  "The Jungle crystal": {
-   "kind": "crystal",
+  "The Vine Heart": {
+   "kind": "heart",
    "km": [
     3.42,
     10.91
@@ -417,8 +417,8 @@
    "height_m": 610,
    "element": "earth and nature"
   },
-  "The Heavenly crystal": {
-   "kind": "crystal",
+  "The Dawn Heart": {
+   "kind": "heart",
    "km": [
     2.27,
     5.57
@@ -431,8 +431,8 @@
    "height_m": 610,
    "element": "light and air (life and healing)"
   },
-  "The Water crystal": {
-   "kind": "crystal",
+  "The Tide Heart": {
+   "kind": "heart",
    "km": [
     14.78,
     5.57
@@ -10358,7 +10358,7 @@
  "counts": {
   "by_kind": {
    "landmark": 24,
-   "crystal": 7,
+   "heart": 7,
    "lake": 6,
    "lava lake": 2,
    "river": 7,

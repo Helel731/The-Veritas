@@ -1,6 +1,6 @@
 # The Physics of the Realm
 
-How matter, force, heat, water, air, sound, light, current and magic behave in the realm, with the numbers to build them by. The realm runs on Earth's physics except where its laws, crystals and The Darkness say otherwise; every exception is named here.
+How matter, force, heat, water, air, sound, light, current and magic behave in the realm, with the numbers to build them by. The realm runs on Earth's physics except where its laws, the Hearts of the Veritas and The Darkness say otherwise; every exception is named here.
 
 ## The ground rules
 
@@ -90,7 +90,7 @@ Every material has a weight (kilograms in a litre: water is 1), a heat at which 
 | **Sunderstone** (pitchblende) | 9.0 | Warm to the touch in a mass | No | No | No | Taint (Sunderstone, in the Codex) |
 | Graphite | 2.2 | Burns only above 700 °C | Barely | Yes | No | Slippery; slows the slow fire in a pile |
 | **Lodestone** | 5.0 | Loses its pull if heated red (above 770 °C) | No | A little | It pulls iron | See The Pull |
-| **Crystal shards** | 2.6 | Unmelting | No | They carry flow, not current | No | Cannot be broken by force; only fused or set |
+| **Shards of the Veritas** | 2.6 | Unmelting | No | They carry flow, not current | No | Cannot be broken by force; only fused or set |
 | Sulphur | 2.0 | Melts at 115 °C | Yes, with a blue flame and choking smoke | No | No | Powder, the prima materia |
 | Saltpetre | 2.1 | Melts at 334 °C | Feeds any fire (it gives air) | No | No | Scraped from cave walls; powder |
 | Salt | 2.2 | Dissolves in water | No | No | No | Salted ice melts colder: salt and snow make a freezing mix |
@@ -99,7 +99,7 @@ Every material has a weight (kilograms in a litre: water is 1), a heat at which 
 | Bone, horn | 1.9 / 1.3 | Chars | Smoulders | No | No |  |
 | Cloth, leather, paper | Light | Chars | Yes | No | No | Wet cloth will not burn |
 
-**Hardness decides what cuts what.** From softest to hardest: lead, tin, gold, silver, copper, bronze, iron, steel, obsidian (but brittle), starsteel. A blade can notch only what is softer than it; a steel blade parried by starsteel dulls. Crystal shards and the crystals themselves cannot be cut by anything.
+**Hardness decides what cuts what.** From softest to hardest: lead, tin, gold, silver, copper, bronze, iron, steel, obsidian (but brittle), starsteel. A blade can notch only what is softer than it; a steel blade parried by starsteel dulls. Shards and the Hearts themselves cannot be cut by anything.
 
 ## Force, momentum and collisions
 
@@ -364,13 +364,13 @@ Magic is the realm's second kind of energy. It obeys the first metaphysical prin
 | --- | --- | --- | --- | --- |
 | Fire | Heat, and whatever burns | Lights anything that burns within 25 m; heats a cubic metre of air by 300 °C for a moment | Melts 1 kg of iron or 5 kg of lead | Burn under water; heat starsteel past its melting point |
 | Water (and frost) | Water, ice, steam, mist | Moves 1 cubic metre of water 10 m; a frost core freezes a fifth of a cubic metre | Moves 10 cubic metres of water; freezes a strip 1 m wide and 10 cm thick, 10 m long (a river bridged in minutes) | Make water from dry air: in the desert, a water mage can draw only what is there (a litre from damp air, nothing from dry) |
-| Earth and nature | Earth, stone, sand, wood, living plants | Hurls a 10 kg stone at 40 m/s | Raises or lowers 2 cubic metres of earth, or half a cubic metre of rock; grows a plant by a week | Move metal, ash or crystal: metal is not earth (so iron walls defy earth mages) |
+| Earth and nature | Earth, stone, sand, wood, living plants | Hurls a 10 kg stone at 40 m/s | Raises or lowers 2 cubic metres of earth, or half a cubic metre of rock; grows a plant by a week | Move metal, ash or shards: metal is not earth (so iron walls defy earth mages) |
 | Light and air | Air, wind, light, lift | Pushes 100 kg back 10 m; a gust of 16 m/s for 3 seconds; light as a lantern for a minute | Lifts 200 kg for as long as it is held; fills a sail with a wind of 2 | Lift anything above 8,000 m |
-| Death and decay | Time's wear on what is made and what lives | Ages 1 kg of wood, cloth or iron by a real year | Crumbles half a cubic metre of stone or wood | Touch gold, starsteel or crystal, which do not decay |
+| Death and decay | Time's wear on what is made and what lives | Ages 1 kg of wood, cloth or iron by a real year | Crumbles half a cubic metre of stone or wood | Touch gold, starsteel or shards, which do not decay |
 
 **Where the energy goes.** A spell's flow ends as heat, motion or change, and the world takes it on: a fire bolt leaves a burning patch; a wave of water leaves the ground wet (and puts out fires); a ward of ice melts in the sun at the ice's own rate; a raised wall of earth stands until dug down, and must be supported like any wall (Structures); a gust carries smoke and arrows. Nothing magical vanishes when the spell ends except a ward's shell and a bind's grip.
 
-**Range and dilution.** A spell's strength holds to its form's range and falls off beyond. Crossing a land's border costs a quarter (Thresholds); casting in the desert costs a fifth (thin magic); casting in a crystal's glow gains (the Codex).
+**Range and dilution.** A spell's strength holds to its form's range and falls off beyond. Crossing a land's border costs a quarter (Thresholds); casting in the desert costs a fifth (thin magic); casting in a Heart's glow gains (the Codex).
 
 **Meetings of elements** are physical first: fire and water make steam (a fog for 30 s and scalding at the meeting point); frost on water makes ice; lightning (light and air) in water spreads to all in it; earth and water make mud that slows all who stand in it; fire and air make a firestorm that spreads twice as far downwind; light and death and decay cancel each other's bolts. The Codex's How the elements meet in battle sets who overpowers whom.
 

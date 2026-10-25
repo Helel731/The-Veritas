@@ -1,6 +1,6 @@
 # Clothing of the Realm
 
-Clothes made of what only this realm grows: cloth spun from beasts, monsters, crystals and weather, each with its own use, each made by players from the first fibre to the last stitch.
+Clothes made of what only this realm grows: cloth spun from beasts, monsters, shards and weather, each with its own use, each made by players from the first fibre to the last stitch.
 
 ## How clothing works
 
@@ -34,7 +34,7 @@ Armour sits over the garment and under the outer place, as the Codex's layering 
 
 The grade (crude to perfect) comes from the skill and the care of the work, as for every craft. A higher grade makes a garment last longer and its trait stronger: each grade above plain adds a tenth to the trait.
 
-**Tailoring skill.** Tailoring and leatherwork is one skill (the Codex). The realm's special cloths need more of it: common cloths need nothing; the beast cloths 25; the monster cloths 50; the crystal-touched cloths 75.
+**Tailoring skill.** Tailoring and leatherwork is one skill (the Codex). The realm's special cloths need more of it: common cloths need nothing; the beast cloths 25; the monster cloths 50; the shard-touched cloths 75.
 
 **Rune-thread.** Thread spun with silver dust holds a rune as rune ink does. One ward or craft rune can be sewn into one garment (in place of a rune on armour, not as well as one), at the tailor's table by one who knows the rune.
 
@@ -84,9 +84,9 @@ Besides linen, wool, cotton, leather and fur, which every land knows, the realm 
 | **Glasswing** | Glasswing heron feathers | Jungle shallows | Clear as glass: trims and veils that catch light | 0 |
 | **Witchweave** | Brine witch coral threads | Water caves | Never rots; heals small tears in salt water | 0 |
 
-### Crystal-touched cloths (tailoring 75)
+### Shard-touched cloths (tailoring 75)
 
-These cloths are woven with ground crystal slivers in the thread. Like jewellery, they work best for matching cores; for others they work at half.
+These cloths are woven with ground slivers of the Veritas in the thread. Like jewellery, they work best for matching cores; for others they work at half.
 
 | Cloth | Made from | Where and how it is got | Its nature | Warmth |
 | --- | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ These cloths are woven with ground crystal slivers in the thread. Like jewellery
 
 ## The garments
 
-Every garment below is the realm's own. Each is made at the tailor's table (or the leatherworker's bench for leather and fur) from the cloths above, and each is a pattern learned like a sword pattern: known to every tailor, taught by a people, or found. Crystal-touched garments work at half for cores that do not match, and not at all for the stripped and the rebuilt, since they hold shard dust.
+Every garment below is the realm's own. Each is made at the tailor's table (or the leatherworker's bench for leather and fur) from the cloths above, and each is a pattern learned like a sword pattern: known to every tailor, taught by a people, or found. Shard-touched garments work at half for cores that do not match, and not at all for the stripped and the rebuilt, since they hold shard dust.
 
 ### For the cold
 
@@ -181,7 +181,7 @@ Every garment below is the realm's own. Each is made at the tailor's table (or t
 | **Lineman's gloves** | Hands | Rubber over leather | Proof against electric shock (the Codex's rubber-lined) | 0 | Rebuilt |
 | **Lead-lined apron** | Garment | Sheet lead sewn in leather | Halves taint taken from the front; heavy (8 kg); chokes flow as lead armour does | 0 | Rebuilt |
 | **Trader's sash** | Girdle | Silk with a hidden coin-pocket | Coins in it weigh nothing (up to 50) | 0 | Unkindled |
-| **Pilgrim's cloak** | Outer | Undyed wool with a patch from every crystal's land sewn on | One patch per crystal visited (see The Pilgrimage in the Codex); with all seven, its wearer is welcome at every people's hearthfire | +1 | Every tailor |
+| **Pilgrim's cloak** | Outer | Undyed wool with a patch from every Heart's land sewn on | One patch per Heart visited (see The Pilgrimage in the Codex); with all seven, its wearer is welcome at every people's hearthfire | +1 | Every tailor |
 | **Glowscale lantern-coat** | Outer | Glowscale on linen | Lights its wearer's way as a candle, with no flame and no hand needed | 0 | Every tailor |
 
 ### Dress of rank and festival

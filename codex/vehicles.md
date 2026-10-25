@@ -141,7 +141,7 @@ Nothing can climb to The Darkness's tower: the air thins far below it, and every
 | --- | --- | --- | --- | --- | --- |
 | **Kite** | China, about 500 BC | Cloth on a frame flown on a line; a large one lifts a person | Signal kite · Man-lifting kite · Fighting kite | Glider (tethered); hand-built | Scouts over walls; signals |
 | **Hot-air balloon** | France, 1783 | A cloth envelope filled with hot air from a fire | Montgolfier balloon · Basket balloon | Lighter than air (drifts); engine shop | The Codex's balloon: scouting, crossing gorges |
-| **Gas balloon** | France, 1783 | An envelope filled with a lifting gas: in the realm, float-gas from isle-eaters | Charlière · Observation balloon (tethered) | Lighter than air; engine shop | War spotters over sieges |
+| **Gas balloon** | France, 1783 | An envelope filled with a lifting gas: in the realm, float-gas, driven out of heated cloudstone (The Physics of the Realm) | Charlière · Observation balloon (tethered) | Lighter than air; engine shop | War spotters over sieges |
 | **Glider** | Germany, 1890s | Fixed wings of cloth on a light frame | Lilienthal glider · Hang glider · Sailplane | Glider; engine shop | The Codex's glider between heavenly ridges |
 | **Airship** | France and Germany, 1852 to 1930s | A long envelope with engines and a gondola | Giffard airship · Zeppelin · Blimp · Sun airship (sails and a light-and-air core) | Lighter than air (2 to 3); great yard | The Codex's airship and war airship |
 | **Aeroplane** | America, 1903 on | Wings, a fuel engine and a propeller | Wright Flyer · Biplane · Triplane · Monoplane · Flying boat · Airliner | Aeroplane; vehicle bay (great yard for the large) | The Codex's aeroplane: needs a long flat field |
@@ -149,7 +149,7 @@ Nothing can climb to The Darkness's tower: the air thins far below it, and every
 
 ### The realm's own
 
-Craft no Earth ever built, made possible by the realm's crystals, beasts and laws.
+Craft no Earth ever built, made possible by the realm's shards, beasts and laws.
 
 | Vehicle | What it is | How it works | Class and numbers | Tier | Its weakness |
 | --- | --- | --- | --- | --- | --- |

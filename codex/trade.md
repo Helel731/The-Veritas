@@ -163,7 +163,7 @@ Standard prices in silver marks. "Cheap in" is where the ×0.5 applies; "Dear in
 | Black pearl | each | 1,500 | Only from the Deep Mother | Everywhere |
 | Common gems (cut fine) | each | 10 to 80 | Their land | Elsewhere |
 | Principle gems (cut fine) | each | 80 to 400 | Their land | Elsewhere |
-| Crystal sliver, shard, heartshard | each | 50 / 300 / 3,000 | Their land's abyss | Elsewhere |
+| Sliver, shard, heartshard | each | 50 / 300 / 3,000 | Their land's abyss | Elsewhere |
 | Ambergris | 100 g | 200 | Whaling ports after a leviathan | Everywhere |
 | Coral | kg | 15 | Water | Frost, heavenly |
 | Amber | each | 30 | Jungle, forest | Desert |
@@ -177,7 +177,7 @@ Standard prices in silver marks. "Cheap in" is where the ×0.5 applies; "Dear in
 | Good | Unit | Price | Cheap in | Dear in |
 | --- | --- | --- | --- | --- |
 | Tuning fork (bronze) | each | 2 | Clockmakers' towns | Nowhere much |
-| Shard-fork | each | 70 | Enchanters' towns near a crystal | Everywhere |
+| Shard-fork | each | 70 | Enchanters' towns near a Heart | Everywhere |
 | Vein-rod | each | 8 | Where Veins are mapped | Everywhere |
 | Vein-tap | each | 120 | Enchanters' towns | Everywhere |
 | Vein map of a land | each | 100 to 1,000 | Cartographers' towns | The far side of the realm |

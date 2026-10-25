@@ -8,14 +8,15 @@ P = {
  ("Huginn", [("Feathers","#141218"),("Feather sheen","#2E2A3A"),("Crimson eyes","#C8102E")]),
  ("His marks", [("Brand of the stripped","#9A9A9A"),("Transmutation glow","#DBA83D"),("Corruption","#0D0B10")]),
 ],
-"Crystals": [
- ("Demonic (fire)", [("Crystal","#D7263D"),("Glow","#FF6B6B")]),
- ("Water", [("Crystal","#4FD1C5"),("Glow","#A7F3EC")]),
- ("Frost", [("Crystal","#4A90E2"),("Glow","#BDE0FE")]),
- ("Forest", [("Crystal","#3FA34D"),("Glow","#A8E6A1")]),
- ("Jungle", [("Crystal","#2E8B57"),("Glow","#7FD8A6")]),
- ("Heavenly", [("Crystal","#F4E9C1"),("Glow","#FFF8DC")]),
- ("Dark", [("Crystal","#0D0B10"),("Sheen","#2A2433")]),
+"The Hearts of the Veritas": [
+ ("The Ember Heart (fire)", [("Heart","#D7263D"),("Glow","#FF6B6B")]),
+ ("The Tide Heart (water)", [("Heart","#4FD1C5"),("Glow","#A7F3EC")]),
+ ("The Rime Heart (frost)", [("Heart","#4A90E2"),("Glow","#BDE0FE")]),
+ ("The Root Heart (forest)", [("Heart","#3FA34D"),("Glow","#A8E6A1")]),
+ ("The Vine Heart (jungle)", [("Heart","#2E8B57"),("Glow","#7FD8A6")]),
+ ("The Dawn Heart (heavenly)", [("Heart","#F4E9C1"),("Glow","#FFF8DC")]),
+ ("The Hollow Heart (dark)", [("Heart","#0D0B10"),("Sheen","#2A2433")]),
+ ("The Veritas and the tempers", [("Veritas white","#F8F8FF"),("Bitter edge","#6B1E24")]),
 ],
 "Magic": [
  ("Fire", [("Core","#FFD166"),("Body","#F77F00"),("Edge","#D62828")]),
@@ -141,7 +142,7 @@ P = {
  ("Lesser monsters", [("Shades","#1C1E24"),("Rime wraiths","#D6EBF5"),("Cinder imps","#E2552C"),("The drowned","#3E5C5A"),("Tomb wardens","#8A8170"),("Warden rune light","#E9C46A")]),
 ],
 "The screen and marks": [
- ("Bars", [("Health","#B83232"),("Stamina","#D9A441"),("Flow","its element's crystal colour")]),
+ ("Bars", [("Health","#B83232"),("Stamina","#D9A441"),("Flow","the colour of the player's Heart")]),
  ("Text", [("Words","#E8E2D4"),("Behind words","#0E0D10"),("Quiet words","#8C8578")]),
  ("Marks on people", [("Outlaw shadow","#2B2B2B"),("Grave-robber grey","#5E5E5E"),("Brand of the stripped","#9A9A9A"),("Title gold","#C9A227")]),
  ("The Chronicle", [("Parchment","#E9DFC7"),("Ink","#2A2420"),("Gold leaf","#C9A227")]),
@@ -151,7 +152,7 @@ P = {
  ("Highsun", [("White","#FFFDF5"),("Gold","#F6D58E")]),
  ("The equinoxes", [("Grey balance","#9A9A9A")]),
  ("Skyfall", [("Falling star","#E6F0FF"),("Crater glow","#FF7A1A")]),
- ("Eclipse", [("Dimmed crystal","#3A3A3A")]),
+ ("Eclipse", [("Dimmed Heart","#3A3A3A")]),
 ],
 }
 

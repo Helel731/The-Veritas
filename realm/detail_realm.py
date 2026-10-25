@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 ## The Veritas - fills the grown realm with its details: every named place, cave, ore, ruin and road.
 ##
-## grow_realm.py makes the land itself: coast, height, biomes, rivers, lakes and the crystals.
+## grow_realm.py makes the land itself: coast, height, biomes, rivers, lakes and the Hearts of the Veritas.
 ## This file lays everything else on top, all of it worked out from the same seed, so the same
 ## seed always gives the same realm down to the last cave:
 ##
@@ -221,7 +221,7 @@ def detail(w):
     bm = {n: biome == B[n] for n in BIOMES_BY_ID if n != "water"}
     inner = {n: ndimage.distance_transform_edt(m) for n, m in bm.items()}
     flat = ndimage.uniform_filter((slope < 6).astype(float), 25)
-    cr = w["crystals"]
+    cr = w["hearts"]
 
     L = {}
     L["The Threshold"] = (c, c)
@@ -232,7 +232,7 @@ def detail(w):
     rec = receivers(w["filled"], land)
     drop = np.where(rivers & (rec >= 0), w["filled"] - w["filled"].ravel()[np.clip(rec, 0, None)], 0)
     near_fc = np.hypot(x - fx, y - fy) < 60
-    L["The Glimmerfall"] = w.get("glimmerfall", (fx, fy))           # set by grow_realm.finish, over the crystal
+    L["The Glimmerfall"] = w.get("glimmerfall", (fx, fy))           # set by grow_realm.finish, over the Root Heart
     # jungle
     big_river = rivers & (flow > 1500)
     L["The Drowned Temple"] = best(inner["jungle"] * 1.0, big_river & bm["jungle"]) if (big_river & bm["jungle"]).any() \
@@ -295,7 +295,7 @@ def detail(w):
     LANDMARK_NOTES = {
         "The Threshold": "the ring of standing stones where all arrive; The Darkness's tower floats high above",
         "The Old Wood": "the thickest, oldest stand of trees in the realm; ancient wolves den here",
-        "The Glimmerfall": "the steepest fall of a river in the inner forest; the forest crystal stands in the cavern behind it",
+        "The Glimmerfall": "the steepest fall of a river in the inner forest; the Root Heart stands in the cavern behind it",
         "The Drowned Temple": "a Forgotten ruin half sunk in the jungle's greatest river",
         "The Green Throat": "the deepest-cut river gorge of the jungle, dark at noon",
         "The Canopy Road": "linked branches high above the jungle's thickest canopy, from here running ~1.5 km",
@@ -314,7 +314,7 @@ def detail(w):
         "The Spires of Morning": "the highest plateau, where the sun rises first",
         "The Wind Stair": "a ridge of Forgotten-cut steps between the two highest plateaus",
         "The Cloud Gardens": "a high, level plateau where cloudberries grow wild",
-        "The Hollow Crown": "dead stone spires ringing the dark crystal",
+        "The Hollow Crown": "dead stone spires ringing the Hollow Heart",
         "The Weeping Fields": "the dark's widest flat, a battlefield of the Forgotten where shades walk",
         "The Last Lamp": "a Forgotten lighthouse on the dark shore that still burns",
     }
@@ -322,7 +322,8 @@ def detail(w):
         add(name, "landmark", pt, note=LANDMARK_NOTES[name])
     places["The Wind Stair"]["from_to_km"] = [km(sp), km(second)]
     for land_name, pt in cr.items():
-        add("The %s crystal" % land_name.capitalize(), "crystal", pt, element={
+        add({"demonic": "The Ember Heart", "water": "The Tide Heart", "frost": "The Rime Heart", "forest": "The Root Heart",
+             "jungle": "The Vine Heart", "heavenly": "The Dawn Heart", "dark": "The Hollow Heart"}[land_name], "heart", pt, element={
             "forest": "earth and nature", "jungle": "earth and nature", "frost": "water (life and healing)",
             "water": "water", "demonic": "fire", "heavenly": "light and air (life and healing)",
             "dark": "death and decay"}[land_name])
@@ -719,9 +720,9 @@ def draw_surface(w, gaz, L, named, sites, path, scale=2):
         X, Y = pt[0] * s, pt[1] * s
         d.polygon([(X, Y - 5), (X + 4, Y - 1), (X + 4, Y + 4), (X - 4, Y + 4), (X - 4, Y - 1)], fill="#F2C14E", outline=INK)
         site_labels.append((X + 6, Y - 6, nm, "#F2C14E"))
-    for land_name, pt in w["crystals"].items():
+    for land_name, pt in w["hearts"].items():
         X, Y = pt[0] * s, pt[1] * s
-        d.polygon([(X, Y - 7), (X + 5, Y), (X, Y + 7), (X - 5, Y)], fill=G.CRYSTAL[land_name], outline="#FFFFFF")
+        d.polygon([(X, Y - 7), (X + 5, Y), (X, Y + 7), (X - 5, Y)], fill=G.HEART[land_name], outline="#FFFFFF")
     other_labels = []
     for nm, pt in named:
         rec = gaz["places"][nm]
@@ -750,7 +751,7 @@ def draw_surface(w, gaz, L, named, sites, path, scale=2):
     X0, yy = N * s + 16, 16
     label(d, X0, yy, "THE VERITAS  -  THE SURFACE", G.GOLD); yy += 20
     label(d, X0, yy, "seed %d, 16 x 16 km, north is up" % w["seed"], QUIET); yy += 28
-    rows = [("landmark (the Codex's 24)", "dot", G.GOLD), ("crystal", "dia", "#FFFFFF"), ("peak", "tri", TXT),
+    rows = [("landmark (the Codex's 24)", "dot", G.GOLD), ("Heart of the Veritas", "dia", "#FFFFFF"), ("peak", "tri", TXT),
             ("place to settle", "house", "#F2C14E"), ("ruin of the Forgotten", "sq", "#9A948A"),
             ("the Old Ways", "road", "#C9B68A"), ("bridge", "sq", "#7A5230"), ("woods (darker dither)", "sq", "#2F5D34"),
             ("cliffs (dark stipple)", "sq", "#3A3530")]

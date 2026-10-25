@@ -5,7 +5,8 @@
 ## its heart around the Threshold, frost to the north with the dark biome beyond it at the far
 ## northern edge, the desert to the east, the demonic lands in the volcanic south, the jungle in
 ## the hot, wet south-west, and the heavenly plateaus rising over the western highlands. Every
-## biome is one great region with its single crystal near its heart (the desert has none).
+## biome is one great region grown around its Heart of the Veritas (the desert, where the Veritas
+## struck in the Fall, has none).
 ##
 ## The map is 512 by 512 cells, each 32 metres across: 16 by 16 kilometres in all, the size the
 ## realm opens at. It is drawn as pixel art in the realm's own palette.
@@ -37,7 +38,7 @@ GROUND = {
 }
 SEA, DEEP_SEA, FOAM, SAND = "#1D6F8C", "#0B2E4A", "#F1F7F9", "#E3C88E"
 LAVA, RIVER = "#FF9F1C", "#4FD1C5"
-CRYSTAL = {"forest": "#3FA34D", "jungle": "#2E8B57", "frost": "#4A90E2", "dark": "#0D0B10",
+HEART = {"forest": "#3FA34D", "jungle": "#2E8B57", "frost": "#4A90E2", "dark": "#0D0B10",
            "demonic": "#D7263D", "heavenly": "#F4E9C1", "water": "#4FD1C5"}
 GOLD = "#DBA83D"
 
@@ -160,20 +161,20 @@ def grow(seed):
         need = h[land].max() * 1.08 - h[py, px]
         h = np.where(land, h + bump * max(need, 0), h)
 
-    # --- crystals: one per biome (none in the desert), at the point deepest inside its region
-    crystals = {}
+    # --- the Hearts of the Veritas: one per biome (none in the desert), at the point deepest inside its region
+    hearts = {}
     for name in ["forest", "frost", "dark", "demonic", "jungle", "heavenly"]:
         m = biome == B[name]
         if not m.any():
             continue
         dist = ndimage.distance_transform_edt(m)
-        if name == "forest":                          # the forest's crystal sits off the Threshold
+        if name == "forest":                          # the Root Heart sits off the Threshold
             dist = dist * (np.hypot(x - cx, y - cy) > 40)
-        if name == "demonic":                         # the fire crystal stands apart from the volcano
+        if name == "demonic":                         # the Ember Heart stands apart from the volcano
             dist = dist * (np.hypot(x - cx, y - (cy + 0.55 * N / 2)) > 55)
         py, px = np.unravel_index(np.argmax(dist), dist.shape)
-        crystals[name] = (int(px), int(py))
-    # the water crystal lies on the largest true island (land not joined to the mainland)
+        hearts[name] = (int(px), int(py))
+    # the Tide Heart lies on the largest true island (land not joined to the mainland)
     lab, n = ndimage.label(land)
     if n > 1:
         sizes = ndimage.sum(land, lab, range(1, n + 1))
@@ -184,12 +185,12 @@ def grow(seed):
             m = lab == k
             d = ndimage.distance_transform_edt(m)
             py, px = np.unravel_index(np.argmax(d), d.shape)
-            crystals["water"] = (int(px), int(py))
-    return dict(seed=seed, land=land, h=h, biome=biome, crystals=crystals, r=r, ang=ang)
+            hearts["water"] = (int(px), int(py))
+    return dict(seed=seed, land=land, h=h, biome=biome, hearts=hearts, r=r, ang=ang)
 
 
 def score(w):
-    """How well a grown realm fits the Codex: every biome strong, the heart forest, crystals placed."""
+    """How well a grown realm fits the Codex: every biome strong, the heart forest, Hearts placed."""
     land = w["land"]
     total = land.sum()
     shares = {n: (w["biome"] == B[n]).sum() / total for n in BIOMES if n != "water"}
@@ -198,7 +199,7 @@ def score(w):
     s -= 2.0 * max(0, 0.05 - min(shares.values()))              # none too small
     c = N // 2
     s += 0.5 if w["biome"][c, c] == B["forest"] else -5         # the Threshold in the forest
-    s += 0.1 * len(w["crystals"])
+    s += 0.1 * len(w["hearts"])
     s -= abs(total / (N * N) - 0.45)                            # a good amount of land
     # each biome's middle should lie in the direction the Codex gives it
     want = {"frost": 0, "dark": 0, "desert": 90, "demonic": 180, "jungle": 235, "heavenly": 285}
@@ -213,7 +214,7 @@ def score(w):
     m = w["biome"] == B["dark"]
     if m.any():
         s -= max(0, 0.72 - w["r"][m].mean()) * 3
-    s += 0.15 * min(len(w["crystals"]), 7)
+    s += 0.15 * min(len(w["hearts"]), 7)
     return s, shares
 
 
@@ -313,8 +314,8 @@ def finish(w, river_cells=420):
     lakes = lakes & ~dry
     w.update(filled=filled, lakes=lakes, lava_lakes=lava_lakes, rivers=rivers, flow=acc)
 
-    # The Glimmerfall is "a waterfall over the forest crystal's cavern" (the Codex): find the
-    # steepest fall of a sizeable river in the inner forest, and set the forest crystal in the
+    # The Glimmerfall is "a waterfall over the Root Heart's cavern" (the Codex): find the
+    # steepest fall of a sizeable river in the inner forest, and set the Root Heart in the
     # cavern behind it
     yy, xx = np.mgrid[0:N, 0:N]
     c = N // 2
@@ -327,7 +328,7 @@ def finish(w, river_cells=420):
     if ok.any():
         score_ = np.where(ok, drop * np.sqrt(acc), -1)
         py, px = np.unravel_index(np.argmax(score_), score_.shape)
-        w["crystals"]["forest"] = (int(px), int(py))
+        w["hearts"]["forest"] = (int(px), int(py))
         w["glimmerfall"] = (int(px), int(py))
     return w
 
@@ -390,8 +391,8 @@ def draw(w, marks, path, scale=2):
     def diamond(x, y, colour, size=4, outline="#FFFFFF"):
         d.polygon([(x, y - size), (x + size - 1, y), (x, y + size), (x - size + 1, y)], fill=colour, outline=outline)
 
-    for name, pt in w["crystals"].items():
-        diamond(pt[0], pt[1], CRYSTAL[name])
+    for name, pt in w["hearts"].items():
+        diamond(pt[0], pt[1], HEART[name])
     for i, name in enumerate(LANDMARK_ORDER):
         pt = marks.get(name)
         if pt is None:
@@ -416,10 +417,10 @@ def draw(w, marks, path, scale=2):
         d.text((px0 + 14, yy), name.capitalize(), fill=TXT); yy += 12
     d.rectangle([px0, yy + 1, px0 + 8, yy + 8], fill=SEA, outline="#3A3A3A")
     d.text((px0 + 14, yy), "Water (the sea)", fill=TXT); yy += 18
-    d.text((px0, yy), "Crystals", fill=TXT); yy += 12
+    d.text((px0, yy), "Hearts", fill=TXT); yy += 12
     for name in ["forest", "frost", "dark", "demonic", "jungle", "heavenly", "water"]:
-        if name in w["crystals"]:
-            diamond(px0 + 4, yy + 5, CRYSTAL[name])
+        if name in w["hearts"]:
+            diamond(px0 + 4, yy + 5, HEART[name])
             d.text((px0 + 14, yy), name.capitalize(), fill=TXT); yy += 12
     yy += 6
     d.text((px0, yy), "Landmarks", fill=TXT); yy += 12
@@ -445,7 +446,7 @@ def summary(w, marks, shares, path):
         "size_km": N * CELL_M / 1000,
         "land_share": round(float(w["land"].mean()), 3),
         "biome_shares_of_land": {k: round(float(v), 3) for k, v in shares.items()},
-        "crystals_km": {k: km(v) for k, v in w["crystals"].items()},
+        "hearts_km": {k: km(v) for k, v in w["hearts"].items()},
         "landmarks_km": {k: km(v) for k, v in marks.items()},
     }
     with open(path, "w") as f:

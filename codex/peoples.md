@@ -17,7 +17,7 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 ### The Firebrands
 
-*Awakened at the demonic crystal. Heat harms them half as much.*
+*Awakened at the Ember Heart. Heat harms them half as much.*
 
 - **What they believe.** Fire is the realm's first truth: it consumes, it purifies, it makes. They hold that The Darkness lit the Kindled like coals in his dark, and that a life should burn bright rather than long. Their saying: *"Ash is honest."*
 - **How they live.** Black basalt halls built around a great hearth-forge that is never allowed to go out. Every hall is also a workshop; there is no Firebrand house without an anvil.
@@ -38,7 +38,7 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 ### The Tidefolk
 
-*Awakened at the water crystal. Hold their breath three times as long; swim faster.*
+*Awakened at the Tide Heart. Hold their breath three times as long; swim faster.*
 
 - **What they believe.** The sea is the realm's memory: everything lost comes to it in the end. They believe the dead walk the sea floor and that a drowned thing is only kept, not gone. Their saying: *"The tide comes back."*
 - **How they live.** Stilt towns and harbours over the water, roofs of shell and salt-white plaster, houses joined by rope bridges. Wealth is counted in ships; a family's ship is its name.
@@ -59,7 +59,7 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 ### The Rimeborn
 
-*Awakened at the frost crystal: water with life and healing. Cold harms them half as much; their healing is stronger in the frost.*
+*Awakened at the Rime Heart: water with life and healing. Cold harms them half as much; their healing is stronger in the frost.*
 
 - **What they believe.** The frost keeps: nothing frozen decays, and so the Rimeborn hold that keeping is the highest good. They keep everything: stores, stories, grudges and guests. Their saying: *"What the frost keeps, the frost returns."*
 - **How they live.** Low stone longhouses half under the snow, with deep cellars of ice where food lasts all year. A whole family lives around one long hearth.
@@ -82,7 +82,7 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 ### The Rootkin
 
-*Awakened at a forest or jungle crystal. Plants they tend grow a quarter faster.*
+*Awakened at the Root Heart or the Vine Heart. Plants they tend grow a quarter faster.*
 
 - **What they believe.** Everything that lives is one root: the trees, the beasts, the Kindled and the land itself. To harm the land is to harm oneself. They hold that The Darkness planted the Kindled, and that a life is measured by what grows after it. Their saying: *"Plant before you take."*
 - **How they live.** Timber halls grown through with living trees, roofs of turf and moss, villages in clearings ringed with orchards. Their towns grow rather than are built.
@@ -103,7 +103,7 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 ### The Skyborn
 
-*Awakened at the heavenly crystal: light and air with life and healing. Falls harm them half as much.*
+*Awakened at the Dawn Heart: light and air with life and healing. Falls harm them half as much.*
 
 - **What they believe.** Height is nearness to the tower. The Skyborn hold that the higher one stands, the more clearly The Darkness sees one, and so they climb, in their towers and in their lives. Their saying: *"Look up."*
 - **How they live.** Tall white towers open to the wind, joined by bridges, with sails and gardens on every terrace. Rank is by height: the higher a family lives, the higher it stands.
@@ -124,9 +124,9 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 ### The Duskbound
 
-*Awakened at the dark crystal. See farther in the dark; decay touches their gear a little slower.*
+*Awakened at the Hollow Heart. See farther in the dark; decay touches their gear a little slower.*
 
-- **What they believe.** Everything ends, and to know an ending is to be free of fear. The Duskbound hold that the dark crystal is closest to The Darkness himself, and that secrets are a kind of light kept safe. Their saying: *"A name given is a door opened."*
+- **What they believe.** Everything ends, and to know an ending is to be free of fear. The Duskbound hold that the Hollow Heart is closest to The Darkness himself, and that secrets are a kind of light kept safe. Their saying: *"A name given is a door opened."*
 - **How they live.** Narrow black towers at the dark biome's edge, each lit by a single lamp. They live apart, in small households, and meet at night.
 - **Law and honour.** Names are given only to the trusted: a Duskbound may go by a **dusk-name** in public, and their true name is spoken only to friends. Secrets kept are honour; secrets sold are death.
 - **Rites:**
@@ -149,8 +149,8 @@ A people is a culture, never a cage (the Codex): every custom below is a tendenc
 
 *Those who choose never to awaken. Free to take implants at any time; gems serve them a tenth better.*
 
-- **What they believe.** That a person is what they make, not what a crystal gives. Many honour The Darkness as the realm's maker without asking anything of his crystals. Their saying: *"Owe nothing."*
-- **How they live.** Practical towns of stone and iron, built to last, often in the desert where no crystal shines. Market towns, caravan stops, mines and workshops.
+- **What they believe.** That a person is what they make, not what a Heart gives. Many honour The Darkness as the realm's maker without asking anything of the Hearts. Their saying: *"Owe nothing."*
+- **How they live.** Practical towns of stone and iron, built to last, often in the desert where no Heart shines. Market towns, caravan stops, mines and workshops.
 - **Law and honour.** Written contracts above all: an Unkindled deal is always on paper. Their towns are governed by charter and vote.
 - **Rites:**
 
