@@ -1,0 +1,278 @@
+<!-- ## The Veritas - a preview page for The Darkness in void form (the user's prompt of 25 October 2026), in the realm's look: full 3D with pixel-painted textures. It loads darkness_void_model.json (written by make_darkness_void.py): a tall, slender, crownless humanoid of living darkness with two narrow golden eyes, built from low-poly faceted shapes coloured by one small hand-painted texture read without smoothing. The page moves him a little by rules (breath, a slow gaze, a slight sway of the long arms, the fingers flexing), lets the small black cubes drift from his shoulders, hands and shins and swirl round his feet, and lays a faint dark shimmer round his outline, as if light struggled near him. Buttons give the front, three-quarter, side and rear views and a close view of the face; a switch draws him instead as the earlier pixel art. Preview only; nothing here is in the game. -->
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Darkness, Void Form</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* A presentation on a plain neutral grey, the same in both themes. */
+:root { --bg: #6a6a6f; --panel: #1b1a1f; --ink: #e6e2da; --muted: #b8b3bd; --gold: #e2b23a; --rule: #3a3840; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #6a6a6f; } }
+:root[data-theme="dark"] { --bg: #6a6a6f; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.px canvas { image-rendering: pixelated; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(20, 19, 24, .82); }
+.title { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+.group { display: flex; flex-wrap: wrap; gap: 4px; }
+button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: var(--gold); border-color: #6b5520; }
+button:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); color: #26252b; font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint" id="hint">drag to circle · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">The Darkness · void form</span>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0">front</button><button data-view="1" aria-pressed="true">¾</button><button data-view="2">side</button><button data-view="3">rear</button><button data-view="4">face</button>
+  </div>
+  <div class="group" role="group" aria-label="drawing">
+    <button data-draw="3d" aria-pressed="true">full 3D</button><button data-draw="px" aria-pressed="false">pixel art</button>
+  </div>
+  <button id="turn" aria-pressed="false">turn</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const TAU = Math.PI * 2;
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.append(renderer.domElement);
+const TEST = location.hash === "#test";
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// a perspective camera for the realm's full 3D look; an orthographic one for the pixel-art switch
+const VIEW_H = 1.45, NEAR = -20, FAR = 40;
+const ocam = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const pcam = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
+let full = true, camera = pcam;
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.4; controls.maxZoom = 9; controls.minDistance = 0.4; controls.maxDistance = 20;
+// yaw, pitch, target height, zoom
+const VIEWS = [[0, 0.04, 1.06, 1], [0.62, 0.08, 1.06, 1], [Math.PI / 2, 0.03, 1.06, 1], [Math.PI, 0.06, 1.06, 1], [0.22, 0.02, 2.13, 7]];
+let view = 1;
+function setView(i) {
+  view = i;
+  const [yaw, pitch, y, zoom] = VIEWS[i];
+  controls.target.set(0, y, i === 4 ? 0.03 : 0);
+  const dist = full ? VIEW_H / Math.tan(THREE.MathUtils.degToRad(pcam.fov / 2)) / zoom * Math.max(1, 0.62 / pcam.aspect) : 10;
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(controls.target);
+  camera.zoom = full ? 1 : zoom; camera.updateProjectionMatrix();
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", +b.dataset.view === i);
+}
+
+const scene = new THREE.Scene();
+const BG = new THREE.Color("#6a6a6f").convertSRGBToLinear();
+scene.background = BG;
+scene.add(new THREE.HemisphereLight(0xe8e6f0, 0x3a3940, 0.6));
+const key = new THREE.DirectionalLight(0xfff6ee, 0.9); key.position.set(-3, 6, 4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.01; key.shadow.radius = 5;
+Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 2.8, bottom: -0.5, near: 0.5, far: 15 });
+scene.add(key);
+const back = new THREE.DirectionalLight(0xc8c0ff, 0.25); back.position.set(3, 3, -5); scene.add(back);
+// a plain round floor to catch his shadow
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1.4, 40).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x141417 }));
+floor.receiveShadow = true; scene.add(floor);
+
+// ---- the model
+const him = { ready: false, motes: [] };
+const T = { time: { value: 0 } };
+// the faint dark shimmer round his outline: a slightly swollen shell of each part, drawn from behind, darkest at its edge
+const shimmer = new THREE.ShaderMaterial({
+  uniforms: T, side: THREE.BackSide, transparent: true, depthWrite: false,
+  vertexShader: `
+    uniform float time; varying float vRim;
+    void main() {
+      vec3 n = normalize(normal);
+      float w = 0.010 + 0.005 * sin(time * 2.3 + position.y * 40.0 + position.x * 25.0) + 0.004 * sin(time * 3.7 - position.y * 70.0);
+      vec4 mv = modelViewMatrix * vec4(position + n * w, 1.0);
+      vec3 vn = normalize(normalMatrix * n);
+      vRim = 1.0 - abs(dot(vn, normalize(-mv.xyz)));
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    varying float vRim;
+    void main() { gl_FragColor = vec4(0.012, 0.008, 0.02, 0.32 * (1.0 - vRim * 0.6)); }`,
+});
+fetch("darkness_void_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene, mats = {};
+    const shells = [];
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material, name = m.name;
+      if (!mats[name]) {
+        const map = m.map; map.magFilter = map.minFilter = THREE.NearestFilter; map.generateMipmaps = false;
+        mats[name] = name === "void_eyes" ? new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, toneMapped: false })
+          : name === "void_core" ? new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide })
+          : new THREE.MeshLambertMaterial({ map, flatShading: true, side: THREE.DoubleSide, alphaTest: name === "void_fray" ? 0.5 : 0 });
+      }
+      o.material = mats[name];
+      o.castShadow = name !== "void_eyes"; o.receiveShadow = false;
+      if (/^mote_/.test(o.name)) return;
+      if (name === "void_body" || name === "void_fray") shells.push(o);
+    });
+    for (const o of shells) {   // the shimmer follows each part, joined smooth so it swells as one skin
+      let g = o.geometry.clone(); g.deleteAttribute("uv"); g.deleteAttribute("normal");
+      g = THREE.BufferGeometryUtils.mergeVertices(g, 1e-4); g.computeVertexNormals();
+      const s = new THREE.Mesh(g, shimmer); s.renderOrder = 2; o.add(s);
+    }
+    scene.add(root);
+    root.traverse((o) => {
+      if (/^mote_/.test(o.name)) him.motes.push({ o, p0: o.position.clone(), s0: o.scale.x, group: o.userData.group, ph: o.userData.phase,
+        dir: new THREE.Vector3(Math.sin(o.userData.phase * 40), 0, Math.cos(o.userData.phase * 40)) });
+    });
+    const N = (n) => root.getObjectByName(n);
+    Object.assign(him, { root, ready: true, chest: N("chest"), spine: N("spine"), neck: N("neck"), head: N("head"), hips: N("hips") });
+    for (const s of ["L", "R"]) for (const k of ["arm", "fore", "hand"]) him[k + "_" + s] = N(k + "_" + s);
+    him.fingers = [];
+    for (const s of ["L", "R"]) for (const f of ["thumb", "index", "middle", "ring", "little"]) him.fingers.push({ o: N(f + "_" + s), s: s === "L" ? 1 : -1, f });
+    // a faint golden glow round each eye, too small to light the face
+    const info = (root.getObjectByName("darkness_void") || root).userData, ex = info.eye_L, ey = info.eye_R;
+    const tex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+    for (const e of [ex, ey]) {
+      if (!e) continue;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0xf2be2c, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
+      sp.scale.set(0.05, 0.026, 1);
+      const hd = him.head, w = new THREE.Vector3(e[0], e[1], e[2] + 0.006);
+      hd.updateWorldMatrix(true, false); hd.worldToLocal(w); sp.position.copy(w); hd.add(sp);
+    }
+  });
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
+
+// ---- the pixel-art finish (the switch): outlines where shapes overlap, enlarged without smoothing
+const finish = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) }, edge: { value: 0.03 / (FAR - NEAR) }, pix: { value: 0 } },
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tDepth; uniform vec2 res; uniform float edge, pix;
+    varying vec2 vUv;
+    float dep(vec2 o) { return texture2D(tDepth, vUv + o / res).r; }
+    void main() {
+      vec3 col = texture2D(tScene, vUv).rgb;
+      if (pix > 0.5) {
+        float d = dep(vec2(0.0));
+        float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
+        if (d < 0.9999 && far - d > edge) col = mix(col, vec3(0.0), 0.75);
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const blit = new THREE.MeshBasicMaterial({ map: null, depthTest: false, depthWrite: false });
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), finish);
+const post = new THREE.Scene(); post.add(quad);
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postCam.position.z = 0.5;
+let sceneT, finalT, lowW = 1, lowH = 1;
+const PIXEL = 2;
+function build() {
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(full ? dpr : 1);
+  renderer.setSize(w, h, false);
+  const k = full ? dpr : 1 / PIXEL;
+  lowW = Math.max(1, Math.floor(w * k)); lowH = Math.max(1, Math.floor(h * k));
+  finish.uniforms.pix.value = full ? 0 : 1;
+  pcam.aspect = w / h; pcam.updateProjectionMatrix();
+  for (const t of [sceneT, finalT]) if (t) t.dispose();
+  const f = full ? THREE.LinearFilter : THREE.NearestFilter;
+  sceneT = new THREE.WebGLRenderTarget(lowW, lowH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, type: THREE.HalfFloatType });
+  sceneT.depthTexture = new THREE.DepthTexture(lowW, lowH); sceneT.depthTexture.type = THREE.UnsignedIntType;
+  finalT = new THREE.WebGLRenderTarget(lowW, lowH, { minFilter: f, magFilter: f, type: THREE.HalfFloatType });
+  finish.uniforms.tScene.value = sceneT.texture; finish.uniforms.tDepth.value = sceneT.depthTexture; finish.uniforms.res.value.set(lowW, lowH);
+  blit.map = finalT.texture; blit.needsUpdate = true;
+  const aspect = w / h, vh = VIEW_H * Math.max(1, 0.62 / aspect);
+  ocam.top = vh; ocam.bottom = -vh; ocam.left = -vh * aspect; ocam.right = vh * aspect; ocam.updateProjectionMatrix();
+}
+new ResizeObserver(build).observe(stage); build(); setView(1);
+
+for (const b of document.querySelectorAll("[data-draw]")) b.addEventListener("click", () => {
+  full = b.dataset.draw === "3d";
+  for (const c of document.querySelectorAll("[data-draw]")) c.setAttribute("aria-pressed", c === b);
+  stage.classList.toggle("px", !full);
+  camera = full ? pcam : ocam; controls.object = camera;
+  build(); setView(view);
+});
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+let turning = false;
+$("turn").addEventListener("click", () => { turning = !turning; $("turn").setAttribute("aria-pressed", turning); });
+
+// ---- each frame: all motion by rules, then the drawing
+const clock = new THREE.Clock();
+const noise1 = (t, s) => Math.sin(t * 0.37 + s) * 0.6 + Math.sin(t * 0.91 + s * 2.1) * 0.3 + Math.sin(t * 1.73 + s * 0.7) * 0.1;
+const r = new THREE.Vector3(), u = new THREE.Vector3(), saved = new THREE.Vector3();
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1), time = reduce ? 0 : clock.elapsedTime;
+  T.time.value = time;
+  if (him.ready) {
+    // breath, slow and shallow; a slow gaze; the long arms sway a little; the fingers flex now and then
+    const br = Math.sin(time * TAU / 6.5);
+    him.chest.scale.set(1 + 0.006 * br, 1 + 0.003 * br, 1 + 0.012 * br);
+    him.spine.rotation.set(0.015 * br, 0.03 * noise1(time * 0.2, 4), 0.012 * noise1(time * 0.25, 8));
+    him.head.rotation.set(0.05 * noise1(time * 0.22, 5) - 0.03, 0.22 * noise1(time * 0.17, 2), 0.04 * noise1(time * 0.19, 9));
+    for (const [s, sg] of [["L", 1], ["R", -1]]) {
+      him["arm_" + s].rotation.set(0.05 * Math.sin(time * 0.6 + sg), 0, sg * (0.035 + 0.015 * Math.sin(time * 0.45 + sg)));
+      him["fore_" + s].rotation.set(-0.08 - 0.04 * Math.sin(time * 0.6 + sg + 0.6), 0, 0);
+      him["hand_" + s].rotation.set(-0.06 * Math.sin(time * 0.6 + sg + 1.2), 0.1 * noise1(time * 0.3, sg * 3), 0);
+    }
+    for (const f of him.fingers) {
+      const k = { thumb: 0, index: 1, middle: 2, ring: 3, little: 4 }[f.f];
+      const curl = 0.12 + 0.18 * Math.max(0, Math.sin(time * 0.5 + f.s * 1.3 - k * 0.35));
+      f.o.rotation.set(0, 0, f.s * curl * (k === 0 ? 0.4 : 1));
+    }
+    // the motes: each drifts out and up from where it rests, shrinking away, and begins again
+    for (const m of him.motes) {
+      const cloud = m.group === "cloud";
+      const period = cloud ? 5.0 : 2.6 + m.ph * 1.6;
+      const life = ((time / period + m.ph) % 1 + 1) % 1;
+      const o = m.o;
+      if (cloud) {
+        const a = m.ph * TAU + time * 0.25 * (m.ph > 0.5 ? 1 : -1);
+        const rr = Math.hypot(m.p0.x, m.p0.z) * (1 + 0.25 * life);
+        o.position.set(Math.cos(a) * rr, m.p0.y + life * 0.32, Math.sin(a) * rr + 0.02);
+      } else {
+        o.position.copy(m.p0).addScaledVector(m.dir, life * 0.10);
+        o.position.y += life * (m.group.startsWith("shin") ? 0.06 : 0.16);
+      }
+      const s = m.s0 * Math.min(1, life * 6) * (1 - life);
+      o.scale.setScalar(Math.max(1e-4, s * 1.6));
+      o.rotation.set(life * 2 + m.ph * 7, life * 3, 0);
+    }
+  }
+  if (turning && !reduce) { const p = camera.position.clone().sub(controls.target); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.35); camera.position.copy(controls.target).add(p); }
+  controls.update();
+  saved.copy(camera.position); camera.updateMatrixWorld();
+  if (!full) {      // in the pixel drawing, move the camera in whole pixels, so nothing shimmers
+    const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
+    r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
+    const x = camera.position.dot(r), y = camera.position.dot(u);
+    camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
+    camera.updateMatrixWorld();
+  }
+  renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
+  quad.material = finish; renderer.setRenderTarget(finalT); renderer.render(post, postCam);
+  quad.material = blit; renderer.setRenderTarget(null); renderer.render(post, postCam);
+  camera.position.copy(saved);
+  window.__state = { ready: him.ready, motes: him.motes.length };
+})();
+})();
+</script>

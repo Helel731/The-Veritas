@@ -56,6 +56,22 @@ The user's design (the Shadow Cloud sheet, October 2026), drawn in the realm's l
 - **Moving:** he drifts rather than walks; the smoke leans back from his motion like a flame in wind. Turning, the eyes turn first and the smoke follows.
 - **His sound and light:** where he is, nearby light dims one step and the air stills (the wind drops to 0 within 10 m).
 
+### The Darkness in void form
+
+The user's prompt of 25 October 2026: a primordial figure of living darkness, the absence of light given a shape that only imitates a human one. Built in code by `make_darkness_void.py` (about 1,840 faceted triangles, one 256 × 256 texture painted texel by texel); the preview page `void_form_preview.html` shows him in full 3D on a plain grey, in the front, ¾, side and rear views and a close view of the face.
+
+- **Shape:** 2.3 m tall and unnaturally slender: shoulders only 0.32 m across, a waist 0.15 m across, arms reaching to mid-thigh, hands with five fingers 13 to 17 cm long tapering to points, long thin legs tapering to narrow pointed feet 0.2 m long. No muscle, skin, bone, armour or clothing.
+- **Never a crown:** no crown, horns, antlers, halo, wreath, spikes, helmet or ornament of any kind. The head is bare, smooth and hairless.
+- **The head:** smooth and long (0.30 m from chin to crown), swept back at the top, no nose, mouth or ears. Two shallow sockets with a faint brow over each; the face is otherwise featureless.
+- **The eyes:** narrow almonds 3.3 cm long and 0.8 cm high, 5.8 cm apart, set deep in the sockets with the outer corners lifted a little: bright core #FFF0A8, gold #FFD95C and #F2BE2C, darker gold #C98E14 at the corners, with deep golds #8C5E0A and #4A3005 in the palette for dimming. They glow, with only a faint halo of #F2BE2C the size of the socket, never lighting the face. They are their own part, so their glow can be set apart from the body.
+- **The body's colours:** almost wholly black: #020203, #060608, #0B0A0D, #111014, #18171C, #211F26 and #2B2931 for the lit edges, with a few deep-violet texels (#1A1026, #2A1B3D, #3B2656) drifting through him in curling bands like a far nebula.
+- **The hollow:** at the centre of his chest, 1.6 m up, a shallow depression 5 cm across and 2 cm deep, its floor pure black (#000000), as if a piece of the world were missing.
+- **The dissolving edges:** his outline is a little uneven; small black flicks (3 to 4 cm) lean off his shoulders, the backs of his forearms and his calves. Below the knee his legs fray: holes open on a fixed 4 × 4 dither, until fewer than half the texels remain at the ankle and the feet.
+- **The motes:** small cubes of black (#0B0A0D, #111014), a few of violet (#2A1B3D, #3B2656), 1 to 3.6 cm, drift up and out from his shoulders, hands and shins and shrink away within 2.6 to 4.2 s; 36 more swirl slowly round his feet as a low cloud up to 0.4 m. Each mote is its own part on its joint, all sharing one cube shape.
+- **Light struggling near him:** a faint dark shimmer, 1 to 2 cm wide, wavers round his outline.
+- **The rig:** root, hips, spine, chest, neck, head; per side shoulder, elbow, wrist and a joint for each finger; hip, knee and ankle (28 joints). He moves only by rules: a slow shallow breath every 6.5 s, a slow searching gaze, a slight sway of the long arms, the fingers flexing now and then.
+- **His place among the forms:** not yet settled. It is the Author's to say whether this is a form he takes, like Pan and Heilong, or his own true shape.
+
 ### The Stone Wand at work
 
 | Move | What players see |
