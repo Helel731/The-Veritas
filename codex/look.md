@@ -12,7 +12,7 @@ The realm is a real 3D world drawn as pixel art, in the manner of Project Shadow
 
 **Sizes in the world.** A Kindled stands 1.6 to 2 m (default 1.8 m). The Darkness's shadow form is 2 m tall and 1.8 m wide. A door is 2.2 m, a storey 3 m, a building piece 1 m or 0.5 m. All sizes in this tab are real metres in the world.
 
-**The camera.** Orthographic, looking down at about 35°, circling freely around the player (the Codex's On the screen). It moves in whole art-pixel steps (the view is snapped to the pixel grid, then the small leftover offset is applied to the enlarged image), so nothing shimmers as it moves. At the default zoom a Kindled of 1.8 m is about 58 art pixels tall (matching the 32 texels to the metre); the wheel zooms between 0.3 and 3 times.
+**The camera.** Orthographic, looking down at about 35°, circling freely around the player (the Codex's On the screen). It moves in whole art-pixel steps (the view is snapped to the pixel grid, then the small leftover offset is applied to the enlarged image), so nothing shimmers as it moves. At the default zoom a Kindled of 1.8 m is about 58 art pixels tall (matching the 32 texels to the metre); the wheel zooms between 0.3 and 3 times. First person (the Author's decision, 25 October 2026): rolled in past the closest zoom, the camera passes into the character's head and the view turns to perspective, at the eyes' height, with a field of view of 75 degrees (60 to 90 in the settings). It is still drawn in the same pixel art: the scene drawn at half the screen's size and enlarged without smoothing, the same hard light steps, outlines and palette, dither fixed to the world so it does not crawl as the head turns. The player's hands and what they hold are drawn in the lower part of the view, 32 texels to the metre like everything else, so a held sword shows its every pixel; looking down shows their own chest, legs, feet and shadow. Walking gives a slight head-bob (one art pixel), switchable off. Rolling the wheel back out draws the camera up and out of the head into third person in half a second.
 
 **Light in steps.** Every lit surface takes one of four tones: deep shadow, shadow, lit, highlight. Light is computed smoothly, then cut into the four steps; no soft gradients. Each material's four tones are set in The Realm's Colours (metal shading steps, and the land palettes). Point lights (torches, lamps, Hearts, spells) light within their radius in the same steps, tinted by their colour.
 
@@ -1393,6 +1393,28 @@ The look of Shaping the land, and Holes, tunnels and the underground (main tab).
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.
+
+### The first arrival
+
+The first moment every newcomer sees, frame by frame. A new player begins in **first person**; the view they choose afterwards is kept for every later visit. Nothing on the screen explains anything (Nothing is ever explained).
+
+| Time | First person | Third person (if the player rolls the wheel out) | Sound |
+| --- | --- | --- | --- |
+| 0 to 2 s | Black. Then a thin vertical line of soft white light grows in the centre of the dark |  | A low hum, like breath held |
+| 2 to 5 s | The light widens into a column around the player; through it, blurred, the grey shapes of standing stones | The camera sees from above: a column of white light 1 m across falling onto the flat round centre stone of the Threshold, the thirteen stones in a ring around it | The hum swells, then fades |
+| 5 to 7 s | The light thins from the top down and is gone. The eyes open on the forest: the view blinks once (two frames of black) | The player stands on the centre stone in plain clothes, empty-handed; their hair settles as the light leaves | Wind in the leaves, birdsong (by day) or crickets and an owl (by night), distant water if a river is near |
+| 7 s on | The player's hands are at their sides, at the bottom of the view; looking down shows bare clothes, feet on grey stone and their own shadow. Looking up shows the forest canopy and, straight above, the tower | The camera settles behind and above at the default distance, facing the way the player faces. The Threshold's stones lean in around them; footpaths run away into the trees | The forest at that real hour and in that real weather |
+
+**What is in view, whichever way they look:**
+
+- **The stones:** thirteen grey granite stones (#7D7A75) 4 to 6 m tall, leaning slightly inward, lichen-spotted; at dusk their carved lines catch a faint rune gold (#E9C46A).
+- **The paths:** worn earth paths, wider where more have walked, running out between the stones in every direction.
+- **The forest:** as The forest above, in the real season and weather.
+- **The sky:** the real hour's sky. Directly above, the tower: a thin dark spire by day, about 40 art pixels tall in third person (in first person, higher in the view, as it truly stands); by night a shape where no stars are, its highest windows faintly lit (#E8B04A) now and then.
+- **Others:** perhaps another newcomer's column of light on the centre stone, or older players on the paths.
+- **The screen:** nothing. No bars until health, stamina or flow changes; no words, no map, no marker. The only thing that answers the player is the realm.
+
+**Rebirth** (The span of a life) begins the same way; nothing marks the reborn as different, save an heirloom if they carry one.
 
 ### The font
 
