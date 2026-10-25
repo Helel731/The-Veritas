@@ -170,6 +170,8 @@ P = {
  ("The Vigil", [("Hallowed silver","#E4E7EA"),("Salt and silver line","#F4F3EE"),("Dawn lantern","#FFEFC2"),("Grave-scent","#7A8F6A")]),
  ("The Court and the relics", [("Ghoul's eye rims","#8E2A30"),("The Countess's coffin","#120E10"),("The Countess's mirror","#2E2C33"),("The Countess's diary","#4A0C14")]),
  ("Age and rebirth", [("Elder's hair","#BDB8B0"),("Gravestone","#6F6B66")]),
+ ("The vampire preview model", [("Mortal skin","#D2A98A"),("Mortal eyes","#4A3324"),("Ravening skin","#BDB8B6"),("Ravening lips","#8A8082"),
+   ("Coat","#1C1A20"),("Coat edges","#2C2832"),("Crimson shirt","#5C0F1A"),("Trousers","#141218"),("Boots","#0E0C10"),("Bronze buckle","#6A5A3A"),("Fangs","#F2EEE6")]),
 ],
 "Rune-breaking": [
  ("The Lattice", [("Lined-up path","#9FF4FF"),("Warden red","#D23A3A")]),

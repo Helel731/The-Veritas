@@ -1284,6 +1284,8 @@ The look of Vampirism and The span of a life (main tab). Colours are in the Colo
 
 ### A vampire
 
+A working model of all this is built by fteqw/tools/make\_vampire.py and shown on the preview page "Vampire of the Realm" (25 October 2026): one of the Kindled, 1.8 m, as a mortal (skin #D2A98A, brown eyes #4A3324) and with the Blood, through every stage of the Beast below, with mist form and bat form, in light and in darkness. The vampire breathes not at all and blinks seldom (every 7 to 16 s against a mortal's 2 to 6 s), and holds very still between movements. His clothes are only an example of what a player might wear: a knee-length coat of dark wool (#1C1A20, edges #2C2832) with a high, stiff collar standing behind the neck, a crimson shirt (#5C0F1A), dark trousers (#141218), knee-high boots (#0E0C10) and a dull bronze buckle (#6A5A3A). At Ravening his lips go grey (#8A8082), and while Unleashed the dark red outline is one art pixel wide all round the body.
+
 - **Eyes:** red #B0141E, the whole iris (2 art pixels each at the default zoom); in Dark and Black light they glow faintly brighter #E0303A, the only light on the face.
 - **Skin:** every skin tone is drawn two palette steps paler and greyer, towards vampire pale #E6E1DC, with no flush at the cheeks. The player's own painted skin keeps its pattern; only the tones shift.
 - **Fangs:** two white pixels below the lip, shown only while feeding.
