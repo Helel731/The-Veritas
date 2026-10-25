@@ -1,376 +1,412 @@
-## The Veritas - builds The Darkness as a compact living cloud of shadow (the user's prompt of 25 October 2026,
-## "Create a 3D Pixel-Art Model of The Darkness", with the Stone Wand kept inside at the user's word), in the
-## realm's look: low-poly faceted shapes coloured by small textures painted texel by texel, read without smoothing.
+#!/usr/bin/env python3
+## The Veritas - The Darkness as a living cloud of darkness (a PROPOSAL; not used by the game yet).
 ##
-## Run: python3 make_darkness_cloud.py
+## The user's direction: no body at all. The Darkness is a cloud of darkness, a boiling mass of
+## it, with his two golden eyes burning inside, and the Stone Wand held floating within it.
+## When he takes the throne, the cloud settles over the seat and spills down it.
 ##
-## What he is: a small floating cloud 1.0 m wide and 1.2 m tall, wider in the middle and tapering below, made of
-## several irregular faceted masses of shadow merged into one: a dense core round the Stone Wand, a middle
-## layer, and outer lumps that give the uneven, slightly lopsided outline. Almost wholly black, with charcoal
-## and graphite showing the contours and a very little dark violet deep inside. The masses are painted with
-## small square gaps (blocky, two texels across) that grow more frequent outward, so the outer shadow is thin
-## and the layers show through one another; the page also thins every surface towards its edges, so the
-## middle reads dense and the outline dissolves. Six short wisps curl from the outline; thirty small blocky
-## fragments drift off it. Two narrow, angular crimson eyes float in the front, their outer tips sunk into the
-## shadow. At his heart, upright, turns the Stone Wand (made by make_darkness_shadow.py), glimpsed through the
-## gaps, its star able to beat gold.
+## How the cloud is made: a few dozen soft round "puffs" are piled into a tall, uneven column
+## (denser in the middle, ragged at the edges) and their combined density is sampled on a grid.
+## Surfaces are cut through that density at several levels, giving shells nested inside each
+## other like the layers of a real cloud: the innermost is the dense dark heart, the outer ones
+## are thinner mist. Each shell is drawn see-through by the shader, so you look into the cloud
+## rather than at a surface. A small skeleton of "billow" joints sits among the puffs; the
+## shells follow them, and as the joints drift the cloud swells, rolls and churns.
 ##
-## Every lump, wisp and fragment is its own part (with its own pivot) so it can move on its own; the eyes and
-## the wand are their own parts too. Materials: cloud_body (with gaps), cloud_eyes (glowing), wand_stone and
-## wand_star.
+## THE SHAPE (the user's latest direction): the cloud keeps the silhouette of the engine's own
+## base player model, LibreQuake's progs/player.mdl (BSD; a copy is in
+## reference/librequake_player/), standing, without its gun, scaled to The Darkness's height.
+## The model's inside is filled, softened and roughened with small billows, and the shells are
+## cut through that, so the cloud stands in the player's outline. Its churning joints sit at the
+## head, chest, hips, hands, knees and feet, so the outline holds while the cloud boils, and the
+## settled form bends the knees to sit.
 ##
-## It writes:
-##   godot/darkness/cloud/darkness_cloud.glb      the model
-##   fteqw/tools/darkness_cloud_model.json        the same file wrapped as text, for the preview page
-##   fteqw/reference/darkness_cloud/              the painted texture (and a x4 copy)
-##
-## Units are metres; Y is up; he faces +Z. The model's origin is on the ground beneath him; the cloud's middle
-## floats 1.1 m up.
+## Writes models/darkness/darkness_cloud.iqm:
+##   anims 0 drift    floating free, slowly boiling (loops)
+##         1 settled  sunk onto the throne's seat, spread and spilling down it (loops)
+## and textures for the shader (see reference/proposals/darkness_cloud.shader).
+import math
+import os
+import sys
 
-import os, math, json, base64, io, struct, random
 import numpy as np
-from PIL import Image
-import make_darkness_shadow as wandkit
+from skimage.measure import marching_cubes
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
-OUT_GLB = os.path.join(REPO, "godot", "darkness", "cloud", "darkness_cloud.glb")
-OUT_JSON = os.path.join(HERE, "darkness_cloud_model.json")
-OUT_TEX = os.path.join(REPO, "fteqw", "reference", "darkness_cloud")
+import darkness_wand  # noqa: F401  (loaded before the skeleton is swapped; the model writer uses it)
+import make_darkness as md
+import make_stone_wand as sw
 
-def rgb(h):
-    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+RNG_SEED = 2026
+SHELLS = (1.1, 0.8, 0.58, 0.4, 0.27, 0.17)    # density levels, dense heart to thin edge
+BILLOWS = 9                                      # joints that make the cloud churn
+EYE_Y, EYE_Z, EYE_X = 2.2, 20.0, 9.5            # the eyes, at the front of the dark heart
+WAND_AT = np.array([12.5, 0.0, 2.0])            # the wand, floating in the front of the cloud
 
-SHADOW = [rgb(c) for c in ("#010102", "#050507", "#09090C", "#0F0E13", "#16141B", "#1F1B26")]   # black to graphite
-VIOLET = [rgb(c) for c in ("#1C1228", "#2A1A3B")]                                             # the faint dark violet
-EYE = [rgb(c) for c in ("#5C0710", "#9B0E1A", "#C8102E", "#E3242F", "#F24A52")]                # deep crimson to bright red
 
-BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
-LIGHT = np.array([-0.45, 0.6, 0.66]); LIGHT /= np.linalg.norm(LIGHT)
-CENTRE = np.array([0.0, 1.10, 0.0])           # the cloud's middle, above the ground
-
-def tone(ramp, l, x, y, spread=0.8):
-    f = max(0.0, min(1.0, l)) * (len(ramp) - 1) + (BAYER[y % 4, x % 4] - 0.5) * 0.45 * spread
-    return ramp[int(max(0, min(len(ramp) - 1, round(f))))]
-
-# ---------------------------------------------------------------------------------------------
-# The texture (RGBA): one patch per layer of shadow, each with its share of gaps
-# ---------------------------------------------------------------------------------------------
-
-W = H = 256
-TEX = Image.new("RGBA", (W, H), SHADOW[1] + (255,))
-PX = TEX.load()
-R = {"core": (0, 0, 64, 64), "middle": (64, 0, 64, 64), "outer": (128, 0, 64, 64), "wisp": (192, 0, 32, 64),
-     "frag": (224, 0, 16, 16), "frag_v": (240, 0, 16, 16), "eye": (224, 16, 32, 16)}
-GAPS = {"core": 0.45, "middle": 0.18, "outer": 0.2, "wisp": 0.18}      # the share of each patch left open
-
-def uv(region, u, v):
-    x, y, w, h = R[region]
-    u = min(max(u, 0.0), 1.0); v = min(max(v, 0.0), 1.0)
-    return ((x + 0.25 + u * (w - 0.5)) / W, (y + 0.25 + v * (h - 0.5)) / H)
-
-def paint_shadow(region, seed, lift):
-    """Shadow lit from the upper left by the patch's place round the lump (u round, v from top to bottom),
-    a few violet texels deep in it, and square gaps two texels across."""
-    x0, y0, w, h = R[region]
-    rnd = random.Random(seed)
-    gaps = set()
-    for bx in range(0, w, 2):
-        for by in range(0, h, 2):
-            if rnd.random() < GAPS[region]: gaps.add((bx, by))
-    for y in range(h):
-        for x in range(w):
-            th = (x + 0.5) / w * 2 * math.pi - math.pi
-            ph = (y + 0.5) / h * math.pi
-            n = np.array([math.sin(ph) * math.sin(th), math.cos(ph), math.sin(ph) * math.cos(th)])
-            l = lift + 0.75 * max(0.0, float(n @ LIGHT)) ** 1.3 - 0.15 * (y / h)
-            # layered bands, as if several masses had merged
-            l += 0.08 * math.sin(th * 3 + ph * 5 + seed) * math.sin(ph * 4 - seed)
-            c = tone(SHADOW, l, x, y)
-            hsh = (x * 73856093 ^ y * 19349663 ^ seed * 83492791) & 1023
-            if hsh < 4 and l > 0.25: c = VIOLET[1 if hsh < 3 else 0]
-            a = 0 if (x - x % 2, y - y % 2) in gaps else 255
-            PX[x0 + x, y0 + y] = c + (a,)
-
-def paint_all():
-    paint_shadow("core", 1, 0.05)
-    paint_shadow("middle", 2, 0.12)
-    paint_shadow("outer", 3, 0.18)
-    x0, y0, w, h = R["wisp"]
-    rnd = random.Random(4)
-    for y in range(h):
-        for x in range(w):
-            l = 0.15 + 0.45 * math.sin((x + 0.5) / w * math.pi) - 0.2 * (y / h)
-            keep = 1.0 - 0.55 * (y / h)                         # thinner towards the tip
-            a = 255 if BAYER[y % 4, x % 4] < keep and rnd.random() > 0.08 else 0
-            PX[x0 + x, y0 + y] = tone(SHADOW, l, x, y) + (a,)
-    for name, ramp in (("frag", SHADOW[2:5]), ("frag_v", VIOLET)):
-        x0, y0, w, h = R[name]
-        for y in range(h):
-            for x in range(w):
-                PX[x0 + x, y0 + y] = ramp[(x // 4 + y // 4) % len(ramp)] + (255,)
-    # the eyes: deep crimson in the middle, brighter red towards the edge (the glow round them)
-    x0, y0, w, h = R["eye"]
-    for y in range(h):
-        for x in range(w):
-            dx, dy = abs((x + 0.5) / w - 0.5) * 2, abs((y + 0.5) / h - 0.5) * 2
-            d = max(dx, dy * 0.9)
-            c = EYE[1] if d < 0.45 else EYE[2] if d < 0.7 else EYE[3] if d < 0.88 else EYE[4]
-            PX[x0 + x, y0 + y] = c + (255,)
-
-# ---------------------------------------------------------------------------------------------
-# Geometry
-# ---------------------------------------------------------------------------------------------
-
-PARTS = {}      # node -> {material: [(p, uv) x3]}
-NODES = []      # (name, parent, pivot in the cloud's frame, extras)
-
-def tri(node, mat, a, b, c, ta, tb, tc):
-    PARTS.setdefault(node, {}).setdefault(mat, []).append(((np.array(a, float), ta), (np.array(b, float), tb), (np.array(c, float), tc)))
-
-def icosphere(sub):
-    t = (1 + 5 ** 0.5) / 2
-    V = [np.array(v, float) / np.linalg.norm(v) for v in [(-1, t, 0), (1, t, 0), (-1, -t, 0), (1, -t, 0), (0, -1, t), (0, 1, t), (0, -1, -t), (0, 1, -t), (t, 0, -1), (t, 0, 1), (-t, 0, -1), (-t, 0, 1)]]
-    F = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
-         (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
-    for _ in range(sub):
-        cache, F2 = {}, []
-        def mid(i, j):
-            k = (min(i, j), max(i, j))
-            if k not in cache:
-                m = V[i] + V[j]; V.append(m / np.linalg.norm(m)); cache[k] = len(V) - 1
-            return cache[k]
-        for a, b, c in F:
-            ab, bc, ca = mid(a, b), mid(b, c), mid(c, a)
-            F2 += [(a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)]
-        F = F2
-    return V, F
-
-def lump(node, region, size, seed, sub=2, amp=0.16, taper=0.3):
-    """An irregular faceted mass: a ball pushed in and out by a few slow waves, flattened a little,
-    narrowing below. Its patch is laid on by angle round it (u) and height (v)."""
-    V, F = icosphere(sub)
-    r = random.Random(seed)
-    waves = [(np.array([r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1)]) * r.uniform(2.0, 4.5), r.uniform(0, 6.3)) for _ in range(4)]
-    P = []
-    for v in V:
-        k = 1 + amp * sum(math.sin(float(v @ d) + ph) for d, ph in waves) / 2.2
-        p = v * k
-        if p[1] < 0: p = p * np.array([1 - taper * (-p[1]), 1, 1 - taper * (-p[1])])
-        P.append(p * np.array(size))
-    for a, b, c in F:
-        pa, pb, pc = P[a], P[b], P[c]
-        if np.dot(np.cross(pb - pa, pc - pa), (pa + pb + pc) / 3) < 0: pb, pc, b, c = pc, pb, c, b
-        ts = []
-        for i in (a, b, c):
-            v = V[i]
-            ts.append([math.atan2(v[0], v[2]) / (2 * math.pi) + 0.5, math.acos(max(-1, min(1, v[1]))) / math.pi])
-        us = [t[0] for t in ts]
-        if max(us) - min(us) > 0.5:                     # the seam at the back: keep a face's corners together
-            for t in ts:
-                if t[0] < 0.5: t[0] += 1.0
-        ts = [uv(region, (t[0] if t[0] <= 1 else t[0] - 1) if max(us) - min(us) <= 0.5 else min(t[0], 0.999), t[1]) for t in ts]
-        tri(node, "body", pa, pb, pc, *ts)
-
-def build():
-    rnd = random.Random(731)
-    NODES.append(("cloud", None, CENTRE, {}))
-    # the dense core round the wand
-    NODES.append(("core", "cloud", np.array([0.0, 0.0, 0.0]), {"layer": "core"}))
-    lump("core", "core", (0.27, 0.32, 0.25), 11, sub=2, amp=0.12)
-    # the middle layer: four masses round the core
-    for i, (off, size) in enumerate((((-0.10, 0.08, 0.02), (0.30, 0.30, 0.28)), ((0.11, 0.05, -0.03), (0.30, 0.33, 0.28)),
-                                      ((0.02, -0.14, 0.03), (0.30, 0.26, 0.28)), ((0.0, 0.20, -0.04), (0.26, 0.24, 0.25)))):
-        name = "middle_%d" % i
-        NODES.append((name, "cloud", np.array(off), {"layer": "middle", "phase": round(rnd.random(), 3)}))
-        lump(name, "middle", size, 20 + i, sub=2, amp=0.15)
-    # the outer lumps: the outline, a little lopsided, wider through the middle, tapering below
-    outer = [((-0.30, 0.10, 0.02), (0.22, 0.24, 0.22)), ((0.31, 0.04, 0.0), (0.21, 0.25, 0.21)), ((-0.08, 0.36, 0.0), (0.24, 0.20, 0.22)),
-             ((0.16, 0.30, -0.06), (0.21, 0.19, 0.20)), ((0.10, -0.30, 0.04), (0.20, 0.20, 0.20)), ((-0.14, -0.26, -0.02), (0.19, 0.19, 0.19)),
-             ((0.0, -0.44, 0.0), (0.12, 0.12, 0.12)), ((0.04, 0.06, -0.26), (0.24, 0.26, 0.18))]
-    for i, (off, size) in enumerate(outer):
-        name = "outer_%d" % i
-        NODES.append((name, "cloud", np.array(off), {"layer": "outer", "phase": round(rnd.random(), 3)}))
-        lump(name, "outer", size, 40 + i, sub=1 if size[0] < 0.15 else 2, amp=0.26)
-    # the wisps: short curls of shadow leaving the outline, each its own part, pivoting at its root
-    wisps = [((-0.46, 0.10, 0.0), (-1, 0.15, 0.1), 1), ((0.46, 0.02, 0.05), (1, -0.1, -0.2), -1), ((0.30, 0.40, -0.10), (0.7, 0.5, -0.4), 1),
-             ((0.20, -0.42, 0.0), (0.5, -0.6, 0.2), 1), ((-0.26, -0.38, 0.08), (-0.6, -0.5, 0.3), -1), ((0.0, 0.10, -0.42), (0.1, 0.2, -1), 1)]
-    for i, (base, out, turn) in enumerate(wisps):
-        name = "wisp_%d" % i
-        base = np.array(base); out = np.array(out, float); out /= np.linalg.norm(out)
-        NODES.append((name, "cloud", base, {"phase": round(rnd.random(), 3), "turn": turn}))
-        side = np.cross(out, [0, 0, 1.0]);
-        if np.linalg.norm(side) < 1e-3: side = np.array([1.0, 0, 0])
-        side /= np.linalg.norm(side)
-        L = rnd.uniform(0.18, 0.25)
-        pts = []
-        for k in range(7):
-            t = k / 6
-            a = turn * t * t * 2.0                        # curling more towards the tip
-            d = out * math.cos(a) + side * math.sin(a)
-            pts.append((pts[-1] if pts else np.zeros(3) - out * 0.05) + d * (L / 6 if k else 0))
-        rings = []
-        for k, p in enumerate(pts):
-            t = k / 6
-            d = pts[min(k + 1, 6)] - pts[max(k - 1, 0)]; d /= np.linalg.norm(d)
-            u = np.cross(d, [0, 0, 1.0]);
-            if np.linalg.norm(u) < 1e-3: u = np.array([1.0, 0, 0])
-            u /= np.linalg.norm(u); w = np.cross(d, u)
-            r = 0.07 * (1 - t) ** 0.8 + 0.012
-            rings.append([p + (u * math.cos(2 * math.pi * j / 5) + w * math.sin(2 * math.pi * j / 5) * 0.8) * r for j in range(5)])
-        for k in range(6):
-            for j in range(5):
-                a, b, c, d = rings[k][j], rings[k][(j + 1) % 5], rings[k + 1][(j + 1) % 5], rings[k + 1][j]
-                ta, tb, tc, td = uv("wisp", j / 5, k / 6), uv("wisp", (j + 1) / 5, k / 6), uv("wisp", (j + 1) / 5, (k + 1) / 6), uv("wisp", j / 5, (k + 1) / 6)
-                mid = (pts[k] + pts[k + 1]) / 2
-                if np.dot(np.cross(b - a, d - a), (a + c) / 2 - mid) < 0: a, b, c, d, ta, tb, tc, td = a, d, c, b, ta, td, tc, tb
-                tri(name, "body", a, b, c, ta, tb, tc); tri(name, "body", a, c, d, ta, tc, td)
-    # the fragments: small blocky pieces of shadow drifting off the outline, each its own part
-    for i in range(30):
-        name = "frag_%02d" % i
-        d = np.array([rnd.uniform(-1, 1), rnd.uniform(-0.8, 1), rnd.uniform(-1, 1)]); d /= np.linalg.norm(d)
-        p = d * np.array([0.52, 0.62, 0.45]) * rnd.uniform(0.95, 1.12)
-        s = rnd.uniform(0.016, 0.042)
-        NODES.append((name, "cloud", p, {"phase": round(rnd.random(), 3), "dir": d.round(3).tolist(), "size": round(s, 3),
-                                         "shared": "frag_v" if rnd.random() < 0.12 else "frag"}))
-    def front_z(x, y):
-        """How far forward the shadow reaches at (x, y) in front: the eyes sit just inside it."""
-        best = 0.0
-        for node, mats in PARTS.items():
-            if not (node.startswith("middle") or node.startswith("outer") or node == "core"): continue
-            off = dict((n, p) for n, _, p, _ in NODES)[node]
-            for (a, _), (b, _), (c, _) in mats["body"]:
-                a2, b2, c2 = a + off, b + off, c + off
-                # does a ray along -z at (x, y) cross this triangle?
-                d = (b2[1] - c2[1]) * (a2[0] - c2[0]) + (c2[0] - b2[0]) * (a2[1] - c2[1])
-                if abs(d) < 1e-12: continue
-                w1 = ((b2[1] - c2[1]) * (x - c2[0]) + (c2[0] - b2[0]) * (y - c2[1])) / d
-                w2 = ((c2[1] - a2[1]) * (x - c2[0]) + (a2[0] - c2[0]) * (y - c2[1])) / d
-                w3 = 1 - w1 - w2
-                if min(w1, w2, w3) < 0: continue
-                best = max(best, w1 * a2[2] + w2 * b2[2] + w3 * c2[2])
-        return best
-    # the eyes: narrow, slightly angular, close together, floating in the front; the outer tips sink into the shadow
-    for s, name in ((1, "eye_L"), (-1, "eye_R")):
-        c = np.array([s * 0.068, 0.11, front_z(s * 0.068, 0.11) - 0.012])
-        NODES.append((name, "cloud", c, {}))
-        tilt = 0.22 * s                                   # the outer ends lift a little
-        ax = np.array([math.cos(tilt), math.sin(tilt), -0.32 * s]); ax /= np.linalg.norm(ax)
-        up = np.cross([0, 0, 1.0], ax); up /= np.linalg.norm(up)
-        L, Hh = 0.085, 0.017
-        inner, outer_tip = -ax * L * 0.5 * s, ax * L * 0.5 * s       # inner end blunt, outer end a point
-        pts = [inner + up * Hh * 0.6, ax * s * 0.0 + up * Hh, outer_tip, -up * Hh * 0.7, inner - up * Hh * 0.5]
-        mid = np.array([0, 0, 0.004])
-        for k in range(len(pts)):
-            a, b = pts[k], pts[(k + 1) % len(pts)]
-            if np.dot(np.cross(b - a, mid - a), [0, 0, 1]) < 0: a, b = b, a
-            ta = uv("eye", 0.5 + float(a @ ax) / L * s, 0.5 + float(a @ up) / (2.4 * Hh))
-            tb = uv("eye", 0.5 + float(b @ ax) / L * s, 0.5 + float(b @ up) / (2.4 * Hh))
-            tri(name, "eyes", a, b, mid, ta, tb, uv("eye", 0.5, 0.5))
-    # the Stone Wand at his heart, upright, its middle at the cloud's middle
-    wandkit.build_wand()
-    NODES.append(("wand", "cloud", np.array([0.0, -0.175, 0.0]), {}))
-    for mat, tris in wandkit.PARTS["wand"].items():
-        for (a, ta), (b, tb), (c, tc) in tris:
-            tri("wand", "wand_star" if mat == "star" else "wand_stone", a, b, c, ta, tb, tc)
-
-# ---------------------------------------------------------------------------------------------
-# Writing
-# ---------------------------------------------------------------------------------------------
-
-def cube(region):
-    P, N, T = [], [], []
-    for ax in range(3):
-        for sg in (1, -1):
-            n = np.zeros(3); n[ax] = sg
-            u_ = np.zeros(3); u_[(ax + 1) % 3] = 1; v_ = np.cross(n, u_)
-            c = n * 0.5
-            cs = [c + (u_ * a + v_ * b) * 0.5 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            for i in (0, 1, 2, 0, 2, 3):
-                P.append(cs[i]); N.append(n); T.append(uv(region, cs[i] @ u_ + 0.5, cs[i] @ v_ + 0.5))
-    return P, N, T
-
-def write_glb(path, tex_png, wand_png):
-    gl = {"asset": {"version": "2.0", "generator": "The Veritas - make_darkness_cloud.py"}, "scene": 0, "scenes": [{"nodes": [0]}],
-          "nodes": [{"name": "darkness_cloud", "children": []}], "meshes": [], "materials": [], "accessors": [], "bufferViews": [], "buffers": [],
-          "samplers": [{"magFilter": 9728, "minFilter": 9728, "wrapS": 33071, "wrapT": 33071}],
-          "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}], "images": []}
-    blob = bytearray()
-    def view(data, target=None):
-        while len(blob) % 4: blob.append(0)
-        off = len(blob); blob.extend(data)
-        v = {"buffer": 0, "byteOffset": off, "byteLength": len(data)}
-        if target: v["target"] = target
-        gl["bufferViews"].append(v); return len(gl["bufferViews"]) - 1
-    def acc(a, typ):
-        a = np.asarray(a, np.float32)
-        d = {"bufferView": view(a.tobytes(), 34962), "componentType": 5126, "count": len(a), "type": typ}
-        if typ == "VEC3": d["min"], d["max"] = a.min(0).tolist(), a.max(0).tolist()
-        gl["accessors"].append(d); return len(gl["accessors"]) - 1
-    gl["images"].append({"bufferView": view(tex_png), "mimeType": "image/png", "name": "darkness_cloud_texture"})
-    gl["images"].append({"bufferView": view(wand_png), "mimeType": "image/png", "name": "stone_wand_texture"})
-    mats = {"body": {"name": "cloud_body", "doubleSided": True, "alphaMode": "MASK", "alphaCutoff": 0.5,
-                     "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1}},
-            "eyes": {"name": "cloud_eyes", "doubleSided": True, "emissiveTexture": {"index": 0}, "emissiveFactor": [1, 1, 1],
-                     "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1}},
-            "wand_stone": {"name": "wand_stone", "pbrMetallicRoughness": {"baseColorTexture": {"index": 1}, "metallicFactor": 0, "roughnessFactor": 0.85}},
-            "wand_star": {"name": "wand_star", "emissiveFactor": [0, 0, 0], "pbrMetallicRoughness": {"baseColorTexture": {"index": 1}, "metallicFactor": 0, "roughnessFactor": 0.7}}}
-    mi = {}
-    for k, m in mats.items():
-        gl["materials"].append(m); mi[k] = len(gl["materials"]) - 1
-    shared = {}
-    for kind in ("frag", "frag_v"):
-        P, N, T = cube(kind)
-        gl["meshes"].append({"name": kind, "primitives": [{"attributes": {"POSITION": acc(P, "VEC3"), "NORMAL": acc(N, "VEC3"), "TEXCOORD_0": acc(T, "VEC2")}, "material": mi["body"]}]})
-        shared[kind] = len(gl["meshes"]) - 1
-    index, pivot = {}, {}
-    for name, parent, piv, extras in NODES:
-        pivot[name] = np.array(piv, float) if parent is None else pivot[parent] + np.array(piv, float)
-    for name, parent, piv, extras in NODES:
-        index[name] = len(gl["nodes"])
-        local = np.array(piv, float)
-        node = {"name": name, "translation": local.tolist()}
-        if extras:
-            node["extras"] = {k: v for k, v in extras.items() if k not in ("size", "shared")}
-        if name.startswith("frag_"):
-            node["mesh"] = shared[extras["shared"]]; node["scale"] = [extras["size"]] * 3
-        gl["nodes"].append(node)
-        if parent is None: gl["nodes"][0]["children"].append(index[name])
-        else: gl["nodes"][index[parent]].setdefault("children", []).append(index[name])
-        if name in PARTS:
-            prims = []
-            for mat, tris in PARTS[name].items():
-                P, N, T = [], [], []
-                for (a, ta), (b, tb), (c, tc) in tris:
-                    n = np.cross(b - a, c - a); ln = np.linalg.norm(n)
-                    if ln < 1e-12: continue
-                    n /= ln
-                    for p, t in ((a, ta), (b, tb), (c, tc)):
-                        P.append(p); N.append(n); T.append(t)
-                prims.append({"attributes": {"POSITION": acc(P, "VEC3"), "NORMAL": acc(N, "VEC3"), "TEXCOORD_0": acc(T, "VEC2")}, "material": mi[mat]})
-            gl["meshes"].append({"name": name, "primitives": prims}); node["mesh"] = len(gl["meshes"]) - 1
-    gl["nodes"][0]["extras"] = {"width": 1.0, "height": 1.2, "centre": CENTRE.tolist()}
-    gl["buffers"].append({"byteLength": len(blob)})
-    js = json.dumps(gl, separators=(",", ":")).encode()
-    while len(js) % 4: js += b" "
-    while len(blob) % 4: blob.append(0)
-    out = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)) + struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob)
-    with open(path, "wb") as f: f.write(out)
+def puffs(rng):
+    """The puffs that make up the cloud: (centre, radius). Many small, lumpy puffs, so the
+    surface billows like a real cloud's cauliflower edge rather than a smooth shape."""
+    out = []
+    for i in range(70):                                             # the body of the cloud
+        z = rng.uniform(-32, 30)
+        spread = 8 + 6 * math.cos((z - 2) / 40 * math.pi / 1.6)     # widest around the middle
+        a = rng.uniform(0, 2 * math.pi)
+        r = abs(rng.normal(0, spread * 0.6))
+        c = np.array([r * math.cos(a) * 0.8, r * math.sin(a), z])
+        out.append((c, rng.uniform(5.0, 9.0)))
+    for i in range(60):                                             # billows round the outside
+        z = rng.uniform(-34, 32)
+        spread = 13 + 6 * math.cos((z - 2) / 40 * math.pi / 1.6)
+        a = rng.uniform(0, 2 * math.pi)
+        c = np.array([spread * math.cos(a) * 0.8, spread * math.sin(a), z])
+        out.append((c, rng.uniform(3.0, 6.0)))
+    for i in range(10):                                             # a few wisps torn free
+        a = rng.uniform(0, 2 * math.pi)
+        z = rng.uniform(-20, 36)
+        c = np.array([20 * math.cos(a) * 0.8, 20 * math.sin(a), z])
+        out.append((c, rng.uniform(2.5, 4.0)))
     return out
 
-def png(img):
-    b = io.BytesIO(); img.save(b, "PNG"); return b.getvalue()
 
-def main():
-    wandkit.paint_sheet(wandkit.paint_stone())
-    build(); paint_all()
-    os.makedirs(OUT_TEX, exist_ok=True)
-    TEX.save(os.path.join(OUT_TEX, "darkness_cloud_texture.png"))
-    TEX.resize((W * 4, H * 4), Image.NEAREST).save(os.path.join(OUT_TEX, "darkness_cloud_texture_x4.png"))
-    os.makedirs(os.path.dirname(OUT_GLB), exist_ok=True)
-    data = write_glb(OUT_GLB, png(TEX), png(wandkit.SHEET))
-    with open(OUT_JSON, "w") as f: json.dump({"data": base64.b64encode(data).decode()}, f)
-    print("triangles", sum(len(t) for m in PARTS.values() for t in m.values()), "parts", len(NODES), "bytes", len(data))
+def density(p, ps):
+    d = np.zeros(p.shape[:-1])
+    for c, r in ps:
+        d += np.exp(-np.sum((p - c) ** 2, -1) / (r * r))
+    return d
+
+
+def noise(p, rng_seed=7):
+    """A little lumpy noise, so every shell has its own billows."""
+    out = np.zeros(p.shape[:-1])
+    rng = np.random.default_rng(rng_seed)
+    for k in range(6):
+        f = rng.normal(0, 0.16 * (k + 1), 3)
+        out += np.sin(p @ f + rng.uniform(0, 6.3)) / (k + 1)
+    return out
+
+
+def build_shells():
+    rng = np.random.default_rng(RNG_SEED)
+    ps = puffs(rng)
+    step = 2.4
+    xs = np.arange(-34, 34, step)
+    zs = np.arange(-50, 46, step)
+    g = np.stack(np.meshgrid(xs, xs, zs, indexing="ij"), -1)
+    dens = density(g, ps) * (1 + 0.32 * noise(g))
+    shells = []
+    for lvl in SHELLS:
+        v, f, n, _ = marching_cubes(dens, level=lvl, spacing=(step, step, step))
+        v = v + np.array([xs[0], xs[0], zs[0]])
+        f = f[:, ::-1]                        # outward-facing triangles
+        n = -n
+        shells.append((v, f, n))
+        print("cloud shell at %.2f: %d triangles" % (lvl, len(f)))
+    return shells, ps
+
+
+
+# ------------------------------------------------------------------ the player's silhouette
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLAYER_MDL = os.path.join(HERE, "..", "reference", "librequake_player", "player.mdl")
+PLAYER_FRAME = 12                 # "stand1", the player standing
+PLAYER_SCALE = 1.5                # the player is 51 units tall; The Darkness about 77
+PLAYER_SHELLS = (0.80, 0.55, 0.36, 0.22, 0.12)
+
+
+def load_mdl(path, frame):
+    """One frame of a Quake MDL model: (vertices, triangles)."""
+    import struct
+    d = open(path, "rb").read()
+    h = struct.unpack("<4si3f3ff3f8if", d[:84])
+    scale, trans = np.array(h[2:5]), np.array(h[5:8])
+    nskins, sw_, sh_, nv, nt, nf = h[12:18]
+    o = 84
+    for _ in range(nskins):
+        t = struct.unpack("<i", d[o:o + 4])[0]
+        o += 4
+        if t == 0:
+            o += sw_ * sh_
+        else:
+            n = struct.unpack("<i", d[o:o + 4])[0]
+            o += 4 + 4 * n + n * sw_ * sh_
+    o += nv * 12
+    tris = np.array(struct.unpack("<%di" % (nt * 4), d[o:o + nt * 16])).reshape(nt, 4)[:, 1:]
+    o += nt * 16
+    frames = []
+    for _ in range(nf):
+        t = struct.unpack("<i", d[o:o + 4])[0]
+        o += 4
+        groups = 1
+        if t != 0:
+            groups = struct.unpack("<i", d[o:o + 4])[0]
+            o += 4 + 8 + 4 * groups
+        for _ in range(groups):
+            o += 24
+            v = np.frombuffer(d[o:o + nv * 4], dtype=np.uint8).reshape(nv, 4)[:, :3].astype(float)
+            o += nv * 4
+            frames.append(v * scale + trans)
+    return frames[frame], tris
+
+
+def body_without_gun(v, tris):
+    """The player's own body: the gun (its parts reach out in front of the chest) is left out."""
+    parent = list(range(len(v)))
+
+    def root(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for t in tris:
+        parent[root(t[0])] = root(t[1])
+        parent[root(t[1])] = root(t[2])
+    seen = {}
+    for i, p in enumerate(np.round(v, 2)):
+        k = tuple(p)
+        if k in seen:
+            parent[root(i)] = root(seen[k])
+        else:
+            seen[k] = i
+    comp = np.array([root(i) for i in range(len(v))])
+    keep = set()
+    for c in set(comp):
+        pts = v[comp == c]
+        if pts[:, 0].max() < 12.0:                    # the gun's parts reach x > 12
+            keep.add(c)
+    return tris[[comp[t[0]] in keep for t in tris]]
+
+
+def winding(points, v, tris, chunk=4000):
+    """How many times the surface wraps round each point (about 1 inside, 0 outside)."""
+    a, b, c = v[tris[:, 0]], v[tris[:, 1]], v[tris[:, 2]]
+    out = np.zeros(len(points))
+    for s0 in range(0, len(points), chunk):
+        p = points[s0:s0 + chunk, None, :]
+        A, B, C = a[None] - p, b[None] - p, c[None] - p
+        la, lb, lc = (np.linalg.norm(X, axis=2) for X in (A, B, C))
+        det = np.einsum("ijk,ijk->ij", A, np.cross(B, C))
+        den = la * lb * lc + np.einsum("ijk,ijk->ij", A, B) * lc + \
+            np.einsum("ijk,ijk->ij", B, C) * la + np.einsum("ijk,ijk->ij", C, A) * lb
+        out[s0:s0 + chunk] = np.arctan2(det, den).sum(1) / (2 * math.pi)
+    return np.abs(out)
+
+
+def build_player_shells():
+    from scipy.ndimage import gaussian_filter
+    v, tris = load_mdl(PLAYER_MDL, PLAYER_FRAME)
+    tris = body_without_gun(v, tris)
+    v = v * PLAYER_SCALE
+    step = 2.1
+    xs = np.arange(-34, 30, step)
+    ys = np.arange(-30, 24, step)
+    zs = np.arange(-44, 46, step)
+    g = np.stack(np.meshgrid(xs, ys, zs, indexing="ij"), -1)
+    inside = (winding(g.reshape(-1, 3), v, tris) > 0.5).reshape(g.shape[:3]).astype(float)
+    dens = gaussian_filter(inside, 1.0)
+    # small billows all over the surface, so the outline boils like cloud
+    rng = np.random.default_rng(RNG_SEED)
+    used = np.unique(tris)
+    for _ in range(260):
+        c = v[rng.choice(used)] + rng.normal(0, 1.0, 3)
+        r = rng.uniform(2.0, 4.5)
+        dens += 0.55 * np.exp(-np.sum((g - c) ** 2, -1) / (r * r))
+    dens *= 1 + 0.22 * noise(g)
+    shells = []
+    for lvl in PLAYER_SHELLS:
+        sv, sf, sn, _ = marching_cubes(dens, level=lvl, spacing=(step, step, step))
+        sv = sv + np.array([xs[0], ys[0], zs[0]])
+        shells.append((sv, sf[:, ::-1], -sn))
+        print("player-shaped cloud shell at %.2f: %d triangles" % (lvl, len(sf)))
+    # where the body's parts are, for the churning joints, the eyes and the wand
+    used_v = v[used]
+    x, y, z = used_v.T
+
+    def centre(m):
+        return used_v[m].mean(0)
+    parts = {"head": centre(z > 26), "chest": centre((z > 8) & (z < 26) & (x < 5)),
+             "hips": centre((z > -9) & (z < 8)), "hands": centre((z > 0) & (z < 22) & (x > 5)),
+             "l_knee": centre((z < -9) & (z > -26) & (y > -3)), "r_knee": centre((z < -9) & (z > -26) & (y <= -3)),
+             "l_foot": centre((z <= -26) & (y > -3)), "r_foot": centre((z <= -26) & (y <= -3))}
+    head = used_v[z > 26]
+    eye = np.array([head[:, 0].max() - 0.4, parts["head"][1], parts["head"][2] + 1.0])
+    return shells, parts, eye
+
+
+def billow_joints(rng):
+    """The joints that churn the cloud: placed through its height."""
+    out = []
+    for i in range(BILLOWS):
+        z = -30 + 60 * i / (BILLOWS - 1)
+        a = rng.uniform(0, 2 * math.pi)
+        out.append(np.array([5 * math.cos(a), 5 * math.sin(a), z]))
+    return out
+
+
+def use_cloud_skeleton(points):
+    """A skeleton of its own: throne, root, the billow joints, the eyes and the wand."""
+    joints = [("throne", -1, (0.0, 0.0, 0.0)), ("root", 0, (0.0, 0.0, 0.0))]
+    for i, p in enumerate(points):
+        joints.append(("billow%d" % i, 1, tuple(p)))
+    joints.append(("eyes", 1, (EYE_X, 0.0, EYE_Z)))
+    joints.append(("wand", 1, tuple(WAND_AT)))
+    md.JOINTS = joints
+    md.J = {n: i for i, (n, _, _) in enumerate(joints)}
+    md.NJ = len(joints)
+    md.BIND = np.array([p for _, _, p in joints], dtype=np.float64)
+    md.PARENT = [p for _, p, _ in joints]
+    md.LOCAL_OFS = np.array([md.BIND[i] - (md.BIND[md.PARENT[i]] if md.PARENT[i] >= 0 else 0)
+                             for i in range(md.NJ)])
+    md.TAG_ROT = {}
+
+
+def weights(v, points, reach=14.0):
+    d = np.stack([np.linalg.norm(v - p, axis=1) for p in points], 1)
+    w = np.exp(-(d / reach) ** 2)
+    w /= w.sum(1, keepdims=True) + 1e-9
+    full = np.zeros((len(v), md.NJ))
+    for i in range(len(points)):
+        full[:, md.J["billow%d" % i]] = w[:, i]
+    return full
+
+
+def planar_uv(v):
+    return np.stack([v[:, 1] / 48.0 + 0.5, v[:, 2] / 48.0 + 0.5], 1)
+
+
+def eyes_mesh():
+    verts, faces = [], []
+    for side in (1, -1):
+        base = len(verts)
+        verts.append((EYE_X + 0.15, side * EYE_Y, EYE_Z))
+        for i in range(14):
+            u = 2 * math.pi * i / 14
+            ex = math.cos(u)
+            ey = math.sin(u) * (0.5 + 0.5 * (1 - ex * ex))
+            verts.append((EYE_X, side * EYE_Y + side * ex * 0.85, EYE_Z + ey * 0.33 + 0.12 * ex * side * 0))
+        for i in range(14):
+            faces.append((base, base + 1 + i, base + 1 + (i + 1) % 14))
+    v = np.array(verts, dtype=np.float64)
+    w = np.zeros((len(v), md.NJ))
+    w[:, md.J["eyes"]] = 1
+    n = np.tile([1.0, 0, 0], (len(v), 1))
+    return v, np.array(faces), n, np.zeros((len(v), 2)), w
+
+
+def wand_mesh():
+    v, f = sw.build()
+    v = v - np.array([0, 0, sw.LENGTH / 2])          # turning about its middle
+    flat = f.reshape(-1)
+    vv = v[flat] + WAND_AT
+    ff = np.arange(len(flat)).reshape(-1, 3)
+    fn = np.cross(vv[ff[:, 1]] - vv[ff[:, 0]], vv[ff[:, 2]] - vv[ff[:, 0]])
+    fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+    import darkness_body as db
+    uv = db.atlas_layout(len(f), 1024)
+    w = np.zeros((len(vv), md.NJ))
+    w[:, md.J["wand"]] = 1
+    return vv, ff, np.repeat(fn, 3, axis=0), uv, w
+
+
+def drift(t, points, settled=False, sit=None, churn=2.2):
+    """One moment of the cloud's churning (t from 0 to 1 round the loop). sit: for the
+    player-shaped cloud, how far each churning joint moves to sit on the throne."""
+    p = md.pose()
+    tau = 2 * math.pi
+    for i, b in enumerate(points):
+        ph = i * 1.7
+        off = np.array([churn * math.sin(tau * t + ph), churn * math.cos(tau * t * 2 + ph * 0.7),
+                        churn * 0.8 * math.sin(tau * t * 1 + ph * 1.3)])
+        if settled and sit is not None:
+            off += sit[i]
+        elif settled:
+            # sink towards the seat, the lower part spreading forwards and down the steps
+            h = (b[2] + 30) / 60
+            off += np.array([6 + 10 * (1 - h), 0, -14 - 10 * (1 - h)])
+        p["T_billow%d" % i] = off
+        p["billow%d" % i] = md.q_axis((math.sin(ph), math.cos(ph), 0.3), 8 * math.sin(tau * t + ph))
+    p["T_root"] = np.array([0, 0, (0 if settled else 1.5) * math.sin(tau * t)])
+    if settled:
+        p["T_eyes"] = np.array([0, 0, -12.0])
+        p["T_wand"] = np.array([2.0, 0, -10.0])
+    p["eyes"] = md.q_axis((0, 0, 1), 4 * math.sin(tau * t))
+    # the wand turns slowly upright inside him, star down, swaying
+    p["wand"] = md.q_mul(md.q_axis((0, 0, 1), 360 * t), md.q_axis((1, 0, 0), 180 + 12 * math.sin(tau * t * 2)))
+    return p
+
+
+def _solve_with_offsets():
+    """md.solve only moves the root and throne; the cloud's joints move too."""
+    orig = md.solve
+
+    def solve(p):
+        wr = [None] * md.NJ
+        wp = np.zeros((md.NJ, 3))
+        loc_r, loc_t = [], []
+        for i, (name, par, _) in enumerate(md.JOINTS):
+            lr = p.get(name, md.IDQ)
+            lt = md.LOCAL_OFS[i].copy() + np.asarray(p.get("T_" + name, np.zeros(3)))
+            loc_r.append(lr)
+            loc_t.append(lt)
+            if par < 0:
+                wr[i], wp[i] = lr, lt
+            else:
+                wr[i] = md.q_mul(wr[par], lr)
+                wp[i] = wp[par] + md.q_rot(wr[par], lt)
+        return wr, wp, loc_r, loc_t
+    md.solve = solve
+    return orig
+
+
+SHAPE = "player"        # "player": the base player model's outline; "free": a formless cloud
+
+# sitting on the throne: how far each part of the player-shaped cloud moves (units)
+SIT = {"head": (-2, 0, -14), "chest": (-2, 0, -14), "hips": (-3, 0, -16), "hands": (4, 0, -14),
+       "l_knee": (10, 0, -4), "r_knee": (10, 0, -4), "l_foot": (12, 0, -6), "r_foot": (12, 0, -6)}
+
+
+def main_player(game):
+    global EYE_X, EYE_Y, EYE_Z, WAND_AT
+    shells, parts, eye = build_player_shells()
+    names = list(parts)
+    points = [parts[n] for n in names]
+    EYE_X, EYE_Y, EYE_Z = eye[0], 2.0, eye[2]
+    WAND_AT = parts["hands"] + np.array([1.5, 0, 0])
+    use_cloud_skeleton(points)
+    _solve_with_offsets()
+    meshes = []
+    for k, (v, f, n) in enumerate(shells):
+        meshes.append(("cloud%d" % (k + 1), "darkness/cloud%d" % (k + 1), v, f, n, planar_uv(v),
+                       weights(v, points, reach=9.0)))
+    meshes.append(("wand", "darkness/wand", *wand_mesh()))
+    meshes.append(("eyes", "darkness/eyes", *eyes_mesh()))
+    sit = [np.array(SIT[n], dtype=float) for n in names]
+    frames = [drift(i / 80, points, churn=1.0) for i in range(80)]
+    settled = [drift(i / 80, points, settled=True, sit=sit, churn=1.0) for i in range(80)]
+    for p in settled:
+        p["T_eyes"] = np.array(SIT["head"], dtype=float)
+        p["T_wand"] = np.array(SIT["hands"], dtype=float)
+    md.write_iqm(os.path.join(game, "models", "darkness", "darkness_cloud.iqm"), meshes,
+                 [("drift", frames, 20, True), ("settled", settled, 20, True)], joints_used=md.NJ)
+
+
+def main(game):
+    if SHAPE == "player":
+        return main_player(game)
+    shells, ps = build_shells()
+    rng = np.random.default_rng(RNG_SEED + 1)
+    points = billow_joints(rng)
+    use_cloud_skeleton(points)
+    _solve_with_offsets()
+    meshes = []
+    for k, (v, f, n) in enumerate(shells):
+        meshes.append(("cloud%d" % (k + 1), "darkness/cloud%d" % (k + 1), v, f, n, planar_uv(v), weights(v, points)))
+    meshes.append(("wand", "darkness/wand", *wand_mesh()))
+    meshes.append(("eyes", "darkness/eyes", *eyes_mesh()))
+    frames = [drift(i / 80, points) for i in range(80)]
+    settled = [drift(i / 80, points, settled=True) for i in range(80)]
+    md.write_iqm(os.path.join(game, "models", "darkness", "darkness_cloud.iqm"), meshes,
+                 [("drift", frames, 20, True), ("settled", settled, 20, True)], joints_used=md.NJ)
+
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "veritas")
