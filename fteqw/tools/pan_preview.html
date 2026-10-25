@@ -1,4 +1,4 @@
-<!-- ## The Veritas - a preview page of The Darkness in the form of Pan, one of the forms he can take. It loads pan_model.json (written by make_darkness_pan.py), draws him in the realm's 3D pixel art, moves him by rules (breath, a wandering gaze, ear and tail flicks, blinks, the wand's gold beat, smoke rising from his horns and hooves), lets him lift the syrinx and play it (the tune is set by the reeds' own lengths), and changes him to and from his shadow form. Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page of The Darkness in the form of Pan, one of the forms he can take. It loads pan_model.json (written by make_darkness_pan.py), draws him in the realm's 3D pixel art, moves him by rules (breath, a wandering gaze, ear and tail flicks, blinks, the wand's gold beat, smoke curling at his hooves), lets him change between his two faces, lets him lift the syrinx and play it (the tune is set by the reeds' own lengths), and changes him to and from his shadow form in a smooth dithered fade. Preview only; nothing here is in the game. -->
 <title>The Darkness as Pan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -32,6 +32,7 @@ input[type=range] { accent-color: var(--red); width: 80px; }
   <div class="group">
     <button id="form">become shadow</button>
     <button id="play" aria-pressed="false">play the pipes</button>
+    <button id="face">face: goat</button>
   </div>
   <div class="group" role="group" aria-label="view">
     <button data-view="0">front</button><button data-view="1">¾</button><button data-view="2">side</button><button data-view="3">back</button><button data-view="4">face</button>
@@ -85,15 +86,15 @@ const rim2 = new THREE.DirectionalLight(0x9a3040, 0.55); rim2.position.set(6, 2,
 const slab = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.35, 0.4, 9), new THREE.MeshToonMaterial({ color: new THREE.Color().setRGB(0.03, 0.027, 0.035), gradientMap: steps }));
 slab.position.y = -0.2; scene.add(slab);
 
-// ---- changing form: every surface of Pan is cut away above a level line, dithered at its edge
-const DIS = { uReveal: { value: -1 } };
+// ---- changing form: Pan fades in or out as a whole through a fixed 4 x 4 pixel dither (sixteen steps), while the smoke thins or gathers
+const DIS = { uShow: { value: 0 } };
 function dissolve(mat) {
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uReveal = DIS.uReveal;
+    sh.uniforms.uShow = DIS.uShow;
     sh.vertexShader = sh.vertexShader.replace("void main() {", "varying float vWY;\nvoid main() {")
       .replace("#include <project_vertex>", "#include <project_vertex>\n vWY = (modelMatrix * vec4(transformed, 1.0)).y;");
     sh.fragmentShader = sh.fragmentShader.replace("void main() {",
-      "uniform float uReveal; varying float vWY;\nfloat dh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nvoid main() {\n if (vWY > uReveal + (dh(floor(gl_FragCoord.xy)) - 0.5) * 0.12) discard;");
+      "uniform float uShow; varying float vWY;\nfloat by2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }\nvoid main() {\n if (by2(0.5 * gl_FragCoord.xy) * 0.25 + by2(gl_FragCoord.xy) + 0.03125 > uShow) discard;");
   };
   return mat;
 }
@@ -121,7 +122,7 @@ fetch("pan_model.json").then((r) => r.json()).then((j) => {
     root.updateMatrixWorld(true);
     const N = (n) => root.getObjectByName(n);
     Object.assign(pan, { root, mats, extras: root.getObjectByName("pan").userData || {} });
-    for (const n of ["hips", "chest", "head", "ear_L", "ear_R", "eye_L", "eye_R", "tail", "pipes", "hoof_L", "hoof_R"]) pan[n] = N(n);
+    for (const n of ["hips", "chest", "head", "ear_L", "ear_R", "eye_L", "eye_R", "tail", "pipes", "hoof_L", "hoof_R", "face_goat", "face_man"]) pan[n] = N(n);
     // the arms' rest: joint places and lengths, kept in the chest's own frame so breath and sway carry them
     pan.arms = {};
     for (const s of ["L", "R"]) {
@@ -141,6 +142,7 @@ fetch("pan_model.json").then((r) => r.json()).then((j) => {
     pan.gripL = new THREE.Vector3(...(ex.grip_L || [0.078, -0.043, 0]));
     pan.hornTips = ["L", "R"].map((s) => new THREE.Vector3(...((ex.horn_tips || {})[s] || [0, 0.3, -0.2])));
     pan.height = ex.height || 2.3;
+    setFace();
     pan.ready = true;
   });
 }).catch(() => { $("hint").textContent = "the model could not be loaded"; });
@@ -212,7 +214,7 @@ const cloudPass = new THREE.ShaderMaterial({
   }`,
 });
 
-// ---- smoke: a few pixels of black and grey smoke rising from his horns and hooves, and a burst when he changes
+// ---- smoke: a few pixels of black and grey smoke curling at his hooves, and a burst when he changes
 const SM = 420;
 const smPos = new Float32Array(SM * 3), smCol = new Float32Array(SM * 3), smVel = new Float32Array(SM * 3), smLife = new Float32Array(SM), smMax = new Float32Array(SM), smShade = new Float32Array(SM);
 const smGeo = new THREE.BufferGeometry();
@@ -318,6 +320,11 @@ function changeForm() {
 }
 $("form").addEventListener("click", changeForm);
 
+// his two faces: the long goat's face, and the man's face
+let face = "goat";
+function setFace() { if (!pan.face_goat) return; pan.face_goat.visible = face === "goat"; pan.face_man.visible = face === "man"; $("face").textContent = "face: " + face; }
+$("face").addEventListener("click", () => { face = face === "goat" ? "man" : "goat"; setFace(); });
+
 // ---- the syrinx's voice: each reed's note is set by its length (a pipe stopped at the foot sounds a quarter-wave)
 let playing = false, playK = 0, audio = null, nextNote = 0, noteIdx = 0, reed = 3, slide = 0;
 const TUNE = [[3, 1.1], [2, 0.45], [3, 0.45], [5, 0.9], [4, 0.45], [3, 0.45], [2, 1.3], [0, 0.6],
@@ -364,7 +371,7 @@ const V3 = () => new THREE.Vector3();
 const r = V3(), u = V3(), saved = V3(), v = V3();
 const smooth = (x) => x * x * (3 - 2 * x);
 const noise1 = (t, s) => Math.sin(t * 0.37 + s) * 0.6 + Math.sin(t * 0.91 + s * 2.1) * 0.3 + Math.sin(t * 1.73 + s * 0.7) * 0.1;
-let nextBlink = 2, blinkT = -1, ear = { s: "L", t: -1, next: 3 }, tailT = -1, tailNext = 4, nextHornSmoke = 0, nextHoofSmoke = 0;
+let nextBlink = 2, blinkT = -1, ear = { s: "L", t: -1, next: 3 }, tailT = -1, tailNext = 4, nextHoofSmoke = 0;
 const basis = (a, b) => { const c = V3().crossVectors(a, b); return new THREE.Matrix4().makeBasis(a, b, c); };
 function solveArm(s, T, pole) {
   const arm = pan.arms[s];
@@ -393,25 +400,20 @@ function toPixel(world) { v.copy(world).project(camera); return new THREE.Vector
 
   // the first change happens by itself, a moment after the page opens
   if (pan.ready && form === "shadow" && !change && time > 1.2 && !pan.started) { pan.started = true; changeForm(); }
-  let reveal = form === "pan" ? 9 : -1, fade = form === "pan" ? 0 : 1;
+  let show = form === "pan" ? 1 : 0, fade = form === "pan" ? 0 : 1;
   if (change) {
     change.t += dt;
-    const k = Math.min(change.t / 2.2, 1), H = (pan.height || 2.3) + 0.15;
-    const q = change.to === "pan" ? smooth(Math.min(Math.max((k - 0.15) / 0.8, 0), 1)) : 1 - smooth(Math.min(Math.max(k / 0.8, 0), 1));
-    reveal = -0.1 + q * H;
-    fade = change.to === "pan" ? 1 - smooth(Math.min(k / 0.75, 1)) : smooth(Math.min(Math.max((k - 0.2) / 0.8, 0), 1));
-    for (let n = 0; n < 6; n++) {                     // smoke boils off the line where he is being made or unmade
-      const a = Math.random() * Math.PI * 2, rr = 0.1 + Math.random() * 0.22;
-      emit(V3().set(Math.cos(a) * rr, Math.max(0.02, reveal + (Math.random() - 0.5) * 0.1), Math.sin(a) * rr),
-           V3().set(Math.cos(a) * 0.25, 0.35 + Math.random() * 0.4, Math.sin(a) * 0.25), 0.8 + Math.random() * 0.8, Math.random());
-    }
+    const k = Math.min(change.t / 3.0, 1);          // three seconds, eased at both ends; the two forms overlap
+    const ease = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+    show = change.to === "pan" ? ease((k - 0.2) / 0.8) : 1 - ease(k / 0.8);
+    fade = change.to === "pan" ? 1 - ease(k / 0.85) : ease((k - 0.15) / 0.85);
     if (k >= 1) { form = change.to; change = null; }
   }
-  DIS.uReveal.value = reveal; U.fade.value = fade;
+  DIS.uShow.value = show; U.fade.value = fade;
   U.centre.value.set(0, 1.15 + 0.08 * Math.sin(time * 0.6), 0);
 
   if (pan.ready) {
-    pan.root.visible = reveal > -0.05;
+    pan.root.visible = show > 0.001;
     // breath: his chest rises and falls; a slow sway
     const br = Math.sin(time * TWO_PI() / 4.6);
     pan.chest.scale.set(1 + 0.006 * br, 1 + 0.004 * br, 1 + 0.012 * br);
@@ -470,12 +472,8 @@ function toPixel(world) { v.copy(world).project(camera); return new THREE.Vector
     restM.decompose(pA, qA, sA); playM.decompose(pB, qB, sB);
     pan.pipes.position.copy(pA.lerp(pB, e)); pan.pipes.quaternion.copy(qA.slerp(qB, e));
 
-    // smoke drifts up from the tips of his horns and from his hooves
+    // smoke curls up from the ground at his hooves
     if (form === "pan" && !change) {
-      if (time > nextHornSmoke) {
-        nextHornSmoke = time + 0.18;
-        for (const tip of pan.hornTips) emit(tip.clone().applyMatrix4(pan.head.matrixWorld), V3().set((Math.random() - 0.5) * 0.06, 0.12 + Math.random() * 0.1, -0.04), 1.6 + Math.random(), Math.random());
-      }
       if (time > nextHoofSmoke) {
         nextHoofSmoke = time + 0.3;
         for (const h of [pan.hoof_L, pan.hoof_R]) { const p = h.getWorldPosition(V3()); p.y = 0.03; p.x += (Math.random() - 0.5) * 0.12; p.z += 0.03 + (Math.random() - 0.5) * 0.1; emit(p, V3().set((Math.random() - 0.5) * 0.1, 0.05 + Math.random() * 0.06, (Math.random() - 0.5) * 0.1), 1.4 + Math.random(), Math.random()); }
@@ -515,8 +513,7 @@ function toPixel(world) { v.copy(world).project(camera); return new THREE.Vector
     const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
     const look = V3(); camera.getWorldDirection(look);
     const fwd = V3().set(0, 0, 1).transformDirection(pan.head.matrixWorld);
-    const eyeY = pan.eye_L.getWorldPosition(V3()).y;
-    if (texel > 0.007 && -look.dot(fwd) > 0.2 && pan.eye_L.scale.y > 0.5 && reveal > eyeY + 0.05) {
+    if (texel > 0.007 && -look.dot(fwd) > 0.2 && pan.eye_L.scale.y > 0.5 && show > 0.97) {
       const ew = Math.max(1, Math.round(0.026 / texel)), eh = Math.max(1, Math.round(0.011 / texel));
       finish.uniforms.eyeSize.value.set(ew, eh);
       const a = toPixel(pan.eye_L.getWorldPosition(V3())), b = toPixel(pan.eye_R.getWorldPosition(V3()));

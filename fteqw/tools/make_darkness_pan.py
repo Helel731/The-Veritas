@@ -3,10 +3,11 @@
 ##
 ## One of the forms The Darkness can take (the user's decision, 25 October 2026): the old god
 ## of the wild, as the Greeks drew him, but made his: a tall, lean man with pale skin from the
-## waist up, and from the waist down the black, shaggy legs of a goat on cloven hooves. Black
-## goat horns sweep up and back from his brow, ridged like a wild goat's; black goat ears stand
-## out from the sides of his head; a black pointed beard hangs from his chin; a short black
-## tail flicks at the small of his back. His eyes are red, with a goat's level bar of a pupil.
+## waist up, and from the waist down the black, shaggy legs of a goat on cloven hooves. Small
+## black goat horns curve back from his brow, ridged like a wild goat's; black goat ears stand
+## out from the sides of his head; a black pointed goatee hangs from his chin (no other beard);
+## a short black tail flicks at the small of his back. He has two faces, one shown at a time:
+## the long goat's face and the harder, handsome man's face (nodes face_goat and face_man). His eyes are red, with a goat's level bar of a pupil.
 ## A sprig of dark pine (for Pitys) rings the roots of his horns. In his right hand he carries
 ## the syrinx, seven reeds of dark wood bound in a row; the Stone Wand, his core, rides at his
 ## left hip through a cord of braided black hair, and beats faintly gold.
@@ -73,6 +74,7 @@ JOINTS = [
     ("chest", "hips", (0, 1.12, 0)),
     ("head", "chest", (0, 1.63, 0.0)),
     ("ear_L", "head", (0.08, 1.775, -0.012)), ("ear_R", "head", (-0.08, 1.775, -0.012)),
+    ("face_goat", "head", (0, 1.63, 0.0)), ("face_man", "head", (0, 1.63, 0.0)),   # his two faces; one shows at a time
     ("eye_L", "head", (0.034, 1.786, 0.088)), ("eye_R", "head", (-0.034, 1.786, 0.088)),
     ("arm_L", "chest", (0.205, 1.50, -0.01)), ("fore_L", "arm_L", (0.255, 1.235, -0.04)),
     ("hand_L", "fore_L", (0.262, 0.99, 0.035)),
@@ -434,10 +436,36 @@ def head():
             q[2] -= 0.005 * g(abs(x), 0.0, 0.3) * g(y, -0.47, 0.035) * z       # the line of the mouth
             q[2] -= 0.006 * g(abs(x), 0.55, 0.15) * g(y, -0.2, 0.15) * z       # hollow cheeks
         return q
-    put("head", "skin", *egg(c, np.array([0.083, 0.112, 0.098]), 30, 24, face))
+    put("face_goat", "skin", *egg(c, np.array([0.083, 0.112, 0.098]), 30, 24, face))
+    put("face_goat", "lips", *egg((0, 1.707, 0.097), (0.019, 0.004, 0.005), 10, 6))
+
+    def man(dn, p):
+        """The man's face: shorter and harder, a squared jaw, high sharp cheekbones, a hooked nose
+        and a thin, straight mouth; handsome and cold rather than goatish."""
+        x, y, z = dn
+        q = p.copy()
+        g = lambda v, m, w: math.exp(-((v - m) / w) ** 2)
+        if y < 0:
+            q[0] *= 1 - 0.1 * (-y) ** 2.5                                        # the jaw stays wide, then turns hard
+            q[0] += 0.012 * np.sign(x) * g(y, -0.55, 0.12) * g(abs(x), 0.6, 0.2)   # the angle of the jaw
+            q[1] *= 0.97
+        if y > 0 and z < 0:
+            q *= 1 + 0.05 * y * (-z)
+        if z > 0:
+            q[2] += 0.009 * g(y, 0.26, 0.07) * (1 - 0.3 * abs(x)) * z          # a straight, heavy brow
+            q[2] -= 0.01 * g(abs(x), 0.36, 0.12) * g(y, 0.13, 0.07) * z        # deep sockets
+            q[2] += 0.024 * g(x, 0, 0.08) * g(y, -0.06, 0.13) * z               # the nose
+            q[2] += 0.009 * g(x, 0, 0.07) * g(y, 0.04, 0.04) * z               # the hook at its bridge
+            q[2] += 0.004 * g(x, 0, 0.1) * g(y, -0.19, 0.04) * z               # its point
+            q[0] += 0.014 * np.sign(x) * g(abs(x), 0.62, 0.12) * g(y, 0.02, 0.09)  # high, sharp cheekbones
+            q[2] -= 0.009 * g(abs(x), 0.6, 0.14) * g(y, -0.22, 0.12) * z       # hollows beneath them
+            q[2] -= 0.004 * g(abs(x), 0.0, 0.32) * g(y, -0.42, 0.03) * z       # a thin, straight mouth
+            q[2] += 0.01 * g(x, 0, 0.2) * g(y, -0.8, 0.12) * z                 # a firm, square chin
+        return q
+    put("face_man", "skin", *egg(c, np.array([0.084, 0.102, 0.097]), 30, 24, man))
+    put("face_man", "lips", *egg((0, 1.712, 0.094), (0.021, 0.0028, 0.004), 10, 6))
     # the neck, rising from the shoulders
     put("head", "skin", *tube([(0, 1.555, -0.012), (0, 1.62, 0.0), (0, 1.69, 0.004)], [0.053, 0.047, 0.044], seg=14))
-    put("head", "lips", *egg((0, 1.707, 0.097), (0.019, 0.004, 0.005), 10, 6))
     for s, side in ((1, "L"), (-1, "R")):
         e = PIVOT["eye_" + side]
         tilt = rot_axis([0, 0, 1], s * 0.25)
@@ -473,12 +501,12 @@ def horn(side):
     base = np.array([s * 0.044, 1.858, 0.04])
     pts, rad, sq = [], [], []
     p = base.copy()
-    n, L = 24, 0.25                                     # short horns (the user's call)
+    n, L = 20, 0.15                                     # small horns (the user's call, made smaller twice)
     for i in range(n + 1):
         t = i / n
         pts.append(p.copy())
-        ridge = 1 + (0.09 * max(0.0, math.sin(2 * math.pi * 8 * t)) if t < 0.8 else 0)
-        rad.append((0.025 * (1 - t) ** 0.85 + 0.002) * ridge)
+        ridge = 1 + (0.09 * max(0.0, math.sin(2 * math.pi * 5 * t)) if t < 0.8 else 0)
+        rad.append((0.019 * (1 - t) ** 0.85 + 0.002) * ridge)
         sq.append((1.0, 0.78))
         pitch = math.radians(22 + 95 * t ** 1.1)            # up, then curving back over the skull
         yaw = math.radians(16 + 22 * t)                    # flaring a little outwards
@@ -510,26 +538,15 @@ def hair(c):
 
 
 def beard():
-    pts = [(0, 1.692, 0.084), (0, 1.66, 0.09), (0, 1.62, 0.088), (0, 1.575, 0.082), (0, 1.535, 0.078)]
-    put("head", "hair", *tube(pts, [0.03, 0.026, 0.018, 0.009, 0.002], seg=10, squash=[(1, 0.7)] * 5, up=[1, 0, 0]))
+    """A goatee only: a pointed black tuft on the chin, no beard on the jaw, no moustache."""
+    pts = [(0, 1.684, 0.086), (0, 1.655, 0.09), (0, 1.62, 0.088), (0, 1.585, 0.082), (0, 1.55, 0.078)]
+    put("head", "hair", *tube(pts, [0.022, 0.02, 0.014, 0.008, 0.002], seg=10, squash=[(1, 0.7)] * 5, up=[1, 0, 0]))
     for _ in range(40):
         t = RNG.uniform(0, 0.8)
-        y = 1.69 - 0.15 * t
-        w = 0.03 * (1 - t)
+        y = 1.68 - 0.13 * t
+        w = 0.02 * (1 - t)
         root = np.array([RNG.uniform(-w, w), y, 0.085 + RNG.uniform(-0.01, 0.01)])
         put("head", "hair", *cone(root, root + [root[0] * 0.2, -RNG.uniform(0.03, 0.06), 0.004], 0.007, 4))
-    # a short black beard along the jaw, up to the ears
-    for k in range(18):
-        t = k / 17
-        ang = math.radians(8 + 72 * t)
-        for sd in (1, -1):
-            p = np.array([sd * 0.072 * math.sin(ang), 1.686 + 0.06 * t ** 1.5, 0.086 * math.cos(ang) - 0.006])
-            put("head", "hair", *egg(p, (0.0105, 0.013, 0.009), 8, 6))
-    # a drooping moustache
-    for s in (1, -1):
-        put("head", "hair", *tube([(s * 0.004, 1.722, 0.106), (s * 0.02, 1.715, 0.1), (s * 0.03, 1.69, 0.092)],
-                                  [0.005, 0.0045, 0.002], seg=5))
-
 
 def wreath(c):
     """A sprig of dark pine and a few ivy leaves, ringing the roots of his horns."""
