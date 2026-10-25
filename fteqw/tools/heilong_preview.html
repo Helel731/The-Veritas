@@ -1,4 +1,4 @@
-<!-- ## The Veritas - a preview page for Heilong, the black celestial lóng, the dragon form of The Darkness. It loads heilong_model.json (written by make_heilong.py): a low-poly retro dragon with hand-painted pixel textures and a real skeleton. The page bends him by rules: floating, his long body flows in slow travelling S-curves while the head stays steady, the jaw breathes, the legs paddle; coiled, his body lies in a rising spiral with the head raised at its crown. A few black motes drift about him and faint crimson sparks hang near his eyes. It shows him in full 3D (the default) or drawn as pixel art, in five views: three-quarter, full side, front, rear and coiled. Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page for Heilong, the black celestial lóng, the dragon form of The Darkness. It loads heilong_model.json (written by make_heilong.py): a low-poly retro dragon with hand-painted pixel textures and a real skeleton. The page bends him by rules: floating, his long body flows in slow travelling S-curves while the head stays steady, the jaw breathes, the legs paddle; coiled, his body lies in a rising spiral with the head raised at its crown. A few black motes drift about him and faint crimson sparks hang near his eyes. It shows him in full 3D (the default) or drawn as pixel art, in five views: three-quarter, full side, front, rear and coiled. The Darkness turns into him: the page opens on The Darkness as a cloud of shadow (darkness_cloud.js, loading darkness_cloud_model.json), floating where the dragon's head will be, which gives way to Heilong in a 3 s dithered fade (and back, with the button). Preview only; nothing here is in the game. -->
 <title>Heilong, the Black Lóng</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -33,11 +33,13 @@ button:focus-visible { outline: 1px solid var(--red); outline-offset: 1px; }
   <div class="group" role="group" aria-label="drawing">
     <button data-draw="3d" aria-pressed="true">full 3D</button><button data-draw="px">pixel art</button>
   </div>
+  <button id="form">become shadow</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="darkness_cloud.js"></script>
 <script>
 (() => {
 "use strict";
@@ -70,6 +72,27 @@ const fill = new THREE.DirectionalLight(0x6a2028, 0.45); fill.position.set(3, -2
 const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.012, 0.012, 0.015), roughness: 1 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = 0.0; floor.receiveShadow = true; scene.add(floor);
 
+// ---- changing form: the dragon fades in or out as a whole through a fixed 4 x 4 pixel dither (sixteen steps)
+const DIS = { uShow: { value: 0 } };
+function dissolve(mat) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uShow = DIS.uShow;
+    sh.fragmentShader = sh.fragmentShader.replace("void main() {",
+      "uniform float uShow;\nfloat by2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }\nvoid main() {\n if (by2(0.5 * gl_FragCoord.xy) * 0.25 + by2(gl_FragCoord.xy) + 0.03125 > uShow) discard;");
+  };
+  mat.needsUpdate = true;
+  return mat;
+}
+// the shadow form he changes from: The Darkness as a cloud of shadow, floating where the dragon's head will be
+const shadowCloud = DarknessCloud.load(scene, { url: "darkness_cloud_model.json", position: new THREE.Vector3(0, 0.55, 0.55) });
+let form = "shadow", change = null, started = false;
+function changeForm() {
+  if (change) return;
+  change = { to: form === "shadow" ? "lung" : "shadow", t: 0 };
+  $("form").textContent = change.to === "lung" ? "become shadow" : "become Heilong";
+}
+$("form").addEventListener("click", changeForm);
+
 // ---- the dragon
 const D = { ready: false };
 fetch("heilong_model.json").then((r) => r.json()).then((j) => {
@@ -84,6 +107,7 @@ fetch("heilong_model.json").then((r) => r.json()).then((j) => {
         if (m.map) { m.map.magFilter = m.map.minFilter = THREE.NearestFilter; m.map.generateMipmaps = false; m.map.needsUpdate = true; }
         m.flatShading = true; m.needsUpdate = true;
         if (m.name === "heilong_eyes") { m.emissiveIntensity = 1.6; m.toneMapped = false; }
+        dissolve(m);
       }
     });
     scene.add(root);
@@ -222,7 +246,22 @@ const clock = new THREE.Clock();
 window.__state = {};
 (function frame() {
   requestAnimationFrame(frame);
-  const t = reduce ? 0 : clock.getElapsedTime() * (TEST ? 1 : 1);
+  const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1);
+  const t = reduce ? 0 : clock.elapsedTime;
+  // the change of form: three seconds, eased at both ends, the two forms overlapping; the first happens by itself
+  if (D.ready && !started && clock.elapsedTime > 1.2) { started = true; changeForm(); }
+  let show = form === "lung" ? 1 : 0, fade = form === "lung" ? 0 : 1;
+  if (change) {
+    change.t += dt;
+    const k = Math.min(change.t / 3.0, 1);
+    const ease = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+    show = change.to === "lung" ? ease((k - 0.2) / 0.8) : 1 - ease(k / 0.8);
+    fade = change.to === "lung" ? 1 - ease(k / 0.85) : ease((k - 0.15) / 0.85);
+    if (k >= 1) { form = change.to; change = null; }
+  }
+  DIS.uShow.value = show;
+  shadowCloud.setFade(fade); shadowCloud.update(t, dt, camera);
+  if (D.ready) { D.root.visible = show > 0.001; if (motes) motes.points.visible = show > 0.5; }
   if (D.ready) {
     layBody(t);
     D.head.rotation.set(0.06 * Math.sin(t * 0.4) + (pose === "coil" ? 0.25 : 0), 0.12 * Math.sin(t * 0.27), 0);
@@ -236,7 +275,7 @@ window.__state = {};
     }
     D.root.updateMatrixWorld(true);
     moveMotes(t);
-    window.__state = { pose, view, pixel };
+    window.__state = { pose, view, pixel, form, show, fade };
   }
   controls.update();
   if (pixel) {

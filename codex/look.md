@@ -115,7 +115,7 @@ One of the forms The Darkness can take (the user's decision, 25 October 2026): P
 - **Legs:** a faun's, subtly: furred from beneath the tunic to the ankle in the original goat coat (#060506, #0D0C0E, #161418, sheen #1F1C22, lit #2A262E), a ragged fringe hanging over each knee, the calf curving gently back, tufts at the back of each fetlock, and small cloven hooves (#030203, the original #060506, #0D0C0E, shine #19171B), each of two halves with a split between them.
 - **The syrinx and the Stone Wand:** not yet on the new model; when they are added they keep the earlier look (seven dark-wood reeds bound with hair; the Stone Wand, his core, through his belt at the left hip, beating faintly gold).
 - **Motion, all by rules:** breath (the chest rising every 4.8 s), a slow wandering gaze, the arms swaying a little.
-- **Changing form:** a smooth crossing of the two forms in 3 s, eased at both ends, with no smoke thrown off (the user's call): the shadow form's smoke thins while Pan fades in as a whole through a fixed 4 × 4 pixel dither in sixteen steps, and back the same way.
+- **Changing form:** he changes from The Darkness as a cloud of shadow (the user's word of 25 October 2026: "hook this model up to its two transformations"): a smooth crossing of the two forms in 3 s, eased at both ends, with no smoke thrown off: the cloud, its eyes and the wand at its heart fade out as a whole through a fixed 4 × 4 pixel dither in sixteen steps while Pan fades in through the same dither, and back the same way. The cloud floats where Pan will stand, its middle 1.1 m up.
 
 ### The Darkness as a lung: Heilong, the black celestial lóng
 
@@ -137,7 +137,7 @@ Another of The Darkness's forms (the user's decision, 25 October 2026): a lung, 
 - **Dark energy:** restrained: a few black motes drift up about his body, and a few sparks of dark crimson (#8B0A12) hang near his eyes. His body seems to drink the light rather than give it.
 - **The Stone Wand:** not yet on the new model; when it is added it keeps the earlier look (his core, carried in his right forefoot like a pearl, black in this form).
 - **Motion, all by rules:** floating, his whole length flows in slow travelling S-curves, the neck holding the head steady, the jaw breathing, the legs paddling, the head turning slowly; coiled, he lies in a rising spiral, tail outermost, the head raised at its crown.
-- **Changing form:** as with Pan, a smooth crossing in 3 s: the shadow form's smoke thins as the dragon fades in whole through the 4 × 4 pixel dither, and back again the same way.
+- **Changing form:** as with Pan, from The Darkness as a cloud of shadow, a smooth crossing in 3 s: the cloud, floating where the dragon's head will be (its middle 1.65 m up), fades out whole through the 4 × 4 pixel dither as the dragon fades in through the same dither, and back again the same way; the dragon's motes and sparks appear only once he is more than half there.
 
 ### His tower
 

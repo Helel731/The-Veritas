@@ -1,4 +1,4 @@
-<!-- ## The Veritas - a preview page for Pan, the dark god of the wild, in the realm's look: full 3D with pixel-painted textures. It loads pan_pixel_model.json (written by make_pan_pixel.py): low-poly faceted shapes coloured by one small hand-painted pixel texture read without smoothing. The page draws him in full 3D with a perspective camera (the realm's look, the user's decision of 25 October 2026); a switch draws him instead as the earlier pixel art (low resolution enlarged without smoothing, outlines where shapes overlap). It moves him a little by rules (breath, a slow gaze, a slight sway). Buttons give the five presentation views: front, three-quarter, side, rear and a close portrait; the scene can also turn slowly. The Darkness turns into him: the page opens on the shadow form, a churning cloud of black smoke, which gives way to Pan in a 3 s dithered fade (and back, with the button). Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page for Pan, the dark god of the wild, in the realm's look: full 3D with pixel-painted textures. It loads pan_pixel_model.json (written by make_pan_pixel.py): low-poly faceted shapes coloured by one small hand-painted pixel texture read without smoothing. The page draws him in full 3D with a perspective camera (the realm's look, the user's decision of 25 October 2026); a switch draws him instead as the earlier pixel art (low resolution enlarged without smoothing, outlines where shapes overlap). It moves him a little by rules (breath, a slow gaze, a slight sway). Buttons give the five presentation views: front, three-quarter, side, rear and a close portrait; the scene can also turn slowly. The Darkness turns into him: the page opens on The Darkness as a cloud of shadow (darkness_cloud.js, loading darkness_cloud_model.json), which gives way to Pan in a 3 s dithered fade (and back, with the button). Preview only; nothing here is in the game. -->
 <title>Pan, Pixel Model</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -41,6 +41,7 @@ input[type=range] { accent-color: var(--red); width: 80px; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="darkness_cloud.js"></script>
 <script>
 (() => {
 "use strict";
@@ -182,6 +183,10 @@ const cloudPass = new THREE.ShaderMaterial({
   }`,
 });
 
+// the shadow form he changes from: The Darkness as a cloud of shadow (the user's word, 25 October 2026: "hook this model up to its two
+// transformations"); the raymarched smoke above is kept but no longer drawn
+const shadowCloud = DarknessCloud.load(scene, { url: "darkness_cloud_model.json" });
+
 // ---- the pixel-art finish: outlines where shapes overlap, then enlarged without smoothing
 const finish = new THREE.ShaderMaterial({
   uniforms: { tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) }, edge: { value: 0.03 / (FAR - NEAR) }, bg: { value: BG }, pix: { value: 0 } },
@@ -268,7 +273,8 @@ const r = new THREE.Vector3(), u = new THREE.Vector3(), saved = new THREE.Vector
     fade = change.to === "pan" ? 1 - ease(k / 0.85) : ease((k - 0.15) / 0.85);
     if (k >= 1) { form = change.to; change = null; }
   }
-  DIS.uShow.value = show; U.fade.value = fade; U.time.value = time;
+  DIS.uShow.value = show; U.fade.value = 0; U.time.value = time;
+  shadowCloud.setFade(fade); shadowCloud.update(time, dt, camera);
   U.pulse.value = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(time * 1.6)), 6);
   U.centre.value.set(0, 1.0 + 0.06 * Math.sin(time * 0.6), 0);
   if (pan.ready) pan.root.visible = show > 0.001;
