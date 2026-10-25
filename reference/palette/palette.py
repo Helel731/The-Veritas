@@ -190,6 +190,14 @@ P = {
 }
 
 
+# The Creatures of Myth bring their own colours, gathered by generators/myth_palette.py.
+try:
+    from myth_colours import MYTH
+    P["Creatures of myth"] = MYTH
+except ImportError:
+    pass
+
+
 if __name__ == "__main__":
     import json, os, re
     here = os.path.dirname(os.path.abspath(__file__))

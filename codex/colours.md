@@ -239,6 +239,10 @@ Every metal is drawn in four hard steps of light (shadow, base, light, glint), a
 | Ground cells | Subsoil #6E5236; Clay #9A5B3C; Gravel #8A857C; Rammed earth #8C6E4E; Wet earth #3B2C20 (topsoil, sand and rock take their land's own colours) |
 | Underground | Tarred timber #2E2620; Foul air #6B6F4A; Firedamp, seen through a moonstone #9AA36A |
 
+## Creatures of myth
+
+The 151 creatures of The Creatures of Myth carry 707 colours of their own. Each creature's colours are listed by name and hex code in its own entry there, and all of them are gathered on the swatch page under Creatures of myth, family by family (written from the tab by generators/myth\_palette.py).
+
 ## Monsters and Lords
 
 | What | Colours |

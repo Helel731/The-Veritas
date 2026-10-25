@@ -1390,6 +1390,10 @@ The look of Shaping the land, and Holes, tunnels and the underground (main tab).
 - **Great works:** canals with rammed-earth banks and stone locks; dams of earth faced with stone; terraces as steps of dry-stone walls with soil behind; a healing hole in open land fills from its edges, grass returning over it.
 - **Steam shovel:** a boiler on tracks with a long arm and a toothed iron bucket, steam puffing with each bite.
 
+## Creatures of myth
+
+The looks of the 151 creatures of Earth's myths are written in full in their own tab, The Creatures of Myth: size in metres, body, head and face, skin, fur and scale, every colour by hex code, how each moves and sounds. They follow every rule of this tab: 32 texels to the metre, hard light steps, dark outlines, the monsters' slightly wrong motion and faint light of their own; great ones are drawn with the care of the Lords of the Abyss.
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.
