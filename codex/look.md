@@ -1313,6 +1313,19 @@ Each line's mark (The lines of the Blood) is drawn small and exact: a **frosting
 | Unleashed (Wretched) | As Ravening, with a dark red outline #5A0E14 round the whole body; on maps, a small dark red skull |
 | Frenzy | A red pulse at the edge of the vampire's own view, a heartbeat sound; while it holds, their movement blurs like night speed |
 
+### The Court, domains, diablerie, ghouls, estates, plague nights and the relics
+
+Nothing here is ever labelled on the screen; every sign is drawn in the world for players to read.
+
+- **A blood oath:** a drop of dark red #7A0A12 falls on the oath rune, which glows rune gold then turns red for a moment. A broken blood oath: the breaker's veins show dark for a second; their childer, wherever they are, shiver.
+- **A judgement:** the sires at their seats in the Crimson Chapel raise their hands; the judged's seat (if any) darkens. **The dawn** sentence: at the next sunrise the judged's skin smokes at once as at Sun-sick III.
+- **A domain's sigil:** scratched in stone at a town's highest point, a 5 × 5 pixel glyph of the line in dark red, seen only by vampires.
+- **Diablerie:** the drinker's eyes gain a thin black ring #0A0A0A round the red (1 art pixel); two rings for two such deaths. Only vampires and Vigil 75 hunters see it.
+- **A ghoul:** slightly flushed, eyes rimmed faint red #8E2A30, veins a little dark at the wrists; in craving, pale and shaking.
+- **An estate:** a tall dark house in the gothic manner, narrow windows lit by candles, a chapel with a black stone altar, a gallery of portraits in heavy frames whose painted eyes follow intruders (the eyes move 1 pixel to track them).
+- **Plague nights:** the Hearts of the land burn bright for three days; a faint red ring circles the moon (the crimson moon's colour #8E1B22, 1 pixel thin); dogs pace and whine.
+- **The Countess's coffin:** long and narrow, black lacquer #120E10 over ancient wood, its lid carved with a sleeping woman whose face has been worn smooth. **Her mirror:** an oval of dark silver-black glass #2E2C33, 60 cm tall, in a frame of black iron roses; it shows the room but never its holder. **Her diary:** a small book bound in crimson leather #4A0C14, its clasp a silver-free bronze hand; its pages are written in the Forgotten's script, which only a vampire can read.
+
 ### The hunters
 
 - **Hallowed silver** has a faint warm sheen #E4E7EA over the silver's brightness; a hallowed blade's edge glints once when drawn.

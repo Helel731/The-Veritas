@@ -160,6 +160,7 @@ P = {
  ("Coffins and crypts", [("Crimson lining","#5C0F1A"),("Grave-earth","#3E3428")]),
  ("The Beast within", [("Claws","#2A1A1C"),("Sunken eyes","#3A2028"),("The Wretched","#5A0E14")]),
  ("The Vigil", [("Hallowed silver","#E4E7EA"),("Salt and silver line","#F4F3EE"),("Dawn lantern","#FFEFC2"),("Grave-scent","#7A8F6A")]),
+ ("The Court and the relics", [("Ghoul's eye rims","#8E2A30"),("The Countess's coffin","#120E10"),("The Countess's mirror","#2E2C33"),("The Countess's diary","#4A0C14")]),
  ("Age and rebirth", [("Elder's hair","#BDB8B0"),("Gravestone","#6F6B66")]),
 ],
 "Rune-breaking": [
