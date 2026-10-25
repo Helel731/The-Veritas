@@ -1276,6 +1276,8 @@ The look of Vampirism and The span of a life (main tab). Colours are in the Colo
 | Stone sleep | The fallen body turns grey stone in a second, cracks and crumbles |
 | The Crimson Moon | For vampires only, the full moon is drawn deep red #8E1B22 and lights their view with a faint red tint |
 
+**Siring.** A siring bite looks like any Bite, held longer; at its end the victim's eyes flash red once (1 frame) and the bite marks on the neck stay as two dark red dots #7A0A12 through the Turning. When the Blood slips by accident, the same flash shows, and the biter's eyes flare. **Generations** show only in the red of the eyes: a sire's are the full vampire red #B0141E, and each generation down is one step duller towards the shades' grey.
+
 ### Coffins and crypts
 
 - **The coffin:** 2.0 m long, 0.6 m wide, 0.5 m deep, six-sided (wide at the shoulders). Rough: plain pine boards and nails. Plain: oak, with bronze handles (#A97142). Fine: dark oiled oak with carved edges. Masterwork: jungle wood with a carved lid (a sleeping figure, or the lineage's sign), crimson lining #5C0F1A. Perfect: as masterwork, with fine bronze filigree. Never silver.
