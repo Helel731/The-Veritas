@@ -7,6 +7,7 @@ Every colour in the realm, by what wears it. The hex codes are the exact colours
 | What | Colours |
 | --- | --- |
 | The Darkness | Dark smoke #0A0A0A; Grey smoke edge #3A3A3A; Eyes, warm gold (earlier) #DBA83D; Eyes, red (smoke shape) #E8182A; Eyes, red halo #C8102E; Wand's heartbeat #FFD700 |
+| The Darkness as a cloud of shadow | Shadow, blackest #010102; Shadow #050507; Shadow, dark #09090C; Charcoal #0F0E13; Graphite #16141B; Graphite, lit #1F1B26; Violet, deep #1C1228; Violet #2A1A3B; Eye, darkest #5C0710; Eye, deep crimson #9B0E1A; Eye, crimson #C8102E; Eye, red glow #E3242F; Eye rim #F24A52 |
 | The Stone Wand | Stone #8C877E; Star #B9B3A8; Carved shadow #4A4640; Deepest mark #2E2B27; Stone, mid #6A665E; Stone, lit #A8A398; Stone, brightest #CEC9BE |
 | The Darkness in void form | Deepest black #020203; Void black #060608; Void, dark #0B0A0D; Void #111014; Charcoal #18171C; Graphite #211F26; Graphite edge #2B2931; Violet, deep #1A1026; Violet #2A1B3D; Violet, lit #3B2656; The hollow #000000; Eye, deepest gold #4A3005; Eye, deep gold #8C5E0A; Eye corners #C98E14; Eye gold #F2BE2C; Eye, bright #FFD95C; Eye core #FFF0A8 |
 | The tower | Black stone #16141A; Stone edge #2B2830; Spire trim #3D3946; Window light #E8B04A |
