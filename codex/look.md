@@ -1349,6 +1349,31 @@ Each line's mark (The lines of the Blood) is drawn small and exact: a **frosting
 | Unleashed (Wretched) | As Ravening, with a dark red outline #5A0E14 round the whole body; on maps, a small dark red skull |
 | Frenzy | A red pulse at the edge of the vampire's own view, a heartbeat sound; while it holds, their movement blurs like night speed |
 
+### The deeper Blood
+
+The look of The deeper Blood (main tab). Colours are in the Colours tab under Vampires, age and rebirth.
+
+| What | What is seen |
+| --- | --- |
+| An echo | Only the vampire and those who look closely see it: a 1-pixel glint of the echo's colour in the red of the eyes for the hour. Ember-blood an orange glint #E0662A; Tide-blood a blue-grey sheen on the skin #3F7FA8 when wet; Root-blood faint green-brown veins at the temples #4E5A2E; Sky-blood a pale gold rim to the iris #E9D9A0; Grave-blood a violet-grey tint at the lips #4A4656 |
+| Curdling | The vampire doubles over for 5 s; 3 or 4 dark red pixels #7A0A12 fall from the mouth |
+| A vintage | A flask of black glass #141016, 18 cm tall, round-bellied with a long neck, sealed with dark red wax #7A0A12 stamped with the land's sign; laid on its side in racks in cellars |
+| A mirrorling | In a mirror, still water or polished metal only: a still figure standing behind the looker's shoulder, in the vampire's mortal colours drawn two palette steps greyer, its outline broken by a 4 × 4 dither so it seems half there. It never moves while watched; between glances it is a step closer. When called by candle, a warm rim of candlelight #F2C46A outlines it, its head turns slowly, and its lips move for 10 s |
+| A shattered mirrorling | The broken glass shows the figure in every shard for an instant, then each shard goes dark |
+| A reclaimed reflection | The vampire's reflection shows their true face: the Beast's stage as it is, whatever they look like outside the glass |
+| The borrowed face | The victim's face exactly, but with a seam: once every few seconds, to anyone within 2 m, a 1-pixel line of dark red-grey #3A2028 flickers along the jaw for a single frame. A moonstone shows the vampire's own face through it |
+| The hollow name | The one whose face was taken: their name, when looked at, shows as a blank line of grey #6F6B66 |
+| Torpor | The body lies grey (#8E8A88), the skin drawn tight, the eyes half open and dull red; no breath; once a minute a single dark red pixel #7A0A12 pulses at the throat |
+| Waking from torpor | Blood poured between the lips; the grey runs out of the face from the mouth outward over 2 s; the eyes brighten red |
+| The Red Dream | The realm drawn in desaturated greys, its sky a dithered fall from deep red #3A0A0E overhead to black-red #12060A at the horizon, every edge lit by a thin rim of crimson #8E1B22. The Forgotten's tower stands whole at the centre, its windows dark. Dreamers are drawn as dark silhouettes with only their eyes in colour; sleeping mortals as pale shapes #C9C2CC; blood shed in the last day as a red glow on the ground; the Hearts as tall pillars of their own glow |
+| Dream-marks | Words cut into the dream's stone, glowing dark red #B0141E, fading over seven days to grey |
+| Sanguinite | A dark red stone #5E0A14, the size of a fingertip, with one lit facet #A3172A and a few bright flecks #E0303A deep inside, warm-looking even in cold light; usually set in black iron #1E1C20. It crumbles to grey dust at its vampire's true death |
+| The crimson elixir | A small vial of black glass #141016, its contents dark crimson #8A0E1E, thick as syrup |
+| Grave-ash | Grey ash #6E6A66 flecked with dark red motes #4A0C14, kept in small lead boxes; strewn across a threshold it lies as a thin grey line that does not blow away |
+| An ashen edge | A blade's edge dulled to a matt grey streak #8A8580 along its whole length, flecked dark red |
+| Archaisms | The midnight stillness: at midnight the figure freezes mid-step for 10 s. Shadowless: no shadow is drawn at all, in any light. Moon-bound: at the full moon the eyes' red brightens one step and the bat form is drawn half again as large. Old speech: their words to mortals appear in the Forgotten's angular script. The rest have no look of their own |
+| A coffin on the road | A long crate of rough boards or a tarpaulin-wrapped shape on a cart, in a hold or under an airship's deck, never opened by day; a pouch of grave-earth tied to it |
+
 ### The Court, domains, diablerie, ghouls, estates, plague nights and the relics
 
 Nothing here is ever labelled on the screen; every sign is drawn in the world for players to read.

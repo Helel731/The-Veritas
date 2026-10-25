@@ -260,6 +260,12 @@ Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they
 | Silver-barred cell, fitted | each | 600 | Frost and dark towns | Elsewhere |
 | Bronze vigil bell | each | 150 | Foundry towns | Islands |
 | A hunters' book of a line's nature | each | 50 to 500 | Chapterhouses | Everywhere |
+| Vintage blood (30 days in black glass) | flask | 40 to 200 (by land and element) | Duskbound towns, under the counter | Everywhere; banned openly |
+| Black glass flask | each | 4 | Glassmakers' towns | Elsewhere |
+| Sanguinite (unset) | each | 150 to 1,000 (more for an Ancient's) | Nowhere openly | Chapterhouses pay best |
+| Crimson elixir | vial | 120 | Duskbound towns | Everywhere |
+| Grave-ash of a known line | lead box (one threshold or one edge) | 60 | Chapterhouses | Where that line rules |
+| Carrying a coffin, no questions asked | day's journey | 15 | Caravan towns | Where hunters keep chapterhouses |
 
 ### Rune-breaking
 
