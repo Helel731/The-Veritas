@@ -1,0 +1,252 @@
+<!-- ## The Veritas - a preview page for Heilong, the black celestial lóng, the dragon form of The Darkness. It loads heilong_model.json (written by make_heilong.py): a low-poly retro dragon with hand-painted pixel textures and a real skeleton. The page bends him by rules: floating, his long body flows in slow travelling S-curves while the head stays steady, the jaw breathes, the legs paddle; coiled, his body lies in a rising spiral with the head raised at its crown. A few black motes drift about him and faint crimson sparks hang near his eyes. It shows him in full 3D (the default) or drawn as pixel art, in five views: three-quarter, full side, front, rear and coiled. Preview only; nothing here is in the game. -->
+<title>Heilong, the Black Lóng</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* A neutral dark grey stage, the same in both themes, light enough that his black silhouette reads. */
+:root { --stage: #2b2b30; --ink: #dcd8d0; --muted: #8a8690; --red: #c8323a; --rule: #45444b; --bar: rgba(30, 30, 34, .94); color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stage: #2b2b30; } }
+:root[data-theme="dark"] { --stage: #2b2b30; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--stage); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.px canvas { image-rendering: pixelated; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, var(--bar) 35%); }
+.title { color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+.group { display: flex; gap: 4px; flex-wrap: wrap; }
+button { font: inherit; color: var(--ink); background: #3a3940; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: #ff8a8e; border-color: #7a3a3e; }
+button:focus-visible { outline: 1px solid var(--red); outline-offset: 1px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: 16px; color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint" id="hint">drag to turn · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">Heilong · the black lóng</span>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0">¾</button><button data-view="1">side</button><button data-view="2">front</button><button data-view="3">rear</button><button data-view="4">coiled</button>
+  </div>
+  <div class="group" role="group" aria-label="drawing">
+    <button data-draw="3d" aria-pressed="true">full 3D</button><button data-draw="px">pixel art</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.append(renderer.domElement);
+const TEST = location.hash === "#test";
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 200);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 1; controls.maxDistance = 40;
+
+const scene = new THREE.Scene();
+const BG = new THREE.Color("#2b2b30");
+scene.background = BG;
+scene.fog = new THREE.Fog(BG, 18, 45);
+// cool light from above, a pale rim from behind to keep the black silhouette readable, a low red fill
+scene.add(new THREE.HemisphereLight(0x8890a8, 0x1a1a20, 0.85));
+const key = new THREE.DirectionalLight(0xe8ecf6, 2.2); key.position.set(4, 9, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); key.shadow.bias = -0.0006;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xa8b4d0, 1.6); rim.position.set(-6, 5, -8); scene.add(rim);
+const fill = new THREE.DirectionalLight(0x6a2028, 0.45); fill.position.set(3, -2, 5); scene.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.012, 0.012, 0.015), roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = 0.0; floor.receiveShadow = true; scene.add(floor);
+
+// ---- the dragon
+const D = { ready: false };
+fetch("heilong_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene;
+    root.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+        const m = o.material;
+        if (m.map) { m.map.magFilter = m.map.minFilter = THREE.NearestFilter; m.map.generateMipmaps = false; m.map.needsUpdate = true; }
+        m.flatShading = true; m.needsUpdate = true;
+        if (m.name === "heilong_eyes") { m.emissiveIntensity = 1.6; m.toneMapped = false; }
+      }
+    });
+    scene.add(root);
+    const N = (n) => root.getObjectByName(n);
+    D.spine = []; for (let i = 0; i < 30; i++) D.spine.push(N("spine_" + String(i).padStart(2, "0")));
+    Object.assign(D, { root, head: N("head"), jaw: N("jaw"), ex: root.userData || {}, ready: true });
+    D.legs = {}; for (const k of ["FL", "FR", "RL", "RR"]) D.legs[k] = [1, 2, 3].map((n) => N("leg_" + k + "_" + n));
+    makeMotes();
+    setView(0);
+  });
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
+
+// ---- bending him by rules: every spine bone is laid along a curve, so his length never stretches
+const SEG = 0.3, REST = new THREE.Vector3(0, 0, -1);
+let pose = "float";
+function curve(s, t, out) {
+  if (pose === "coil") {                        // a rising spiral, tail outermost and lowest, the head raised at the crown
+    const a = 0.6 + s / 1.45, r = 0.75 + 0.075 * s;
+    const lift = s < 1.2 ? (1.2 - s) * 0.9 : 0;
+    return out.set(Math.sin(a) * r, 1.15 - 0.11 * s + lift + 0.03 * Math.sin(t * 0.8 + s), Math.cos(a) * r);
+  }
+  const w = Math.min(1, s / 2.2);              // the neck steadies the head; the waves grow down the body
+  return out.set(0.62 * w * Math.sin(0.85 * s - t * 1.1), 1.65 + 0.28 * w * Math.sin(0.62 * s - t * 0.9 + 1.0) - 0.035 * s, 0.6 - s);
+}
+const P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), qW = new THREE.Quaternion(), qP = new THREE.Quaternion(), dir = new THREE.Vector3();
+function layBody(t) {
+  for (let i = 0; i < 30; i++) {
+    const b = D.spine[i];
+    curve(i * SEG, t, P0); curve(i * SEG + SEG, t, P1);
+    dir.subVectors(P1, P0).normalize();
+    qW.setFromUnitVectors(REST, dir);
+    if (i === 0) { b.position.copy(P0); b.quaternion.copy(qW); }
+    else { b.parent.getWorldQuaternion(qP); b.quaternion.copy(qP.invert().multiply(qW)); }
+    b.updateMatrixWorld(true);
+  }
+}
+
+// ---- dark motes about him, and a few crimson sparks by his eyes
+let motes;
+function makeMotes() {
+  const n = 70, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  motes = { n, pos, col, seed: [] };
+  for (let i = 0; i < n; i++) {
+    const red = i < 8;
+    motes.seed.push({ bone: red ? -1 : Math.floor(Math.random() * 29), off: new THREE.Vector3((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 0.4), ph: Math.random() * 6.28, red, side: i % 2 ? 1 : -1 });
+    const c = red ? new THREE.Color("#8B0A12") : new THREE.Color("#050507");
+    col.set([c.r, c.g, c.b], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  motes.points = new THREE.Points(g, new THREE.PointsMaterial({ size: 3, sizeAttenuation: false, vertexColors: true, fog: false }));
+  motes.points.frustumCulled = false; scene.add(motes.points);
+}
+const tmp = new THREE.Vector3();
+function moveMotes(t) {
+  if (!motes) return;
+  for (let i = 0; i < motes.n; i++) {
+    const m = motes.seed[i];
+    if (m.red) {
+      const e = D.ex["eye_" + (m.side > 0 ? "L" : "R")] || [0.2, 1.03, 0.48];
+      tmp.set(e[0] + m.side * (0.05 + 0.04 * Math.sin(t * 0.7 + m.ph)), e[1] + 0.05 * Math.sin(t * 0.9 + m.ph), e[2] - 0.1 - 0.08 * ((t * 0.2 + m.ph) % 1));
+      D.head.updateMatrixWorld(); tmp.applyMatrix4(new THREE.Matrix4().copy(D.head.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(0, -0.95, -0.02)));
+    } else {
+      D.spine[m.bone].getWorldPosition(tmp);
+      const k = ((t * 0.08 + m.ph) % 1);
+      tmp.add(m.off).add(new THREE.Vector3(0.3 * Math.sin(t * 0.3 + m.ph), 0.6 * k, 0.3 * Math.cos(t * 0.25 + m.ph)));
+    }
+    motes.pos.set([tmp.x, tmp.y, tmp.z], i * 3);
+  }
+  motes.points.geometry.attributes.position.needsUpdate = true;
+}
+
+// ---- views
+const VIEWS = [  // pose, target, yaw, pitch, distance
+  ["float", [0.0, 1.5, -0.6], 0.8, 0.12, 5.6],
+  ["float", [0, 1.35, -3.8], Math.PI / 2, 0.08, 15.5],
+  ["float", [0, 1.65, 0.9], 0.0, 0.06, 4.2],
+  ["float", [0, 1.45, -3.8], Math.PI, 0.32, 14],
+  ["coil", [0, 1.0, 0.1], 0.6, 0.42, 9.5],
+];
+let view = 0;
+function setView(i) {
+  view = i;
+  const [p, t, yaw, pitch, d] = VIEWS[i];
+  pose = p;
+  controls.target.set(...t);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d).add(controls.target);
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", +b.dataset.view === i);
+}
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+
+// ---- drawing: full 3D, or the realm's pixel art (low resolution, enlarged without smoothing, outlines where shapes overlap)
+let pixel = false;
+const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+let lowT, lowW = 1, lowH = 1;
+const finish = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2() } },
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tDepth; uniform vec2 res; varying vec2 vUv;
+    float lin(float d) { float n = 0.05, f = 200.0; return 2.0 * n * f / (f + n - (d * 2.0 - 1.0) * (f - n)); }
+    float dep(vec2 o) { return lin(texture2D(tDepth, vUv + o / res).r); }
+    void main() {
+      vec3 col = texture2D(tScene, vUv).rgb;
+      float d = dep(vec2(0.0));
+      float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
+      if (far - d > 0.25 + d * 0.04) col = mix(col, vec3(0.02, 0.02, 0.03), 0.8);
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const post = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), finish); post.add(quad);
+function size() {
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setPixelRatio(pixel ? 1 : Math.min(devicePixelRatio, 2));
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 52 : 35; camera.updateProjectionMatrix();
+  if (lowT) lowT.dispose();
+  lowW = Math.max(1, Math.floor(w / 2)); lowH = Math.max(1, Math.floor(h / 2));
+  lowT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  lowT.depthTexture = new THREE.DepthTexture(lowW, lowH); lowT.depthTexture.type = THREE.UnsignedIntType;
+  finish.uniforms.tScene.value = lowT.texture; finish.uniforms.tDepth.value = lowT.depthTexture; finish.uniforms.res.value.set(lowW, lowH);
+}
+new ResizeObserver(size).observe(stage); size();
+for (const b of document.querySelectorAll("[data-draw]")) b.addEventListener("click", () => {
+  pixel = b.dataset.draw === "px";
+  for (const c of document.querySelectorAll("[data-draw]")) c.setAttribute("aria-pressed", c === b);
+  stage.classList.toggle("px", pixel); renderer.shadowMap.enabled = !pixel; size();
+});
+const blit = new THREE.MeshBasicMaterial({ depthTest: false, depthWrite: false });
+const blitScene = new THREE.Scene(); blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blit));
+let finalT;
+
+// ---- each frame
+const clock = new THREE.Clock();
+window.__state = {};
+(function frame() {
+  requestAnimationFrame(frame);
+  const t = reduce ? 0 : clock.getElapsedTime() * (TEST ? 1 : 1);
+  if (D.ready) {
+    layBody(t);
+    D.head.rotation.set(0.06 * Math.sin(t * 0.4) + (pose === "coil" ? 0.25 : 0), 0.12 * Math.sin(t * 0.27), 0);
+    D.jaw.rotation.set(0.14 + 0.04 * Math.sin(t * 0.9), 0, 0);
+    for (const [k, legs] of Object.entries(D.legs)) {
+      const ph = (k[0] === "F" ? 0 : 1.6) + (k[1] === "L" ? 0 : Math.PI);
+      const sweep = pose === "coil" ? 0.2 : 0.95;
+      legs[0].rotation.set(sweep + 0.25 * Math.sin(t * 1.3 + ph), 0, (k[1] === "L" ? -1 : 1) * 0.15);
+      legs[1].rotation.set(-0.35 - 0.2 * Math.sin(t * 1.3 + ph + 0.8), 0, 0);
+      legs[2].rotation.set(0.3 + 0.2 * Math.sin(t * 1.3 + ph + 1.6), 0, 0);
+    }
+    D.root.updateMatrixWorld(true);
+    moveMotes(t);
+    window.__state = { pose, view, pixel };
+  }
+  controls.update();
+  if (pixel) {
+    renderer.setRenderTarget(lowT); renderer.render(scene, camera);
+    if (!finalT || finalT.width !== lowW) { if (finalT) finalT.dispose(); finalT = new THREE.WebGLRenderTarget(lowW, lowH, near); blit.map = finalT.texture; blit.needsUpdate = true; }
+    renderer.setRenderTarget(finalT); renderer.render(post, postCam);
+    renderer.setRenderTarget(null); renderer.render(blitScene, postCam);
+  } else {
+    renderer.setRenderTarget(null); renderer.render(scene, camera);
+  }
+})();
+})();
+</script>
