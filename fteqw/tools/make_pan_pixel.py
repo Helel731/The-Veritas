@@ -53,7 +53,7 @@ BRANCH = [rgb(c) for c in ("#22180F", "#3A2A1C", "#57422C")]
 FUR = [rgb(c) for c in ("#0C0A09", "#16120F", "#211A16", "#2E2520", "#3C3129")]
 HOOF = [rgb(c) for c in ("#080707", "#151313", "#252121", "#383232")]
 EYE = [rgb(c) for c in ("#140205", "#3D0508", "#7A0A10", "#B8121A", "#E8202A", "#FF7060")]  # pupil .. bright centre
-LIP = [rgb(c) for c in ("#8A7486", "#A08C9E")]
+LIP = [rgb(c) for c in ("#6A5668", "#857283")]
 BERRY = [rgb(c) for c in ("#0C0A14", "#2A2440")]
 
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
@@ -235,7 +235,7 @@ def build_head():
     # the goatee: short and dark, a pointed tuft under the chin
     g = lambda u, v: uv("goatee", u, v)
     c0 = HB + [0, 0.012, 0.076]
-    l, r, back, tip = HB + [0.011, 0.018, 0.064], HB + [-0.011, 0.018, 0.064], HB + [0, 0.014, 0.050], HB + [0, -0.014, 0.064]
+    l, r, back, tip = HB + [0.010, 0.020, 0.062], HB + [-0.010, 0.020, 0.062], HB + [0, 0.016, 0.050], HB + [0, 0.002, 0.063]
     for a, b in ((r, c0), (c0, l), (l, back), (back, r)):
         tri("head", a, b, tip, g(0, 0), g(1, 0), g(0.5, 1))
     # the eyes: two small glowing patches set into the sockets
@@ -287,8 +287,12 @@ def paint_head():
                 col = LIP[0]
             elif front and 0.0425 <= fy < 0.0484 and abs(fx) < 0.011:
                 col = LIP[1]
+            # the moustache: full over the upper lip, the ends drooping to the corners of the mouth
+            mx = abs(fx)
+            if front and mx < 0.022 and 0.0545 + 0.10 * max(0, mx - 0.014) <= fy < 0.0655 - 0.25 * max(0, mx - 0.014):
+                col = tone(HAIR[1:], 0.35 + 0.4 * lam(nrm) + 0.15 * ((px * 2 + py) % 4 == 0) - 0.2 * (fy < 0.057), px, py)
             # the goatee: chin and below the lower lip, short and dark
-            if math.cos(th) > 0.6 and 0.004 < fy < 0.034 and abs(fx) < 0.004 + 0.24 * (fy - 0.004):
+            if math.cos(th) > 0.6 and 0.012 < fy < 0.0425 and abs(fx) < (0.006 + 0.32 * (fy - 0.012) if fy < 0.032 else 0.0124 - 0.55 * (fy - 0.032)):
                 col = tone(HAIR[1:], 0.3 + 0.45 * lam(nrm) + 0.15 * ((px + py) % 3 == 0), px, py)
             # under the jaw and round the neck: the deepest shade
             if fy < 0.02 and not front:
@@ -584,7 +588,6 @@ def paint_all():
         ex = x % 8
         dx, dy = (ex - 3.5) / 3.5, (y - 3.5) / 3.5
         d = math.sqrt(dx * dx + dy * dy * 0.8)
-        if abs(dx) < 0.25 and abs(dy) < 0.6: return EYE[0]           # a dark pupil
         if d < 0.45: return EYE[5] if (ex + y) % 2 else EYE[4]        # the bright centre
         if d < 0.8: return EYE[3]
         if d < 1.0: return EYE[2]
@@ -596,6 +599,15 @@ def paint_all():
 # ---------------------------------------------------------------------------------------------
 
 MATS = {"pan": {"doubleSided": True}, "leaf": {"doubleSided": True}, "eyes": {"emissive": 0.9, "doubleSided": True}}
+
+FACE_SQUASH, FACE_WIDEN = 0.87, 1.035
+
+def shorter_face(p):
+    q = np.array(p, float)
+    if q[1] > HB[1] - 0.005 and abs(q[0]) < 0.2 and q[2] > HB[2] - 0.2:
+        q[1] = HB[1] + (q[1] - HB[1]) * FACE_SQUASH
+        if q[1] < HB[1] + 0.2 * FACE_SQUASH: q[0] *= FACE_WIDEN
+    return q
 
 def write_glb(path, png):
     gl = {"asset": {"version": "2.0", "generator": "The Veritas - make_pan_pixel.py"}, "scene": 0, "scenes": [{"nodes": [0]}],
@@ -635,6 +647,7 @@ def write_glb(path, png):
             if j != name: continue
             P, N, T = [], [], []
             for a, b, c, ta, tb, tc in tris:
+                if name == "head": a, b, c = shorter_face(a), shorter_face(b), shorter_face(c)
                 n = np.cross(b - a, c - a); ln = np.linalg.norm(n)
                 if ln < 1e-12: continue
                 n /= ln
@@ -643,7 +656,7 @@ def write_glb(path, png):
             prims.append({"attributes": {"POSITION": acc(P, "VEC3"), "NORMAL": acc(N, "VEC3"), "TEXCOORD_0": acc(T, "VEC2")}, "material": mi[m]})
         if prims:
             gl["meshes"].append({"name": name, "primitives": prims}); node["mesh"] = len(gl["meshes"]) - 1
-    gl["nodes"][0]["extras"] = {"eye_L": (FACE["eye_L"]).tolist(), "eye_R": (FACE["eye_R"]).tolist(), "height": 1.95}
+    gl["nodes"][0]["extras"] = {"eye_L": shorter_face(FACE["eye_L"]).tolist(), "eye_R": shorter_face(FACE["eye_R"]).tolist(), "height": 1.92}
     gl["buffers"].append({"byteLength": len(blob)})
     js = json.dumps(gl, separators=(",", ":")).encode()
     while len(js) % 4: js += b" "
