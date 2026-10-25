@@ -1244,6 +1244,64 @@ His acts keep the look set under His powers. The new ones:
 - **Sign 5:** every Heart hums at night (a low note heard across its glow).
 - **Sign 6:** in the Underneath, every monster stops still and turns its head towards the foundations.
 
+## Vampires, age and rebirth
+
+The look of Vampirism and The span of a life (main tab). Colours are in the Colours tab under Vampires, age and rebirth.
+
+### A vampire
+
+- **Eyes:** red #B0141E, the whole iris (2 art pixels each at the default zoom); in Dark and Black light they glow faintly brighter #E0303A, the only light on the face.
+- **Skin:** every skin tone is drawn two palette steps paler and greyer, towards vampire pale #E6E1DC, with no flush at the cheeks. The player's own painted skin keeps its pattern; only the tones shift.
+- **Fangs:** two white pixels below the lip, shown only while feeding.
+- **No reflection:** mirrors, still water and polished metal show the room behind them, empty. Memory-glass shows a hole of glass colour where the body stands.
+- **The Turning:** night one, the face a little flushed and damp; night two, red rims round the eyes (1 pixel); night three at dawn, the change done in a single frame as the sun rises.
+- **Masquerade** returns the old colours entirely; a moonstone shows the red eyes through it.
+- **Ranks** show only in bearing: a Fledgling moves as before; an Elder holds very still between movements; an Ancient moves a frame too smoothly, like a monster (The look of monsters).
+
+### The Blood at work
+
+| What | What is seen |
+| --- | --- |
+| The Bite | The vampire leans to the victim's neck; a pulse of dark red #7A0A12 runs from the victim to the vampire once a second; a few red pixels fall |
+| The sun | A sting: one or two pale smoke pixels #CFC7BE rise from the skin. Sun-sick I and II: thin smoke from the face and hands, growing. III: the skin darkens at the edges and smoke pours off. IV: small flames at the hands and face |
+| The true death by sun | The body blackens, then falls to a heap of grey ash #6E6A66 that blows away over 10 s |
+| The true death by silver or stake | The body ages in one breath, greys, and stiffens; then the red leaves the eyes |
+| Blood-mending | The wound closes with a dark red seam that fades in 2 s |
+| Blood-boil | The target's veins show dark red through the skin for the 3 s |
+| Mist form | The body dissolves into low pale grey mist #9C98A6, dithered, that flows along the ground and under doors |
+| The swarm | The body bursts into 20 to 30 bats #1A1418, each a 4-pixel shape, that wheel and gather again |
+| Nightfall | A dome of dimmed light 50 m across, its edge a soft ring of dither; lamps inside still burn |
+| Mesmerise | The vampire's eyes flare red for an instant; the dazed player's eyes go blank (their pupils vanish for the 3 s) |
+| Call of the night | Bats, rats or ravens pour in from the edges of the view; wolves howl first |
+| Stone sleep | The fallen body turns grey stone in a second, cracks and crumbles |
+| The Crimson Moon | For vampires only, the full moon is drawn deep red #8E1B22 and lights their view with a faint red tint |
+
+### Coffins and crypts
+
+- **The coffin:** 2.0 m long, 0.6 m wide, 0.5 m deep, six-sided (wide at the shoulders). Rough: plain pine boards and nails. Plain: oak, with bronze handles (#A97142). Fine: dark oiled oak with carved edges. Masterwork: jungle wood with a carved lid (a sleeping figure, or the lineage's sign), crimson lining #5C0F1A. Perfect: as masterwork, with fine bronze filigree. Never silver.
+- **Grave-earth:** dark soil #3E3428 in a small leather pouch at the belt; a handful lies at the coffin's foot.
+- **At rest:** the lid closed; a resting vampire cannot be seen inside. When they rise, the lid slides aside from within.
+- **A crypt:** a low stone room, often vaulted, with a single coffin on a stone bier; dust on the floor shows footprints.
+- **The Crimson Chapel:** a roofless Forgotten nave in black stone (#16141A), its stone seats along both walls; only vampires see the seats, each faintly outlined in red.
+
+### Hunters' tools
+
+Stakes are 40 cm of pale oak or dark ironwood, sharpened, the top bound with cord. Hunters' mirrors are small, round, 8 cm, in a bronze rim. Silver chains are thin and bright.
+
+### Age
+
+- **Youth** looks as the player painted.
+- **Elder:** hair turns grey to white #BDB8B0 over the elder stage (a step lighter each real fortnight), the posture a little stooped, the walk a little slower.
+- **The last days:** the player's hearth glows softly at night; their dream comes as a pixel scene of their own life.
+- **The passing:** at dusk the character sits or lies down where they are and is still; the body fades over a minute, leaving their gear.
+- **The Rebuilt and the engine heart:** a fist-sized bronze housing set into the chest behind a small round window, with a faint green heartcell glow (#9BE07A) that pulses with each beat; a failing heart's pulse stutters.
+
+### Rebirth
+
+- **The gravestone:** a grey stone #6F6B66, 1 m tall, rounded at the top, carved with the old name and the dates of the span (by number and by the Year's name).
+- **The shade on the Darkening's Eve:** the old character as a grey figure at their gravestone (the shades' grey #1C1E24, lit faintly from within), still and silent.
+- **The reborn** arrive at the Threshold like any newcomer; nothing on them shows their past life, save an heirloom if they carry one.
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.

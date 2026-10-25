@@ -155,6 +155,11 @@ P = {
  ("Supplies and sieges", [("War-camp canvas","#B8A98A"),("Earthwork","#6B5838"),("Parley white","#FAFAF7"),("Guttering embers","#5A2A1A")]),
  ("The road to the Reforging", [("Vein's white line","#EEF3FF")]),
 ],
+"Vampires, age and rebirth": [
+ ("The Blood", [("Vampire eyes","#B0141E"),("Eyes in the dark","#E0303A"),("Vampire skin","#E6E1DC"),("Blood","#7A0A12"),("Sun smoke","#CFC7BE"),("Ash of the true death","#6E6A66"),("Mist form","#9C98A6"),("Bat swarm","#1A1418"),("Crimson moon","#8E1B22")]),
+ ("Coffins and crypts", [("Crimson lining","#5C0F1A"),("Grave-earth","#3E3428")]),
+ ("Age and rebirth", [("Elder's hair","#BDB8B0"),("Gravestone","#6F6B66")]),
+],
 "Monsters and Lords": [
  ("The Lords of the Abyss", [("Cinder King","#2A1A14"),("Cinder King's fire","#FF7A1A"),("Fallen Seraph","#E8E4DA"),("Seraph light","#FFF6CC"),("Deep Mother","#0F2E3A"),("Deep Mother's glow","#4FD1C5"),("Rime Wyrm","#BFE3F2"),("The Bloom","#2E6B2F"),("Bloom flowers","#C2183C"),("Sandmaw","#B9783C"),("Hollow Stag bark","#5A3E2B"),("Hollow Stag bone","#D9CBB5"),("Grave Herald","#0F0D12"),("Grave Herald's light","#6FCFB8")]),
  ("Lesser monsters", [("Shades","#1C1E24"),("Rime wraiths","#D6EBF5"),("Cinder imps","#E2552C"),("The drowned","#3E5C5A"),("Tomb wardens","#8A8170"),("Warden rune light","#E9C46A")]),

@@ -218,6 +218,14 @@ Every metal is drawn in four hard steps of light (shadow, base, light, glint), a
 | Supplies and sieges | War-camp canvas #B8A98A; Earthwork #6B5838; Parley white #FAFAF7; Guttering embers #5A2A1A |
 | The road to the Reforging | Vein's white line #EEF3FF |
 
+## Vampires, age and rebirth
+
+| What | Colours |
+| --- | --- |
+| The Blood | Vampire eyes #B0141E; Eyes in the dark #E0303A; Vampire skin #E6E1DC; Blood #7A0A12; Sun smoke #CFC7BE; Ash of the true death #6E6A66; Mist form #9C98A6; Bat swarm #1A1418; Crimson moon #8E1B22 |
+| Coffins and crypts | Crimson lining #5C0F1A; Grave-earth #3E3428 |
+| Age and rebirth | Elder's hair #BDB8B0; Gravestone #6F6B66 |
+
 ## Monsters and Lords
 
 | What | Colours |

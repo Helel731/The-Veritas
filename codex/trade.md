@@ -237,6 +237,21 @@ Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they
 | Parley banner | each | 12 | Any town with a rune carver | Sieges |
 | Delvers' camp kit (stones, bedrolls, rope, fuel for a day) | set | 25 | Delvers' towns | The deep |
 
+### Vampires, their hunters and the engine heart
+
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Coffin, plain (oak) | each | 8 | Forest towns | Islands |
+| Coffin, masterwork (jungle wood, crimson lining) | each | 60 | Jungle towns | Frost |
+| Bottled blood | bottle | 3 | Nowhere openly | Everywhere; banned in most towns |
+| Sanguine draught | dose | 15 | Duskbound towns | Everywhere |
+| Stake (oak or ironwood) | each | 0.5 | Forest towns | Nowhere much |
+| Hunter's mirror | each | 2 | Glassmakers' towns | Elsewhere |
+| Silver chain, 2 m | each | 30 | Frost and dark towns | Demonic |
+| Black silk parasol | each | 12 | Jungle towns | Elsewhere |
+| Engine heart, fitted | each | 2,500 and up (starsteel sets the price) | Wire cities after a Skyfall | Everywhere |
+| Starsteel | 100 g | 300 (3,000 a kg, as under Metals and ores) | Near a fresh Skyfall crater | Everywhere |
+
 ## Trade routes, caravans and the merchant's craft
 
 **The great routes.** The land itself lays out the realm's trade (seed 40): the forest sits at the centre, so most routes run through it; rivers run from the forest to every coast; the desert holds the east coast and the Black Wells; the frost the north.
