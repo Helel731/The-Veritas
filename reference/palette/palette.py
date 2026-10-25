@@ -8,7 +8,7 @@ P = {
  ("Huginn", [("Feathers","#141218"),("Feather sheen","#2E2A3A"),("Crimson eyes","#C8102E")]),
  ("The Darkness as Pan", [("Pale skin","#E6DFD8"),("Pale skin, cool shade","#BDB2B4"),("Lips","#7A6268"),("Nails","#161417"),
    ("Goat coat","#0D0C0E"),("Coat sheen","#1F1C22"),("Beard and hair","#0B0A0C"),("Hooves","#060506"),("Horn","#141215"),("Horn tip","#050405"),
-   ("Inner ear","#3B2B30"),("Red eyes","#C3141D"),("Goat pupil","#050505"),("Pine sprig","#1E2A1E"),("Pine, lit","#2D3B2A"),("Ivy leaf","#24331F"),
+   ("Inner ear","#3B2B30"),("Red eyes, fully red","#C3141D"),("Pine sprig","#1E2A1E"),("Pine, lit","#2D3B2A"),("Ivy leaf","#24331F"),
    ("Sprig stem","#1A1410"),("Syrinx reed","#3B2416"),("Syrinx reed, darker","#2A180E"),("Syrinx band","#22150C"),("Reed mouth","#0E0805"),("Hair cord","#1A1714")]),
  ("His marks", [("Brand of the stripped","#9A9A9A"),("Transmutation glow","#DBA83D"),("Corruption","#0D0B10")]),
 ],

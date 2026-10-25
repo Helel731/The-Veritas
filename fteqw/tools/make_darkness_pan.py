@@ -47,7 +47,6 @@ MATERIALS = {
     "horn_tip":    ("#050405", 0.4),
     "ear_inner":   ("#3B2B30", 0.9),    # the dark inside of the goat's ear
     "eye":         ("#C3141D", 0.3),    # red eyes
-    "pupil":       ("#050505", 0.3),    # the level bar of a goat's pupil
     "pine":        ("#1E2A1E", 1.0),    # the pine sprig
     "pine_light":  ("#2D3B2A", 1.0),
     "ivy":         ("#24331F", 0.8),
@@ -421,20 +420,21 @@ def head():
         x, y, z = dn
         q = p.copy()
         if y < 0:                                   # a long, narrow jaw ending in a pointed chin
-            q[0] *= 1 - 0.38 * (-y) ** 1.4
+            q[0] *= 1 - 0.42 * (-y) ** 1.3
             q[2] += 0.012 * max(0, z) * (-y) ** 2
             q[1] *= 1.08
         if y > 0 and z < 0:                         # a deep skull behind
             q *= 1 + 0.05 * y * (-z)
         g = lambda v, m, w: math.exp(-((v - m) / w) ** 2)
         if z > 0:
-            q[2] += 0.011 * g(y, 0.27, 0.08) * (1 - 0.3 * abs(x)) * z          # the brow ridge
-            q[2] -= 0.009 * g(abs(x), 0.36, 0.12) * g(y, 0.12, 0.08) * z       # the eye sockets
-            q[2] += 0.028 * g(x, 0, 0.09) * g(y, -0.08, 0.17) * z              # the long nose
-            q[2] += 0.008 * g(x, 0, 0.12) * g(y, -0.24, 0.05) * z              # its tip
-            q[0] += 0.006 * np.sign(x) * g(abs(x), 0.6, 0.15) * g(y, 0.0, 0.12)  # cheekbones
+            q[2] += 0.014 * g(y, 0.27, 0.06) * (1 - 0.3 * abs(x)) * z          # the brow ridge, sharp-edged
+            q[2] -= 0.013 * g(abs(x), 0.36, 0.11) * g(y, 0.12, 0.07) * z       # deep eye sockets
+            q[2] += 0.03 * g(x, 0, 0.065) * g(y, -0.08, 0.17) * z              # the long, narrow nose
+            q[2] += 0.008 * g(x, 0, 0.08) * g(y, -0.24, 0.04) * z              # its pointed tip
+            q[0] += 0.013 * np.sign(x) * g(abs(x), 0.6, 0.1) * g(y, 0.0, 0.08)  # high, sharp cheekbones
             q[2] -= 0.005 * g(abs(x), 0.0, 0.3) * g(y, -0.47, 0.035) * z       # the line of the mouth
-            q[2] -= 0.006 * g(abs(x), 0.55, 0.15) * g(y, -0.2, 0.15) * z       # hollow cheeks
+            q[2] -= 0.012 * g(abs(x), 0.55, 0.13) * g(y, -0.22, 0.12) * z       # hollow cheeks beneath them
+            q[0] += 0.007 * np.sign(x) * g(y, -0.5, 0.07) * g(abs(x), 0.55, 0.15)  # a clean edge to the jaw
         return q
     put("face_goat", "skin", *egg(c, np.array([0.083, 0.112, 0.098]), 30, 24, face))
     put("face_goat", "lips", *egg((0, 1.707, 0.097), (0.019, 0.004, 0.005), 10, 6))
@@ -447,18 +447,18 @@ def head():
         g = lambda v, m, w: math.exp(-((v - m) / w) ** 2)
         if y < 0:
             q[0] *= 1 - 0.1 * (-y) ** 2.5                                        # the jaw stays wide, then turns hard
-            q[0] += 0.012 * np.sign(x) * g(y, -0.55, 0.12) * g(abs(x), 0.6, 0.2)   # the angle of the jaw
+            q[0] += 0.016 * np.sign(x) * g(y, -0.55, 0.09) * g(abs(x), 0.6, 0.15)  # the hard angle of the jaw
             q[1] *= 0.97
         if y > 0 and z < 0:
             q *= 1 + 0.05 * y * (-z)
         if z > 0:
             q[2] += 0.009 * g(y, 0.26, 0.07) * (1 - 0.3 * abs(x)) * z          # a straight, heavy brow
-            q[2] -= 0.01 * g(abs(x), 0.36, 0.12) * g(y, 0.13, 0.07) * z        # deep sockets
-            q[2] += 0.024 * g(x, 0, 0.08) * g(y, -0.06, 0.13) * z               # the nose
+            q[2] -= 0.013 * g(abs(x), 0.36, 0.11) * g(y, 0.13, 0.06) * z       # deep sockets
+            q[2] += 0.025 * g(x, 0, 0.06) * g(y, -0.06, 0.13) * z               # the narrow nose
             q[2] += 0.009 * g(x, 0, 0.07) * g(y, 0.04, 0.04) * z               # the hook at its bridge
             q[2] += 0.004 * g(x, 0, 0.1) * g(y, -0.19, 0.04) * z               # its point
-            q[0] += 0.014 * np.sign(x) * g(abs(x), 0.62, 0.12) * g(y, 0.02, 0.09)  # high, sharp cheekbones
-            q[2] -= 0.009 * g(abs(x), 0.6, 0.14) * g(y, -0.22, 0.12) * z       # hollows beneath them
+            q[0] += 0.018 * np.sign(x) * g(abs(x), 0.62, 0.09) * g(y, 0.02, 0.07)  # high, sharp cheekbones
+            q[2] -= 0.013 * g(abs(x), 0.6, 0.12) * g(y, -0.22, 0.1) * z        # hollows beneath them
             q[2] -= 0.004 * g(abs(x), 0.0, 0.32) * g(y, -0.42, 0.03) * z       # a thin, straight mouth
             q[2] += 0.01 * g(x, 0, 0.2) * g(y, -0.8, 0.12) * z                 # a firm, square chin
         return q
@@ -470,7 +470,6 @@ def head():
         e = PIVOT["eye_" + side]
         tilt = rot_axis([0, 0, 1], s * 0.25)
         put("eye_" + side, "eye", *egg(e, (0.0145, 0.0072, 0.006), 12, 8, M=tilt))
-        put("eye_" + side, "pupil", *egg(e + [0, 0, 0.0052], (0.0085, 0.0023, 0.0018), 10, 6, M=tilt))
         # brows: black, slanting up at the outer ends
         put("head", "hair", *tube([e + [-s * 0.012, 0.016, 0.006], e + [s * 0.006, 0.019, 0.004], e + [s * 0.022, 0.026, -0.004]],
                                   [0.0045, 0.0042, 0.003], seg=5))
@@ -538,15 +537,23 @@ def hair(c):
 
 
 def beard():
-    """A goatee only: a pointed black tuft on the chin, no beard on the jaw, no moustache."""
-    pts = [(0, 1.684, 0.086), (0, 1.655, 0.09), (0, 1.62, 0.088), (0, 1.585, 0.082), (0, 1.55, 0.078)]
-    put("head", "hair", *tube(pts, [0.022, 0.02, 0.014, 0.008, 0.002], seg=10, squash=[(1, 0.7)] * 5, up=[1, 0, 0]))
-    for _ in range(40):
-        t = RNG.uniform(0, 0.8)
-        y = 1.68 - 0.13 * t
-        w = 0.02 * (1 - t)
-        root = np.array([RNG.uniform(-w, w), y, 0.085 + RNG.uniform(-0.01, 0.01)])
-        put("head", "hair", *cone(root, root + [root[0] * 0.2, -RNG.uniform(0.03, 0.06), 0.004], 0.007, 4))
+    """A small goatee on the chin and a thick, short moustache over the lip; no beard on the jaw."""
+    pts = [(0, 1.676, 0.088), (0, 1.656, 0.091), (0, 1.632, 0.088), (0, 1.61, 0.084)]
+    put("head", "hair", *tube(pts, [0.015, 0.013, 0.008, 0.002], seg=10, squash=[(1, 0.7)] * 4, up=[1, 0, 0]))
+    for _ in range(18):
+        t = RNG.uniform(0, 0.7)
+        y = 1.672 - 0.06 * t
+        w = 0.013 * (1 - t)
+        root = np.array([RNG.uniform(-w, w), y, 0.087 + RNG.uniform(-0.006, 0.006)])
+        put("head", "hair", *cone(root, root + [root[0] * 0.2, -RNG.uniform(0.015, 0.03), 0.003], 0.005, 4))
+    # the moustache: thick and short, a dense black bar over the upper lip, ending at the corners of the mouth
+    m = [(-0.029, 1.71, 0.092), (-0.016, 1.718, 0.101), (0, 1.721, 0.105), (0.016, 1.718, 0.101), (0.029, 1.71, 0.092)]
+    put("head", "hair", *tube(m, [0.004, 0.008, 0.0085, 0.008, 0.004], seg=8, squash=[(1, 0.75)] * 5, up=[0, 0, 1]))
+    for k in range(14):
+        x = -0.024 + 0.048 * k / 13
+        root = np.array([x, 1.719 - 220 * x * x * 0.04, 0.103 - 9 * x * x])
+        put("head", "hair", *cone(root, root + [x * 0.15, -0.011, 0.002], 0.0045, 4))
+
 
 def wreath(c):
     """A sprig of dark pine and a few ivy leaves, ringing the roots of his horns."""
