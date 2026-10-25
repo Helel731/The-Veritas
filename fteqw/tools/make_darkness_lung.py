@@ -2,14 +2,15 @@
 ## The Veritas - The Darkness as a lung, a dragon of the East, generated from code.
 ##
 ## Another of the forms The Darkness can take (the user's decision, 25 October 2026): a long,
-## wingless dragon of the old Eastern kind, in his own black and gold. Eight metres from the
-## base of the skull to the tip of the tail, he swims through the air like a serpent through
-## water. Black scales; a line of gold spines down his back; dull gold plates under his belly;
-## a long head with a raised, upturned nose, heavy brows and his own eyes (two level bars of
-## warm gold); branching antlers of dark horn tipped with gold; two long whiskers trailing from
-## his lip, black fading to gold; a black mane down his neck, tufts at his elbows, and a flame
-## of black and gold hair at the end of his tail. Four short legs end in four gold claws each,
-## and in his right forefoot he carries the Stone Wand, his core, as such dragons carry a pearl.
+## wingless dragon of the old Eastern kind, all black but for his eyes (the user's call). Eight
+## metres from the base of the skull to the tip of the tail, he swims through the air like a
+## serpent through water. Black scales; a line of charcoal spines down his back; black plates
+## under his belly; a long head with a raised, upturned nose, heavy brows and his own eyes (two
+## level bars of warm gold, the only gold on him); branching black antlers; two long black
+## whiskers trailing from his lip; a black mane down his neck, tufts at his elbows, and a flame
+## of black hair at the end of his tail. Four short legs end in four black claws each, and in
+## his right forefoot he carries the Stone Wand, his core, black in this form, as such dragons
+## carry a pearl. The model is kept light (about half the triangles of the first version).
 ##
 ## The body is one skinned mesh on a chain of 33 spine bones (one every 0.25 m), so his motion
 ## can come from rules: in the preview every bone follows the path his head has flown. The head,
@@ -36,23 +37,23 @@ SEG = 0.25                      # one spine bone every quarter metre
 NSPINE = 33                     # 8 m of body
 LENGTH = SEG * (NSPINE - 1)
 
-MATERIALS = {
+MATERIALS = {                           # all black but his eyes (the user's call); the blacks differ a little so his shape reads
     "scale":       ("#141219", 0.55),   # black scales
     "scale_sheen": ("#25222E", 0.45),   # where they catch the light
-    "belly":       ("#5E4A1E", 0.7),    # dull gold belly plates
-    "spine":       ("#C9A227", 0.4),    # the gold line of spines down his back
-    "claw":        ("#D9B13B", 0.35),   # gold claws
-    "horn":        ("#1C1714", 0.6),    # dark horn of the antlers
-    "horn_tip":    ("#C9A227", 0.4),
+    "belly":       ("#1B1920", 0.7),    # black belly plates
+    "spine":       ("#2B2733", 0.4),    # the charcoal spines down his back
+    "claw":        ("#0C0B0E", 0.25),   # glossy black claws
+    "horn":        ("#1C1A20", 0.6),    # black horn of the antlers
+    "horn_tip":    ("#0A090C", 0.4),
     "mane":        ("#0B0A0C", 1.0),    # black hair
-    "mane_gold":   ("#B08A2A", 0.9),    # hair turning gold at the ends
-    "fang":        ("#CFC3A8", 0.5),
-    "mouth":       ("#2A0C0E", 1.0),
+    "mane_light":  ("#26232D", 0.9),    # hair catching the light
+    "fang":        ("#2E2B33", 0.5),
+    "mouth":       ("#120A0C", 1.0),
     "nostril":     ("#050505", 1.0),
-    "eye":         ("#DBA83D", 0.3),    # his own warm gold eyes
-    "wand":        ("#8C877E", 0.9),    # the Stone Wand
-    "wand_shadow": ("#4A4640", 0.9),
-    "wand_star":   ("#B9B3A8", 0.9),
+    "eye":         ("#DBA83D", 0.3),    # his own warm gold eyes: the only gold on him
+    "wand":        ("#1E1C22", 0.9),    # the Stone Wand, black in this form
+    "wand_shadow": ("#0E0D10", 0.9),
+    "wand_star":   ("#2A2730", 0.9),
 }
 
 # ---- the bones: name, parent, pivot
@@ -98,7 +99,7 @@ def radius(s):
 
 # ---- the body
 def body():
-    n, seg = 170, 18
+    n, seg = 110, 14
     V, F = [], []
     for i in range(n):
         s = -0.05 + (LENGTH + 0.05) * i / (n - 1)
@@ -118,13 +119,13 @@ def body():
     F += [(c, o + (k + 1) % seg, o + k) for k in range(seg)]
     put("scale", V, F, "body")
     # rows of slightly raised scales catching the light along the flanks
-    for s in np.arange(0.35, LENGTH - 0.6, 0.075):
+    for s in np.arange(0.35, LENGTH - 0.6, 0.12):
         r = radius(s)
         for side in (1, -1):
             for h in (0.15, 0.55):
                 ang = h if side > 0 else math.pi - h
                 p = np.array([r * math.cos(ang) * 1.01, r * 0.92 * math.sin(ang) * 1.01, -s - (0.05 if h > 0.3 else 0)])
-                put("scale_sheen", *egg(p, (0.006 + 0.05 * r, 0.004 + 0.03 * r, 0.05), 6, 4), "body")
+                put("scale_sheen", *egg(p, (0.006 + 0.05 * r, 0.004 + 0.03 * r, 0.065), 5, 3), "body")
     # the gold spines down his back, tallest over the shoulders
     for s in np.arange(0.25, LENGTH - 0.35, 0.17):
         r = radius(s)
@@ -134,9 +135,9 @@ def body():
     # dull gold plates under the belly
     for s in np.arange(0.35, LENGTH - 0.5, 0.13):
         r = radius(s)
-        put("belly", *egg((0, -r * 0.78, -s), (r * 0.62, 0.018, 0.068), 10, 4), "body")
+        put("belly", *egg((0, -r * 0.78, -s), (r * 0.62, 0.018, 0.068), 8, 3), "body")
     # the black mane down the back of the neck
-    for _ in range(170):
+    for _ in range(110):
         s = RNG.uniform(-0.02, 1.9)
         r = radius(s)
         ang = RNG.uniform(0.15, math.pi - 0.15)
@@ -144,17 +145,17 @@ def body():
         out = np.array([math.cos(ang) * 0.8, math.sin(ang), 0])
         L = RNG.uniform(0.12, 0.3) * (1 - s / 2.6)
         tip = root + unit(out * 0.6 + np.array([0, 0.25, -1.0])) * L
-        mat = "mane_gold" if RNG.uniform() < 0.18 else "mane"
+        mat = "mane_light" if RNG.uniform() < 0.18 else "mane"
         put(mat, *cone(root, tip, RNG.uniform(0.018, 0.03), 4), "body")
     # the flame of hair at the end of the tail
     end = np.array([0, 0, -LENGTH])
-    for _ in range(46):
+    for _ in range(34):
         s = RNG.uniform(LENGTH - 0.75, LENGTH)
         r = radius(s)
         ang = RNG.uniform(0, 2 * math.pi)
         root = np.array([r * math.cos(ang), r * math.sin(ang), -s])
         tip = root + unit(np.array([math.cos(ang) * 0.5, math.sin(ang) * 0.5 + 0.15, -1.0])) * RNG.uniform(0.2, 0.45)
-        put("mane_gold" if RNG.uniform() < 0.35 else "mane", *cone(root, tip, RNG.uniform(0.02, 0.035), 4), "body")
+        put("mane_light" if RNG.uniform() < 0.35 else "mane", *cone(root, tip, RNG.uniform(0.02, 0.035), 4), "body")
 
 
 # ---- the head
@@ -162,7 +163,7 @@ def head():
     secs = [(-0.04, 0.125, 0.12, 0.0), (0.06, 0.16, 0.15, 0.01), (0.16, 0.175, 0.16, 0.015), (0.28, 0.16, 0.15, 0.02),
             (0.38, 0.125, 0.12, 0.01), (0.5, 0.105, 0.1, 0.0), (0.62, 0.095, 0.09, 0.0), (0.72, 0.105, 0.095, 0.012),
             (0.8, 0.09, 0.075, 0.01), (0.86, 0.055, 0.045, 0.004)]
-    seg = 20
+    seg = 16
     V, F = [], []
     for z, w, h, dy in secs:
         for k in range(seg):
@@ -220,7 +221,7 @@ def head():
         x = RNG.uniform(-0.05, 0.05)
         root = np.array([x, -0.1, z])
         tip = root + unit(np.array([x * 2, -1, -0.6])) * RNG.uniform(0.1, 0.22) * (1.2 - z)
-        put("mane_gold" if RNG.uniform() < 0.3 else "mane", *cone(root, tip, 0.02, 4), "jaw")
+        put("mane_light" if RNG.uniform() < 0.3 else "mane", *cone(root, tip, 0.02, 4), "jaw")
 
 
 def antler(s):
@@ -240,7 +241,7 @@ def whisker(s):
     for d in ([s * 0.14, -0.02, -0.05], [s * 0.33, -0.07, -0.22], [s * 0.48, -0.14, -0.52], [s * 0.57, -0.18, -0.88], [s * 0.6, -0.17, -1.2]):
         pts.append(pts[0] + np.array(d))
     put("mane", *tube(pts[:5], [0.014, 0.012, 0.009, 0.007, 0.005], seg=6), "head")
-    put("mane_gold", *tube(pts[4:], [0.005, 0.002], seg=6, caps=(False, True)), "head")
+    put("mane_light", *tube(pts[4:], [0.005, 0.002], seg=6, caps=(False, True)), "head")
 
 
 # ---- the legs: short and strong, each ending in four gold claws
@@ -261,7 +262,7 @@ def leg(name, front, holds_wand=False):
     # a tuft of hair at the elbow, streaming back
     for k in range(7):
         root = E + np.array([s * 0.03, 0.01 * k - 0.02, -0.03])
-        put("mane_gold" if k == 3 else "mane", *cone(root, root + np.array([s * 0.06, 0.03 * (k - 3), -0.22]), 0.018, 4), name)
+        put("mane_light" if k == 3 else "mane", *cone(root, root + np.array([s * 0.06, 0.03 * (k - 3), -0.22]), 0.018, 4), name)
     # four toes, three forward and one behind, each with a gold claw
     curl = 1.0 if holds_wand else 0.3
     for k, ang in enumerate((-0.45, 0.0, 0.45, math.pi)):
