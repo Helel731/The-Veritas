@@ -137,6 +137,15 @@ P = {
  ("Sun lance", [("Beam","#FFF4C2"),("Silvered mirror","#D8DDE2")]),
  ("Cinderhose", [("Burning blackmarrow","#FFB347")]),
 ],
+"Alchemy": [
+ ("The virtues", [("Mending","#C8414B"),("Vigour","#E0A030"),("Warmth","#E8742C"),("Chill","#A8D8EA"),("Sight","#B7C9E8"),("Breath","#4FA89A"),("Cleansing","#D8EDD0"),("Swiftness","#B5D33D"),("Might","#7A2E1F"),("Ward","#4A6278"),("Calm","#A99BD0"),("Fury","#5E0B12"),("Sleep","#3C2F5C"),("Veil","#55525A"),("Flame","#F25C1B"),("Venom","#6E8B2A"),("Lightness","#E4EEF8"),("Clarity","#2F5DA8")]),
+ ("The three principles", [("Salt","#EDEAE2"),("Sulphur","#E3C93B"),("Mercury","#C7CDD3")]),
+ ("A brew at work", [("Blackening","#141012"),("Peacock teal","#1F6F8B"),("Peacock green","#2E8B57"),("Peacock violet","#6A3D9A"),("Peacock gold","#D4AF37"),("Whitening","#F0EEE4"),("Browned brew","#6B4A2B")]),
+ ("Vessels", [("Amber glass","#7A4A12"),("Cork","#9C7A54"),("Wax seal","#7E1F23")]),
+ ("The Stones", [("White Stone","#F4F1E8"),("White Stone glow","#FBFAF5"),("Red Stone","#A3121C"),("Red Stone glow","#FF4A3D")]),
+ ("Mishaps", [("Sludge","#6B6A60"),("Sulphur fumes","#D8C34A"),("Burst flash","#E8FFE0")]),
+ ("The great secrets", [("Alkahest","#DDF3F7"),("Palingenesis ghost","#CFFFE8"),("Homunculus","#D9C4AE"),("Homunculus eyes","#3B2F2A")]),
+],
 "Monsters and Lords": [
  ("The Lords of the Abyss", [("Cinder King","#2A1A14"),("Cinder King's fire","#FF7A1A"),("Fallen Seraph","#E8E4DA"),("Seraph light","#FFF6CC"),("Deep Mother","#0F2E3A"),("Deep Mother's glow","#4FD1C5"),("Rime Wyrm","#BFE3F2"),("The Bloom","#2E6B2F"),("Bloom flowers","#C2183C"),("Sandmaw","#B9783C"),("Hollow Stag bark","#5A3E2B"),("Hollow Stag bone","#D9CBB5"),("Grave Herald","#0F0D12"),("Grave Herald's light","#6FCFB8")]),
  ("Lesser monsters", [("Shades","#1C1E24"),("Rime wraiths","#D6EBF5"),("Cinder imps","#E2552C"),("The drowned","#3E5C5A"),("Tomb wardens","#8A8170"),("Warden rune light","#E9C46A")]),

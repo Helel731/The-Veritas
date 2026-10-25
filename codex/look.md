@@ -1051,6 +1051,103 @@ Each is built at true size, 32 texels to the metre, in its people's fittings (as
 | **Bellshell horn** | 1.2 m | A great spiral horn of bellshell (cream #E9DCC2 with rust-red bands #A0552E) mounted on a bronze-fitted leather bellows-stock | The bellows heave; a cone of air shimmers; glass and ice in it shatter; the deaf-setting rings show the note |
 | **Cinderhose** | Lance 1 m; tank 0.6 m tall | A blackened copper tank on a back-frame, a hard black rubber hose, a lance with a small blue pilot flame at its nozzle | A rope of burning blackmarrow (core #FFB347, flame #F28C28, soot #1C1A19) arcing out and splashing into clinging fire |
 
+## Alchemy
+
+The look of The Art of Alchemy (main tab). The stations (still, herbalist's bench, athanor, brewery, chandler's pot, powder bench) are drawn as in The Stations of the Realm. Colours are in the Colours tab under Alchemy.
+
+### The colours of the virtues
+
+A potion takes the colour of its strongest virtue. A second virtue shows as a thin band of its colour at the top of the liquid (2 art pixels), a third as a few drifting specks.
+
+| Virtue | Colour | Virtue | Colour |
+| --- | --- | --- | --- |
+| Mending | Rose red #C8414B | Ward | Slate blue #4A6278 |
+| Vigour | Amber #E0A030 | Calm | Lavender #A99BD0 |
+| Warmth | Orange #E8742C | Fury | Crimson-black #5E0B12 |
+| Chill | Ice blue #A8D8EA | Sleep | Dusk violet #3C2F5C |
+| Sight | Moon silver-blue #B7C9E8 | Veil | Smoke grey #55525A |
+| Breath | Sea green #4FA89A | Flame | Flame orange #F25C1B, glowing |
+| Cleansing | Pale green-white #D8EDD0 | Venom | Sickly green #6E8B2A |
+| Swiftness | Yellow-green #B5D33D | Lightness | Pale sky #E4EEF8; the liquid rises in the vessel, pressing at the cork |
+| Might | Deep red-brown #7A2E1F | Clarity | Ink blue #2F5DA8 |
+
+**The three principles,** when drawn out in the athanor, are three small heaps or pools: salt a dull white powder #EDEAE2, sulphur a yellow powder #E3C93B that smokes faintly, mercury a bead of liquid metal #C7CDD3 that rolls and shines.
+
+### A brew at work
+
+The flask on the still is 20 cm across; its liquid is drawn in 8 × 8 art pixels, enough to read every stage.
+
+| Moment | Look | Length |
+| --- | --- | --- |
+| Blackening | The liquid goes black #141012, with slow darker swirls; bubbles rise | 10 to 20 s |
+| The peacock's tail | The surface flashes through teal #1F6F8B, green #2E8B57, violet #6A3D9A and gold #D4AF37 in a turning fan of 1-pixel bands, with a faint sound like a struck glass | 3 s (6 for a master) |
+| Whitening | The liquid clears to a milky white #F0EEE4, then to clear | 10 s |
+| The virtue's colour | Colour blooms from the bottom up | 5 s |
+| Browning, if left too long | The colour dulls to brown #6B4A2B from the edges in | 10 s |
+
+Drops run down the still's beak into the receiver one at a time (1 art pixel each, one every 2 s), already the potion's colour. The heat shows under the flask: water bath steaming, ash bath grey with a red core, sand bath pale sand shimmering, open flame as the fire itself, the slow heat as a dark heap of dung or a dim shard's glow.
+
+### The vessels
+
+Every potion form has its own vessel, so a player can tell what a thing is by its shape before reading its label. Glass is #CFE8E6 (the realm's glass), amber glass #7A4A12, cork #9C7A54, wax seals #7E1F23.
+
+| Form | Vessel | Size |
+| --- | --- | --- |
+| Draught | A round-bellied glass vial with a cork | 9 cm tall, 4 cm wide |
+| Tincture | A small square bottle of amber glass with a glass dropper | 6 cm tall |
+| Cordial | Drunk from ordinary cups and mugs; the drink takes a faint tint of its virtue's colour | As the cup |
+| Salve | A shallow round tin, the salve inside the virtue's colour, matte | 6 cm across, 2 cm deep |
+| Poultice | A cloth pad bound with string, stained with the herb | 10 × 10 cm |
+| Oil | A small clay pot with a brush through its lid | 7 cm tall |
+| Philtre | A tiny vial, thin as a finger | 5 cm tall, 1.5 cm wide |
+| Flask | A thin round glass ball with a wax-sealed neck; its liquid glows faintly through the glass | 10 cm across |
+| Vapour | A cone of incense or a short fat candle, the virtue's colour | Cone 4 cm; candle 8 cm |
+| Elixir | A tall slim phial wound with fine gold wire, stoppered in glass | 11 cm tall |
+| Quintessence | A tiny sealed glass bead, the colour so strong it looks solid | 2 cm |
+
+**Grades show in the liquid:** crude is cloudy, with 1-pixel specks of sediment at the bottom; plain is clear; fine is bright, one step lighter in the palette; masterwork holds a faint light of 2 art pixels at its centre; perfect has a slow swirl, one cluster of pixels circling every 4 s, that never settles.
+
+**Labels** are small parchment tags (#E9DFC7) in the maker's hand (ink #2A2420), tied round the neck. An unlabelled vessel shows only its colour.
+
+### Using a potion
+
+- **Drinking** (2 s): the cork is pulled with the thumb, the vial tipped back. A ring of the virtue's colour (1 art pixel thick, 1 m across) spreads from the drinker's feet and fades in 1 s.
+- **While it works,** each virtue shows faintly: Mending a few rising rose pixels; Warmth a heat-shimmer; Chill a breath of frost from the mouth; Sight the eyes catching light in the dark; Veil the drinker's outline breaking into dither; Lightness a slow drift when falling, with pale pixels trailing; Might and Fury a red edge on the outline; Swiftness short yellow-green streaks behind the feet; Sleep the eyes heavy. Nothing else: no icons over heads.
+- **Salves and oils** (4 to 6 s): rubbed on, or brushed along a blade, which takes a sheen of the virtue's colour along its edge until its strikes are spent.
+- **Flasks** shatter into glass glints and burst into a cloud of their colour (frost a white flash and ice on the ground; venom a green cloud #6E8B2A; smoke a grey cloud #55525A; flash a white burst #E8FFE0 that fills the view of those facing it).
+- **Vapours** rise as a thin coloured thread from the cone, then fill the room as a dithered haze of the virtue's colour, 1 in 8 pixels.
+- **The overflow:** the drinker doubles over; every virtue's sign goes out at once.
+
+### Mishaps
+
+- **Sludge:** the liquid turns a flat grey-brown #6B6A60 and sinks; bubbles stop.
+- **A cracked flask:** a white crack line runs across the glass, and the liquid leaks out.
+- **A burst:** a green-white flash #E8FFE0, glass shards flying, the bench catching fire.
+- **Fumes:** a haze that thickens near the ceiling: sulphur's yellow #D8C34A, spores pale green; quicksilver's fumes cannot be seen, only a faint shimmer of the air (#C7CDD3 at 1 pixel in 16).
+
+### The Great Work and the Stones
+
+The vessel is the philosopher's egg: an egg-shaped sealed glass vessel 25 cm tall, seen through the athanor's mica window. Its contents follow the stages: black #141012 (nigredo), the peacock's tail for its hour, white #F0EEE4 (albedo), yellow #F6D58E (citrinitas, the heavenly heights' morning gold), and a red that deepens through the night (#A3121C, rubedo).
+
+- **The White Stone:** chalk-white #F4F1E8, as big as a thumbnail (2 cm), a little translucent at its edges, with a soft white glow #FBFAF5 of 2 art pixels around it.
+- **The Red Stone:** small and heavy (2.5 cm), red as a coal #A3121C, with a slow red glow #FF4A3D that brightens and dims every 6 s like breathing. Each use spent leaves a small pit in it; at the last it crumbles to red dust.
+- **At a Heart:** the dissolved use runs into the Heart's light as a red thread, and the Heart's light shifts one step towards its gentler temper's colour over 10 s.
+
+### The great secrets
+
+- **The alkahest:** a clear liquid with a faint blue shimmer #DDF3F7, held in a memory-glass vial (#B8D4CC). It creeps slowly up the vial's sides against gravity. Where it touches matter, the matter crumbles into three kinds of mote (salt's white, sulphur's yellow, mercury's silver) that sink to the floor.
+- **Palingenesis:** inside the sealed vessel, the plant's ghost is a pale green glow #CFFFE8 in its own shape, flickering; on a claim, burned ground greens again from its centre outwards over a minute.
+- **The homunculus:** 8 cm tall, of pale clay-like flesh #D9C4AE, smooth and without hair, with large dark eyes #3B2F2A and no mouth. It moves in short hops, carries things over its head, and sits by the fire it tends. When it dies it crumbles to a small heap of salt.
+- **The tincture of the seven lights:** a phial in which seven thin layers of colour lie one above another (the seven lights' metals: gold, silver, iron, quicksilver, tin, copper, lead), never mixing until shaken.
+
+### Pages of the art
+
+Forgotten recipe pages are parchment (#E9DFC7, browned at the edges) written in faded ink, with small emblem drawings in the margin: a green lion, a black crow, a peacock, a red man and a white woman, a serpent eating its tail. A lexicon page has two columns, cover names on one side and drawings of the true ingredients on the other. A player's own recipe book in their cover names shows its words as script that is unreadable to anyone not taught.
+
+### Ingredients
+
+Each ingredient has a 32 × 32 icon drawn as itself: herbs in tied bundles; dusts in small paper twists or glass jars; remains as what the Creatures tab names (pearls, wings, sap in a stoppered horn, ice that smokes with cold). Dried ingredients are one step darker and shrunken. Quicksilver is always carried in an iron flask, cinnabar as red ore #B22222.
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.

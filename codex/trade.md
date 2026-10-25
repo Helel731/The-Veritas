@@ -196,6 +196,31 @@ Standard prices in silver marks. "Cheap in" is where the ×0.5 applies; "Dear in
 | Bellshell horn | each | 40 | Tidefolk ports | Inland |
 | Cinderhose | each | 150 | Engine and Firebrand towns | Rootkin lands |
 
+### Alchemy (plain grade)
+
+Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they are made near where they are sold. Ingredients travel instead, dried.
+
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Common draught or salve | each | 1 to 3 | Alchemists' towns | Deep caves, sieges |
+| Oil, philtre | each | 2 to 6 | Duskbound and Firebrand towns | Elsewhere |
+| Cordial | cup | 2 | Tidefolk ports, taverns | Nowhere much |
+| Flask (frost, venom, smoke, flash) | each | 3 to 10 | Firebrand towns | Sieges, deep caves |
+| Vapour (incense cone or candle) | each | 2 to 8 | Chandlers' towns | Underground |
+| The new draughts (might, ironskin, featherfall and the rest) | each | 5 to 20 | Their people's towns (Alchemy among the peoples) | Across the realm |
+| Dried herbs, common | kg | 1 | Their land | Two lands away |
+| Monster remains (as ingredients) | each | 5 to 80 | Near their caves | Everywhere |
+| Quintessence | bead | 60 to 200 | Alchemists' guild towns | Everywhere |
+| Aurum potabile | dose | 40 | Desert and jungle towns (gold) | Frost |
+| Recipe book (plain) | each | 10 to 300 | Unkindled scriptoria | Everywhere |
+| Forgotten recipe page | each | 50 to 500 | Near great tombs | Everywhere |
+| Lexicon page | each | 200 | Near great tombs | Everywhere |
+| Alkahest (a vial in memory-glass) | vial | 3,000 | Nowhere: most towns ban it | Everywhere |
+| White Stone | one | 5,000 to 20,000 | Seldom sold | Everywhere |
+| Red Stone (the philosopher's stone) | one | Beyond price |  |  |
+
+**Smuggled potions.** Most towns ban sleep incense, venom clouds and the alkahest; they travel in hidden compartments with the other banned goods.
+
 ## Trade routes, caravans and the merchant's craft
 
 **The great routes.** The land itself lays out the realm's trade (seed 40): the forest sits at the centre, so most routes run through it; rivers run from the forest to every coast; the desert holds the east coast and the Black Wells; the frost the north.
