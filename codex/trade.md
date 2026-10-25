@@ -263,6 +263,22 @@ Potions keep for a year at most (salt-heavy) or a month (sulphur-heavy), so they
 | Warden program (journeyman / master) | copy | 20 / 300 | Wire cities | Everywhere |
 | A breaker's hire, one break | each | 30 to 1,000 | Wire cities | Sieges |
 
+### Digging and the underground
+
+| Good | Unit | Price | Cheap in | Dear in |
+| --- | --- | --- | --- | --- |
+| Shovel or spade | each | 1 | Forest towns | Nowhere much |
+| Pick or mattock (iron) | each | 2 | Firebrand towns | Islands |
+| Starsteel pick | each | 900 | Near a fresh Skyfall | Everywhere |
+| Wheelbarrow | each | 3 | Forest towns | Desert |
+| Tamper | each | 0.5 | Anywhere | Nowhere |
+| Timber props (a set) | set | 1 | Forest towns | Desert, heavenly |
+| Rails and sleepers | 10 m | 6 | Steam towns | Elsewhere |
+| Mine cart | each | 12 | Steam towns | Elsewhere |
+| Marrowpowder charge | each | 4 | Engine towns | Sieges |
+| Steam shovel | each | 900 | Steam cities | Elsewhere |
+| Hire of a mining crew, a real day | crew of four | 10 | Mining towns | The deep |
+
 ## Trade routes, caravans and the merchant's craft
 
 **The great routes.** The land itself lays out the realm's trade (seed 40): the forest sits at the centre, so most routes run through it; rivers run from the forest to every coast; the desert holds the east coast and the Black Wells; the frost the north.

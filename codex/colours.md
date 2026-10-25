@@ -232,6 +232,13 @@ Every metal is drawn in four hard steps of light (shadow, base, light, glint), a
 | --- | --- |
 | The Lattice | Lined-up path #9FF4FF; Warden red #D23A3A (with signal blue #3FD0E0, ward shimmer #D8E2FF and behind words #0E0D10 from their own groups) |
 
+## The ground
+
+| What | Colours |
+| --- | --- |
+| Ground cells | Subsoil #6E5236; Clay #9A5B3C; Gravel #8A857C; Rammed earth #8C6E4E; Wet earth #3B2C20 (topsoil, sand and rock take their land's own colours) |
+| Underground | Tarred timber #2E2620; Foul air #6B6F4A; Firedamp, seen through a moonstone #9AA36A |
+
 ## Monsters and Lords
 
 | What | Colours |

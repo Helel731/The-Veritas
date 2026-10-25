@@ -204,7 +204,7 @@ The numbers fall with grade (a crude piece carries four-fifths, a perfect piece 
 
 **Bridges and loads.** A bridge is a structure like any other: what crosses it is its load. A wooden bridge of good make takes a loaded cart (2 tonnes); a stone arch bridge an army; an iron bridge a train. Players and beasts marching in step make a bridge sway (see Resonance in the Codex's new mechanics); breaking step is the old soldiers' rule.
 
-**Digging.** Tunnels follow the same reckoning: rock above a tunnel is a span, so a tunnel wider than 4 m needs timber props (each carries 4 tonnes) or a stone arch, as the Codex says. Rock under the weight of a hill is heavier: below 50 m, props are needed every 2 m.
+**Digging.** Tunnels follow the same reckoning: rock above a tunnel is a span, so a tunnel wider than 4 m needs timber props (each carries 4 tonnes) or a stone arch, as the Codex says. Rock under the weight of a hill is heavier: below 50 m, props are needed every 2 m. The ground itself is dug and laid in half-metre cells on the same grid as the fluids, with layers, slopes, spoil and the water table as set out under Shaping the land in the main tab.
 
 ## Fluids
 

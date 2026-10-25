@@ -1331,6 +1331,25 @@ The look of Rune-breaking (main tab). Colours are in the Colours tab under Rune-
 - **A sleeper waking:** the reckoner's lamps blink once out of rhythm.
 - **A burnt reckoning core (Shatter):** smoke from its housing, valves dark, rune plates scorched.
 
+## Shaping the land and the underground
+
+The look of Shaping the land, and Holes, tunnels and the underground (main tab). Colours are in the Colours tab under The ground.
+
+- **Ground cells** are drawn as solid blocks of their material, 16 × 16 texels a face (half a metre at 32 texels to the metre), with their land's palette: topsoil in the land's ground colour (forest #4E6B32 with a brown cut face), subsoil #6E5236, clay #9A5B3C, sand (the land's sand), gravel #8A857C with 1-pixel stones, rock in the land's stone, deep rock one step darker, the abyss floor as the Underneath's black glass #0B0B0F.
+- **A cut face** shows its layers in bands, topsoil on top with roots (1-pixel pale lines) hanging from it. Ore veins show as specks of the ore's colour; gems as single bright pixels.
+- **Fresh digging:** each cell breaks with a puff of dust in its colour and a few falling crumbs; rock gives grey chips and sparks when struck with iron.
+- **Spoil heaps** are cone-shaped at their material's slope, the colour of what was dug, a little lighter (loose).
+- **Loose fill** is lumpy and lighter; **rammed earth** #8C6E4E is smooth with faint horizontal layers every 10 cm; **dry stone** is stacked broken rock with dark gaps; **wet earth** #3B2C20 shines faintly after rain and slumps.
+- **Water in a hole** rises a cell an hour, dark and still; seeping walls drip.
+- **Tunnels:** timber props are pale oak posts and a cap beam every 2 m; tarred props are near-black #2E2620; stone arches show their voussoirs in the land's stone; iron beams are dark grey with rivets. A failing prop creaks and sheds dust before it gives.
+- **A cave-in:** dust bursts from the roof, the cells drop in a rush, and a cloud of dust fills the tunnel for 10 s.
+- **Foul air** is a faint dirty-yellow haze #6B6F4A, 1 pixel in 16, thickening near the floor; flames burn small and blue. **Firedamp** cannot be seen except through a moonstone, as a pale shimmer #9AA36A.
+- **Air shafts** are square holes 1 m across, a column of daylight falling down them at noon; light shafts the same with a glass cap.
+- **Mine carts** run on two iron rails 0.6 m apart on wooden sleepers; a wheelbarrow has one wheel and two handles; a tamper is a heavy wooden block on a pole.
+- **Underground homes:** dug walls show their raw material; dressed rock is smooth and squared, lighter by a step, with fine tool marks; hidden doors match the face around them exactly, save a hairline seam visible only up close or through a moonstone.
+- **Great works:** canals with rammed-earth banks and stone locks; dams of earth faced with stone; terraces as steps of dry-stone walls with soil behind; a healing hole in open land fills from its edges, grass returning over it.
+- **Steam shovel:** a boiler on tracks with a long arm and a toothed iron bucket, steam puffing with each bite.
+
 ## The screen
 
 The Codex's On the screen rule holds: as little on the screen as possible. Everything drawn on it uses the same pixel art (2 screen pixels per art pixel), the realm's text colours (Words #E8E2D4 on Behind words #0E0D10, Quiet words #8C8578) and one pixel font.
