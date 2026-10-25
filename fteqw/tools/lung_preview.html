@@ -1,0 +1,455 @@
+<!-- ## The Veritas - a preview page of The Darkness as a lung, a dragon of the East, one of the forms he can take. It loads lung_model.json (written by make_darkness_lung.py) and draws him in the realm's 3D pixel art. His motion is all by rules: his head flies a wandering loop round the arrival slab and every bone of his body follows exactly where the head has been, banking into the turns; his legs paddle, his jaws open now and then, his gold eyes blink and the Stone Wand beats gold in his forefoot. He changes to and from his shadow form in a smooth dithered fade. Preview only; nothing here is in the game. -->
+<title>The Darkness as a Lung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* The scene is the dark of the realm's sky whatever the viewer's theme, so both themes share these colours. */
+:root { --void: #0c0a11; --ink: #d9d2c4; --muted: #7d7688; --red: #d9a83d; --rule: #221e2a; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #0c0a11; } }
+:root[data-theme="dark"] { --void: #0c0a11; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--void); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, rgba(12, 10, 17, .94) 35%); }
+.title { color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+.group { display: flex; gap: 4px; flex-wrap: wrap; }
+label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+output { color: var(--ink); min-width: 2ch; }
+button { font: inherit; color: var(--ink); background: #15121b; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: var(--red); border-color: #5a4a22; }
+button:focus-visible, input:focus-visible { outline: 1px solid var(--red); outline-offset: 1px; }
+input[type=range] { accent-color: var(--red); width: 80px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: 16px; color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint" id="hint">drag to circle · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">The Darkness · Lung</span>
+  <div class="group">
+    <button id="form">become shadow</button>
+    <button id="roar">open jaws</button>
+  </div>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0">front</button><button data-view="1">¾</button><button data-view="2">side</button><button data-view="3">above</button><button data-view="4" id="follow">follow</button>
+  </div>
+  <label for="px">pixel <input id="px" type="range" min="2" max="8" step="1" value="2"><output id="pxv">2</output></label>
+  <button id="game" aria-pressed="false">game scale</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(1);
+stage.append(renderer.domElement);
+
+// ---- an orthographic camera, as pixel-art 3D games use, looking on as he flies
+const VIEW_H = 4.4, NEAR = -40, FAR = 60;
+const camera = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const TARGET = new THREE.Vector3(0, 1.5, 0);
+const VIEWS = [[0, 0.22], [0.7, 0.32], [Math.PI / 2, 0.18], [0.6, 1.2], [0.7, 0.3]];
+let following = false;
+function setView(i) {
+  const [yaw, pitch] = VIEWS[i];
+  following = i === 4;
+  $("follow").setAttribute("aria-pressed", following);
+  controls.target.copy(TARGET);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(20).add(TARGET);
+  camera.zoom = following ? 2.6 : 1; camera.updateProjectionMatrix();
+  $("game").setAttribute("aria-pressed", "false");
+}
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.35; controls.maxZoom = 6;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+// light in a few hard steps, the way a pixel artist shades by hand
+const steps = new THREE.DataTexture(new Uint8Array([40, 100, 170, 245]), 4, 1, THREE.RedFormat);
+steps.minFilter = steps.magFilter = THREE.NearestFilter; steps.needsUpdate = true;
+
+scene.add(new THREE.AmbientLight(0x4a4258, 0.5));
+const key = new THREE.DirectionalLight(0xe8e2f0, 0.9); key.position.set(6, 6, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7a5cff, 1.6); rim.position.set(-6, 4, -5); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0x9a3040, 0.55); rim2.position.set(6, 2, -6); scene.add(rim2);
+
+// the slab of dark stone where players arrive
+const slab = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.35, 0.4, 9), new THREE.MeshToonMaterial({ color: new THREE.Color().setRGB(0.03, 0.027, 0.035), gradientMap: steps }));
+slab.position.y = -0.2; scene.add(slab);
+
+// ---- changing form: the dragon fades in or out as a whole through a fixed 4 x 4 pixel dither (sixteen steps), while the smoke thins or gathers
+const DIS = { uShow: { value: 0 } };
+function dissolve(mat) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uShow = DIS.uShow;
+    sh.vertexShader = sh.vertexShader.replace("void main() {", "varying float vWY;\nvoid main() {")
+      .replace("#include <project_vertex>", "#include <project_vertex>\n vWY = (modelMatrix * vec4(transformed, 1.0)).y;");
+    sh.fragmentShader = sh.fragmentShader.replace("void main() {",
+      "uniform float uShow; varying float vWY;\nfloat by2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }\nvoid main() {\n if (by2(0.5 * gl_FragCoord.xy) * 0.25 + by2(gl_FragCoord.xy) + 0.03125 > uShow) discard;");
+  };
+  return mat;
+}
+
+
+// ---- the dragon himself: one skinned body on a chain of spine bones, with a head, a jaw and four legs
+const lung = { ready: false };
+fetch("lung_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene;
+    const mats = {};
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      o.frustumCulled = false;
+      const name = o.material.name, col = o.material.color.clone();
+      if (!mats[name]) {
+        if (name === "eye") mats[name] = dissolve(new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(1.2) }));
+        else if (name === "nostril" || name === "mouth") mats[name] = dissolve(new THREE.MeshBasicMaterial({ color: col }));
+        else mats[name] = dissolve(new THREE.MeshToonMaterial({ color: col, gradientMap: steps, emissive: 0x000000 }));
+      }
+      o.material = mats[name];
+    });
+    scene.add(root);
+    const N = (n) => root.getObjectByName(n);
+    const ex = N("lung").userData || {};
+    lung.seg = ex.segment || 0.25; lung.n = ex.spine || 33;
+    lung.spine = []; for (let i = 0; i < lung.n; i++) lung.spine.push(N("spine_" + i));
+    Object.assign(lung, { root, mats, head: N("head"), jaw: N("jaw"), legs: ["leg_FL", "leg_FR", "leg_RL", "leg_RR"].map(N),
+      eyes: (ex.eyes || [[0.118, 0.075, 0.335], [-0.118, 0.075, 0.335]]).map((e) => new THREE.Vector3(...e)) });
+    lung.ready = true;
+  });
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
+
+
+// ---- the shadow form: the cloud of churning black smoke, marched through animated noise
+const U = { tDepth: { value: null }, invVP: { value: new THREE.Matrix4() }, time: { value: 0 }, centre: { value: new THREE.Vector3(0, 1.15, 0) },
+  fade: { value: 1 }, pulse: { value: 0 } };
+const cloudPass = new THREE.ShaderMaterial({
+  uniforms: U, depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+  precision highp float;
+  varying vec2 vUv;
+  uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 centre; uniform float time, fade, pulse;
+  float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) {
+    vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }
+  float fbm(vec3 p, int oct) { float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { if (i >= oct) break; s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }
+  float cloud(vec3 p, int oct) {
+    vec3 q = p - centre;
+    float r = length(q.xz), yy = q.y > 0.0 ? q.y / 1.05 : -q.y / 1.0;
+    float body = 1.0 - pow(pow(r / 0.88, 1.6) + pow(yy, 1.6), 1.0 / 1.6);
+    float sw = time * 0.18 + q.y * 0.6, cs = cos(sw), sn = sin(sw);
+    vec3 n0 = vec3(cs * q.x - sn * q.z, q.y, sn * q.x + cs * q.z) * 1.6;
+    vec3 warp = vec3(noise(n0 * 0.7 + vec3(0.0, time * 0.13, 0.0)), noise(n0 * 0.7 + vec3(5.2, -time * 0.11, 1.3)), noise(n0 * 0.7 + vec3(2.0, 1.0, time * 0.12)));
+    float n = fbm(n0 * 1.5 + (warp - 0.5) * 2.6 + vec3(0.0, -time * 0.25, 0.0), oct);
+    return max(body + (n - 0.5) * 1.55 - 0.04 - (1.0 - fade) * 0.9, 0.0) * 9.0;
+  }
+  void main() {
+    if (fade < 0.002) { gl_FragColor = vec4(0.0); return; }
+    float depth = texture2D(tDepth, vUv).r;
+    vec4 n = invVP * vec4(vUv * 2.0 - 1.0, -1.0, 1.0); n /= n.w;
+    vec4 f = invVP * vec4(vUv * 2.0 - 1.0, 1.0, 1.0); f /= f.w;
+    vec4 w = invVP * vec4(vUv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0); w /= w.w;
+    vec3 ro = n.xyz, rd = normalize(f.xyz - n.xyz);
+    float sceneDist = depth >= 0.99999 ? 1e9 : dot(w.xyz - ro, rd);
+    vec3 oc = ro - centre; float R = 1.6;
+    float b = dot(oc, rd), c = dot(oc, oc) - R * R, h = b * b - c;
+    if (h < 0.0) { gl_FragColor = vec4(0.0); return; }
+    h = sqrt(h);
+    float t0 = max(-b - h, 0.0), t1 = min(-b + h, sceneDist);
+    if (t1 <= t0) { gl_FragColor = vec4(0.0); return; }
+    const int STEPS = 44;
+    float dt = (t1 - t0) / float(STEPS), t = t0 + dt * 0.5;
+    float T = 1.0; vec3 acc = vec3(0.0);
+    vec3 L = normalize(vec3(-0.6, 0.45, -0.6));
+    float mu = dot(rd, L), g = 0.55;
+    float phase = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5) * 0.08 + 0.04;
+    for (int i = 0; i < STEPS; i++) {
+      if (t > t1 || T < 0.01) break;
+      vec3 p = ro + rd * t;
+      float d = cloud(p, 4);
+      if (d > 0.001) {
+        float od = 0.0;
+        for (int j = 1; j <= 3; j++) od += cloud(p + L * 0.22 * float(j), 2);
+        float lit = exp(-od * 0.22 * 4.5);
+        float dc = distance(p, centre);
+        vec3 light = vec3(0.0035) + vec3(0.5, 0.5, 0.53) * lit * phase * 0.32 * exp(-d * 0.7)
+                   + vec3(1.0, 0.75, 0.15) * pulse * 0.0012 / (dc * dc * 12.0 + 0.04);
+        float a = 1.0 - exp(-d * dt);
+        acc += T * a * light; T *= 1.0 - a;
+      }
+      t += dt;
+    }
+    gl_FragColor = vec4(acc, 1.0 - T);
+  }`,
+});
+
+// ---- smoke: a few pixels of black and grey smoke curling at his hooves, and a burst when he changes
+const SM = 420;
+const smPos = new Float32Array(SM * 3), smCol = new Float32Array(SM * 3), smVel = new Float32Array(SM * 3), smLife = new Float32Array(SM), smMax = new Float32Array(SM), smShade = new Float32Array(SM);
+const smGeo = new THREE.BufferGeometry();
+smGeo.setAttribute("position", new THREE.BufferAttribute(smPos, 3)); smGeo.setAttribute("color", new THREE.BufferAttribute(smCol, 3));
+const smoke = new THREE.Points(smGeo, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true }));
+smoke.frustumCulled = false; scene.add(smoke);
+let smNext = 0;
+const BG = new THREE.Color(0x000000);
+function emit(p, v, life, shade) {
+  const i = smNext; smNext = (smNext + 1) % SM;
+  smPos.set([p.x, p.y, p.z], i * 3); smVel.set([v.x, v.y, v.z], i * 3); smLife[i] = life; smMax[i] = life; smShade[i] = shade;
+}
+for (let i = 0; i < SM; i++) smPos[i * 3 + 1] = -99;
+
+// ---- the pixel-art finish: dithered smoke, hard outlines, a limited palette, the eyes as a few pixels
+const finish = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) },
+    pixelArt: { value: 1 }, edge: { value: 0.035 / (FAR - NEAR) }, eyeA: { value: new THREE.Vector2(-99, -99) }, eyeB: { value: new THREE.Vector2(-99, -99) },
+    eyeSize: { value: new THREE.Vector2(1, 1) }, eyeCol: { value: new THREE.Color(0.86, 0.66, 0.24) }, sky: { value: new THREE.Vector2() } },
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tCloud, tDepth; uniform vec2 res, eyeA, eyeB, eyeSize, sky; uniform float pixelArt, edge; uniform vec3 eyeCol;
+    varying vec2 vUv;
+    float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
+    float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+    float dep(vec2 o) { return texture2D(tDepth, vUv + o / res).r; }
+    bool inEye(vec2 px, vec2 e) { vec2 d = px - e; return d.x >= 0.0 && d.x < eyeSize.x && d.y >= 0.0 && d.y < eyeSize.y; }
+    void main() {
+      vec2 px = floor(vUv * res);
+      vec3 s = texture2D(tScene, vUv).rgb;
+      float d = dep(vec2(0.0));
+      if (d > 0.9999) {
+        vec2 sp = floor(px + floor(sky * (pixelArt > 0.5 ? 1.0 : 4.0)));
+        if (h21(sp) > 0.9975) s = vec3(0.3 + 0.45 * h21(sp + 7.0)) * vec3(0.95, 0.93, 1.05);
+      }
+      vec4 c = texture2D(tCloud, vUv);
+      vec3 col;
+      if (pixelArt > 0.5) {
+        float a = clamp(floor(c.a * 3.0 + bayer4(px) * 0.999) / 3.0, 0.0, 1.0);
+        vec3 cc = c.a > 0.002 ? c.rgb / c.a : vec3(0.0);
+        col = s * (1.0 - a) + cc * a;
+        if (d < 0.9999) {
+          float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
+          if (far - d > edge) col *= 0.35;
+        }
+        col = 1.0 - exp(-col * 1.6);
+        col = pow(col, vec3(1.0 / 2.2));
+        col = floor(col * 16.0 + 0.5) / 16.0;
+      } else {
+        col = s * (1.0 - c.a) + c.rgb;
+        col = pow(1.0 - exp(-col * 1.6), vec3(1.0 / 2.2));
+      }
+      if (inEye(px, eyeA) || inEye(px, eyeB)) col = eyeCol;
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const blit = new THREE.MeshBasicMaterial({ map: null, depthTest: false, depthWrite: false });
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cloudPass);
+const post = new THREE.Scene(); post.add(quad);
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postCam.position.z = 0.5;
+
+const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+let sceneT, cloudT, finalT, lowW = 1, lowH = 1, pixel = 2, pixelArt = true;
+function build() {
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setSize(w, h, false);
+  const p = pixelArt ? pixel : 1;
+  lowW = Math.max(1, Math.floor(w / p)); lowH = Math.max(1, Math.floor(h / p));
+  for (const t of [sceneT, cloudT, finalT]) if (t) t.dispose();
+  sceneT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  sceneT.depthTexture = new THREE.DepthTexture(lowW, lowH); sceneT.depthTexture.type = THREE.UnsignedIntType;
+  cloudT = new THREE.WebGLRenderTarget(lowW, lowH, Object.assign({ type: THREE.HalfFloatType }, near));
+  finalT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  U.tDepth.value = sceneT.depthTexture;
+  finish.uniforms.tScene.value = sceneT.texture; finish.uniforms.tCloud.value = cloudT.texture; finish.uniforms.tDepth.value = sceneT.depthTexture;
+  finish.uniforms.res.value.set(lowW, lowH);
+  blit.map = finalT.texture; blit.needsUpdate = true;
+  const aspect = w / h, vh = VIEW_H * Math.max(1, 0.62 / aspect);
+  camera.top = vh; camera.bottom = -vh; camera.left = -vh * aspect; camera.right = vh * aspect; camera.updateProjectionMatrix();
+  if ($("game").getAttribute("aria-pressed") === "true") gameScale();
+}
+setView(1);
+new ResizeObserver(build).observe(stage);
+build();
+
+// ---- the controls
+$("px").addEventListener("input", (e) => { pixel = +e.target.value; $("pxv").textContent = pixel; build(); });
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+// the game's own scale: 32 pixels of art to the metre
+function gameScale() { camera.zoom = (32 * (camera.top - camera.bottom)) / lowH; camera.updateProjectionMatrix(); }
+$("game").addEventListener("click", () => { const on = $("game").getAttribute("aria-pressed") !== "true"; $("game").setAttribute("aria-pressed", on); if (on) gameScale(); else { camera.zoom = 1; camera.updateProjectionMatrix(); } });
+
+// changing form: the dragon fades in out of the smoke, or back into it
+let form = "shadow", change = null;   // change: { to, t }
+function changeForm() {
+  if (change) return;
+  change = { to: form === "shadow" ? "lung" : "shadow", t: 0 };
+  $("form").textContent = change.to === "lung" ? "become shadow" : "become dragon";
+}
+$("form").addEventListener("click", changeForm);
+// open his jaws: a silent snarl
+let roarT = -1;
+$("roar").addEventListener("click", () => { if (roarT < 0) roarT = 0; });
+const TEST = location.hash === "#test";   // for checking the page on a slow machine
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- each frame
+const clock = new THREE.Clock();
+const V3 = () => new THREE.Vector3();
+const r = V3(), u = V3(), saved = V3(), v = V3();
+const smooth = (x) => x * x * (3 - 2 * x);
+const noise1 = (t, s) => Math.sin(t * 0.37 + s) * 0.6 + Math.sin(t * 0.91 + s * 2.1) * 0.3 + Math.sin(t * 1.73 + s * 0.7) * 0.1;
+let nextBlink = 2, blinkT = -1, blink = 1, theta = 0;
+function toPixel(world) { v.copy(world).project(camera); return new THREE.Vector2(Math.floor((v.x * 0.5 + 0.5) * lowW), Math.floor((v.y * 0.5 + 0.5) * lowH)); }
+
+// the path his head flies: a wandering loop around the arrival slab, rising and falling
+const R = 2.9;
+function path(t, out) {
+  return out.set(R * Math.cos(t) + 0.7 * Math.cos(3 * t + 1.0), 1.75 + 0.6 * Math.sin(2 * t + 0.5) + 0.22 * Math.sin(5 * t), R * Math.sin(t) + 0.6 * Math.sin(2 * t));
+}
+// every spine bone lies on that path, a fixed distance behind the head: so the body follows exactly where the head has been
+const pts = [], tmpA = V3(), tmpB = V3(), UP = new THREE.Vector3(0, 1, 0);
+function lay(th) {
+  pts.length = 0;
+  path(th, tmpA); pts.push(tmpA.clone());
+  let t = th, prev = tmpA.clone(), acc = 0;
+  while (pts.length < lung.n) {
+    t -= 0.0015; path(t, tmpB);
+    acc += tmpB.distanceTo(prev); prev.copy(tmpB);
+    if (acc >= lung.seg) {
+      // put the point exactly one segment from the last, along the path's direction here
+      const last = pts[pts.length - 1];
+      pts.push(last.clone().add(tmpB.clone().sub(last).setLength(lung.seg)));
+      acc = tmpB.distanceTo(pts[pts.length - 1]);
+    }
+  }
+}
+const qWorld = (d, roll) => {     // a turn that points the bone's tail end (-Z) along d, kept upright, then banked
+  const z = d.clone().negate(), x = V3().crossVectors(UP, z).normalize(), y = V3().crossVectors(z, x);
+  const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+  return q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), roll || 0));
+};
+
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1), time = reduce ? 0 : clock.elapsedTime;
+  U.time.value = time;
+  U.pulse.value = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(time * 1.6)), 6);
+
+  // the first change happens by itself, a moment after the page opens
+  if (lung.ready && form === "shadow" && !change && time > 1.2 && !lung.started) { lung.started = true; changeForm(); }
+  let show = form === "lung" ? 1 : 0, fade = form === "lung" ? 0 : 1;
+  if (change) {
+    change.t += dt;
+    const k = Math.min(change.t / 3.0, 1);          // three seconds, eased at both ends; the two forms overlap
+    const ease = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+    show = change.to === "lung" ? ease((k - 0.2) / 0.8) : 1 - ease(k / 0.8);
+    fade = change.to === "lung" ? 1 - ease(k / 0.85) : ease((k - 0.15) / 0.85);
+    if (k >= 1) { form = change.to; change = null; }
+  }
+  DIS.uShow.value = show; U.fade.value = fade;
+  U.centre.value.set(0, 1.15 + 0.08 * Math.sin(time * 0.6), 0);
+
+  if (lung.ready) {
+    lung.root.visible = show > 0.001;
+    // he swims through the air at about 2.3 metres a second
+    theta += dt * 2.3 / R;
+    lay(theta);
+    const qs = [];
+    for (let i = 0; i < lung.n; i++) {
+      const d = (i < lung.n - 1 ? pts[i + 1].clone().sub(pts[i]) : pts[i].clone().sub(pts[i - 1])).normalize();
+      // he banks into his turns, more at the front than the tail
+      let roll = 0;
+      if (i > 0 && i < lung.n - 1) { const a = pts[i].clone().sub(pts[i - 1]).normalize(); roll = Math.max(-0.5, Math.min(0.5, V3().crossVectors(a, d).y * 9)); }
+      qs.push(qWorld(d, roll * (1 - i / lung.n)));
+    }
+    lung.spine[0].position.copy(pts[0]); lung.spine[0].quaternion.copy(qs[0]);
+    for (let i = 1; i < lung.n; i++) lung.spine[i].quaternion.copy(qs[i - 1].clone().invert().multiply(qs[i]));
+    // the head looks a little ahead along his path, and nods
+    const ahead = path(theta + 0.12, V3()).sub(pts[0]).normalize();
+    const qh = qWorld(ahead.clone().negate(), 0);
+    const nod = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.08 * noise1(time * 0.8, 3));
+    lung.head.quaternion.copy(qs[0].clone().invert().multiply(qh).multiply(nod));
+    // now and then, or when asked, he opens his jaws
+    let jaw = 0.04 + 0.03 * Math.sin(time * 1.3);
+    if (roarT < 0 && Math.random() < dt / 14) roarT = 0;
+    if (roarT >= 0) { roarT += dt; jaw += 0.45 * Math.sin(Math.min(roarT / 1.4, 1) * Math.PI); if (roarT > 1.4) roarT = -1; }
+    lung.jaw.rotation.x = jaw;
+    // the legs paddle slowly, as if swimming
+    lung.legs.forEach((l, k) => { l.rotation.x = 0.35 * Math.sin(time * 2.2 + (k % 2) * Math.PI + (k > 1 ? 1.2 : 0)); l.rotation.z = (k % 2 ? -1 : 1) * 0.12 * Math.sin(time * 1.1 + k); });
+    // the Stone Wand, his core, beats faintly gold in his forefoot
+    lung.mats.wand_star && lung.mats.wand_star.emissive.setRGB(0.5, 0.36, 0).multiplyScalar(Math.pow(Math.max(0, Math.sin(time * Math.PI / 4)), 12) * 0.8);
+    // blinks
+    if (time > nextBlink && blinkT < 0) blinkT = 0;
+    blink = 1;
+    if (blinkT >= 0) { blinkT += dt; blink = blinkT < 0.15 ? 0 : 1; if (blinkT > 0.15) { blinkT = -1; nextBlink = time + 3 + Math.random() * 5; } }
+    lung.root.updateMatrixWorld(true);
+    if (following) controls.target.lerp(lung.head.getWorldPosition(V3()), Math.min(1, dt * 4));
+  }
+  // the smoke's pixels age: grey at first, then black, then gone into the dark
+  const grey = new THREE.Color(0x3a3a3a), black = new THREE.Color(0x0a0a0a), tmp = new THREE.Color();
+  for (let i = 0; i < SM; i++) {
+    if (smLife[i] <= 0) { smPos[i * 3 + 1] = -99; continue; }
+    smLife[i] -= dt;
+    for (let k = 0; k < 3; k++) { smPos[i * 3 + k] += smVel[i * 3 + k] * dt; smVel[i * 3 + k] *= 1 - dt * 0.6; }
+    smVel[i * 3] += Math.sin(time * 2 + i) * 0.02 * dt;
+    const a = smLife[i] / smMax[i];
+    tmp.copy(smShade[i] > 0.5 ? grey : black);
+    if (a < 0.4) tmp.lerp(BG, 1 - a / 0.4);
+    smCol.set([tmp.r, tmp.g, tmp.b], i * 3);
+  }
+  smGeo.attributes.position.needsUpdate = true; smGeo.attributes.color.needsUpdate = true;
+
+  controls.update();
+  saved.copy(camera.position);
+  camera.updateMatrixWorld();
+  if (pixelArt) {        // snap the camera to whole pixels, so nothing shimmers
+    const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
+    r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
+    const x = camera.position.dot(r), y = camera.position.dot(u);
+    camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
+    camera.updateMatrixWorld();
+  }
+  { const sph = new THREE.Spherical().setFromVector3(saved.clone().sub(controls.target)); finish.uniforms.sky.value.set(Math.round(-sph.theta * lowW * 0.6), Math.round(sph.phi * lowH * 0.6)); }
+  U.invVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
+
+
+  // his eyes as two level bars of warm gold pixels, as in his shadow form; each shows only from its own side
+  finish.uniforms.eyeA.value.set(-99, -99); finish.uniforms.eyeB.value.set(-99, -99);
+  if (lung.ready && lung.root.visible && show > 0.97 && blink) {
+    const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
+    const look = V3(); camera.getWorldDirection(look);
+    const ew = Math.max(1, Math.round(0.07 / texel)), eh = Math.max(1, Math.round(0.022 / texel));
+    finish.uniforms.eyeSize.value.set(ew, eh);
+    const slots = [finish.uniforms.eyeA.value, finish.uniforms.eyeB.value];
+    lung.eyes.forEach((e, k) => {
+      const out = V3().set(Math.sign(e.x) * 0.8, 0.2, 0.55).normalize().transformDirection(lung.head.matrixWorld);
+      if (-look.dot(out) < 0.05) return;
+      const p = toPixel(e.clone().applyMatrix4(lung.head.matrixWorld));
+      slots[k].set(p.x - Math.floor(ew / 2), p.y);
+    });
+  }
+
+  renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
+  quad.material = cloudPass; renderer.setRenderTarget(cloudT); renderer.render(post, postCam);
+  quad.material = finish; renderer.setRenderTarget(finalT); renderer.render(post, postCam);
+  quad.material = blit; renderer.setRenderTarget(null); renderer.render(post, postCam);
+  camera.position.copy(saved);
+})();
+function TWO_PI() { return Math.PI * 2; }
+})();
+</script>

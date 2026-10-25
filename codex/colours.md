@@ -11,6 +11,7 @@ Every colour in the realm, by what wears it. The hex codes are the exact colours
 | The tower | Black stone #16141A; Stone edge #2B2830; Spire trim #3D3946; Window light #E8B04A |
 | Huginn | Feathers #141218; Feather sheen #2E2A3A; Crimson eyes #C8102E |
 | The Darkness as Pan | Pale skin #E6DFD8; Pale skin, cool shade #BDB2B4; Lips #7A6268; Nails #161417; Goat coat #0D0C0E; Coat sheen #1F1C22; Beard and hair #0B0A0C; Hooves #060506; Horn #141215; Horn tip #050405; Inner ear #3B2B30; Red eyes #C3141D; Pine sprig #1E2A1E; Pine, lit #2D3B2A; Ivy leaf #24331F; Sprig stem #1A1410; Syrinx reed #3B2416; Syrinx reed, darker #2A180E; Syrinx band #22150C; Reed mouth #0E0805; Hair cord #1A1714 |
+| The Darkness as a lung | Black scales #141219; Scale sheen #25222E; Belly plates #5E4A1E; Gold spines #C9A227; Gold claws #D9B13B; Antler horn #1C1714; Antler tips #C9A227; Mane #0B0A0C; Mane turning gold #B08A2A; Fangs #CFC3A8; Mouth #2A0C0E; Nostrils #050505; Eyes, warm gold #DBA83D |
 | His marks | Brand of the stripped #9A9A9A; Transmutation glow #DBA83D; Corruption #0D0B10 |
 
 ## The Hearts of the Veritas
