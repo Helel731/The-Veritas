@@ -64,6 +64,24 @@ The user's design (the Shadow Cloud sheet, October 2026); the preview page in th
 | Stripping | A thread of grey smoke from the wand to the player's chest; their eye-glow goes out; the grey brand burns onto the back of their right hand |
 | Teleporting | He collapses inward to a point in 0.3 s with a burst of black smoke; reappears the reverse way |
 
+### The Darkness as Pan
+
+One of the forms The Darkness can take (the user's decision, 25 October 2026): Pan, the old god of the wild, made his. The model is written by fteqw/tools/make\_darkness\_pan.py; the preview page is "The Darkness as Pan".
+
+- **Size:** 2.03 m to the crown, 2.25 m to the tips of his horns. A lean, long-limbed man's frame, shoulders 0.44 m across, the waist narrow (0.26 m across).
+- **Above the waist:** pale skin (#E6DFD8, its cool shade #BDB2B4), drawn in four light steps. The ribs show faintly along his sides, the belly is lean, a groove runs down the spine. The face is long and narrow, a goat's in its length: a high brow ridge, deep-set eyes, a long straight nose, hollow cheeks, a pointed chin, thin dark lips (#7A6268). Long, bony hands with black nails (#161417).
+- **Eyes:** red (#C3141D), almond-shaped and slanting up at the outer corners, each crossed by a goat's level bar of a pupil (#050505); black brows slant up above them. At game scale each is a small bar of red pixels (two wide, one high). They blink now and then.
+- **Horns:** two short black goat horns (#141215, tips #050405), 0.27 m long, rising from the brow and curving back over the skull, flaring a little outwards, ringed with eight low ridges, oval in section, 5 cm thick at the root. A thin thread of smoke (#0A0A0A and #3A3A3A pixels) rises from each tip.
+- **Ears:** a goat's long, leaf-shaped ears, 0.14 m, standing out sideways and drooping a little, black-furred outside (#0D0C0E), dark inside (#3B2B30). One flicks now and then.
+- **Hair and beard:** black curls (#0B0A0C) over the crown and the back of the skull, a few locks at the nape, a short black beard along the jaw up to the ears, a drooping moustache, and a pointed goat's beard hanging 0.17 m below the chin.
+- **The wreath:** a sprig of dark pine (#1E2A1E, lit #2D3B2A) on a dark stem (#1A1410), with seven small ivy leaves (#24331F), ringing the roots of the horns.
+- **Below the waist:** the black legs of a goat. The shaggy coat (#0D0C0E, sheen #1F1C22) begins in a ragged edge at the waist, lower in front; it is long on the haunches (5 to 10 cm) and shorter down the legs. The legs bend as a goat's do: thigh forward to the knee, the long shin back to the high hock at 0.48 m, the cannon down to the fetlock, tufts of fur over the hooves. Cloven hooves of glossy black (#060506): two toes 0.12 m long with a split between them, and small dewclaws behind. A short, upturned, tufted tail flicks in three quick beats now and then. A little smoke curls from the ground at his hooves.
+- **The syrinx:** carried in his right hand. Seven reeds of dark wood (#3B2416 and #2A180E in turn), 1.8 cm thick, from 0.23 m down to 0.105 m long, their tops level and their mouths dark (#0E0805), bound by two bands of darker wood (#22150C) front and back and tied at the ends with braided black hair (#1A1714). To play, he lifts it to his lips with both hands, elbows dropped in front of his ribs, and slides it sideways to bring each reed under his lips; his head bobs a little with the tune.
+- **The Stone Wand:** his core, tucked through a cord of braided black hair (#1A1714) about his waist, knotted at the left hip, star up and back. It beats faintly gold (#FFD700) once every 4 s, as in his shadow form.
+- **Motion, all by rules:** breath (the chest rising every 4.6 s), a slow wandering gaze, blinks every 2.5 to 7.5 s, ear and tail flicks, the wand's beat, smoke from horns and hooves.
+- **Changing form:** from the shadow form, the smoke thins and Pan is made from the hooves up behind a dithered line, smoke boiling off the line, in 2.2 s. Going back, he is unmade from the horns down as the smoke gathers again.
+- **Outlines:** #0A0A0A, as for all The Darkness's forms.
+
 ### His tower
 
 A single dark gothic wizard's tower floating in the upper stratosphere above the centre of the realm (the user's decision). Built from these numbers:

@@ -1,0 +1,535 @@
+<!-- ## The Veritas - a preview page of The Darkness in the form of Pan, one of the forms he can take. It loads pan_model.json (written by make_darkness_pan.py), draws him in the realm's 3D pixel art, moves him by rules (breath, a wandering gaze, ear and tail flicks, blinks, the wand's gold beat, smoke rising from his horns and hooves), lets him lift the syrinx and play it (the tune is set by the reeds' own lengths), and changes him to and from his shadow form. Preview only; nothing here is in the game. -->
+<title>The Darkness as Pan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* The scene is the dark of the realm's sky whatever the viewer's theme, so both themes share these colours. */
+:root { --void: #0c0a11; --ink: #d9d2c4; --muted: #7d7688; --red: #d4363c; --rule: #221e2a; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #0c0a11; } }
+:root[data-theme="dark"] { --void: #0c0a11; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--void); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, rgba(12, 10, 17, .94) 35%); }
+.title { color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+.group { display: flex; gap: 4px; flex-wrap: wrap; }
+label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+output { color: var(--ink); min-width: 2ch; }
+button { font: inherit; color: var(--ink); background: #15121b; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: var(--red); border-color: #5a2226; }
+button:focus-visible, input:focus-visible { outline: 1px solid var(--red); outline-offset: 1px; }
+input[type=range] { accent-color: var(--red); width: 80px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: 16px; color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint" id="hint">drag to circle · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">The Darkness · Pan</span>
+  <div class="group">
+    <button id="form">become shadow</button>
+    <button id="play" aria-pressed="false">play the pipes</button>
+  </div>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0">front</button><button data-view="1">¾</button><button data-view="2">side</button><button data-view="3">back</button><button data-view="4">face</button>
+  </div>
+  <label for="px">pixel <input id="px" type="range" min="2" max="8" step="1" value="2"><output id="pxv">2</output></label>
+  <button id="game" aria-pressed="false">game scale</button>
+  <button id="pixels" aria-pressed="true">pixel art</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(1);
+stage.append(renderer.domElement);
+
+// ---- an orthographic camera, as pixel-art 3D games use, circling him
+const VIEW_H = 1.45, NEAR = -20, FAR = 40;
+const camera = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const TARGET = new THREE.Vector3(0, 1.2, 0);
+const VIEWS = [[0, 0.12], [0.7, 0.18], [Math.PI / 2, 0.08], [Math.PI, 0.12], [0.35, 0.05]];
+function setView(i) {
+  const [yaw, pitch] = VIEWS[i];
+  const t = i === 4 ? new THREE.Vector3(0, 1.86, 0) : TARGET;
+  controls.target.copy(t);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(12).add(t);
+  camera.zoom = i === 4 ? 3.6 : 1; camera.updateProjectionMatrix();
+  $("game").setAttribute("aria-pressed", "false");
+}
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.35; controls.maxZoom = 6;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+// light in a few hard steps, the way a pixel artist shades by hand
+const steps = new THREE.DataTexture(new Uint8Array([40, 100, 170, 245]), 4, 1, THREE.RedFormat);
+steps.minFilter = steps.magFilter = THREE.NearestFilter; steps.needsUpdate = true;
+
+scene.add(new THREE.AmbientLight(0x4a4258, 0.5));
+const key = new THREE.DirectionalLight(0xe8e2f0, 0.9); key.position.set(6, 6, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7a5cff, 1.25); rim.position.set(-6, 4, -5); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0x9a3040, 0.55); rim2.position.set(6, 2, -6); scene.add(rim2);
+
+// the slab of dark stone where players arrive
+const slab = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.35, 0.4, 9), new THREE.MeshToonMaterial({ color: new THREE.Color().setRGB(0.03, 0.027, 0.035), gradientMap: steps }));
+slab.position.y = -0.2; scene.add(slab);
+
+// ---- changing form: every surface of Pan is cut away above a level line, dithered at its edge
+const DIS = { uReveal: { value: -1 } };
+function dissolve(mat) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uReveal = DIS.uReveal;
+    sh.vertexShader = sh.vertexShader.replace("void main() {", "varying float vWY;\nvoid main() {")
+      .replace("#include <project_vertex>", "#include <project_vertex>\n vWY = (modelMatrix * vec4(transformed, 1.0)).y;");
+    sh.fragmentShader = sh.fragmentShader.replace("void main() {",
+      "uniform float uReveal; varying float vWY;\nfloat dh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nvoid main() {\n if (vWY > uReveal + (dh(floor(gl_FragCoord.xy)) - 0.5) * 0.12) discard;");
+  };
+  return mat;
+}
+
+// ---- Pan himself
+const pan = { ready: false };
+const lin = (c) => new THREE.Color(c);
+fetch("pan_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene;
+    const mats = {};
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const name = o.material.name, col = o.material.color.clone();
+      if (!mats[name]) {
+        if (name === "eye") mats[name] = dissolve(new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(1.25) }));
+        else if (name === "pupil" || name === "reed_hole") mats[name] = dissolve(new THREE.MeshBasicMaterial({ color: col }));
+        else mats[name] = dissolve(new THREE.MeshToonMaterial({ color: col, gradientMap: steps, emissive: 0x000000 }));
+      }
+      o.material = mats[name];
+    });
+    scene.add(root);
+    root.updateMatrixWorld(true);
+    const N = (n) => root.getObjectByName(n);
+    Object.assign(pan, { root, mats, extras: root.getObjectByName("pan").userData || {} });
+    for (const n of ["hips", "chest", "head", "ear_L", "ear_R", "eye_L", "eye_R", "tail", "pipes", "hoof_L", "hoof_R"]) pan[n] = N(n);
+    // the arms' rest: joint places and lengths, kept in the chest's own frame so breath and sway carry them
+    pan.arms = {};
+    for (const s of ["L", "R"]) {
+      const A = N("arm_" + s), F = N("fore_" + s), H = N("hand_" + s);
+      const S0 = A.getWorldPosition(new THREE.Vector3()), E0 = F.getWorldPosition(new THREE.Vector3()), W0 = H.getWorldPosition(new THREE.Vector3());
+      const u0 = E0.clone().sub(S0).normalize(), f0 = W0.clone().sub(E0).normalize(), n0 = new THREE.Vector3().crossVectors(u0, f0).normalize();
+      pan.arms[s] = { A, F, H, a: S0.distanceTo(E0), b: E0.distanceTo(W0), u0, f0, n0,
+        W0c: pan.chest.worldToLocal(W0.clone()), pole0c: pan.chest.worldToLocal(E0.clone().sub(S0.clone().add(W0).multiplyScalar(0.5)).add(pan.chest.getWorldPosition(new THREE.Vector3()))) };
+    }
+    // the pipes at rest are held in the right hand; playing, they sit at his lips
+    pan.pipes.updateMatrixWorld(true);
+    pan.offRest = new THREE.Matrix4().copy(N("hand_R").matrixWorld).invert().multiply(pan.pipes.matrixWorld);
+    const ex = pan.extras;
+    const play = new THREE.Matrix4().makeTranslation(...(ex.play_at || [0, 1.84, 0.126]));
+    pan.offPlay = new THREE.Matrix4().copy(pan.head.matrixWorld).invert().multiply(play);
+    pan.gripR = new THREE.Vector3(...(ex.grip_R || [-0.078, -0.063, 0]));
+    pan.gripL = new THREE.Vector3(...(ex.grip_L || [0.078, -0.043, 0]));
+    pan.hornTips = ["L", "R"].map((s) => new THREE.Vector3(...((ex.horn_tips || {})[s] || [0, 0.3, -0.2])));
+    pan.height = ex.height || 2.3;
+    pan.ready = true;
+  });
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
+
+// ---- the shadow form: the cloud of churning black smoke, marched through animated noise
+const U = { tDepth: { value: null }, invVP: { value: new THREE.Matrix4() }, time: { value: 0 }, centre: { value: new THREE.Vector3(0, 1.15, 0) },
+  fade: { value: 1 }, pulse: { value: 0 } };
+const cloudPass = new THREE.ShaderMaterial({
+  uniforms: U, depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+  precision highp float;
+  varying vec2 vUv;
+  uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 centre; uniform float time, fade, pulse;
+  float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) {
+    vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+  }
+  float fbm(vec3 p, int oct) { float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { if (i >= oct) break; s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }
+  float cloud(vec3 p, int oct) {
+    vec3 q = p - centre;
+    float r = length(q.xz), yy = q.y > 0.0 ? q.y / 1.05 : -q.y / 1.0;
+    float body = 1.0 - pow(pow(r / 0.88, 1.6) + pow(yy, 1.6), 1.0 / 1.6);
+    float sw = time * 0.18 + q.y * 0.6, cs = cos(sw), sn = sin(sw);
+    vec3 n0 = vec3(cs * q.x - sn * q.z, q.y, sn * q.x + cs * q.z) * 1.6;
+    vec3 warp = vec3(noise(n0 * 0.7 + vec3(0.0, time * 0.13, 0.0)), noise(n0 * 0.7 + vec3(5.2, -time * 0.11, 1.3)), noise(n0 * 0.7 + vec3(2.0, 1.0, time * 0.12)));
+    float n = fbm(n0 * 1.5 + (warp - 0.5) * 2.6 + vec3(0.0, -time * 0.25, 0.0), oct);
+    return max(body + (n - 0.5) * 1.55 - 0.04 - (1.0 - fade) * 0.9, 0.0) * 9.0;
+  }
+  void main() {
+    if (fade < 0.002) { gl_FragColor = vec4(0.0); return; }
+    float depth = texture2D(tDepth, vUv).r;
+    vec4 n = invVP * vec4(vUv * 2.0 - 1.0, -1.0, 1.0); n /= n.w;
+    vec4 f = invVP * vec4(vUv * 2.0 - 1.0, 1.0, 1.0); f /= f.w;
+    vec4 w = invVP * vec4(vUv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0); w /= w.w;
+    vec3 ro = n.xyz, rd = normalize(f.xyz - n.xyz);
+    float sceneDist = depth >= 0.99999 ? 1e9 : dot(w.xyz - ro, rd);
+    vec3 oc = ro - centre; float R = 1.6;
+    float b = dot(oc, rd), c = dot(oc, oc) - R * R, h = b * b - c;
+    if (h < 0.0) { gl_FragColor = vec4(0.0); return; }
+    h = sqrt(h);
+    float t0 = max(-b - h, 0.0), t1 = min(-b + h, sceneDist);
+    if (t1 <= t0) { gl_FragColor = vec4(0.0); return; }
+    const int STEPS = 44;
+    float dt = (t1 - t0) / float(STEPS), t = t0 + dt * 0.5;
+    float T = 1.0; vec3 acc = vec3(0.0);
+    vec3 L = normalize(vec3(-0.6, 0.45, -0.6));
+    float mu = dot(rd, L), g = 0.55;
+    float phase = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5) * 0.08 + 0.04;
+    for (int i = 0; i < STEPS; i++) {
+      if (t > t1 || T < 0.01) break;
+      vec3 p = ro + rd * t;
+      float d = cloud(p, 4);
+      if (d > 0.001) {
+        float od = 0.0;
+        for (int j = 1; j <= 3; j++) od += cloud(p + L * 0.22 * float(j), 2);
+        float lit = exp(-od * 0.22 * 4.5);
+        float dc = distance(p, centre);
+        vec3 light = vec3(0.0035) + vec3(0.5, 0.5, 0.53) * lit * phase * 0.32 * exp(-d * 0.7)
+                   + vec3(1.0, 0.75, 0.15) * pulse * 0.0012 / (dc * dc * 12.0 + 0.04);
+        float a = 1.0 - exp(-d * dt);
+        acc += T * a * light; T *= 1.0 - a;
+      }
+      t += dt;
+    }
+    gl_FragColor = vec4(acc, 1.0 - T);
+  }`,
+});
+
+// ---- smoke: a few pixels of black and grey smoke rising from his horns and hooves, and a burst when he changes
+const SM = 420;
+const smPos = new Float32Array(SM * 3), smCol = new Float32Array(SM * 3), smVel = new Float32Array(SM * 3), smLife = new Float32Array(SM), smMax = new Float32Array(SM), smShade = new Float32Array(SM);
+const smGeo = new THREE.BufferGeometry();
+smGeo.setAttribute("position", new THREE.BufferAttribute(smPos, 3)); smGeo.setAttribute("color", new THREE.BufferAttribute(smCol, 3));
+const smoke = new THREE.Points(smGeo, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true }));
+smoke.frustumCulled = false; scene.add(smoke);
+let smNext = 0;
+const BG = new THREE.Color(0x000000);
+function emit(p, v, life, shade) {
+  const i = smNext; smNext = (smNext + 1) % SM;
+  smPos.set([p.x, p.y, p.z], i * 3); smVel.set([v.x, v.y, v.z], i * 3); smLife[i] = life; smMax[i] = life; smShade[i] = shade;
+}
+for (let i = 0; i < SM; i++) smPos[i * 3 + 1] = -99;
+
+// ---- the pixel-art finish: dithered smoke, hard outlines, a limited palette, the eyes as a few pixels
+const finish = new THREE.ShaderMaterial({
+  uniforms: { tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) },
+    pixelArt: { value: 1 }, edge: { value: 0.035 / (FAR - NEAR) }, eyeA: { value: new THREE.Vector2(-99, -99) }, eyeB: { value: new THREE.Vector2(-99, -99) },
+    eyeSize: { value: new THREE.Vector2(1, 1) }, eyeCol: { value: new THREE.Color(0.85, 0.12, 0.14) }, sky: { value: new THREE.Vector2() } },
+  depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: `
+    uniform sampler2D tScene, tCloud, tDepth; uniform vec2 res, eyeA, eyeB, eyeSize, sky; uniform float pixelArt, edge; uniform vec3 eyeCol;
+    varying vec2 vUv;
+    float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
+    float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+    float dep(vec2 o) { return texture2D(tDepth, vUv + o / res).r; }
+    bool inEye(vec2 px, vec2 e) { vec2 d = px - e; return d.x >= 0.0 && d.x < eyeSize.x && d.y >= 0.0 && d.y < eyeSize.y; }
+    void main() {
+      vec2 px = floor(vUv * res);
+      vec3 s = texture2D(tScene, vUv).rgb;
+      float d = dep(vec2(0.0));
+      if (d > 0.9999) {
+        vec2 sp = floor(px + floor(sky * (pixelArt > 0.5 ? 1.0 : 4.0)));
+        if (h21(sp) > 0.9975) s = vec3(0.3 + 0.45 * h21(sp + 7.0)) * vec3(0.95, 0.93, 1.05);
+      }
+      vec4 c = texture2D(tCloud, vUv);
+      vec3 col;
+      if (pixelArt > 0.5) {
+        float a = clamp(floor(c.a * 3.0 + bayer4(px) * 0.999) / 3.0, 0.0, 1.0);
+        vec3 cc = c.a > 0.002 ? c.rgb / c.a : vec3(0.0);
+        col = s * (1.0 - a) + cc * a;
+        if (d < 0.9999) {
+          float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
+          if (far - d > edge) col *= 0.35;
+        }
+        col = 1.0 - exp(-col * 1.6);
+        col = pow(col, vec3(1.0 / 2.2));
+        col = floor(col * 16.0 + 0.5) / 16.0;
+      } else {
+        col = s * (1.0 - c.a) + c.rgb;
+        col = pow(1.0 - exp(-col * 1.6), vec3(1.0 / 2.2));
+      }
+      if (inEye(px, eyeA) || inEye(px, eyeB)) col = eyeCol;
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const blit = new THREE.MeshBasicMaterial({ map: null, depthTest: false, depthWrite: false });
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cloudPass);
+const post = new THREE.Scene(); post.add(quad);
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postCam.position.z = 0.5;
+
+const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+let sceneT, cloudT, finalT, lowW = 1, lowH = 1, pixel = 2, pixelArt = true;
+function build() {
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setSize(w, h, false);
+  const p = pixelArt ? pixel : 1;
+  lowW = Math.max(1, Math.floor(w / p)); lowH = Math.max(1, Math.floor(h / p));
+  for (const t of [sceneT, cloudT, finalT]) if (t) t.dispose();
+  sceneT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  sceneT.depthTexture = new THREE.DepthTexture(lowW, lowH); sceneT.depthTexture.type = THREE.UnsignedIntType;
+  cloudT = new THREE.WebGLRenderTarget(lowW, lowH, Object.assign({ type: THREE.HalfFloatType }, near));
+  finalT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  U.tDepth.value = sceneT.depthTexture;
+  finish.uniforms.tScene.value = sceneT.texture; finish.uniforms.tCloud.value = cloudT.texture; finish.uniforms.tDepth.value = sceneT.depthTexture;
+  finish.uniforms.res.value.set(lowW, lowH);
+  blit.map = finalT.texture; blit.needsUpdate = true;
+  const aspect = w / h, vh = VIEW_H * Math.max(1, 0.62 / aspect);
+  camera.top = vh; camera.bottom = -vh; camera.left = -vh * aspect; camera.right = vh * aspect; camera.updateProjectionMatrix();
+  if ($("game").getAttribute("aria-pressed") === "true") gameScale();
+}
+setView(1);
+new ResizeObserver(build).observe(stage);
+build();
+
+// ---- the controls
+$("px").addEventListener("input", (e) => { pixel = +e.target.value; $("pxv").textContent = pixel; build(); });
+$("pixels").addEventListener("click", () => { pixelArt = !pixelArt; $("pixels").setAttribute("aria-pressed", pixelArt); finish.uniforms.pixelArt.value = pixelArt ? 1 : 0; build(); });
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+// the game's own scale: 32 pixels of art to the metre
+function gameScale() { camera.zoom = (32 * (camera.top - camera.bottom)) / lowH; camera.updateProjectionMatrix(); }
+$("game").addEventListener("click", () => { const on = $("game").getAttribute("aria-pressed") !== "true"; $("game").setAttribute("aria-pressed", on); if (on) gameScale(); else { camera.zoom = 1; camera.updateProjectionMatrix(); } });
+
+// changing form: Pan rises out of the smoke from the hooves up, or sinks back into it from the horns down
+let form = "shadow", change = null;   // change: { to, t }
+function changeForm() {
+  if (change) return;
+  change = { to: form === "shadow" ? "pan" : "shadow", t: 0 };
+  if (change.to === "shadow" && playing) togglePlay();
+  $("form").textContent = change.to === "pan" ? "become shadow" : "become Pan";
+}
+$("form").addEventListener("click", changeForm);
+
+// ---- the syrinx's voice: each reed's note is set by its length (a pipe stopped at the foot sounds a quarter-wave)
+let playing = false, playK = 0, audio = null, nextNote = 0, noteIdx = 0, reed = 3, slide = 0;
+const TUNE = [[3, 1.1], [2, 0.45], [3, 0.45], [5, 0.9], [4, 0.45], [3, 0.45], [2, 1.3], [0, 0.6],
+              [1, 0.45], [2, 0.45], [4, 0.9], [3, 0.45], [2, 0.45], [1, 0.9], [0, 1.6], [-1, 0.6],
+              [4, 0.45], [5, 0.45], [6, 1.0], [5, 0.45], [4, 0.45], [3, 0.9], [2, 0.45], [4, 0.45], [3, 1.8], [-1, 0.9]];
+const REED_LEN = [0.215, 0.19, 0.166, 0.146, 0.128, 0.112, 0.097].map((l) => l * 1.08);
+const FREQ = REED_LEN.map((l) => 343 / (4 * (l + 0.006)));
+function note(i, dur, when) {
+  const ac = audio.ctx, f = FREQ[i];
+  const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
+  o.type = "sine"; o.frequency.value = f; o2.type = "triangle"; o2.frequency.value = f * 3; g2.gain.value = 0.06;
+  const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 5.2; vg.gain.value = f * 0.006; vib.connect(vg); vg.connect(o.frequency);
+  const n = ac.createBufferSource(); n.buffer = audio.noise; const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f * 2; bp.Q.value = 2.5;
+  const ng = ac.createGain();
+  g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(0.16, when + 0.07); g.gain.setValueAtTime(0.13, when + dur * 0.7); g.gain.linearRampToValueAtTime(0, when + dur + 0.12);
+  ng.gain.setValueAtTime(0, when); ng.gain.linearRampToValueAtTime(0.05, when + 0.03); ng.gain.linearRampToValueAtTime(0.012, when + 0.2); ng.gain.linearRampToValueAtTime(0, when + dur + 0.1);
+  o.connect(g); o2.connect(g2); g2.connect(g); n.connect(bp); bp.connect(ng); g.connect(audio.out); ng.connect(audio.out);
+  for (const x of [o, o2, vib, n]) { x.start(when); x.stop(when + dur + 0.2); }
+}
+function togglePlay() {
+  if (form !== "pan" || change) return;
+  playing = !playing;
+  $("play").setAttribute("aria-pressed", playing);
+  if (playing) {
+    if (!audio) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const out = ctx.createGain(); out.gain.value = 0.8;
+      const dl = ctx.createDelay(); dl.delayTime.value = 0.32; const fb = ctx.createGain(); fb.gain.value = 0.32;
+      out.connect(ctx.destination); out.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(ctx.destination);
+      audio = { ctx, noise, out };
+    }
+    audio.ctx.resume(); nextNote = audio.ctx.currentTime + 0.9; noteIdx = 0;
+  }
+}
+$("play").addEventListener("click", togglePlay);
+const TEST = location.hash === "#test";   // for checking the page on a slow machine
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- each frame
+const clock = new THREE.Clock();
+const V3 = () => new THREE.Vector3();
+const r = V3(), u = V3(), saved = V3(), v = V3();
+const smooth = (x) => x * x * (3 - 2 * x);
+const noise1 = (t, s) => Math.sin(t * 0.37 + s) * 0.6 + Math.sin(t * 0.91 + s * 2.1) * 0.3 + Math.sin(t * 1.73 + s * 0.7) * 0.1;
+let nextBlink = 2, blinkT = -1, ear = { s: "L", t: -1, next: 3 }, tailT = -1, tailNext = 4, nextHornSmoke = 0, nextHoofSmoke = 0;
+const basis = (a, b) => { const c = V3().crossVectors(a, b); return new THREE.Matrix4().makeBasis(a, b, c); };
+function solveArm(s, T, pole) {
+  const arm = pan.arms[s];
+  const S = arm.A.getWorldPosition(V3());
+  const dv = T.clone().sub(S), dist = Math.min(Math.max(dv.length(), 0.02), (arm.a + arm.b) * 0.999), dir = dv.normalize();
+  const cosA = (arm.a * arm.a + dist * dist - arm.b * arm.b) / (2 * arm.a * dist);
+  const along = arm.a * cosA, h = Math.sqrt(Math.max(0, arm.a * arm.a - along * along));
+  const pp = pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+  const E = S.clone().addScaledVector(dir, along).addScaledVector(pp, h), W = S.clone().addScaledVector(dir, dist);
+  const un = E.clone().sub(S).normalize(), fn = W.clone().sub(E).normalize();
+  let nn = V3().crossVectors(un, fn); if (nn.lengthSq() < 1e-6) nn.copy(arm.n0); nn.normalize();
+  const Ru = basis(un, nn).multiply(basis(arm.u0, arm.n0).transpose());
+  const Rf = basis(fn, nn).multiply(basis(arm.f0, arm.n0).transpose());
+  const qU = new THREE.Quaternion().setFromRotationMatrix(Ru), qF = new THREE.Quaternion().setFromRotationMatrix(Rf);
+  const qP = new THREE.Quaternion(); pan.chest.getWorldQuaternion(qP);
+  arm.A.quaternion.copy(qP.clone().invert().multiply(qU));
+  arm.F.quaternion.copy(qU.clone().invert().multiply(qF));
+}
+function toPixel(world) { v.copy(world).project(camera); return new THREE.Vector2(Math.floor((v.x * 0.5 + 0.5) * lowW), Math.floor((v.y * 0.5 + 0.5) * lowH)); }
+
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1), time = reduce ? 0 : clock.elapsedTime;
+  U.time.value = time;
+  U.pulse.value = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(time * 1.6)), 6);
+
+  // the first change happens by itself, a moment after the page opens
+  if (pan.ready && form === "shadow" && !change && time > 1.2 && !pan.started) { pan.started = true; changeForm(); }
+  let reveal = form === "pan" ? 9 : -1, fade = form === "pan" ? 0 : 1;
+  if (change) {
+    change.t += dt;
+    const k = Math.min(change.t / 2.2, 1), H = (pan.height || 2.3) + 0.15;
+    const q = change.to === "pan" ? smooth(Math.min(Math.max((k - 0.15) / 0.8, 0), 1)) : 1 - smooth(Math.min(Math.max(k / 0.8, 0), 1));
+    reveal = -0.1 + q * H;
+    fade = change.to === "pan" ? 1 - smooth(Math.min(k / 0.75, 1)) : smooth(Math.min(Math.max((k - 0.2) / 0.8, 0), 1));
+    for (let n = 0; n < 6; n++) {                     // smoke boils off the line where he is being made or unmade
+      const a = Math.random() * Math.PI * 2, rr = 0.1 + Math.random() * 0.22;
+      emit(V3().set(Math.cos(a) * rr, Math.max(0.02, reveal + (Math.random() - 0.5) * 0.1), Math.sin(a) * rr),
+           V3().set(Math.cos(a) * 0.25, 0.35 + Math.random() * 0.4, Math.sin(a) * 0.25), 0.8 + Math.random() * 0.8, Math.random());
+    }
+    if (k >= 1) { form = change.to; change = null; }
+  }
+  DIS.uReveal.value = reveal; U.fade.value = fade;
+  U.centre.value.set(0, 1.15 + 0.08 * Math.sin(time * 0.6), 0);
+
+  if (pan.ready) {
+    pan.root.visible = reveal > -0.05;
+    // breath: his chest rises and falls; a slow sway
+    const br = Math.sin(time * TWO_PI() / 4.6);
+    pan.chest.scale.set(1 + 0.006 * br, 1 + 0.004 * br, 1 + 0.012 * br);
+    pan.chest.rotation.set(0.01 * noise1(time * 0.5, 4), 0.04 * noise1(time * 0.3, 1), 0.015 * noise1(time * 0.4, 7));
+    // the pipes come up as he plays
+    playK += (playing ? 1 : -1) * dt / 0.9; playK = Math.min(Math.max(playK, 0), 1);
+    const e = smooth(playK);
+    // his gaze wanders, unless he is playing
+    const yaw = 0.32 * noise1(time * 0.45, 2) * (1 - e), pitch = 0.07 * noise1(time * 0.35, 5) * (1 - e) + 0.1 * e;
+    const bob = playing ? 0.02 * Math.sin(time * 6) * e : 0;
+    pan.head.rotation.set(pitch + bob, yaw, 0.04 * noise1(time * 0.3, 9) + 0.05 * e * Math.sin(time * 0.8));
+    // blinks
+    if (time > nextBlink && blinkT < 0) blinkT = 0;
+    let blink = 1;
+    if (blinkT >= 0) { blinkT += dt; blink = blinkT < 0.13 ? 0.1 : 1; if (blinkT > 0.13) { blinkT = -1; nextBlink = time + 2.5 + Math.random() * 5; } }
+    pan.eye_L.scale.y = pan.eye_R.scale.y = blink;
+    // an ear flicks now and then
+    if (time > ear.next && ear.t < 0) { ear.t = 0; ear.s = Math.random() < 0.5 ? "L" : "R"; }
+    pan.ear_L.rotation.z = pan.ear_R.rotation.z = 0;
+    if (ear.t >= 0) {
+      ear.t += dt; const f = Math.sin(Math.min(ear.t / 0.35, 1) * Math.PI);
+      pan["ear_" + ear.s].rotation.z = (ear.s === "L" ? 1 : -1) * 0.5 * f;
+      if (ear.t > 0.35) { ear.t = -1; ear.next = time + 2 + Math.random() * 5; }
+    }
+    // the tail flicks, three quick beats
+    if (time > tailNext && tailT < 0) tailT = 0;
+    pan.tail.rotation.set(-0.1 + 0.05 * Math.sin(time * 0.7), 0, 0);
+    if (tailT >= 0) { tailT += dt; pan.tail.rotation.y = 0.5 * Math.sin(tailT * 22) * (1 - tailT / 0.45); if (tailT > 0.45) { tailT = -1; tailNext = time + 3 + Math.random() * 6; } }
+    // the Stone Wand, his core, beats faintly gold
+    pan.mats.wand_star && pan.mats.wand_star.emissive.setRGB(0.5, 0.36, 0).multiplyScalar(Math.pow(Math.max(0, Math.sin(time * Math.PI / 4)), 12) * 0.7);
+    pan.root.updateMatrixWorld(true);
+
+    // the arms reach by rules: at rest by his sides, playing to the two ends of the pipes
+    let notesOn = playing && audio;
+    if (notesOn && audio.ctx.currentTime > nextNote - 0.05) {
+      const [i, d] = TUNE[noteIdx]; noteIdx = (noteIdx + 1) % TUNE.length;
+      if (i >= 0) { note(i, d, nextNote); reed = i; }
+      nextNote += d;
+    }
+    const want = playing ? -(-0.057 + reed * 0.019) * 1.08 : 0;
+    slide += (want - slide) * Math.min(1, dt * 9);
+    const playM = new THREE.Matrix4().copy(pan.head.matrixWorld).multiply(pan.offPlay).multiply(new THREE.Matrix4().makeTranslation(slide, 0, 0));
+    const grip = (g) => g.clone().applyMatrix4(playM);
+    for (const s of ["L", "R"]) {
+      const arm = pan.arms[s], sg = s === "L" ? 1 : -1;
+      const rest = pan.chest.localToWorld(arm.W0c.clone().add(V3().set(0, 0, 0.015 * Math.sin(time * 0.9 + sg))));
+      const poleRest = pan.chest.localToWorld(arm.pole0c.clone()).sub(pan.chest.getWorldPosition(V3()));
+      const tp = grip(s === "L" ? pan.gripL : pan.gripR).add(V3().set(sg * 0.02, -0.075, 0.0));
+      const T = rest.clone().lerp(tp, e);
+      const pole = poleRest.normalize().lerp(V3().set(sg * 0.55, -1, 0.1).normalize(), e).normalize();   // playing, the elbows drop in front of the ribs
+      solveArm(s, T, pole);
+    }
+    pan.root.updateMatrixWorld(true);
+    const restM = new THREE.Matrix4().copy(pan.root.getObjectByName("hand_R").matrixWorld).multiply(pan.offRest);
+    const pA = V3(), qA = new THREE.Quaternion(), sA = V3(), pB = V3(), qB = new THREE.Quaternion(), sB = V3();
+    restM.decompose(pA, qA, sA); playM.decompose(pB, qB, sB);
+    pan.pipes.position.copy(pA.lerp(pB, e)); pan.pipes.quaternion.copy(qA.slerp(qB, e));
+
+    // smoke drifts up from the tips of his horns and from his hooves
+    if (form === "pan" && !change) {
+      if (time > nextHornSmoke) {
+        nextHornSmoke = time + 0.18;
+        for (const tip of pan.hornTips) emit(tip.clone().applyMatrix4(pan.head.matrixWorld), V3().set((Math.random() - 0.5) * 0.06, 0.12 + Math.random() * 0.1, -0.04), 1.6 + Math.random(), Math.random());
+      }
+      if (time > nextHoofSmoke) {
+        nextHoofSmoke = time + 0.3;
+        for (const h of [pan.hoof_L, pan.hoof_R]) { const p = h.getWorldPosition(V3()); p.y = 0.03; p.x += (Math.random() - 0.5) * 0.12; p.z += 0.03 + (Math.random() - 0.5) * 0.1; emit(p, V3().set((Math.random() - 0.5) * 0.1, 0.05 + Math.random() * 0.06, (Math.random() - 0.5) * 0.1), 1.4 + Math.random(), Math.random()); }
+      }
+    }
+  }
+  // the smoke's pixels age: grey at first, then black, then gone into the dark
+  const grey = new THREE.Color(0x3a3a3a), black = new THREE.Color(0x0a0a0a), tmp = new THREE.Color();
+  for (let i = 0; i < SM; i++) {
+    if (smLife[i] <= 0) { smPos[i * 3 + 1] = -99; continue; }
+    smLife[i] -= dt;
+    for (let k = 0; k < 3; k++) { smPos[i * 3 + k] += smVel[i * 3 + k] * dt; smVel[i * 3 + k] *= 1 - dt * 0.6; }
+    smVel[i * 3] += Math.sin(time * 2 + i) * 0.02 * dt;
+    const a = smLife[i] / smMax[i];
+    tmp.copy(smShade[i] > 0.5 ? grey : black);
+    if (a < 0.4) tmp.lerp(BG, 1 - a / 0.4);
+    smCol.set([tmp.r, tmp.g, tmp.b], i * 3);
+  }
+  smGeo.attributes.position.needsUpdate = true; smGeo.attributes.color.needsUpdate = true;
+
+  controls.update();
+  saved.copy(camera.position);
+  camera.updateMatrixWorld();
+  if (pixelArt) {        // snap the camera to whole pixels, so nothing shimmers
+    const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
+    r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
+    const x = camera.position.dot(r), y = camera.position.dot(u);
+    camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
+    camera.updateMatrixWorld();
+  }
+  { const sph = new THREE.Spherical().setFromVector3(saved.clone().sub(controls.target)); finish.uniforms.sky.value.set(Math.round(-sph.theta * lowW * 0.6), Math.round(sph.phi * lowH * 0.6)); }
+  U.invVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
+
+  // the eyes as a few red pixels, so they still read when he is small; hidden when he looks away or blinks
+  finish.uniforms.eyeA.value.set(-99, -99); finish.uniforms.eyeB.value.set(-99, -99);
+  if (pan.ready && pan.root.visible) {
+    const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
+    const look = V3(); camera.getWorldDirection(look);
+    const fwd = V3().set(0, 0, 1).transformDirection(pan.head.matrixWorld);
+    const eyeY = pan.eye_L.getWorldPosition(V3()).y;
+    if (texel > 0.007 && -look.dot(fwd) > 0.2 && pan.eye_L.scale.y > 0.5 && reveal > eyeY + 0.05) {
+      const ew = Math.max(1, Math.round(0.026 / texel)), eh = Math.max(1, Math.round(0.011 / texel));
+      finish.uniforms.eyeSize.value.set(ew, eh);
+      const a = toPixel(pan.eye_L.getWorldPosition(V3())), b = toPixel(pan.eye_R.getWorldPosition(V3()));
+      finish.uniforms.eyeA.value.set(a.x - Math.floor(ew / 2), a.y); finish.uniforms.eyeB.value.set(b.x - Math.floor(ew / 2), b.y);
+    }
+  }
+
+  renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
+  quad.material = cloudPass; renderer.setRenderTarget(cloudT); renderer.render(post, postCam);
+  quad.material = finish; renderer.setRenderTarget(finalT); renderer.render(post, postCam);
+  quad.material = blit; renderer.setRenderTarget(null); renderer.render(post, postCam);
+  camera.position.copy(saved);
+})();
+function TWO_PI() { return Math.PI * 2; }
+})();
+</script>
