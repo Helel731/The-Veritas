@@ -41,20 +41,36 @@ def rgb(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
-SKIN = [rgb(c) for c in ("#6E6480", "#8E84A0", "#B1A9BE", "#CFC9D4", "#E6E2E4", "#F6F4F0")]   # deep lavender to porcelain
-HAIR = [rgb(c) for c in ("#060505", "#0E0B0A", "#18120F", "#241C18", "#363034")]              # black, deep brown, charcoal
-TUNIC = [rgb(c) for c in ("#0C1810", "#13241A", "#1C3324", "#274430", "#35573C")]
-TRIM = [rgb(c) for c in ("#2A2014", "#45351F", "#5E4A2C")]
-LEATHER = [rgb(c) for c in ("#22160E", "#3A2618", "#55391F", "#73502E", "#8E6A40")]
-BONE = [rgb(c) for c in ("#8C8472", "#C9C0A8")]
-HORN = [rgb(c) for c in ("#120E0C", "#1E1814", "#2C2420", "#3E332C", "#58493E")]
-LEAF = [rgb(c) for c in ("#132611", "#1E3A1C", "#2E5228", "#4A6A2A", "#6E8C3A", "#93B054")]
-BRANCH = [rgb(c) for c in ("#22180F", "#3A2A1C", "#57422C")]
-FUR = [rgb(c) for c in ("#0C0A09", "#16120F", "#211A16", "#2E2520", "#3C3129")]
-HOOF = [rgb(c) for c in ("#080707", "#151313", "#252121", "#383232")]
-EYE = [rgb(c) for c in ("#140205", "#3D0508", "#7A0A10", "#B8121A", "#E8202A", "#FF7060")]  # pupil .. bright centre
-LIP = [rgb(c) for c in ("#6A5668", "#857283")]
-BERRY = [rgb(c) for c in ("#0C0A14", "#2A2440")]
+# The original Pan's colours (the user's choice, 25 October 2026): every ramp is built from them, with only
+# darker and lighter steps blended from the same colours so the shading has room to work.
+ORIG = {"skin": "#E6DFD8", "skin_shade": "#BDB2B4", "lips": "#7A6268", "coat": "#0D0C0E", "sheen": "#1F1C22",
+        "hair": "#0B0A0C", "hoof": "#060506", "horn": "#141215", "horn_tip": "#050405", "eye": "#C3141D",
+        "pine": "#1E2A1E", "pine_lit": "#2D3B2A", "ivy": "#24331F", "stem": "#1A1410", "reed": "#3B2416",
+        "reed_dark": "#2A180E", "band": "#22150C", "reed_mouth": "#0E0805", "cord": "#1A1714"}
+
+def mix(a, b, t):
+    a, b = rgb(a) if isinstance(a, str) else a, rgb(b) if isinstance(b, str) else b
+    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+def dim(c, k):
+    c = rgb(c) if isinstance(c, str) else c
+    return tuple(int(round(min(255, v * k))) for v in c)
+
+O = {k: rgb(v) for k, v in ORIG.items()}
+SKIN = [dim(O["skin_shade"], 0.62), dim(O["skin_shade"], 0.8), O["skin_shade"], mix(O["skin_shade"], O["skin"], 0.5), O["skin"], mix(O["skin"], (255, 255, 255), 0.35)]
+HAIR = [O["horn_tip"], O["hair"], mix(O["hair"], O["sheen"], 0.45), O["sheen"], dim(O["sheen"], 1.4)]
+TUNIC = [dim(O["pine"], 0.55), O["pine"], O["ivy"], O["pine_lit"], dim(O["pine_lit"], 1.3)]
+TRIM = [O["stem"], O["reed_dark"], O["reed"]]
+LEATHER = [O["reed_mouth"], O["band"], O["reed_dark"], O["reed"], dim(O["reed"], 1.3)]
+BONE = [O["skin_shade"], O["skin"]]
+HORN = [O["horn_tip"], mix(O["horn_tip"], O["horn"], 0.5), O["horn"], O["sheen"], dim(O["sheen"], 1.35)]
+LEAF = [dim(O["pine"], 0.6), O["pine"], O["ivy"], O["pine_lit"], dim(O["pine_lit"], 1.35), dim(O["pine_lit"], 1.65)]
+BRANCH = [dim(O["stem"], 0.55), O["stem"], dim(O["stem"], 1.6)]
+FUR = [O["hoof"], O["coat"], mix(O["coat"], O["sheen"], 0.5), O["sheen"], dim(O["sheen"], 1.35)]
+HOOF = [dim(O["hoof"], 0.5), O["hoof"], mix(O["hoof"], O["coat"], 1.0), dim(O["coat"], 1.9)]
+EYE = [O["horn_tip"], dim(O["eye"], 0.32), dim(O["eye"], 0.62), O["eye"], dim(O["eye"], 1.2), mix(O["eye"], (255, 255, 255), 0.3)]
+LIP = [dim(O["lips"], 0.85), O["lips"]]
+BERRY = [O["coat"], O["sheen"]]
 
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
 LIGHT = np.array([-0.45, 0.55, 0.70]); LIGHT = LIGHT / np.linalg.norm(LIGHT)
