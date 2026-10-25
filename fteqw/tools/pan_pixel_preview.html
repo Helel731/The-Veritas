@@ -1,4 +1,4 @@
-<!-- ## The Veritas - a preview page for Pan, the dark god of the wild, as a retro 3D pixel-art model. It loads pan_pixel_model.json (written by make_pan_pixel.py): low-poly faceted shapes coloured by one small hand-painted pixel texture read without smoothing. The page draws him at low resolution and enlarges it without smoothing, adds dark outlines where shapes overlap, and moves him a little by rules (breath, a slow gaze, a slight sway). Buttons give the five presentation views: front, three-quarter, side, rear and a close portrait; the scene can also turn slowly. The Darkness turns into him: the page opens on the shadow form, a churning cloud of black smoke, which gives way to Pan in a 3 s dithered fade (and back, with the button). Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page for Pan, the dark god of the wild, in the realm's look: full 3D with pixel-painted textures. It loads pan_pixel_model.json (written by make_pan_pixel.py): low-poly faceted shapes coloured by one small hand-painted pixel texture read without smoothing. The page draws him in full 3D with a perspective camera (the realm's look, the user's decision of 25 October 2026); a switch draws him instead as the earlier pixel art (low resolution enlarged without smoothing, outlines where shapes overlap). It moves him a little by rules (breath, a slow gaze, a slight sway). Buttons give the five presentation views: front, three-quarter, side, rear and a close portrait; the scene can also turn slowly. The Darkness turns into him: the page opens on the shadow form, a churning cloud of black smoke, which gives way to Pan in a 3 s dithered fade (and back, with the button). Preview only; nothing here is in the game. -->
 <title>Pan, Pixel Model</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -10,7 +10,8 @@
 html, body { height: 100%; }
 body { margin: 0; background: var(--stage); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
 #stage { position: fixed; inset: 0; }
-#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.px canvas { image-rendering: pixelated; }
 .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background: linear-gradient(transparent, var(--bar) 35%); }
@@ -34,7 +35,7 @@ input[type=range] { accent-color: var(--red); width: 80px; }
   </div>
   <button id="form">become shadow</button>
   <button id="turn" aria-pressed="false">turn</button>
-  <label for="px">pixel <input id="px" type="range" min="1" max="6" step="1" value="2"><output id="pxv">2</output></label>
+  <div class="group" role="group" aria-label="drawing"><button data-draw="3d" aria-pressed="true">full 3D</button><button data-draw="px">pixel art</button></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -52,9 +53,11 @@ stage.append(renderer.domElement);
 const TEST = location.hash === "#test";
 const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// an orthographic camera, as the realm is drawn, circling him
+// a perspective camera for the realm's full 3D look; an orthographic one for the pixel-art switch
 const VIEW_H = 1.15, NEAR = -20, FAR = 40;
-const camera = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const ocam = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const pcam = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+let full = true, camera = pcam;
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.4; controls.maxZoom = 9;
 const VIEWS = [[0, 0.06, 0.92, 1], [0.62, 0.1, 0.92, 1], [Math.PI / 2, 0.05, 0.92, 1], [Math.PI, 0.08, 0.92, 1], [0.38, 0.04, 1.71, 4.6]];
@@ -63,8 +66,9 @@ function setView(i) {
   view = i;
   const [yaw, pitch, y, zoom] = VIEWS[i];
   controls.target.set(0, y, 0);
-  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(10).add(controls.target);
-  camera.zoom = zoom; camera.updateProjectionMatrix();
+  const dist = full ? VIEW_H / Math.tan(THREE.MathUtils.degToRad(pcam.fov / 2)) / zoom * Math.max(1, 0.55 / pcam.aspect) : 10;
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(controls.target);
+  camera.zoom = full ? 1 : zoom; camera.updateProjectionMatrix();
   for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", +b.dataset.view === i);
 }
 
@@ -180,11 +184,11 @@ const cloudPass = new THREE.ShaderMaterial({
 
 // ---- the pixel-art finish: outlines where shapes overlap, then enlarged without smoothing
 const finish = new THREE.ShaderMaterial({
-  uniforms: { tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) }, edge: { value: 0.03 / (FAR - NEAR) }, bg: { value: BG } },
+  uniforms: { tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) }, edge: { value: 0.03 / (FAR - NEAR) }, bg: { value: BG }, pix: { value: 0 } },
   depthTest: false, depthWrite: false,
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
   fragmentShader: `
-    uniform sampler2D tScene, tCloud, tDepth; uniform vec2 res; uniform float edge; uniform vec3 bg;
+    uniform sampler2D tScene, tCloud, tDepth; uniform vec2 res; uniform float edge, pix; uniform vec3 bg;
     float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
     float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
     varying vec2 vUv;
@@ -193,9 +197,9 @@ const finish = new THREE.ShaderMaterial({
       vec3 col = texture2D(tScene, vUv).rgb;
       float d = dep(vec2(0.0));
       float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
-      if (d < 0.9999 && far - d > edge) col = mix(col, vec3(0.05, 0.04, 0.06), 0.72);   // a dark line where he stands in front of something
+      if (pix > 0.5 && d < 0.9999 && far - d > edge) col = mix(col, vec3(0.05, 0.04, 0.06), 0.72);   // a dark line where he stands in front of something
       vec4 c = texture2D(tCloud, vUv);                     // the smoke, broken into dithered pixel clusters
-      float a = clamp(floor(c.a * 3.0 + bayer4(floor(vUv * res)) * 0.999) / 3.0, 0.0, 1.0);
+      float a = pix > 0.5 ? clamp(floor(c.a * 3.0 + bayer4(floor(vUv * res)) * 0.999) / 3.0, 0.0, 1.0) : c.a;
       vec3 cc = c.a > 0.002 ? c.rgb / c.a : vec3(0.0);
       col = col * (1.0 - a) + cc * a;
       gl_FragColor = vec4(col, 1.0);
@@ -209,8 +213,12 @@ const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
 let sceneT, cloudT, finalT, lowW = 1, lowH = 1, pixel = 2;
 function build() {
   const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setPixelRatio(full ? Math.min(devicePixelRatio || 1, 2) : 1);
   renderer.setSize(w, h, false);
-  lowW = Math.max(1, Math.floor(w / pixel)); lowH = Math.max(1, Math.floor(h / pixel));
+  const k = full ? Math.min(devicePixelRatio || 1, 2) : 1 / pixel;
+  lowW = Math.max(1, Math.floor(w * k)); lowH = Math.max(1, Math.floor(h * k));
+  finish.uniforms.pix.value = full ? 0 : 1;
+  pcam.aspect = w / h; pcam.updateProjectionMatrix();
   for (const t of [sceneT, cloudT, finalT]) if (t) t.dispose();
   cloudT = new THREE.WebGLRenderTarget(lowW, lowH, Object.assign({ type: THREE.HalfFloatType }, near));
   sceneT = new THREE.WebGLRenderTarget(lowW, lowH, near);
@@ -220,11 +228,17 @@ function build() {
   U.tDepth.value = sceneT.depthTexture; finish.uniforms.res.value.set(lowW, lowH);
   blit.map = finalT.texture; blit.needsUpdate = true;
   const aspect = w / h, vh = VIEW_H * Math.max(1, 0.55 / aspect);
-  camera.top = vh; camera.bottom = -vh; camera.left = -vh * aspect; camera.right = vh * aspect; camera.updateProjectionMatrix();
+  ocam.top = vh; ocam.bottom = -vh; ocam.left = -vh * aspect; ocam.right = vh * aspect; ocam.updateProjectionMatrix();
 }
 new ResizeObserver(build).observe(stage); build(); setView(1);
 
-$("px").addEventListener("input", (e) => { pixel = +e.target.value; $("pxv").textContent = pixel; build(); });
+for (const b of document.querySelectorAll("[data-draw]")) b.addEventListener("click", () => {
+  full = b.dataset.draw === "3d";
+  for (const c of document.querySelectorAll("[data-draw]")) c.setAttribute("aria-pressed", c === b);
+  stage.classList.toggle("px", !full);
+  camera = full ? pcam : ocam; controls.object = camera;
+  build(); setView(view);
+});
 for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
 // changing form: the shadow form gives way to Pan, or takes him back
 let form = "shadow", change = null, started = false;
@@ -271,11 +285,13 @@ const r = new THREE.Vector3(), u = new THREE.Vector3(), saved = new THREE.Vector
   if (turning && !reduce) { const a = dt * 0.35, p = camera.position.clone().sub(controls.target); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); camera.position.copy(controls.target).add(p); }
   controls.update();
   saved.copy(camera.position); camera.updateMatrixWorld();
-  const texel = (camera.top - camera.bottom) / camera.zoom / lowH;    // move the camera in whole pixels, so nothing shimmers
-  r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
-  const x = camera.position.dot(r), y = camera.position.dot(u);
-  camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
-  camera.updateMatrixWorld();
+  if (!full) {      // in the pixel drawing, move the camera in whole pixels, so nothing shimmers
+    const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
+    r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
+    const x = camera.position.dot(r), y = camera.position.dot(u);
+    camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
+    camera.updateMatrixWorld();
+  }
   U.invVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
   renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
   quad.material = cloudPass; renderer.setRenderTarget(cloudT); renderer.render(post, postCam);
