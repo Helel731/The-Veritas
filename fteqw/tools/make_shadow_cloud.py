@@ -8,10 +8,10 @@
 ## several irregular faceted masses of shadow merged into one: a dense core round the Stone Wand, a middle
 ## layer, and outer lumps that give the uneven, slightly lopsided outline. Almost wholly black, with charcoal
 ## and graphite showing the contours and a very little dark violet deep inside. The masses are painted with
-## small square gaps (blocky, two texels across) that grow more frequent outward, so the outer shadow is thin
+## fine square gaps (a single texel, about 1.5 cm, on a 512 x 512 texture) that grow more frequent outward, so the outer shadow is thin
 ## and the layers show through one another; the page also thins every surface towards its edges, so the
-## middle reads dense and the outline dissolves. Six short wisps curl from the outline; thirty small blocky
-## fragments drift off it. Two narrow, angular crimson eyes float in the front, their outer tips sunk into the
+## middle reads dense and the outline dissolves. Six short wisps curl from the outline; 140 fine blocky
+## fragments (0.6 to 1.7 cm) stream off it. Two narrow, angular crimson eyes float in the front, their outer tips sunk into the
 ## shadow. At his heart, upright, turns the Stone Wand (made by make_darkness_shadow.py), glimpsed through the
 ## gaps, its star able to beat gold.
 ##
@@ -57,11 +57,11 @@ def tone(ramp, l, x, y, spread=0.8):
 # The texture (RGBA): one patch per layer of shadow, each with its share of gaps
 # ---------------------------------------------------------------------------------------------
 
-W = H = 256
+W = H = 512
 TEX = Image.new("RGBA", (W, H), SHADOW[1] + (255,))
 PX = TEX.load()
-R = {"core": (0, 0, 64, 64), "middle": (64, 0, 64, 64), "outer": (128, 0, 64, 64), "wisp": (192, 0, 32, 64),
-     "frag": (224, 0, 16, 16), "frag_v": (240, 0, 16, 16), "eye": (224, 16, 32, 16)}
+R = {"core": (0, 0, 128, 128), "middle": (128, 0, 128, 128), "outer": (256, 0, 128, 128), "wisp": (384, 0, 64, 128),
+     "frag": (448, 0, 32, 32), "frag_v": (480, 0, 32, 32), "eye": (448, 32, 64, 32)}
 GAPS = {"core": 0.45, "middle": 0.18, "outer": 0.2, "wisp": 0.18}      # the share of each patch left open
 
 def uv(region, u, v):
@@ -71,12 +71,12 @@ def uv(region, u, v):
 
 def paint_shadow(region, seed, lift):
     """Shadow lit from the upper left by the patch's place round the lump (u round, v from top to bottom),
-    a few violet texels deep in it, and square gaps two texels across."""
+    a few violet texels deep in it, and fine gaps a single texel across (about 1.5 cm)."""
     x0, y0, w, h = R[region]
     rnd = random.Random(seed)
     gaps = set()
-    for bx in range(0, w, 2):
-        for by in range(0, h, 2):
+    for bx in range(0, w):
+        for by in range(0, h):
             if rnd.random() < GAPS[region]: gaps.add((bx, by))
     for y in range(h):
         for x in range(w):
@@ -89,7 +89,7 @@ def paint_shadow(region, seed, lift):
             c = tone(SHADOW, l, x, y)
             hsh = (x * 73856093 ^ y * 19349663 ^ seed * 83492791) & 1023
             if hsh < 4 and l > 0.25: c = VIOLET[1 if hsh < 3 else 0]
-            a = 0 if (x - x % 2, y - y % 2) in gaps else 255
+            a = 0 if (x, y) in gaps else 255
             PX[x0 + x, y0 + y] = c + (a,)
 
 def paint_all():
@@ -177,13 +177,13 @@ def build():
     NODES.append(("cloud", None, CENTRE, {}))
     # the dense core round the wand
     NODES.append(("core", "cloud", np.array([0.0, 0.0, 0.0]), {"layer": "core"}))
-    lump("core", "core", (0.27, 0.32, 0.25), 11, sub=2, amp=0.12)
+    lump("core", "core", (0.27, 0.32, 0.25), 11, sub=3, amp=0.12)
     # the middle layer: four masses round the core
     for i, (off, size) in enumerate((((-0.10, 0.08, 0.02), (0.30, 0.30, 0.28)), ((0.11, 0.05, -0.03), (0.30, 0.33, 0.28)),
                                       ((0.02, -0.14, 0.03), (0.30, 0.26, 0.28)), ((0.0, 0.20, -0.04), (0.26, 0.24, 0.25)))):
         name = "middle_%d" % i
         NODES.append((name, "cloud", np.array(off), {"layer": "middle", "phase": round(rnd.random(), 3)}))
-        lump(name, "middle", size, 20 + i, sub=2, amp=0.15)
+        lump(name, "middle", size, 20 + i, sub=3, amp=0.15)
     # the outer lumps: the outline, a little lopsided, wider through the middle, tapering below
     outer = [((-0.30, 0.10, 0.02), (0.22, 0.24, 0.22)), ((0.31, 0.04, 0.0), (0.21, 0.25, 0.21)), ((-0.08, 0.36, 0.0), (0.24, 0.20, 0.22)),
              ((0.16, 0.30, -0.06), (0.21, 0.19, 0.20)), ((0.10, -0.30, 0.04), (0.20, 0.20, 0.20)), ((-0.14, -0.26, -0.02), (0.19, 0.19, 0.19)),
@@ -191,9 +191,9 @@ def build():
     for i, (off, size) in enumerate(outer):
         name = "outer_%d" % i
         NODES.append((name, "cloud", np.array(off), {"layer": "outer", "phase": round(rnd.random(), 3)}))
-        lump(name, "outer", size, 40 + i, sub=1 if size[0] < 0.15 else 2, amp=0.26)
+        lump(name, "outer", size, 40 + i, sub=2 if size[0] < 0.15 else 3, amp=0.26)
     # the wisps: short curls of shadow leaving the outline, each its own part, pivoting at its root
-    wisps = [((-0.46, 0.10, 0.0), (-1, 0.15, 0.1), 1), ((0.46, 0.02, 0.05), (1, -0.1, -0.2), -1), ((0.30, 0.40, -0.10), (0.7, 0.5, -0.4), 1),
+    wisps = [((-0.46, 0.10, 0.0), (-1, 0.15, 0.1), 1), ((0.46, 0.02, 0.05), (1, -0.1, -0.2), -1), ((0.44, 0.24, -0.10), (1, 0.15, -0.4), 1),
              ((0.20, -0.42, 0.0), (0.5, -0.6, 0.2), 1), ((-0.26, -0.38, 0.08), (-0.6, -0.5, 0.3), -1), ((0.0, 0.10, -0.42), (0.1, 0.2, -1), 1)]
     for i, (base, out, turn) in enumerate(wisps):
         name = "wisp_%d" % i
@@ -226,11 +226,11 @@ def build():
                 if np.dot(np.cross(b - a, d - a), (a + c) / 2 - mid) < 0: a, b, c, d, ta, tb, tc, td = a, d, c, b, ta, td, tc, tb
                 tri(name, "body", a, b, c, ta, tb, tc); tri(name, "body", a, c, d, ta, tc, td)
     # the fragments: small blocky pieces of shadow drifting off the outline, each its own part
-    for i in range(30):
-        name = "frag_%02d" % i
+    for i in range(140):
+        name = "frag_%03d" % i
         d = np.array([rnd.uniform(-1, 1), rnd.uniform(-0.8, 1), rnd.uniform(-1, 1)]); d /= np.linalg.norm(d)
         p = d * np.array([0.52, 0.62, 0.45]) * rnd.uniform(0.95, 1.12)
-        s = rnd.uniform(0.016, 0.042)
+        s = rnd.uniform(0.006, 0.017)
         NODES.append((name, "cloud", p, {"phase": round(rnd.random(), 3), "dir": d.round(3).tolist(), "size": round(s, 3),
                                          "shared": "frag_v" if rnd.random() < 0.12 else "frag"}))
     def front_z(x, y):

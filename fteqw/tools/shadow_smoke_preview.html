@@ -1,4 +1,4 @@
-<!-- ## The Veritas - a preview page of The Darkness as a compact living cloud of shadow (the user's prompt of 25 October 2026, with the Stone Wand kept inside), in the realm's look: full 3D with pixel-painted textures. It loads darkness_cloud_model.json (written by make_shadow_cloud.py): a small floating cloud of black faceted masses with square gaps, short curling wisps, blocky fragments drifting away, two narrow crimson eyes in front and the Stone Wand turning at his heart. Every part moves by rules: the cloud floats and drifts, its masses swell and turn a little so the outline shifts, the wisps curl, the fragments drift off and fade, the eyes glow and blink, the wand turns and beats gold. The surfaces thin towards their edges through a fixed dither, so his middle reads dense and his outline dissolves. Five views on a plain grey (front, three-quarter, side, rear, the eyes) and a smaller in-game view of him floating before the original throne in space; a switch draws him as the earlier pixel art. Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page of The Darkness as a compact living cloud of shadow (the user's prompt of 25 October 2026, with the Stone Wand kept inside), in the realm's look: full 3D with pixel-painted textures. It loads darkness_cloud_model.json (written by make_shadow_cloud.py): a small floating cloud of black faceted masses with fine gaps, churning and rolling round his heart, short curling wisps, fine fragments streaming away, two narrow crimson eyes in front and the Stone Wand turning at his heart. Every part moves by rules: the cloud floats and drifts, its masses swell and turn a little so the outline shifts, the wisps curl, the fragments drift off and fade, the eyes glow and blink, the wand turns and beats gold. The surfaces thin towards their edges through a fixed dither, so his middle reads dense and his outline dissolves. Five views on a plain grey (front, three-quarter, side, rear, the eyes) and a smaller in-game view of him floating before the original throne in space; a switch draws him as the earlier pixel art. Preview only; nothing here is in the game. -->
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,8 +134,18 @@ load("darkness_model.json", (gl) => {
 // ---- him
 const cloud = { lumps: [], wisps: [], frags: [] };
 // the shadow thins towards the edges of every mass: where a face turns away from the eye, a fixed 4 x 4 dither opens it
+// and the shadow churns: every point of every mass is pushed about by slow overlapping waves of its own place
+// and the time, so the surfaces roll and boil while the faces stay joined
+const CHURN = { uTime: { value: 0 } };
 function thinning(mat) {
   mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = CHURN.uTime;
+    sh.vertexShader = sh.vertexShader
+      .replace("void main() {", "uniform float uTime;\nvoid main() {")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+        vec3 q = position;
+        transformed += vec3(sin(q.y * 9.0 + uTime * 1.7 + q.z * 5.0), sin(q.z * 8.0 + uTime * 1.3 + q.x * 6.0), sin(q.x * 10.0 + uTime * 1.9 + q.y * 4.0)) * 0.022
+                     + vec3(sin(q.z * 21.0 - uTime * 2.6), sin(q.x * 19.0 + uTime * 2.2), sin(q.y * 23.0 - uTime * 2.9)) * 0.008;`);
     sh.fragmentShader = sh.fragmentShader
       .replace("void main() {", "float by2(vec2 a){ a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }\nvoid main() {")
       .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n float facing = abs(dot(normalize(normal), normalize(vViewPosition)));\n if (by2(0.5 * gl_FragCoord.xy) * 0.25 + by2(gl_FragCoord.xy) > smoothstep(0.04, 0.42, facing) + 0.06) discard;");
@@ -154,13 +164,14 @@ load("darkness_cloud_model.json", (gl) => {
     const name = o.material.name;
     if (!mats[name]) {
       const map = o.material.map; map.magFilter = map.minFilter = THREE.NearestFilter; map.generateMipmaps = false;
-      mats[name] = name === "cloud_eyes" ? new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, toneMapped: false })
+      mats[name] = name === "cloud_eyes" ? new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, toneMapped: false, depthTest: false })
         : name === "wand_star" ? Object.assign(starMat, { map })
         : name === "wand_stone" ? new THREE.MeshLambertMaterial({ map, flatShading: true, side: THREE.DoubleSide })
         : thinning(new THREE.MeshLambertMaterial({ map, flatShading: true, side: THREE.DoubleSide, alphaTest: 0.5 }));
     }
     o.material = mats[name];
     o.castShadow = name !== "cloud_eyes";
+    if (name === "cloud_eyes") o.renderOrder = 5;   // the churning shadow never buries them: they are drawn over it, and hidden from behind
   });
   root.position.copy(view === 5 ? REALM : STUDIO);
   scene.add(root);
@@ -177,7 +188,7 @@ load("darkness_cloud_model.json", (gl) => {
   cloud.eyes = ["eye_L", "eye_R"].map((n) => root.getObjectByName(n));
   for (const e of cloud.eyes) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(0xe3242f).convertSRGBToLinear(), transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending }));
-    sp.scale.set(0.085, 0.04, 1); sp.position.z = 0.006; e.add(sp); e.userData.glow = sp;
+    sp.material.depthTest = false; sp.renderOrder = 6; sp.scale.set(0.085, 0.04, 1); sp.position.z = 0.006; e.add(sp); e.userData.glow = sp;
   }
   cloud.ready = true;
 }).catch(() => { $("hint").textContent = "the model could not be loaded"; });
@@ -246,6 +257,7 @@ let nextBlink = 4, blinkT = -1;
 (function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1), time = reduce ? 0 : clock.elapsedTime;
+  CHURN.uTime.value = time;
   if (cloud.ready) {
     // he floats, rising and falling slowly and drifting a little
     cloud.body.position.set(0.03 * Math.sin(time * 0.23), 1.10 + 0.05 * Math.sin(time * 0.6), 0.02 * Math.sin(time * 0.31));
@@ -256,14 +268,22 @@ let nextBlink = 4, blinkT = -1;
       const s = 1 + k * Math.sin(time * 0.7 + l.ph * TAU);
       l.o.scale.set(s, 1 + k * Math.sin(time * 0.55 + l.ph * 9), s);
       l.o.rotation.set(0.08 * Math.sin(time * 0.2 + l.ph * 5), 0.25 * Math.sin(time * 0.13 + l.ph * 7), 0.06 * Math.sin(time * 0.17 + l.ph * 3));
-      l.o.position.copy(l.p0).multiplyScalar(1 + 0.04 * Math.sin(time * 0.4 + l.ph * 11));
+      l.o.position.copy(l.p0).multiplyScalar(1 + 0.06 * Math.sin(time * 0.4 + l.ph * 11));
+      if (l.layer !== "core") {            // the middle and outer masses roll slowly round his heart, each at its own pace and way
+        const a = time * (0.10 + 0.14 * l.ph) * (l.ph > 0.5 ? 1 : -1);
+        const x = l.o.position.x, z = l.o.position.z;
+        l.o.position.x = x * Math.cos(a) + z * Math.sin(a); l.o.position.z = -x * Math.sin(a) + z * Math.cos(a);
+        l.o.position.y += 0.04 * Math.sin(time * 0.8 + l.ph * 13);
+      }
     }
     // the wisps curl and uncurl slowly about their roots
-    for (const w of cloud.wisps) w.o.rotation.set(0.25 * Math.sin(time * 0.5 + w.ph * TAU), 0.2 * Math.sin(time * 0.37 + w.ph * 4), w.turn * 0.3 * Math.sin(time * 0.43 + w.ph * 7));
+    for (const w of cloud.wisps) w.o.rotation.set(0.45 * Math.sin(time * 0.7 + w.ph * TAU), 0.35 * Math.sin(time * 0.5 + w.ph * 4), w.turn * 0.5 * Math.sin(time * 0.6 + w.ph * 7));
     // the fragments drift away from him and fade, then begin again
     for (const f of cloud.frags) {
-      const life = ((time / (3 + f.ph * 2.5) + f.ph) % 1 + 1) % 1;
-      f.o.position.copy(f.p0).addScaledVector(f.dir, life * 0.22); f.o.position.y += life * 0.08;
+      const life = ((time / (2 + f.ph * 2.5) + f.ph) % 1 + 1) % 1;
+      const sw = life * 1.2 * (f.ph > 0.5 ? 1 : -1);      // they stream away in a slow swirl, rising
+      const px = f.p0.x * Math.cos(sw) + f.p0.z * Math.sin(sw), pz = -f.p0.x * Math.sin(sw) + f.p0.z * Math.cos(sw);
+      f.o.position.set(px, f.p0.y, pz).addScaledVector(f.dir, life * 0.3); f.o.position.y += life * 0.14;
       f.o.scale.setScalar(Math.max(1e-4, f.s0 * Math.min(1, life * 5) * (1 - life)));
       f.o.rotation.set(life * 3 + f.ph * 9, life * 2, 0);
     }
@@ -272,7 +292,11 @@ let nextBlink = 4, blinkT = -1;
     let open = 1;
     if (blinkT >= 0) { blinkT += dt; open = blinkT < 0.15 ? 0.1 : 1; if (blinkT > 0.15) { blinkT = -1; nextBlink = time + 5 + Math.random() * 7; } }
     const glow = 0.85 + 0.15 * Math.sin(time * 1.3);
-    for (const e of cloud.eyes) { e.scale.set(1, open, 1); e.userData.glow.material.opacity = 0.4 * glow * open; }
+    // seen from behind (or well round the side) the eyes are hidden in him
+    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(cloud.body.getWorldQuaternion(new THREE.Quaternion()));
+    const toCam = camera.position.clone().sub(cloud.body.getWorldPosition(new THREE.Vector3())).normalize();
+    const shown = fwd.dot(toCam) > 0.25;
+    for (const e of cloud.eyes) { e.visible = shown; e.scale.set(1, open, 1); e.userData.glow.material.opacity = 0.4 * glow * open; }
     eyeLight.intensity = 0.5 * glow * open;
     // the wand, his core: upright at his heart, turning once every 12 s, beating gold every 4 s
     const beat = Math.pow(Math.max(0, Math.sin(time * TAU / 4)), 8);
