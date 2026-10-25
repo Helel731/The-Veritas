@@ -47,12 +47,12 @@ No voxels (the user's decision, 25 October 2026): building the world or its figu
 
 ### The Darkness in shadow form
 
-The user's design (the Shadow Cloud sheet, October 2026); the preview page in the repository shows it in the pixel-art look.
+The user's design (the Shadow Cloud sheet, October 2026), drawn in the realm's look (full 3D with pixel-painted textures). The preview page in the repository (`shadow_cloud_preview.html`) shows him in full 3D before his throne, with a switch to the earlier pixel art. The throne, its floating pieces and the Stone Wand are built in code by `make_darkness_shadow.py` as low-poly faceted models with small hand-painted textures read without smoothing.
 
 - **Shape:** a tall diamond of churning black smoke, 2 m tall and 1.8 m wide, widest at its middle (1 m up) and tapering to soft points above and below. He floats with his lower point 0.3 m off the ground. No body, no limbs, no tendrils.
-- **The smoke:** dark smoke #0A0A0A at the core, grey smoke #3A3A3A at the edges, broken into dithered clusters of 2 to 4 art pixels. It churns inward and upward by animated noise, slowly (one full turn of the swirl about every 8 s); wisps leave the edge and fade within 0.5 m. His outline is never still and never sharp.
-- **The Stone Wand, his core:** a wand of pale stone (#8C877E, carved shadow #4A4640) 0.35 m long with a small star at its tip (#B9B3A8), turning slowly at his heart, upright, once every 12 s. It is glimpsed through gaps in the smoke, never fully shown. It beats faintly gold (#FFD700) once every 4 s, a single-step brighten of its outline that fades.
-- **The eyes:** two small level bars of warm gold pixels (#DBA83D), each 3 art pixels wide and 1 high, 4 pixels apart, set in his core just above the wand, not on the surface of the smoke. They glow dimly (the user asked for less glow than the first preview): no halo, just the two bars and one pixel of darker gold around them. They blink now and then (every 5 to 12 s, closing for 0.15 s).
+- **The smoke:** a soft volume in the 3D scene: dark smoke #0A0A0A through his body, grey smoke #3A3A3A only where light from above catches its edges. It is thick enough that he reads as a dark diamond against the stone, thinning a little round his heart so the wand can be glimpsed. It churns inward and upward by animated noise, slowly (one full turn of the swirl about every 8 s); wisps leave the edge and fade within 0.5 m. His outline is never still and never sharp. (In the pixel-art drawing the smoke breaks into dithered clusters of 2 to 4 art pixels.)
+- **The Stone Wand, his core:** after its design sheet, 0.35 m of hammered pale stone in seven steps (#2E2B27, #4A4640, #6A665E, #8C877E, #A8A398, #B9B3A8, #CEC9BE), the light painted down the middle of each face and dark hammer marks scattered over it: a faceted six-sided pommel (widest 3 cm across, a third of the way up its 4 cm), a narrow eight-sided band, a long six-sided shaft (1.4 cm across) swelling a little towards the top, a small faceted diamond collar, and at the tip a five-pointed star 8 cm across, ridged from a raised centre, front and back (#B9B3A8 at its lit faces). It stands upright at his heart and turns once every 12 s, rocking a few degrees. It is glimpsed through the thinner smoke round it, never fully shown. Once every 4 s it beats faintly gold (#FFD700): the star warms, the smoke round it glows a little, and the stone of the throne warms with it, then all fade.
+- **The eyes:** two small level bars of warm gold (#DBA83D, shown at 70% strength), each 7.5 cm wide and 2 cm high, 12 cm apart centre to centre, set in his core a quarter of a metre above the wand's middle, not on the surface of the smoke. They always face the viewer and are hidden when he is seen from behind. They glow dimly (the user asked for less glow): only a faint soft halo of the same gold, a little wider than the pair, and the slightest warming of the smoke round them. They blink now and then (every 5 to 12 s, closing for 0.15 s).
 - **Moving:** he drifts rather than walks; the smoke leans back from his motion like a flame in wind. Turning, the eyes turn first and the smoke follows.
 - **His sound and light:** where he is, nearby light dims one step and the air stills (the wind drops to 0 within 10 m).
 
@@ -123,7 +123,19 @@ A single dark gothic wizard's tower floating in the upper stratosphere above the
 
 ### The throne
 
-The user's design sheet (in the repository) rules: a throne of jagged black stone slabs, carved ridges and rubble, with broken pieces floating around it that turn, bob and sway slowly. Its seat, armrests and steps keep the heights already built. The stone takes Black stone #16141A with edges #2B2830; the carved ridges catch one highlight step.
+The user's design sheet (in the repository) rules: a throne of jagged black stone slabs, carved ridges and rubble, with broken pieces floating around it that turn, bob and sway slowly. Its seat, armrests and steps keep the heights already built.
+
+The model (`make_darkness_shadow.py`, about 1,700 faceted triangles; front towards the viewer, metres from the ground):
+
+- **Platform:** a broad slab of broken stone 3.1 m wide, 2.1 m deep and 0.45 m high, its edges chipped; two steps in front (0.15 m and 0.30 m), so three treads up to the platform.
+- **Seat:** a block 1.1 m wide with its top at 1.0 m.
+- **Armrests:** heavy blocks 0.32 m wide rising to 1.32 m, capped by a broken overhanging slab to 1.46 m; a pointed arch is carved into each front and outer side (0.24 m wide, 0.67 m tall).
+- **The back:** a slab 1.24 m wide and 0.22 m thick, broken off in a jagged crown of points between 2.95 and 3.95 m. On its face a tall pointed arch (0.72 m wide, its point at 3.1 m) is carved as a groove with a lit lip; inside it a ring 0.28 m across crossed by a thin four-pointed star, and below the ring a long narrow blade running down to 1.6 m.
+- **The shards:** two tall broken pillars beside the back (3.5 m and 3.15 m), two leaning shards further out (2.35 m and 2.6 m) and two lower ones behind (1.9 m and 1.7 m), all with broken points.
+- **Rubble:** about 50 broken stones (7 to 30 cm) heaped round the platform's foot and against the shards, the steps kept clear.
+- **Floating pieces:** twelve broken lumps and shards (9 to 26 cm) in a ring 2 to 2.9 m out and 0.9 to 3.6 m up, each turning slowly about its own tilted axis and bobbing 8 cm on its own rhythm.
+- **The stone:** one tiling texture, 128 × 128 texels for 4 m (32 texels to the metre): dark slabs of near-black stone in seven steps (#09080B, #111014, #18171C, #211F26, #2C2A32, #3B3942, #4E4C56) parted by a network of fine black cracks, each plate's lip catching one lighter step, with a scatter of pale chips. It is laid on each face by the face's direction, so it never stretches. Carvings are painted as grooves (#09080B) with lit lips (#3B3942) and sunken fields one step darker than the face.
+- **Light:** in space, cold starlight from the upper left casts soft shadows; a faint violet light from behind; the wand's gold warms the seat faintly on each beat.
 
 ### Huginn, the Dark Crow
 

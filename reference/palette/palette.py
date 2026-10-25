@@ -3,7 +3,8 @@
 P = {
 "The Darkness and his own": [
  ("The Darkness", [("Dark smoke","#0A0A0A"),("Grey smoke edge","#3A3A3A"),("Eyes, warm gold","#DBA83D"),("Wand's heartbeat","#FFD700")]),
- ("The Stone Wand", [("Stone","#8C877E"),("Star","#B9B3A8"),("Carved shadow","#4A4640")]),
+ ("The Stone Wand", [("Stone","#8C877E"),("Star","#B9B3A8"),("Carved shadow","#4A4640"),("Deepest mark","#2E2B27"),("Stone, mid","#6A665E"),("Stone, lit","#A8A398"),("Stone, brightest","#CEC9BE")]),
+ ("The throne's stone", [("Crack","#09080B"),("Deep stone","#111014"),("Stone, dark","#18171C"),("Stone","#211F26"),("Stone, lit","#2C2A32"),("Plate lip, carved lip","#3B3942"),("Chip","#4E4C56")]),
  ("The tower", [("Black stone","#16141A"),("Stone edge","#2B2830"),("Spire trim","#3D3946"),("Window light","#E8B04A")]),
  ("Huginn", [("Feathers","#141218"),("Feather sheen","#2E2A3A"),("Crimson eyes","#C8102E")]),
  ("The Darkness as Pan", [("Pale skin, highlight","#EFEAE6"),("Pale skin (original)","#E6DFD8"),("Pale skin, half shade","#D2C8C6"),("Pale skin, cool shade (original)","#BDB2B4"),("Skin, shadow","#978E90"),

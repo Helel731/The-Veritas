@@ -1,39 +1,43 @@
-<!-- ## The Veritas - a preview page of the remodelled Darkness, after the Shadow Cloud design sheet (fteqw/reference/shadow_cloud/): a tall diamond of churning black smoke with grey edges, the earlier Darkness's eyes (two small bars of warm gold pixels; no tendrils, the user's call), and the Stone Wand turning at his heart as his core, beating faintly gold. Drawn in 3D pixel art at pixel size 2 before his throne. Needs darkness_model.json from the Workshop export. Preview only; nothing here is in the game. -->
+<!-- ## The Veritas - a preview page of The Darkness in shadow form, in the realm's look: full 3D with pixel-painted textures (the user's decision of 25 October 2026). He is a tall diamond of churning black smoke (2 m tall, 1.8 m wide, after the Shadow Cloud design sheet), raymarched through animated noise as a soft volume, with his two small gold bar eyes in his core and the Stone Wand turning at his heart, beating faintly gold. Behind him stands his throne of jagged black stone with broken pieces floating round it. The throne and the wand come from darkness_shadow_model.json (written by make_darkness_shadow.py): low-poly faceted shapes with small hand-painted textures read without smoothing. A switch draws the scene instead as the earlier pixel art. Preview only; nothing here is in the game. -->
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Shadow Cloud</title>
+<title>The Darkness in Shadow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* A space scene is dark whatever the viewer's theme, so both themes share these colours. */
-:root { --void: #030205; --ink: #d9d2c4; --muted: #7d7688; --gold: #f0c445; --rule: #1d1a24; color-scheme: dark; }
+:root { --void: #030205; --ink: #d9d2c4; --muted: #7d7688; --gold: #e0b54a; --rule: #241f2c; color-scheme: dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #030205; } }
 :root[data-theme="dark"] { --void: #030205; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--void); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
 #stage { position: fixed; inset: 0; }
-#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; image-rendering: pixelated; }
-.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.px canvas { image-rendering: pixelated; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-  background: linear-gradient(transparent, rgba(3, 2, 5, .92) 40%); }
+  background: linear-gradient(transparent, rgba(3, 2, 5, .92) 35%); }
 .title { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
-label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
-output { color: var(--ink); min-width: 2ch; }
+.group { display: flex; flex-wrap: wrap; gap: 4px; }
 button { font: inherit; color: var(--ink); background: #0e0c13; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
 button[aria-pressed="true"] { color: var(--gold); border-color: #4a3d16; }
-button:focus-visible, input:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
-input[type=range] { accent-color: var(--gold); width: 90px; }
+button:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
 .hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); color: var(--muted); font-size: 11px; pointer-events: none; }
 </style>
 
 <div id="stage"></div>
-<div class="hint">drag to circle · scroll or pinch to zoom</div>
+<div class="hint" id="hint">drag to circle · scroll or pinch to zoom</div>
 <div class="bar">
-  <span class="title">The Darkness</span>
-  <label for="px">pixel size <input id="px" type="range" min="2" max="8" step="1" value="2"><output id="pxv">2</output></label>
-  <button id="pixels" aria-pressed="true">pixel art</button>
+  <span class="title">The Darkness · shadow form</span>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0" aria-pressed="true">¾</button><button data-view="1">front</button><button data-view="2">side</button><button data-view="3">rear</button><button data-view="4">core</button>
+  </div>
+  <div class="group" role="group" aria-label="drawing">
+    <button data-draw="3d" aria-pressed="true">full 3D</button><button data-draw="px" aria-pressed="false">pixel art</button>
+  </div>
   <button id="eyes" aria-pressed="true">eyes</button>
+  <button id="turn" aria-pressed="false">turn</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -46,109 +50,132 @@ const $ = (id) => document.getElementById(id);
 const TAU = Math.PI * 2;
 const stage = $("stage");
 const renderer = new THREE.WebGLRenderer({ antialias: false });
-renderer.setPixelRatio(1);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.append(renderer.domElement);
+const TEST = location.hash === "#test";
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---- an orthographic camera, as pixel-art 3D games use: no perspective, so pixels stay square and steady
-const VIEW_H = 3.6;
-const camera = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, -120, 240);
-const TARGET = new THREE.Vector3(0.9, 0.7, 0);
-camera.position.copy(TARGET).add(new THREE.Vector3(10, 4.5, 11).setLength(30));
+// ---- cameras: perspective for the realm's full 3D look, orthographic for the pixel-art switch
+const VIEW_H = 2.3, NEAR = -40, FAR = 60;
+const ocam = new THREE.OrthographicCamera(-1, 1, VIEW_H, -VIEW_H, NEAR, FAR);
+const pcam = new THREE.PerspectiveCamera(34, 1, 0.05, 200);
+let full = true, camera = pcam;
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
-controls.target.copy(TARGET); controls.enableDamping = true; controls.enablePan = false;
-controls.minZoom = 0.5; controls.maxZoom = 3.5;
+controls.enableDamping = true; controls.enablePan = false; controls.minZoom = 0.4; controls.maxZoom = 6;
+controls.minDistance = 1.2; controls.maxDistance = 30;
+// where he hovers: in front of his throne, his lower point 0.3 m above the platform
+const HOME = new THREE.Vector3(0, 1.75, 0.72);
+// yaw, pitch, target height, zoom
+const VIEWS = [[0.62, 0.12, 1.75, 1], [0, 0.08, 1.75, 1], [Math.PI / 2, 0.06, 1.75, 1], [Math.PI, 0.12, 1.85, 1], [0.3, 0.05, 1.8, 3.2]];
+let view = 0;
+function setView(i) {
+  view = i;
+  const [yaw, pitch, y, zoom] = VIEWS[i];
+  controls.target.set(0, y, i === 4 ? HOME.z : 0.1);
+  const dist = full ? VIEW_H / Math.tan(THREE.MathUtils.degToRad(pcam.fov / 2)) / zoom * Math.max(1, 0.75 / pcam.aspect) : 20;
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(controls.target);
+  camera.zoom = full ? 1 : zoom; camera.updateProjectionMatrix();
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", +b.dataset.view === i);
+}
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);
+// cold starlight from the upper left, casting soft shadows; a little violet from behind; a dim fill
+scene.add(new THREE.HemisphereLight(0x6a6680, 0x0a090c, 0.55));
+const key = new THREE.DirectionalLight(0xdcd6ea, 1.25); key.position.set(-4, 7, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; key.shadow.radius = 4;
+Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -2, near: 1, far: 20 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x7a64c8, 0.5); rim.position.set(4, 4, -6); scene.add(rim);
+const coreLight = new THREE.PointLight(0xffc640, 0.0, 2.6, 2); scene.add(coreLight);   // the wand's gold, faint on the stone
 
+// ---- the stars: fixed points far away on every side
+{
+  const n = 1600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const z = rnd() * 2 - 1, a = rnd() * TAU, r = Math.sqrt(1 - z * z);
+    pos.set([Math.cos(a) * r * 90, z * 90, Math.sin(a) * r * 90], i * 3);
+    const b = 0.2 + 0.8 * Math.pow(rnd(), 3); col.set([b * 0.95, b * 0.93, b], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, depthWrite: false })));
+}
 
-// light in a few hard steps, the way a pixel artist shades by hand
-const steps = new THREE.DataTexture(new Uint8Array([18, 64, 140, 240]), 4, 1, THREE.RedFormat);
-steps.minFilter = steps.magFilter = THREE.NearestFilter; steps.needsUpdate = true;
-const toon = (opts) => new THREE.MeshToonMaterial(Object.assign({ gradientMap: steps }, opts));
-
-scene.add(new THREE.AmbientLight(0x3a3248, 0.55));
-const key = new THREE.DirectionalLight(0xd8d2e6, 1.0); key.position.set(3, 6, 8); scene.add(key);
-const rim = new THREE.DirectionalLight(0x7a5cff, 1.1); rim.position.set(-6, 4, -5); scene.add(rim);
-const eyeLight = new THREE.PointLight(0xffd700, 0.35, 1.6, 2); scene.add(eyeLight);
-
-// ---- the throne and the Stone Wand, from the game's own models
-const wand = new THREE.Group(); scene.add(wand);
-const wandStar = new THREE.Vector3();
-fetch("darkness_model.json").then((r) => r.json()).then((j) => {
+// ---- the throne, its floating pieces and the Stone Wand, from the model file
+const parts = { ready: false, debris: [] };
+const starMat = new THREE.MeshLambertMaterial({ flatShading: true, side: THREE.DoubleSide, emissive: new THREE.Color(0xffd700), emissiveIntensity: 0 });
+fetch("darkness_shadow_model.json").then((r) => r.json()).then((j) => {
   const bin = atob(j.data), buf = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
   new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
-    const root = gl.scene;
-    root.updateMatrixWorld(true);
+    const root = gl.scene, mats = {};
     root.traverse((o) => {
       if (!o.isMesh) return;
-      const name = o.material.name;
-      if (name === "throne stone") {
-        const map = o.material.map;
-        if (map) { map.magFilter = THREE.NearestFilter; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true; map.needsUpdate = true; }
-        o.material = toon({ color: 0x8a8494, map: map || null });
-      } else o.visible = false;
+      const m = o.material, name = m.name;
+      if (!mats[name]) {
+        const map = m.map;
+        map.magFilter = THREE.NearestFilter; map.minFilter = THREE.NearestMipmapNearestFilter; map.generateMipmaps = true; map.needsUpdate = true;
+        if (name === "wand_star") { starMat.map = map; mats[name] = starMat; }
+        else mats[name] = new THREE.MeshLambertMaterial({ map, flatShading: true, side: THREE.DoubleSide });
+      }
+      o.material = mats[name];
+      o.castShadow = true; o.receiveShadow = true;
     });
     scene.add(root);
-    // the wand, lifted out of the model and set free to turn inside the cloud
-    const parts = []; root.getObjectByName("StoneWand").traverse((o) => { if (o.isMesh) parts.push(o); });
-    const box = new THREE.Box3();
-    const meshes = parts.map((m) => {
-      const geo = m.geometry.clone().applyMatrix4(m.matrixWorld);
-      geo.computeBoundingBox(); box.union(geo.boundingBox);
-      return new THREE.Mesh(geo, toon({ color: 0xb4ada2 }));
+    root.traverse((o) => {
+      if (/^debris_/.test(o.name) && !o.isMesh) {
+        const k = parts.debris.length;
+        parts.debris.push({ o, base: o.position.clone(), ph: k * 1.7, sp: 0.15 + (k % 5) * 0.05, ax: new THREE.Vector3(Math.sin(k * 2.1), 1, Math.cos(k * 1.3)).normalize() });
+      }
     });
-    const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
-    const len = Math.max(size.x, size.y, size.z), k = 0.62 / len;
-    const q = new THREE.Quaternion();
-    if (size.x === len) q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
-    if (size.z === len) q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
-    let top = 0, bot = 0;
-    for (const m of meshes) {
-      m.geometry.translate(-c.x, -c.y, -c.z); m.geometry.applyQuaternion(q); m.geometry.scale(k, k, k); wand.add(m);
-      const p = m.geometry.attributes.position;
-      for (let i = 0; i < p.count; i++) { const y = p.getY(i), rr = Math.hypot(p.getX(i), p.getZ(i)); if (y > 0) top = Math.max(top, rr); else bot = Math.max(bot, rr); }
-    }
-    wandStar.set(0, (top >= bot ? 1 : -1) * 0.31, 0);
+    parts.wand = root.getObjectByName("wand");
+    if (parts.wand && parts.wand.isMesh) { /* a node with a mesh: GLTFLoader may return the mesh itself */ }
+    parts.ready = true;
   });
-}).catch(() => {});
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
 
-// ---- the cloud of darkness, marched through animated noise at the same low resolution
-const U = {
-  tDepth: { value: null }, invVP: { value: new THREE.Matrix4() }, time: { value: 0 },
-  centre: { value: new THREE.Vector3() }, eyeL: { value: new THREE.Vector3() }, eyeR: { value: new THREE.Vector3() },
-  eyesOn: { value: 1 }, star: { value: new THREE.Vector3() }, pulse: { value: 0 },
-};
+// ---- his eyes: two small level bars of warm gold in his core, just above the wand; dim, blinking now and then
+const eyeScene = new THREE.Scene();
+const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xdba83d).multiplyScalar(0.7), depthTest: false, depthWrite: false, toneMapped: false });
+const eyes = new THREE.Group(); eyeScene.add(eyes);
+for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.02), eyeMat); e.position.x = s * 0.06; eyes.add(e); }
+const glowMat = new THREE.SpriteMaterial({ color: 0xdba83d, transparent: true, opacity: 0.07, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+  map: (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })() });
+const glow = new THREE.Sprite(glowMat); glow.scale.set(0.34, 0.18, 1); eyes.add(glow);
+let eyesOn = true;
+
+// ---- the smoke: a tall diamond of churning black smoke, marched through animated noise
+const U = { tDepth: { value: null }, invVP: { value: new THREE.Matrix4() }, time: { value: 0 }, centre: { value: HOME.clone() },
+  pulse: { value: 0 }, core: { value: new THREE.Vector3() }, eyeP: { value: new THREE.Vector3() }, eyeOn: { value: 1 } };
 const cloudPass = new THREE.ShaderMaterial({
   uniforms: U, depthTest: false, depthWrite: false,
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
   fragmentShader: `
   precision highp float;
   varying vec2 vUv;
-  uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 centre, eyeL, eyeR, star; uniform float time, eyesOn, pulse;
+  uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 centre, core, eyeP; uniform float time, pulse, eyeOn;
   float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float noise(vec3 x) {
     vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
                mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
   }
-  float fbm(vec3 p, int oct) {
-    float a = 0.5, s = 0.0;
-    for (int i = 0; i < 5; i++) { if (i >= oct) break; s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
-    return s;
-  }
+  float fbm(vec3 p, int oct) { float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { if (i >= oct) break; s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }
   float cloud(vec3 p, int oct) {
     vec3 q = p - centre;
-    // a tall diamond: widest at the middle, tapering to points above and below (2 m tall, 1.8 m wide)
-    float r = length(q.xz), yy = q.y > 0.0 ? q.y / 1.05 : -q.y / 1.0;
-    float body = 1.0 - pow(pow(r / 0.88, 1.6) + pow(yy, 1.6), 1.0 / 1.6);
-    // the smoke turns slowly about his core as it churns
+    float r = length(q.xz), yy = abs(q.y);
+    float body = 1.0 - (r / 0.9 + yy);                 // a diamond: 2 m tall, 1.8 m wide, widest at the middle
     float sw = time * 0.18 + q.y * 0.6, cs = cos(sw), sn = sin(sw);
     vec3 n0 = vec3(cs * q.x - sn * q.z, q.y, sn * q.x + cs * q.z) * 1.6;
     vec3 warp = vec3(noise(n0 * 0.7 + vec3(0.0, time * 0.13, 0.0)), noise(n0 * 0.7 + vec3(5.2, -time * 0.11, 1.3)), noise(n0 * 0.7 + vec3(2.0, 1.0, time * 0.12)));
     float n = fbm(n0 * 1.5 + (warp - 0.5) * 2.6 + vec3(0.0, -time * 0.25, 0.0), oct);
-    return max(body + (n - 0.5) * 1.55 - 0.04, 0.0) * 9.0;
+    float d = body + (n - 0.5) * 0.85 + 0.02;
+    vec3 cw = p - core; cw.y -= clamp(cw.y, -0.2, 0.2);    // the wand's length, upright at his heart
+    d -= 0.4 * exp(-dot(cw, cw) * 30.0);                 // thinner round it, so the wand can be glimpsed
+    return max(d, 0.0) * 16.0;
   }
   void main() {
     float depth = texture2D(tDepth, vUv).r;
@@ -157,32 +184,29 @@ const cloudPass = new THREE.ShaderMaterial({
     vec4 w = invVP * vec4(vUv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0); w /= w.w;
     vec3 ro = n.xyz, rd = normalize(f.xyz - n.xyz);
     float sceneDist = depth >= 0.99999 ? 1e9 : dot(w.xyz - ro, rd);
-    vec3 oc = ro - centre; float R = 1.6;
+    vec3 oc = ro - centre; float R = 1.45;
     float b = dot(oc, rd), c = dot(oc, oc) - R * R, h = b * b - c;
     if (h < 0.0) { gl_FragColor = vec4(0.0); return; }
     h = sqrt(h);
     float t0 = max(-b - h, 0.0), t1 = min(-b + h, sceneDist);
     if (t1 <= t0) { gl_FragColor = vec4(0.0); return; }
-    const int STEPS = 48;
-    float dt = (t1 - t0) / float(STEPS), t = t0 + dt * 0.5;
+    const int STEPS = 56;
+    float dt = (t1 - t0) / float(STEPS);
+    float t = t0 + dt * fract(sin(dot(vUv, vec2(12.9898, 78.233))) * 43758.5453);   // a jittered start hides the slices
     float T = 1.0; vec3 acc = vec3(0.0);
-    vec3 L = normalize(vec3(-0.6, 0.45, -0.6));
-    float mu = dot(rd, L), g = 0.55;
-    float phase = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5) * 0.08 + 0.04;
+    vec3 L = normalize(vec3(-0.5, 0.75, 0.55));
     for (int i = 0; i < STEPS; i++) {
       if (t > t1 || T < 0.01) break;
       vec3 p = ro + rd * t;
       float d = cloud(p, 4);
       if (d > 0.001) {
         float od = 0.0;
-        for (int j = 1; j <= 3; j++) od += cloud(p + L * 0.22 * float(j), 2);
-        float lit = exp(-od * 0.22 * 4.5);
-        float de = min(distance(p, eyeL), distance(p, eyeR)), ds = distance(p, star);
-        float dc = distance(p, centre);
-        vec3 light = vec3(0.0035)                                                   // dark smoke
-                   + vec3(0.5, 0.5, 0.53) * lit * phase * 0.32 * exp(-d * 0.7)       // grey smoke where light catches it
-                   + vec3(1.0, 0.8, 0.1) * eyesOn * 0.002 / (de * de * 20.0 + 0.04) // the eyes' glow in the smoke
-                   + vec3(1.0, 0.75, 0.15) * pulse * 0.0012 / (dc * dc * 12.0 + 0.04); // the wand, his core, beating faintly
+        for (int j = 1; j <= 2; j++) od += cloud(p + L * 0.22 * float(j), 2);
+        float lit = exp(-od * 0.6);
+        float dc = distance(p, core), de = distance(p, eyeP);
+        vec3 light = vec3(0.003) + vec3(0.04) * lit * exp(-d * 0.9)            // dark smoke #0A0A0A to grey smoke #3A3A3A (linear light)
+                   + vec3(1.0, 0.84, 0.0) * pulse * 0.0004 / (dc * dc * 140.0 + 0.02)     // the wand's faint gold at his heart
+                   + vec3(0.86, 0.66, 0.24) * eyeOn * 0.0002 / (de * de * 120.0 + 0.03);  // a breath of the eyes' light in the smoke
         float a = 1.0 - exp(-d * dt);
         acc += T * a * light; T *= 1.0 - a;
       }
@@ -192,150 +216,133 @@ const cloudPass = new THREE.ShaderMaterial({
   }`,
 });
 
-// ---- the pixel-art finish, done at low resolution: dithered mist, hard outlines, a limited palette, the eyes as pixels
+// ---- the finish: the smoke laid over the scene; in the pixel drawing, outlines and dithered smoke too
 const finish = new THREE.ShaderMaterial({
-  uniforms: {
-    tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) },
-    pixelArt: { value: 1 }, eyeA: { value: new THREE.Vector2(-9, -9) }, eyeB: { value: new THREE.Vector2(-9, -9) },
-    eyeSize: { value: new THREE.Vector2(2, 1) }, eyeOn: { value: 1 }, blink: { value: 1 }, sky: { value: new THREE.Vector2() },
-  },
+  uniforms: { tScene: { value: null }, tCloud: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1, 1) }, edge: { value: 0.04 / (FAR - NEAR) }, pix: { value: 0 } },
   depthTest: false, depthWrite: false,
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
   fragmentShader: `
-    uniform sampler2D tScene, tCloud, tDepth; uniform vec2 res, eyeA, eyeB, eyeSize, sky; uniform float pixelArt, eyeOn, blink;
-    float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-    varying vec2 vUv;
+    uniform sampler2D tScene, tCloud, tDepth; uniform vec2 res; uniform float edge, pix;
     float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
     float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+    varying vec2 vUv;
     float dep(vec2 o) { return texture2D(tDepth, vUv + o / res).r; }
-    bool inEye(vec2 px, vec2 e) { vec2 d = px - e; return d.x >= 0.0 && d.x < eyeSize.x && d.y >= 0.0 && d.y < eyeSize.y; }
     void main() {
-      vec2 px = floor(vUv * res);
-      vec3 s = texture2D(tScene, vUv).rgb;
-      // the stars: fixed to the sky, sliding past as the camera circles
-      if (texture2D(tDepth, vUv).r > 0.9999) {
-        vec2 sp = floor(px + floor(sky * (pixelArt > 0.5 ? 1.0 : 4.0)));
-        float hs = h21(sp);
-        if (hs > 0.9975) s = vec3(0.35 + 0.5 * h21(sp + 7.0)) * vec3(0.95, 0.93, 1.05);
+      vec3 col = texture2D(tScene, vUv).rgb;
+      if (pix > 0.5) {
+        float d = dep(vec2(0.0));
+        float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
+        if (d < 0.9999 && far - d > edge) col = mix(col, vec3(0.0), 0.7);
       }
       vec4 c = texture2D(tCloud, vUv);
-      float th = bayer4(px);
-      vec3 col;
-      if (pixelArt > 0.5) {
-        // the mist's thickness in four dithered steps, so it breaks into clusters of pixels
-        float a = clamp(floor(c.a * 3.0 + th * 0.999) / 3.0, 0.0, 1.0);
-        vec3 cc = c.a > 0.002 ? c.rgb / c.a : vec3(0.0);
-        col = s * (1.0 - a) + cc * a;
-        // outlines: a pixel in front of its neighbours by a clear step gets a dark edge
-        float d = dep(vec2(0.0));
-        if (d < 0.9999) {
-          float far = max(max(dep(vec2(1.0, 0.0)), dep(vec2(-1.0, 0.0))), max(dep(vec2(0.0, 1.0)), dep(vec2(0.0, -1.0))));
-          if (far - d > 0.0016 && far < 0.9999) col *= 0.4;
-        }
-        col = 1.0 - exp(-col * 1.5);
-        col = pow(col, vec3(1.0 / 2.2));
-        col = floor(col * 14.0 + 0.5) / 14.0;                       // a limited palette
-      } else {
-        col = s * (1.0 - c.a) + c.rgb;
-        col = pow(1.0 - exp(-col * 1.5), vec3(1.0 / 2.2));
-      }
-      if (eyeOn > 0.5 && (inEye(px, eyeA) || inEye(px, eyeB))) col = vec3(0.86, 0.66, 0.24);
+      float a = pix > 0.5 ? clamp(floor(c.a * 3.0 + bayer4(floor(vUv * res)) * 0.999) / 3.0, 0.0, 1.0) : c.a;
+      vec3 cc = c.a > 0.002 ? c.rgb / c.a : vec3(0.0);
+      col = col * (1.0 - a) + cc * a;
       gl_FragColor = vec4(col, 1.0);
     }`,
 });
 const blit = new THREE.MeshBasicMaterial({ map: null, depthTest: false, depthWrite: false });
-const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cloudPass);
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), finish);
 const post = new THREE.Scene(); post.add(quad);
 const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postCam.position.z = 0.5;
-
-// low-resolution targets, all sampled without smoothing
-const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
-let sceneT, cloudT, finalT, lowW = 1, lowH = 1, pixel = 2, pixelArt = true;
+let sceneT, cloudT, finalT, lowW = 1, lowH = 1;
+const PIXEL = 2;
 function build() {
   const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(full ? dpr : 1);
   renderer.setSize(w, h, false);
-  const p = pixelArt ? pixel : 1;
-  lowW = Math.max(1, Math.floor(w / p)); lowH = Math.max(1, Math.floor(h / p));
+  const k = full ? dpr : 1 / PIXEL;
+  lowW = Math.max(1, Math.floor(w * k)); lowH = Math.max(1, Math.floor(h * k));
+  finish.uniforms.pix.value = full ? 0 : 1;
+  pcam.aspect = w / h; pcam.updateProjectionMatrix();
   for (const t of [sceneT, cloudT, finalT]) if (t) t.dispose();
-  sceneT = new THREE.WebGLRenderTarget(lowW, lowH, near);
+  const nearest = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+  const smooth = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+  sceneT = new THREE.WebGLRenderTarget(lowW, lowH, Object.assign({ type: THREE.HalfFloatType }, nearest));
   sceneT.depthTexture = new THREE.DepthTexture(lowW, lowH); sceneT.depthTexture.type = THREE.UnsignedIntType;
-  cloudT = new THREE.WebGLRenderTarget(lowW, lowH, Object.assign({ type: THREE.HalfFloatType }, near));
-  finalT = new THREE.WebGLRenderTarget(lowW, lowH, near);
-  U.tDepth.value = sceneT.depthTexture;
-  Object.assign(finish.uniforms, {});
-  finish.uniforms.tScene.value = sceneT.texture; finish.uniforms.tCloud.value = cloudT.texture; finish.uniforms.tDepth.value = sceneT.depthTexture;
-  finish.uniforms.res.value.set(lowW, lowH);
+  // in full 3D the smoke is marched at half resolution and smoothed when enlarged; in the pixel drawing, at the pixel resolution
+  const cw = full ? Math.ceil(lowW / 2) : lowW, ch = full ? Math.ceil(lowH / 2) : lowH;
+  cloudT = new THREE.WebGLRenderTarget(cw, ch, Object.assign({ type: THREE.HalfFloatType }, full ? smooth : nearest));
+  finalT = new THREE.WebGLRenderTarget(lowW, lowH, Object.assign({ type: THREE.HalfFloatType }, full ? smooth : nearest));   // kept in fine steps, so the dark smoke doesn't band
+  finish.uniforms.tScene.value = sceneT.texture; finish.uniforms.tDepth.value = sceneT.depthTexture; finish.uniforms.tCloud.value = cloudT.texture;
+  U.tDepth.value = sceneT.depthTexture; finish.uniforms.res.value.set(lowW, lowH);
   blit.map = finalT.texture; blit.needsUpdate = true;
-  const aspect = w / h;
-  camera.left = -VIEW_H * aspect; camera.right = VIEW_H * aspect; camera.updateProjectionMatrix();
+  const aspect = w / h, vh = VIEW_H * Math.max(1, 0.75 / aspect);
+  ocam.top = vh; ocam.bottom = -vh; ocam.left = -vh * aspect; ocam.right = vh * aspect; ocam.updateProjectionMatrix();
 }
-new ResizeObserver(build).observe(stage);
-build();
+new ResizeObserver(build).observe(stage); build(); setView(0);
 
-$("px").addEventListener("input", (e) => { pixel = +e.target.value; $("pxv").textContent = pixel; build(); });
-const toggle = (id, fn) => $(id).addEventListener("click", () => { const on = $(id).getAttribute("aria-pressed") !== "true"; $(id).setAttribute("aria-pressed", on); fn(on); });
-toggle("pixels", (on) => { pixelArt = on; finish.uniforms.pixelArt.value = on ? 1 : 0; build(); });
-toggle("eyes", (on) => { U.eyesOn.value = on ? 1 : 0; finish.uniforms.eyeOn.value = on ? 1 : 0; });
-const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+for (const b of document.querySelectorAll("[data-draw]")) b.addEventListener("click", () => {
+  full = b.dataset.draw === "3d";
+  for (const c of document.querySelectorAll("[data-draw]")) c.setAttribute("aria-pressed", c === b);
+  stage.classList.toggle("px", !full);
+  camera = full ? pcam : ocam; controls.object = camera;
+  build(); setView(view);
+});
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+$("eyes").addEventListener("click", () => { eyesOn = !eyesOn; $("eyes").setAttribute("aria-pressed", eyesOn); });
+let turning = false;
+$("turn").addEventListener("click", () => { turning = !turning; $("turn").setAttribute("aria-pressed", turning); });
 
-// ---- each frame
+// ---- each frame: all motion by rules, then the drawing
 const clock = new THREE.Clock();
-const centre = new THREE.Vector3(), fwd = new THREE.Vector3(1, 0, 0), side = new THREE.Vector3(0, 0, 1);
-const r = new THREE.Vector3(), u = new THREE.Vector3(), saved = new THREE.Vector3(), v = new THREE.Vector3();
-let nextBlink = 3, blinkT = -1, blink = 1;
-function toPixel(world) {
-  v.copy(world).project(camera);
-  return new THREE.Vector2(Math.floor((v.x * 0.5 + 0.5) * lowW), Math.floor((v.y * 0.5 + 0.5) * lowH));
-}
+const r = new THREE.Vector3(), u = new THREE.Vector3(), saved = new THREE.Vector3(), look = new THREE.Vector3(), q = new THREE.Quaternion();
+let nextBlink = 4, blinkT = -1;
 (function frame() {
   requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 0.1), time = reduce ? 0 : clock.elapsedTime;
-  // he hovers in front of his throne, rising and falling slowly
-  centre.set(2.0, 0.85 + 0.12 * Math.sin(time * 0.6), 0.08 * Math.sin(time * 0.23));
-  U.centre.value.copy(centre); U.time.value = time;
-  const eyeY = 0.38, eyeX = 0.0, gap = 0.13;   // the eyes sit in his core, just above the wand
-  U.pulse.value = 0.55 + 0.45 * Math.pow(Math.max(0, Math.sin(time * 1.6)), 6);   // a slow heartbeat
-  U.eyeL.value.copy(centre).addScaledVector(fwd, eyeX).add(new THREE.Vector3(0, eyeY, 0)).addScaledVector(side, gap);
-  U.eyeR.value.copy(centre).addScaledVector(fwd, eyeX).add(new THREE.Vector3(0, eyeY, 0)).addScaledVector(side, -gap);
-  eyeLight.position.copy(centre).addScaledVector(fwd, eyeX + 0.2).add(new THREE.Vector3(0, eyeY, 0));
-  // the wand is his core: it turns slowly at his heart, glimpsed through the smoke
-  wand.position.copy(centre).add(new THREE.Vector3(0, -0.05 + 0.03 * Math.sin(time * 0.9), 0));
-  wand.rotation.set(0.25 * Math.sin(time * 0.23), time * 0.3, 0.2 * Math.sin(time * 0.31));
-  wand.updateMatrixWorld(); U.star.value.copy(wandStar).applyMatrix4(wand.matrixWorld);
+  const dt = Math.min(clock.getDelta(), TEST ? 1 : 0.1), time = reduce ? 0 : clock.elapsedTime;
+  // he hovers, rising and falling slowly and drifting a little
+  const centre = U.centre.value.set(HOME.x + 0.05 * Math.sin(time * 0.23), HOME.y + 0.07 * Math.sin(time * 0.6), HOME.z + 0.04 * Math.sin(time * 0.31));
+  U.time.value = time;
+  // the wand, his core: upright at his heart, turning once every 12 s, beating gold every 4 s
+  const beat = Math.pow(Math.max(0, Math.sin(time * TAU / 4)), 8);
+  U.pulse.value = 0.45 + 0.55 * beat;
+  U.core.value.copy(centre);
+  if (parts.ready && parts.wand) {
+    parts.wand.position.set(centre.x, centre.y - 0.19, centre.z);
+    parts.wand.rotation.set(0.08 * Math.sin(time * 0.37), time * TAU / 12, 0.06 * Math.sin(time * 0.29));
+    starMat.emissiveIntensity = 0.05 + 0.35 * beat;
+  }
+  coreLight.position.copy(centre); coreLight.intensity = 0.15 + 0.35 * beat;
+  // the floating pieces: each turns slowly about its own axis and bobs on its own rhythm
+  for (const d of parts.debris) {
+    d.o.position.copy(d.base); d.o.position.y += 0.08 * Math.sin(time * 0.5 + d.ph); d.o.position.x += 0.03 * Math.sin(time * 0.3 + d.ph * 2);
+    d.o.quaternion.setFromAxisAngle(d.ax, (reduce ? 0 : time) * d.sp + d.ph);
+  }
+  // the eyes: in his core, a quarter-metre above the wand's middle; they face forwards and blink every 5 to 12 s
+  eyes.position.set(centre.x, centre.y + 0.25, centre.z + 0.1);
+  if (time > nextBlink && blinkT < 0) blinkT = 0;
+  let open = 1;
+  if (blinkT >= 0) { blinkT += dt; open = blinkT < 0.16 ? 0.15 : 1; if (blinkT > 0.16) { blinkT = -1; nextBlink = time + 5 + Math.random() * 7; } }
+  eyes.scale.set(1, open, 1);
+  U.eyeP.value.copy(eyes.position); U.eyeOn.value = eyesOn ? 1 : 0;
 
+  if (turning && !reduce) { const p = camera.position.clone().sub(controls.target); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.3); camera.position.copy(controls.target).add(p); }
   controls.update();
-  // snap the camera to whole pixels of the low-resolution picture, so the world doesn't shimmer as he moves
-  saved.copy(camera.position);
-  camera.updateMatrixWorld();
-  if (pixelArt) {
+  saved.copy(camera.position); camera.updateMatrixWorld();
+  if (!full) {      // in the pixel drawing, move the camera in whole pixels, so nothing shimmers
     const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
     r.setFromMatrixColumn(camera.matrixWorld, 0); u.setFromMatrixColumn(camera.matrixWorld, 1);
     const x = camera.position.dot(r), y = camera.position.dot(u);
     camera.position.addScaledVector(r, Math.round(x / texel) * texel - x).addScaledVector(u, Math.round(y / texel) * texel - y);
     camera.updateMatrixWorld();
   }
-  // the sky turns with the camera: the stars slide by whole pixels
-  { const sph = new THREE.Spherical().setFromVector3(saved.clone().sub(controls.target)); finish.uniforms.sky.value.set(Math.round(-sph.theta * lowW * 0.6), Math.round(sph.phi * lowH * 0.6)); }
+  // the eyes face the viewer but are hidden when he is seen from behind
+  camera.getWorldDirection(look);
+  eyes.quaternion.copy(camera.quaternion);
+  const front = -look.z > -0.1;
+  eyes.visible = eyesOn && front;
   U.invVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert();
 
-  // the eyes as a few gold pixels, sized to the zoom, hidden when he faces away; now and then they blink
-  if (time > nextBlink && blinkT < 0) blinkT = 0;
-  if (blinkT >= 0) { blinkT += dt; blink = blinkT < 0.16 ? 0 : 1; if (blinkT > 0.16) { blinkT = -1; nextBlink = time + 3 + Math.random() * 5; } }
-  const look = new THREE.Vector3(); camera.getWorldDirection(look);
-  const facing = -look.dot(fwd) > -0.15;
-  const texel = (camera.top - camera.bottom) / camera.zoom / lowH;
-  const ew = Math.max(1, Math.round(0.09 / texel)), eh = Math.max(1, Math.round(ew / 2.5));
-  finish.uniforms.eyeSize.value.set(ew, blink ? eh : 0);
-  if (facing) {
-    const a = toPixel(U.eyeL.value), b = toPixel(U.eyeR.value);
-    finish.uniforms.eyeA.value.set(a.x - Math.floor(ew / 2), a.y); finish.uniforms.eyeB.value.set(b.x - Math.floor(ew / 2), b.y);
-  } else { finish.uniforms.eyeA.value.set(-99, -99); finish.uniforms.eyeB.value.set(-99, -99); }
-
+  renderer.autoClear = true;
   renderer.setRenderTarget(sceneT); renderer.render(scene, camera);
   quad.material = cloudPass; renderer.setRenderTarget(cloudT); renderer.render(post, postCam);
   quad.material = finish; renderer.setRenderTarget(finalT); renderer.render(post, postCam);
+  renderer.autoClear = false; renderer.render(eyeScene, camera); renderer.autoClear = true;
   quad.material = blit; renderer.setRenderTarget(null); renderer.render(post, postCam);
   camera.position.copy(saved);
+  window.__state = { ready: parts.ready, debris: parts.debris.length, eyes: eyes.visible };
 })();
 })();
 </script>
