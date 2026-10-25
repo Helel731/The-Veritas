@@ -1,0 +1,137 @@
+<!-- ## The Veritas - a plain 3D viewer for the model of The Darkness as Pan. It loads pan_model.json (written by make_darkness_pan.py) and shows the model exactly as it is built, smooth and fully lit, with none of the realm's pixel-art drawing on top, so its shapes can be seen as they truly are. He breathes and his gaze drifts; the button switches his two faces. Preview only; the game itself draws him as pixel art. -->
+<title>Pan, Smooth Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* The scene is always shown against the dark of the realm's sky, so both themes share these colours. */
+:root { --void: #0c0a11; --ink: #d9d2c4; --muted: #7d7688; --red: #d4363c; --rule: #221e2a; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --void: #0c0a11; } }
+:root[data-theme="dark"] { --void: #0c0a11; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--void); color: var(--ink); font: 13px "IBM Plex Mono", ui-monospace, Menlo, monospace; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(transparent, rgba(12, 10, 17, .94) 35%); }
+.title { color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-right: auto; }
+.group { display: flex; gap: 4px; flex-wrap: wrap; }
+button { font: inherit; color: var(--ink); background: #15121b; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 9px; cursor: pointer; }
+button[aria-pressed="true"] { color: var(--red); border-color: #5a2226; }
+button:focus-visible { outline: 1px solid var(--red); outline-offset: 1px; }
+.hint { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: 16px; color: var(--muted); font-size: 11px; pointer-events: none; }
+</style>
+
+<div id="stage"></div>
+<div class="hint" id="hint">drag to turn · scroll or pinch to zoom</div>
+<div class="bar">
+  <span class="title">Pan · the smooth model</span>
+  <div class="group"><button id="face">face: goat</button><button id="wire" aria-pressed="false">wireframe</button></div>
+  <div class="group" role="group" aria-label="view">
+    <button data-view="0">front</button><button data-view="1">¾</button><button data-view="2">side</button><button data-view="3">back</button><button data-view="4">face</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.append(renderer.domElement);
+
+// an ordinary perspective camera, as a modelling program would show him
+const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 0.6; controls.maxDistance = 14;
+const VIEWS = [[0, 0.1, 6.2, 1.15], [0.7, 0.16, 6.2, 1.15], [Math.PI / 2, 0.08, 6.2, 1.15], [Math.PI, 0.12, 6.2, 1.15], [0.35, 0.04, 2.6, 1.82]];
+function setView(i) {
+  const [yaw, pitch, d, y] = VIEWS[i];
+  controls.target.set(0, y, 0);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(d).add(controls.target);
+}
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => setView(+b.dataset.view));
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0a11);
+scene.fog = new THREE.Fog(0x0c0a11, 9, 20);
+
+// a key light, a cool violet rim and a faint red one behind, as on his pixel-art page, but soft
+scene.add(new THREE.HemisphereLight(0x8a82a0, 0x15121b, 0.55));
+const key = new THREE.DirectionalLight(0xf2ecf8, 2.0); key.position.set(3, 5, 4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -2, right: 2, top: 3, bottom: -1, near: 0.5, far: 15 }); key.shadow.bias = -0.0005;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x7a5cff, 1.6); rim.position.set(-4, 3, -4); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0x9a3040, 0.7); rim2.position.set(4, 1.5, -4); scene.add(rim2);
+
+// the slab of dark stone where players arrive
+const slab = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.35, 0.4, 9), new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.012, 0.011, 0.015), roughness: 0.9 }));
+slab.position.y = -0.2; slab.receiveShadow = true; scene.add(slab);
+
+const pan = { ready: false };
+let face = "goat";
+function setFace() { if (!pan.ready) return; pan.face_goat.visible = face === "goat"; pan.face_man.visible = face === "man"; $("face").textContent = "face: " + face; }
+$("face").addEventListener("click", () => { face = face === "goat" ? "man" : "goat"; setFace(); });
+$("wire").addEventListener("click", () => {
+  const on = $("wire").getAttribute("aria-pressed") !== "true"; $("wire").setAttribute("aria-pressed", on);
+  if (pan.mats) for (const m of pan.mats) m.wireframe = on;
+});
+
+fetch("pan_model.json").then((r) => r.json()).then((j) => {
+  const bin = atob(j.data), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer, "", (gl) => {
+    const root = gl.scene, mats = new Set();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = o.receiveShadow = true;
+      const m = o.material;
+      // the eyes and the reeds' dark holes keep their own colour; everything else is lit as built
+      if (m.name === "eye") { m.emissive = m.color.clone(); m.emissiveIntensity = 0.6; }
+      if (m.roughness === 1 && m.metalness === 0) m.roughness = 0.75;
+      mats.add(m);
+    });
+    scene.add(root);
+    const N = (n) => root.getObjectByName(n);
+    Object.assign(pan, { root, mats, chest: N("chest"), head: N("head"), eye_L: N("eye_L"), eye_R: N("eye_R"), tail: N("tail"), face_goat: N("face_goat"), face_man: N("face_man"), ready: true });
+    setFace();
+  }, () => { $("hint").textContent = "the model could not be loaded"; });
+}).catch(() => { $("hint").textContent = "the model could not be loaded"; });
+
+function size() {
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w / h < 0.75 ? 46 : 32; camera.updateProjectionMatrix();
+}
+new ResizeObserver(size).observe(stage); size(); setView(1);
+
+// small motions by rules: breath, a drifting gaze, blinks, a swaying tail
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clock = new THREE.Clock();
+const noise1 = (t, s) => Math.sin(t * 0.37 + s) * 0.6 + Math.sin(t * 0.91 + s * 2.1) * 0.3 + Math.sin(t * 1.73 + s * 0.7) * 0.1;
+let nextBlink = 2, blinkT = -1;
+(function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.1), t = reduce ? 0 : clock.elapsedTime;
+  if (pan.ready && !reduce) {
+    const br = Math.sin(t * Math.PI * 2 / 4.6);
+    pan.chest.scale.set(1 + 0.006 * br, 1 + 0.004 * br, 1 + 0.012 * br);
+    pan.head.rotation.set(0.07 * noise1(t * 0.35, 5), 0.2 * noise1(t * 0.45, 2), 0.04 * noise1(t * 0.3, 9));
+    pan.tail.rotation.set(-0.1 + 0.05 * Math.sin(t * 0.7), 0.15 * Math.sin(t * 0.5), 0);
+    if (t > nextBlink && blinkT < 0) blinkT = 0;
+    let s = 1;
+    if (blinkT >= 0) { blinkT += dt; s = 0.1; if (blinkT > 0.13) { blinkT = -1; nextBlink = t + 2.5 + Math.random() * 5; } }
+    pan.eye_L.scale.y = pan.eye_R.scale.y = s;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+})();
+})();
+</script>
