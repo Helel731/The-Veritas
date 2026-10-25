@@ -1278,6 +1278,18 @@ The look of Vampirism and The span of a life (main tab). Colours are in the Colo
 
 **Siring.** A siring bite looks like any Bite, held longer; at its end the victim's eyes flash red once (1 frame) and the bite marks on the neck stay as two dark red dots #7A0A12 through the Turning. When the Blood slips by accident, the same flash shows, and the biter's eyes flare. **Generations** show only in the red of the eyes: a sire's are the full vampire red #B0141E, and each generation down is one step duller towards the shades' grey.
 
+**The powers of the Blood:**
+
+| Power | What is seen |
+| --- | --- |
+| Blood sense | For the vampire only: living things behind walls show as soft red pulses #7A0A12 beating at their heart, brighter for the wounded and the bitten; engine hearts show as a small grey tick |
+| Unnatural strength (the seize) | The vampire's hands lock on the foe's shoulders; both stand still, the foe straining |
+| Night speed | The vampire blurs: three fading after-images of dark pixels along the 8 m, gone in half a second |
+| Dark mending | Wounds close slowly in dark places, with a faint dark red seam |
+| Mist form | As set above: low pale grey mist #9C98A6 hugging the floor, a little red glint where the eyes were; it pools against a barred threshold like water at a wall |
+| Bat form | A single great bat, 1.2 m across the wings (1.8 m for an Ancient), body 30 cm, fur of near-black #1A1418, wing membrane dark red-grey #3A2A30 with the finger-bones showing as darker lines, small red eyes #B0141E. Wings beat about three times a second in level flight and fold for a dive; it hangs upside down to perch, wings wrapped. The change takes 1 s: the body folds down into the bat in a burst of dark pixels |
+| Echo-sight | In bat form the vampire's view turns to greys drawn in rings that pulse outward from them, every surface outlined in pale grey as each ring touches it |
+
 ### Coffins and crypts
 
 - **The coffin:** 2.0 m long, 0.6 m wide, 0.5 m deep, six-sided (wide at the shoulders). Rough: plain pine boards and nails. Plain: oak, with bronze handles (#A97142). Fine: dark oiled oak with carved edges. Masterwork: jungle wood with a carved lid (a sleeping figure, or the lineage's sign), crimson lining #5C0F1A. Perfect: as masterwork, with fine bronze filigree. Never silver.
