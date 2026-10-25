@@ -2,7 +2,10 @@
 ## slender humanoid made of living darkness, in the realm's look (low-poly faceted shapes coloured by one small
 ## texture painted texel by texel, read without smoothing).
 ##
-## Run: python3 make_darkness_void.py
+## Run: python3 make_darkness_void.py            (the void form, 2.3 m tall)
+##      python3 make_darkness_void.py --shadow   (the same figure at the shadow form's size, 2 m tall:
+##                                                 godot/darkness/shadow/darkness_shadow_figure.glb and
+##                                                 fteqw/tools/darkness_shadow_figure.json)
 ##
 ## What he is: 2.3 m tall, almost wholly black (near-black, charcoal and graphite, with a few deep-violet
 ## pixels drifting through him like a far nebula), with no crown, horns, hair or ornament of any kind. A smooth,
@@ -24,7 +27,7 @@
 ##
 ## Units are metres; Y is up; he faces +Z.
 
-import os, math, json, base64, io, struct, random
+import os, sys, math, json, base64, io, struct, random
 import numpy as np
 from PIL import Image
 
@@ -33,6 +36,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 OUT_GLB = os.path.join(REPO, "godot", "darkness", "void", "darkness_void.glb")
 OUT_JSON = os.path.join(HERE, "darkness_void_model.json")
 OUT_TEX = os.path.join(REPO, "fteqw", "reference", "darkness_void")
+SCALE = 1.0          # the void form at full height; --shadow draws the same figure 2 m tall
 
 def rgb(h):
     h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -473,7 +477,7 @@ def write_glb(path, png):
     index = {}
     for name, par, _ in JOINTS:
         index[name] = len(gl["nodes"])
-        gl["nodes"].append({"name": name, "translation": (PIVOT[name] - (PIVOT[par] if par else 0)).tolist()})
+        gl["nodes"].append({"name": name, "translation": ((PIVOT[name] - (PIVOT[par] if par else 0)) * SCALE).tolist()})
     for name, par, _ in JOINTS:
         node = gl["nodes"][index[name]]
         if par: gl["nodes"][index[par]].setdefault("children", []).append(index[name])
@@ -487,7 +491,7 @@ def write_glb(path, png):
                 if ln < 1e-12: continue
                 n /= ln
                 for p, t in ((a, ta), (b, tb), (c, tc)):
-                    P.append(p - PIVOT[name]); N.append(n); T.append(t)
+                    P.append((p - PIVOT[name]) * SCALE); N.append(n); T.append(t)
             prims.append({"attributes": {"POSITION": acc(P, "VEC3"), "NORMAL": acc(N, "VEC3"), "TEXCOORD_0": acc(T, "VEC2")}, "material": mi[m]})
         if prims:
             gl["meshes"].append({"name": name, "primitives": prims}); node["mesh"] = len(gl["meshes"]) - 1
@@ -498,10 +502,10 @@ def write_glb(path, png):
         gl["meshes"].append({"name": kind, "primitives": [{"attributes": {"POSITION": acc(P, "VEC3"), "NORMAL": acc(N, "VEC3"), "TEXCOORD_0": acc(T, "VEC2")}, "material": mi["mote"]}]})
         shared[kind] = len(gl["meshes"]) - 1
     for name, joint, local, size, kind, group, phase in MOTES:
-        gl["nodes"].append({"name": name, "mesh": shared[kind], "translation": np.asarray(local).tolist(), "scale": [size] * 3,
+        gl["nodes"].append({"name": name, "mesh": shared[kind], "translation": (np.asarray(local) * SCALE).tolist(), "scale": [size * SCALE] * 3,
                             "extras": {"group": group, "phase": round(phase, 3)}})
         gl["nodes"][index[joint]].setdefault("children", []).append(len(gl["nodes"]) - 1)
-    gl["nodes"][0]["extras"] = {"eye_L": EYES["eye_L"], "eye_R": EYES["eye_R"], "height": 2.30}
+    gl["nodes"][0]["extras"] = {"eye_L": (np.array(EYES["eye_L"]) * SCALE).tolist(), "eye_R": (np.array(EYES["eye_R"]) * SCALE).tolist(), "height": round(2.30 * SCALE, 3)}
     gl["buffers"].append({"byteLength": len(blob)})
     js = json.dumps(gl, separators=(",", ":")).encode()
     while len(js) % 4: js += b" "
@@ -511,6 +515,13 @@ def write_glb(path, png):
     return out
 
 def main():
+    global SCALE, OUT_GLB, OUT_JSON
+    if "--shadow" in sys.argv:
+        # The Darkness in shadow form takes this same figure at the shadow form's own size: 2 m tall
+        # (the user's word, 25 October 2026), so everything is drawn 2.0 / 2.3 as large.
+        SCALE = 2.0 / 2.30
+        OUT_GLB = os.path.join(REPO, "godot", "darkness", "shadow", "darkness_shadow_figure.glb")
+        OUT_JSON = os.path.join(HERE, "darkness_shadow_figure.json")
     build_head(); build_body(); motes()
     paint_all()
     os.makedirs(OUT_TEX, exist_ok=True)
